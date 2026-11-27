@@ -6,9 +6,10 @@
 }}
 
 -- PARTNER STANDARD-MODEL sat() for SAT_PROVIDER_TARIFF (HUB_PARTY grain) -- single contributing table.
-
+-- Shared table (OPUS + MAXIMUS partner): uses custom sat_multi_source instead of automate_dv.sat.
 {%- set yaml_metadata -%}
-source_model: 'stg2_sat_bjaz_hm_hospital_master__provider_tariff'
+source_model:
+  - 'stg2_sat_bjaz_hm_hospital_master__provider_tariff'
 src_pk: 'PARTY_HKEY'
 src_payload:
   - 'DISCOUNT_PERCENTAGE'
@@ -18,13 +19,17 @@ src_payload:
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
+src_record_source_map:
+  stg2_sat_bjaz_hm_hospital_master__provider_tariff: 'OPUS_PARTNER'
 {%- endset -%}
-
 {% set metadata_dict = fromyaml(yaml_metadata) %}
-
-{{ automate_dv.sat(src_pk=metadata_dict['src_pk'],
+{{ sat_multi_source(src_pk=metadata_dict['src_pk'],
                     src_payload=metadata_dict['src_payload'],
                     src_hashdiff=metadata_dict['src_hashdiff'],
                     src_ldts=metadata_dict['src_ldts'],
                     src_source=metadata_dict['src_source'],
-                    source_model=metadata_dict['source_model']) }}
+                    source_model=metadata_dict['source_model'],
+                    src_record_source_map=metadata_dict['src_record_source_map'],
+                    src_column_map={
+                        'stg2_sat_bjaz_hm_hospital_master__provider_tariff': ['DISCOUNT_PERCENTAGE', 'EFFECTIVE_DATE', 'EXPIRY_DATE', 'TARIFF_RATE']
+                    }) }}

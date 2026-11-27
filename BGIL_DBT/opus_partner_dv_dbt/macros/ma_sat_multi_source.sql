@@ -150,7 +150,16 @@
             {%- set group_from_date = "'" ~ sentinel ~ "'" -%}
         {%- else -%}
             {%- set sat_rel = adapter.get_relation(database=this.database, schema=this.schema, identifier=this.identifier) -%}
-            {%- if sat_rel is none -%}
+            {#-- Target may predate DBT_RUN_TS (e.g. created by a sibling project); MAX(DBT_RUN_TS)
+                 would fail with 'invalid identifier'. Fall back to the sentinel until the column exists. --#}
+            {%- set has_run_ts = false -%}
+            {%- if sat_rel is not none -%}
+                {%- set target_columns = adapter.get_columns_in_relation(sat_rel) | map(attribute='name') | map('upper') | list -%}
+                {%- if (src_run_ts | upper) in target_columns -%}
+                    {%- set has_run_ts = true -%}
+                {%- endif -%}
+            {%- endif -%}
+            {%- if sat_rel is none or not has_run_ts -%}
                 {%- set group_from_date = "'" ~ sentinel ~ "'" -%}
             {%- else -%}
                 {%- set wm_query -%}
