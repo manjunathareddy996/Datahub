@@ -2,11 +2,6 @@
 
 -- Incremental stitch for SAT_COMMON_ADDRESS (HUB_LOCATION grain).
 -- 5 code_branch sources using the stitch_incremental macro.
--- ADDRESS_VARIANT ('<TABLE> : <address columns>'): built here in the stitch model, around the
--- unchanged stitch_incremental output. Each source below carries variant_table (+ optional
--- variant_columns; default = all its mapped source columns). Variants of every table that holds
--- the same parent_bk are joined with ' ; '. BJAZ_PINCODE lists its columns explicitly because
--- 'status' is mapped to postal_code but is not an address value.
 -- Composite-branch sources (content-hash keyed) are excluded from this macro-driven pattern.
 
 {%- set sources = [
@@ -23,7 +18,6 @@
             {'src': 'door_no', 'tgt': 'door_number'},
             {'src': 'plot_street_no', 'tgt': 'street_name'}
         ],
-        'variant_table': 'AZBJ_ADDRESS_EXTN',
         'source_tag': 'OPUS_PARTNER_AZBJ_ADDRESS_EXTN'
     },
     {
@@ -39,7 +33,6 @@
             {'src': 'country', 'tgt': 'country_name'},
             {'src': 'billing_state', 'tgt': 'state_name'}
         ],
-        'variant_table': 'BJAZ_CLM_SUPP_EXTN',
         'source_tag': 'OPUS_PARTNER_BJAZ_CLM_SUPP_EXTN'
     },
     {
@@ -52,8 +45,6 @@
             {'src': 'status', 'tgt': 'postal_code'},
             {'src': 'state', 'tgt': 'state_name'}
         ],
-        'variant_table': 'BJAZ_PINCODE',
-        'variant_columns': ['city', 'state', 'pincode'],
         'source_tag': 'OPUS_PARTNER_BJAZ_PINCODE'
     },
     {
@@ -65,7 +56,6 @@
             {'src': 'city', 'tgt': 'city'},
             {'src': 'state', 'tgt': 'state_name'}
         ],
-        'variant_table': 'BJAZ_PINCODE_MASTER',
         'source_tag': 'OPUS_PARTNER_BJAZ_PINCODE_MASTER'
     },
     {
@@ -80,7 +70,6 @@
             {'src': 'country_code', 'tgt': 'country_code'},
             {'src': 'postcode', 'tgt': 'postal_code'}
         ],
-        'variant_table': 'CP_ADDRESSES',
         'source_tag': 'OPUS_PARTNER_CP_ADDRESSES'
     }
 ] -%}
@@ -101,7 +90,6 @@
     'street_name': ['t0']
 } %}
 
-WITH stitched AS (
 {{ stitch_incremental(
     sources=sources,
     output_columns=output_columns,
@@ -109,33 +97,3 @@ WITH stitched AS (
     unique_key='parent_bk',
     target_sat='sat_common_address'
 ) }}
-),
-variants AS (
-{%- for src in sources %}
-    {%- set vcols = src.variant_columns if src.variant_columns else src.columns | map(attribute='src') | list %}
-    SELECT
-        {{ src.key_column }} AS parent_bk,
-        CASE WHEN ARRAY_SIZE(ARRAY_CONSTRUCT_COMPACT(
-                {%- for vc in vcols %}
-                NULLIF(TRIM(TO_VARCHAR({{ vc }})), ''){% if not loop.last %},{% endif %}
-                {%- endfor %})) > 0
-             THEN UPPER('{{ src.variant_table }} : ' || ARRAY_TO_STRING(ARRAY_CONSTRUCT_COMPACT(
-                {%- for vc in vcols %}
-                NULLIF(TRIM(TO_VARCHAR({{ vc }})), ''){% if not loop.last %},{% endif %}
-                {%- endfor %}), ' '))
-        END AS address_variant
-    FROM {{ this.database }}.{{ this.schema }}.{{ src.model }}
-    WHERE {{ src.key_column }} IN (SELECT parent_bk FROM stitched)
-    {% if not loop.last %}UNION ALL{% endif %}
-{%- endfor %}
-),
-variant_agg AS (
-    SELECT parent_bk,
-           LISTAGG(DISTINCT address_variant, ' ; ') WITHIN GROUP (ORDER BY address_variant) AS address_variant
-    FROM variants
-    WHERE address_variant IS NOT NULL
-    GROUP BY parent_bk
-)
-SELECT s.*, v.address_variant
-FROM stitched s
-LEFT JOIN variant_agg v ON v.parent_bk = s.parent_bk
