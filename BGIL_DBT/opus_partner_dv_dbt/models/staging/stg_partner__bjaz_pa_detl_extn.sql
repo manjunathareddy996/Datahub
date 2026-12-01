@@ -15,7 +15,7 @@ with source as (
     nullif(trim("CONTRACT_ID"::varchar), '') as contract_id,
     "LOAD_RATE"::number as load_rate,
     "LOAD_AMT"::number as load_amt,
-    nullif(trim("MEMBER_NAME"::varchar), '') as member_name,
+    upper(nullif(trim("MEMBER_NAME"::varchar), '')) as member_name,
     nullif(trim("AGE"::varchar), '') as age,
     nullif(trim("RISK_CLASS"::varchar), '') as risk_class,
     "SUM_INSU_BASIC"::number as sum_insu_basic,

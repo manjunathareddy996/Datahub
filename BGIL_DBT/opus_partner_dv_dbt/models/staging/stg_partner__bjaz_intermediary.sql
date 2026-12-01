@@ -23,7 +23,7 @@ with source as (
     nullif(trim("USERNAME"::varchar), '') as username,
     "SYSTEM_DATE"::timestamp_ntz as system_date,
     nullif(trim("SUBIMD_YN"::varchar), '') as subimd_yn,
-    nullif(trim("INTERMEDIARY_NAME"::varchar), '') as intermediary_name,
+    upper(nullif(trim("INTERMEDIARY_NAME"::varchar), '')) as intermediary_name,
     nullif(trim("NEW_BC"::varchar), '') as new_bc,
     nullif(trim("NEW_IMD_TYPE"::varchar), '') as new_imd_type,
     "SHORT_COL_RATE"::number as short_col_rate,

@@ -12,7 +12,7 @@ with source as (
     "POLICY_ISSUE_DATE"::timestamp_ntz as policy_issue_date,
     "RISK_INCEPTION_DATE"::timestamp_ntz as risk_inception_date,
     "RISK_EXPIRY_DATE"::timestamp_ntz as risk_expiry_date,
-    nullif(trim("MEMBER_NAME"::varchar), '') as member_name,
+    upper(nullif(trim("MEMBER_NAME"::varchar), '')) as member_name,
     nullif(trim("GENDER"::varchar), '') as gender,
     "DATE_OF_BIRTH"::timestamp_ntz as date_of_birth,
     "AGE"::number as age,
@@ -20,7 +20,7 @@ with source as (
     "SUM_INSURED"::number as sum_insured,
     nullif(trim("EXTRA_COL1"::varchar), '') as extra_col1,
     nullif(trim("EXTRA_COL2"::varchar), '') as extra_col2,
-    nullif(trim("INSURED_ADDRESS"::varchar), '') as insured_address,
+    upper(nullif(trim("INSURED_ADDRESS"::varchar), '')) as insured_address,
     nullif(trim("TELEPHONE"::varchar), '') as telephone,
     -- PARTNER_ID is NUMBER(_,10): ::varchar renders a trailing '.0000000000' that
     -- breaks the HUB_PARTY key (CP_PARTNERS.PART_ID is a clean integer string).

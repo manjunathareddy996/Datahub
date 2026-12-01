@@ -5,12 +5,12 @@
 with source as (
 
     select
-    nullif(trim(to_varchar("BUSINESS_NAME")), '') as business_name,
-    nullif(trim(to_varchar("DATE_OF_BIRTH")), '') as date_of_birth,
-    nullif(trim(to_varchar("FIRST_NAME")), '') as first_name,
+    upper(nullif(trim(to_varchar("BUSINESS_NAME")), '')) as business_name,
+    BAGIC_PREPROD_CURATED_DB.UTILS.STD_DATE(nullif(trim(to_varchar("DATE_OF_BIRTH")), '')) as date_of_birth,
+    upper(nullif(trim(to_varchar("FIRST_NAME")), '')) as first_name,
     nullif(trim(to_varchar("GENDER")), '') as gender,
-    nullif(trim(to_varchar("LAST_NAME")), '') as last_name,
-    nullif(trim(to_varchar("MIDDLE_NAME")), '') as middle_name,
+    upper(nullif(trim(to_varchar("LAST_NAME")), '')) as last_name,
+    upper(nullif(trim(to_varchar("MIDDLE_NAME")), '')) as middle_name,
     nullif(trim(to_varchar("NATIONALITY")), '') as nationality,
     nullif(trim(to_varchar("OCCUPATION")), '') as occupation,
     nullif(trim(to_varchar("PARENT_PARTY_CODE")), '') as parent_party_code,

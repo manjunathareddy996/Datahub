@@ -18,7 +18,7 @@ with source as (
     nullif(trim("RELATION"::varchar), '') as relation,
     "RATE"::number as rate,
     "RATE_FACTOR"::number as rate_factor,
-    nullif(trim("MEMBER_NAME"::varchar), '') as member_name,
+    upper(nullif(trim("MEMBER_NAME"::varchar), '')) as member_name,
     nullif(trim("PRE_EXIST_DISEASE"::varchar), '') as pre_exist_disease,
     nullif(trim("GENDER"::varchar), '') as gender,
     nullif(trim("PASSPORTNO"::varchar), '') as passportno,

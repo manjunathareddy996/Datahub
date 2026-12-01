@@ -15,7 +15,7 @@ with source as (
     nullif(trim("CONTRACT_ID"::varchar), '') as contract_id,
     "MEMBER_NO"::number as member_no,
     nullif(trim("RELATION"::varchar), '') as relation,
-    nullif(trim("INSURED_NAME"::varchar), '') as insured_name,
+    upper(nullif(trim("INSURED_NAME"::varchar), '')) as insured_name,
     -- PARTNER_ID is NUMBER(_,10): ::varchar renders a trailing '.0000000000' that
     -- breaks the HUB_PARTY key (CP_PARTNERS.PART_ID is a clean integer string).
     -- Cast via TO_NUMBER(..., 0 scale) so the key matches the hub (DM-R1 item 17).
@@ -49,7 +49,7 @@ with source as (
     nullif(trim("WEIGHT_FLAG"::varchar), '') as weight_flag,
     nullif(trim("AGE_PROOF_FLAG"::varchar), '') as age_proof_flag,
     nullif(trim("MED_EXAM_FLAG"::varchar), '') as med_exam_flag,
-    nullif(trim("COMPANY_NAME"::varchar), '') as company_name,
+    upper(nullif(trim("COMPANY_NAME"::varchar), '')) as company_name,
     nullif(trim("POLICY_NUMBER"::varchar), '') as policy_number,
     "PREVIOUS_SI"::number as previous_si,
     "FROM_DATE"::timestamp_ntz as from_date,

@@ -11,7 +11,7 @@ with source as (
     "PAN_ID"::number as pan_id,
     nullif(trim("PAN_CATEGORY"::varchar), '') as pan_category,
     nullif(trim("PAN_NUMBER"::varchar), '') as pan_number,
-    nullif(trim("NAME"::varchar), '') as name,
+    upper(nullif(trim("NAME"::varchar), '')) as name,
     nullif(trim("STATUS"::varchar), '') as status,
     nullif(trim("AUTH_STATUS"::varchar), '') as auth_status,
     try_to_timestamp_ntz(regexp_replace("EXPIRY_DATE"::varchar, '^Z[ ]*', '')) as expiry_date,

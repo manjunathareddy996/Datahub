@@ -10,7 +10,7 @@ with source as (
     nullif(trim("ACTION_CODE"::varchar), '') as action_code,
     nullif(trim("TOP_INDICATOR"::varchar), '') as top_indicator,
     "GG_CHANGE_DATE"::timestamp_ntz as gg_change_date,
-    nullif(trim("CUSTOMER_NAME_TEXT"::varchar), '') as customer_name_text,
+    upper(nullif(trim("CUSTOMER_NAME_TEXT"::varchar), '')) as customer_name_text,
     nullif(trim("PARTNER_ID"::varchar), '') as partner_id,
     "PREVIOUS_VERSION"::number as previous_version,
     "REVERSING_VERSION"::number as reversing_version,

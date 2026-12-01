@@ -15,7 +15,7 @@ with source as (
     nullif(trim("SEARCH_INPUT"::varchar), '') as search_input,
     nullif(trim("FILE_NUMBER"::varchar), '') as file_number,
     nullif(trim("CUSTOMER_TYPE"::varchar), '') as customer_type,
-    nullif(trim("FULL_NAME"::varchar), '') as full_name,
+    upper(nullif(trim("FULL_NAME"::varchar), '')) as full_name,
     nullif(trim("DOB"::varchar), '') as dob,
     nullif(trim("GENDER"::varchar), '') as gender,
     nullif(trim("FIELD_TYPE"::varchar), '') as field_type,

@@ -62,7 +62,7 @@ with source as (
     nullif(trim("USER_ID"::varchar), '') as user_id,
     "ENTRY_DATE"::timestamp_ntz as entry_date,
     nullif(trim("PART_ID"::varchar), '') as part_id,
-    nullif(trim("MEMBER_NAME"::varchar), '') as member_name,
+    upper(nullif(trim("MEMBER_NAME"::varchar), '')) as member_name,
     "COL15"::number as col15,
     "COL16"::number as col16,
     "COL17"::number as col17,
