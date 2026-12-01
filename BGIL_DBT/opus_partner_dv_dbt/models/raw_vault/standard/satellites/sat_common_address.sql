@@ -7,8 +7,8 @@
 
 -- PARTNER STANDARD-MODEL sat() for SAT_COMMON_ADDRESS (HUB_LOCATION grain) -- stitch-backed, 6 table(s).
 -- Source: stg2_common_address.
--- ADDRESS_VARIANT: supplied by stg2_common_address only (from stitch_common_address); the KYC feed
--- does not carry it, so sat_multi_source fills NULL for those rows. Not part of HASHDIFF.
+-- ADDRESS_VARIANT is an OBJECT column ({SOURCE_TABLE: concatenated address}) via src_object_columns,
+-- built in stg2_common_address and stg2_kyc_common_address. ADDRESS_LINE_1/2/3 are kept for now (testing).
 -- KYC: 1 KYC feed(s) added; converted automate_dv.sat -> sat_multi_source (same payload,
 -- grain and hashdiff). Each KYC source supplies only its own columns via src_column_map.
 
@@ -50,7 +50,8 @@ src_record_source_map:
                     src_source=metadata_dict['src_source'],
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
+                    src_object_columns=['ADDRESS_VARIANT'],
                     src_column_map={
                         'stg2_common_address': ['ADDRESS_LINE_1', 'ADDRESS_LINE_2', 'ADDRESS_LINE_3', 'BUILDING_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DOOR_NUMBER', 'POSTAL_CODE', 'STATE_NAME', 'STREET_NAME', 'ADDRESS_VARIANT'],
-                        'stg2_kyc_common_address': ['ADDRESS_LINE_1', 'ADDRESS_LINE_2', 'ADDRESS_LINE_3', 'BUILDING_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DOOR_NUMBER', 'POSTAL_CODE', 'STATE_NAME', 'STREET_NAME']
+                        'stg2_kyc_common_address': ['ADDRESS_LINE_1', 'ADDRESS_LINE_2', 'ADDRESS_LINE_3', 'BUILDING_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DOOR_NUMBER', 'POSTAL_CODE', 'STATE_NAME', 'STREET_NAME', 'ADDRESS_VARIANT']
                     }) }}
