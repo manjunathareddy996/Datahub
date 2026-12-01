@@ -30,6 +30,7 @@ hashed_columns:
 derived_columns:
   LOCATION_NK: "'HUB_LOCATION|' || PARENT_BK"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
+  ADDRESS_VARIANT: "NULLIF(UPPER(CONCAT_WS(' ', DOOR_NUMBER, BUILDING_NAME, STREET_NAME, ADDRESS_LINE_1, ADDRESS_LINE_2, ADDRESS_LINE_3, CITY, STATE_NAME, POSTAL_CODE, COUNTRY_NAME)), '')"
 {%- endset -%}
 
 {% set metadata_dict = fromyaml(yaml_metadata) %}
