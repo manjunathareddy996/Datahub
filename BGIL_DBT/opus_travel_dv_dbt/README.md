@@ -359,10 +359,11 @@ question and `mapper_correspondence/MAPPER_REPLIES_TRAVEL.md`'s round-3 update f
   `SAT_FINTXN_PREMIUM` (`TRP_DLY_PRM`), `SAT_INSTRUMENT_DEFINITION`, `SAT_ORG_UNIT_DEFINITION`,
   `SAT_POLICY_ENDORSEMENT`, `SAT_POLICY_TERMS`, `SAT_QUOTE_RATING` — confirmed genuinely
   keyless by the mapper, not misses. Full list in `docs/MAPPER_QUESTIONS_TRAVEL.md`.
-- **`SAT_LNK_POLICY_PARTY_ROLE`-equivalent gap**: no analogous satellite issue found here —
-  Travel's role-special satellites (`SAT_LNK_ROLE_NOMINEE_BENEFICIARY`,
-  `SAT_LNK_ROLE_CUSTOMER`) both resolved cleanly via each table's own payer key.
-
+- **`SAT_LNK_POLICY_PARTY_ROLE`**: built (4 stg2 branches mirroring `LNK_POLICY_PARTY`). Childkey
+  `PARTY_ROLE_TYPE` is a literal per branch (`premium-payer`; `policyholder` for `PART_ID`, assumed).
+  Travel source has no Role Sequence, Primary Indicator or other role attributes, so payload is NULL.
+  Flagged for the mapper. `SAT_LNK_ROLE_NOMINEE_BENEFICIARY` and `SAT_LNK_ROLE_CUSTOMER` resolved
+  cleanly via each table's own payer key.
 ## Data model reference
 
 `data_5b.js` (project root, one level up from `travel_dv_dbt/`) is the canonical model — the
