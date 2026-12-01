@@ -49,7 +49,7 @@ src_record_source_map:
                     src_source=metadata_dict['src_source'],
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
-                    src_object_columns=['MOBILE_NUMBER'],
+                    src_object_columns=['MOBILE_NUMBER', 'EMAIL_ADDRESS'],
                     src_column_map={
                         'stg2_common_contact_bjaz_trv_loader_data_0': ['EMAIL_ADDRESS'],
                         'stg2_common_contact_bjaz_trv_loader_data_1': ['EMAIL_ADDRESS'],
