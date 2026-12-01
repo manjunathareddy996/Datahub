@@ -56,7 +56,7 @@ src_record_source_map:
                     src_source=metadata_dict['src_source'],
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
-                    src_object_columns=['MOBILE_NUMBER'],
+                    src_object_columns=['MOBILE_NUMBER', 'EMAIL_ADDRESS'],
                     src_column_map={
                         'satfeed_mt_sat_common_contact__clm_clmd_clmap_pv': ['ALTERNATE_EMAIL_ADDRESS', 'ALTERNATE_MOBILE_NUMBER', 'CONTACT_POINT_USAGE', 'EMAIL_ADDRESS', 'FAX_NUMBER', 'LANDLINE_NUMBER', 'MOBILE_NUMBER', 'SOCIALMEDIAHANDLE', 'STD_CODE'],
                         'satfeed_mt_sat_common_contact__clm_clmd_clmrsk_rska_properties_pv': ['ALTERNATE_EMAIL_ADDRESS', 'ALTERNATE_MOBILE_NUMBER', 'CONTACT_POINT_USAGE', 'EMAIL_ADDRESS', 'FAX_NUMBER', 'LANDLINE_NUMBER', 'MOBILE_NUMBER', 'SOCIALMEDIAHANDLE', 'STD_CODE'],

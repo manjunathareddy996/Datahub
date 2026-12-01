@@ -41,7 +41,7 @@ src_record_source_map:
                     src_source=metadata_dict['src_source'],
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
-                    src_object_columns=['MOBILE_NUMBER'],
+                    src_object_columns=['MOBILE_NUMBER', 'EMAIL_ADDRESS'],
                     src_column_map={
                         'stg2_mp__pd_addr': ['ALTERNATE_EMAIL_ADDRESS', 'EMAIL_ADDRESS', 'FAX_NUMBER', 'LANDLINE_NUMBER', 'MOBILE_NUMBER', 'STD_CODE'],
                         'stg2_mp__pd_party_addr_prop_pv': ['ALTERNATE_MOBILE_NUMBER', 'MOBILE_NUMBER', 'SOCIALMEDIAHANDLE'],
