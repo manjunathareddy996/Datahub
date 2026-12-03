@@ -58,7 +58,7 @@ src_record_source_map:
                     src_source=metadata_dict['src_source'],
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
-                    src_object_columns=['MOBILE_NUMBER', 'EMAIL_ADDRESS', 'LANDLINE_NUMBER'],
+                    src_object_columns=['MOBILE_NUMBER', 'EMAIL_ADDRESS'],
                     src_column_map={
                         'stg2_sat_azbj_partner_extn__common_contact': ['ALTERNATE_EMAIL_ADDRESS', 'ALTERNATE_MOBILE_NUMBER', 'LANDLINE_NUMBER', 'PREFERRED_CONTACT_TIME'],
                         'stg2_sat_bjaz_clm_supp_extn__common_contact': ['EMAIL_ADDRESS', 'LANDLINE_NUMBER', 'MOBILE_NUMBER', 'STD_CODE'],
