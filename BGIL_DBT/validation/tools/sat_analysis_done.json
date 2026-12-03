@@ -7,5 +7,8 @@
   },
   "MAXIMUS PARTNER": {
     "sat_common_address": "3 stg2s stitched in new satfeed_mp_sat__common_address using the stitch_incremental macro (source_tag = stg2 RECORD_SOURCE, coalesce t0 pd_addr > t1 addr_prop_pv > t2 prop_sp_pv, HASHDIFF computed in satfeed); sat reads the satfeed via sat_multi_source + DBT_RUN_TS. Old stg2s kept (used by hubfeeds/links)."
+  },
+  "OPUS TRAVEL": {
+    "sat_common_address": "New stitch_common_address (stitch_incremental over stg_travel__bjaz_trv_loader_data + _log_table, same content-hash keys) -> new stg2_common_address -> sat via sat_multi_source + DBT_RUN_TS. Dropped stg2_common_address_bjaz_trv_loader_data / _log_table."
   }
 }
