@@ -17,7 +17,7 @@ derived_columns:
   PARENT_NK: "'HUB_PARTY|' || (part_id)"
   EMAIL_ADDRESS: 'email'
   FAX_NUMBER: 'fax'
-  LANDLINE_NUMBER: 'telephone2'
+  LANDLINE_NUMBER: "NULLIF(TO_JSON(OBJECT_CONSTRUCT('TELEPHONE', telephone, 'TELEPHONE2', telephone2, 'CONTACT1', contact1, 'CONTACT2', contact2)), '{}')"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_PARTNER_CP_PARTNERS'
 {%- endset -%}
