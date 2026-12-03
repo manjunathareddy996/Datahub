@@ -1,0 +1,6 @@
+{
+  "_comment": "LOB -> {sat_name: note}. Rows listed here are marked DONE in SAT_ANALYSIS_ALL_LOBS.xlsx and keep their original (pre-fix) ISSUE text.",
+  "OPUS PARTNER": {
+    "sat_agreement_commercial_terms": "automate_dv.sat -> sat_multi_source (source_model list, DBT_RUN_TS)"
+  }
+}
