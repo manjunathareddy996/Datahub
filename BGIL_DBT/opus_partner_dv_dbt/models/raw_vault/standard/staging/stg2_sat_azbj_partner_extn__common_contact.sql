@@ -16,7 +16,7 @@ hashed_columns:
 derived_columns:
   PARENT_BK: 'part_id'
   PARENT_NK: "'HUB_PARTY|' || (part_id)"
-  ALTERNATE_EMAIL_ADDRESS: 'email_2'
+  ALTERNATE_EMAIL_ADDRESS: "TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('EMAIL_2', email_2, 'ALT_EMAIL_ID', alt_email_id))"
   ALTERNATE_MOBILE_NUMBER: 'alt_mobile_no'
   LANDLINE_NUMBER: 'telephone3'
   PREFERRED_CONTACT_TIME: 'preferred_contact_opt'
