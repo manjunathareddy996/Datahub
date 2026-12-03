@@ -1,7 +1,7 @@
 {{ config(materialized='incremental') }}
 
 -- PARTNER STANDARD-MODEL hub() for HUB_LOCATION, 13 contributing table(s)
--- across 9 source_model entries.
+-- across 8 source_model entries (KYC locations now come through stg2_common_address).
 
 {%- set yaml_metadata -%}
 source_model:
@@ -12,7 +12,6 @@ source_model:
   - 'stg2_hub_clm_suppliers__location'
   - 'stg2_hub_cp_partners__location'
   - 'stg2_hub_ocp_interested_parties__location'
-  - 'stg2_kyc_common_address'
 src_pk: 'LOCATION_HKEY'
 src_nk: 'PARENT_BK'
 src_ldts: 'LOAD_DATETIME'
