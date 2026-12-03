@@ -1,0 +1,6 @@
+{
+  "_comment": "LOB -> {sat_name: remark}. Shown in the REMARKS column of SAT_ANALYSIS_ALL_LOBS.xlsx.",
+  "OPUS PARTNER": {
+    "sat_agreement_commercial_terms": "type_of_comm_arr (source of COMMISSIONSTRUCTURE) is all NULL in source BJAZ_INTERMEDIARY"
+  }
+}

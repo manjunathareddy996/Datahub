@@ -175,11 +175,13 @@ def analyse(proj, f):
 
 DONE_FILE = Path(__file__).with_name("sat_analysis_done.json")
 SNAPSHOT_FILE = Path(__file__).with_name("sat_analysis_snapshot.json")
+REMARKS_FILE = Path(__file__).with_name("sat_analysis_remarks.json")
 
 
 def main():
     import json
     done = json.loads(DONE_FILE.read_text()) if DONE_FILE.exists() else {}
+    remarks = json.loads(REMARKS_FILE.read_text()) if REMARKS_FILE.exists() else {}
     snap = json.loads(SNAPSHOT_FILE.read_text()) if SNAPSHOT_FILE.exists() else {}
     data = {}  # (layer, sat) -> {lob: info}
     for lob, proj in LOBS:
@@ -200,14 +202,14 @@ def main():
         for lob, _ in LOBS:
             i = data[(layer, sat)].get(lob)
             if not i:
-                rows.append([None, sat, lob, "NO", None, None, None, None, layer, None, None, None, None])
+                rows.append([None, sat, lob, "NO", None, None, None, None, layer, None, None, None, None, remarks.get(lob, {}).get(sat)])
             else:
                 note = done.get(lob, {}).get(sat)
                 rows.append(["DONE" if note else None, sat, lob, "YES", i["macro"], i["issue"], i["total"],
                              i["common"] if i["common"] else None, layer,
-                             ", ".join(i["sources"]), ", ".join(i["common_cols"]) or None, i["rel"], note])
+                             ", ".join(i["sources"]), ", ".join(i["common_cols"]) or None, i["rel"], note, remarks.get(lob, {}).get(sat)])
     hdr = ["DONE", "SAT_NAME", "SOURCE", "FOUND", "MACRO", "ISSUE", "TOTAL COLUMNS COUNT",
-           "COMMON COLUMNS UNDER UNION COUNT", "LAYER", "SOURCE MODEL(S)", "COMMON COLUMNS", "FILE", "DONE NOTE"]
+           "COMMON COLUMNS UNDER UNION COUNT", "LAYER", "SOURCE MODEL(S)", "COMMON COLUMNS", "FILE", "DONE NOTE", "REMARKS"]
     wb = Workbook()
     ws = wb.active
     ws.title = "SAT_ANALYSIS"
@@ -230,7 +232,7 @@ def main():
                 and "need to change" not in issue else red
             row[5].fill = fill
         for c in row:
-            c.alignment = Alignment(vertical="top", wrap_text=c.column in (6, 10, 11, 13))
+            c.alignment = Alignment(vertical="top", wrap_text=c.column in (6, 10, 11, 13, 14))
     for i, w in enumerate([8, 46, 18, 8, 20, 70, 14, 16, 11, 60, 50, 70, 50], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "A2"
