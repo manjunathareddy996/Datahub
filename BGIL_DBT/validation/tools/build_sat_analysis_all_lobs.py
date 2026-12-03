@@ -143,7 +143,9 @@ def analyse(proj, f):
         stxt = read(sf)
         if re.search(r"ref\(\s*'stitch_", stxt):
             stitched.append(s)
-        if s.startswith("satfeed"):
+        body = re.sub(r"--[^\n]*", "", stxt).lower()
+        is_stitch_feed = "left join" in body and "coalesce(" in body and "union all" not in body
+        if s.startswith("satfeed") and not is_stitch_feed:
             br = feed_branches(stxt)
             if len(br) > 1:
                 cnt = {}
