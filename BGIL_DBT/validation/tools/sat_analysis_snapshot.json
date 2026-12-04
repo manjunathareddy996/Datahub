@@ -7771,6 +7771,19 @@
   "stitched": false,
   "total": 5
  },
+ "MAXIMUS TRAVEL|standard|sat_lnk_claim_party_role": {
+  "common": 0,
+  "common_cols": [],
+  "has_issue": true,
+  "issue": "1) need to change into custom macro : ma_sat_multi_source; 2) REVIEW: satfeed unions 3 feeders but no common column",
+  "macro": "automatedv.ma_sat",
+  "rel": "maximus_travel_dv_dbt/models/raw_vault/standard/satellites/sat_lnk_claim_party_role.sql",
+  "sources": [
+   "satfeed_mt_sat_lnk_claim_party_role"
+  ],
+  "stitched": false,
+  "total": 2
+ },
  "MAXIMUS TRAVEL|standard|sat_lnk_party_role_core": {
   "common": 1,
   "common_cols": [
