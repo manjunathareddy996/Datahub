@@ -16,9 +16,9 @@ hashed_columns:
 derived_columns:
   PARENT_BK: 'part_id'
   PARENT_NK: "'HUB_PARTY|' || (part_id)"
-  ALTERNATE_EMAIL_ADDRESS: "TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('EMAIL_2', email_2, 'ALT_EMAIL_ID', alt_email_id))"
+  ALTERNATE_EMAIL_ADDRESS: "IFF(email_2 IS NULL AND alt_email_id IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('EMAIL_2', email_2, 'ALT_EMAIL_ID', alt_email_id)))"
   ALTERNATE_MOBILE_NUMBER: 'alt_mobile_no'
-  LANDLINE_NUMBER: 'telephone3'
+  LANDLINE_NUMBER: "IFF(telephone3::varchar IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('TELEPHONE3', telephone3::varchar)))"
   PREFERRED_CONTACT_TIME: 'preferred_contact_opt'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_PARTNER_AZBJ_PARTNER_EXTN'

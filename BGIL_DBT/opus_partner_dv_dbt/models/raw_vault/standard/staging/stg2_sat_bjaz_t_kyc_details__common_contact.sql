@@ -46,7 +46,7 @@ derived_columns:
   EMAIL_ADDRESS: "cast(null as varchar)"
   FAX_NUMBER: "cast(null as varchar)"
   LANDLINE_NUMBER: "cast(null as varchar)"
-  MOBILE_NUMBER: 'mobile_number'
+  MOBILE_NUMBER: "IFF(mobile_number::varchar IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('MOBILE_NUMBER', mobile_number::varchar)))"
   PREFERRED_CONTACT_TIME: "cast(null as varchar)"
   STD_CODE: "cast(null as varchar)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

@@ -13,7 +13,7 @@ hashed_columns:
 derived_columns:
   PARENT_BK: 'partner_id'
   PARENT_NK: "'HUB_PARTY|' || (partner_id)"
-  LANDLINE_NUMBER: 'telephone'
+  LANDLINE_NUMBER: "IFF(telephone::varchar IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('TELEPHONE', telephone::varchar)))"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_PARTNER_BJAZ_CTNGY_GC_MEM_DATA'
 {%- endset -%}
