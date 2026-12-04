@@ -11,5 +11,8 @@
   },
   "MAXIMUS TRAVEL": {
     "sat_common_admin_geography": "LOCATION_HKEY (LOCATION_HKEY__CUSTOMER_ANALYTICS_LOCATION in stg2_mt__clm_clmd_clmap_pv) is built from CUSTOMER_LOCATION_BY_STATE, CUSTOMER_LOCATION_BY_DISTRICT, CUSTOMER_LOCATION_BY_TEHSIL; all three are NULL in source, so the key is NULL and no rows reach the sat."
+  },
+  "OPUS TRAVEL": {
+    "sat_common_classification": "CATEGORY_CODE is NULL in the sat because its source columns are NULL in source: USER_TYPE (BA_TRV_DATA_POLICY_DTLS) and CUSTOMERTYPE (BJAZ_TRV_LOADER_DATA)."
   }
 }
