@@ -5,8 +5,6 @@
 source_model: 'stg2_common_address'
 src_pk: 'LOCATION_HKEY'
 src_payload:
-  - 'ADDRESS_LINE_1'
-  - 'ADDRESS_LINE_2'
   - 'BUILDING_NAME'
   - 'CITY'
   - 'COUNTRY_NAME'
@@ -15,6 +13,7 @@ src_payload:
   - 'STATE_CODE'
   - 'STATE_NAME'
   - 'STREET_NAME'
+  - 'ADDRESS'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
