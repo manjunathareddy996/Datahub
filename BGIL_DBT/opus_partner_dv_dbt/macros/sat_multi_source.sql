@@ -334,7 +334,7 @@ object_rows AS (
         sdd.{{ src_pk }},
         sdd.SOURCE_GROUP || '_MULTI' AS {{ src_source }},
         {%- for col in object_cols %}
-        OBJECT_AGG(sdd.SOURCE_TABLE, TO_VARIANT(sdd.{{ col }})) AS {{ col }},
+        OBJECT_AGG(sdd.SOURCE_TABLE, IFF(STARTSWITH(sdd.{{ col }}, '{'), PARSE_JSON(sdd.{{ col }}), TO_VARIANT(sdd.{{ col }}))) AS {{ col }},
         {%- endfor %}
         {%- for col in plain_cols %}
         MAX(sdd.{{ col }}) AS {{ col }},
