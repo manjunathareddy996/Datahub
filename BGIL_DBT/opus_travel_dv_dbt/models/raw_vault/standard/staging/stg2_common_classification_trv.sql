@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
--- TRAVEL STANDARD-MODEL stage() pass for stitch_trv_common_classification -- serves SAT_COMMON_CLASSIFICATION.
+-- TRAVEL STANDARD-MODEL stage() pass for stitch_common_classification_trv -- serves SAT_COMMON_CLASSIFICATION.
 -- PARTY_HKEY hashed once here (namespaced: 'HUB_PARTY|' || raw key), same formula as the former
 -- per-table stg2s and the HUB_PARTY feeds, so keys are unchanged.
 {%- set yaml_metadata -%}
-source_model: 'stitch_trv_common_classification'
+source_model: 'stitch_common_classification_trv'
 hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   HASHDIFF:
