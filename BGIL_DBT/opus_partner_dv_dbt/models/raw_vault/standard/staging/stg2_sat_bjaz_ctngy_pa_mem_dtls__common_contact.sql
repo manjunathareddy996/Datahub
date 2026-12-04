@@ -16,10 +16,10 @@ hashed_columns:
 derived_columns:
   PARENT_BK: 'partner_id'
   PARENT_NK: "'HUB_PARTY|' || (partner_id)"
-  EMAIL_ADDRESS: "IFF(email_id::varchar IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('EMAIL_ID', email_id::varchar)))"
+  EMAIL_ADDRESS: 'email_id'
   FAX_NUMBER: 'fax'
-  LANDLINE_NUMBER: "IFF(telephone_no::varchar IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('TELEPHONE_NO', telephone_no::varchar)))"
-  MOBILE_NUMBER: "IFF(mobile_no::varchar IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('MOBILE_NO', mobile_no::varchar)))"
+  LANDLINE_NUMBER: 'telephone_no'
+  MOBILE_NUMBER: 'mobile_no'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_PARTNER_BJAZ_CTNGY_PA_MEM_DTLS'
 {%- endset -%}

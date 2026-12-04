@@ -14,8 +14,8 @@ hashed_columns:
 derived_columns:
   PARENT_BK: 'partner_id'
   PARENT_NK: "'HUB_PARTY|' || (partner_id)"
-  EMAIL_ADDRESS: "IFF(email_id::varchar IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('EMAIL_ID', email_id::varchar)))"
-  LANDLINE_NUMBER: "IFF(phone_no::varchar IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT_KEEP_NULL('PHONE_NO', phone_no::varchar)))"
+  EMAIL_ADDRESS: 'email_id'
+  LANDLINE_NUMBER: 'phone_no'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_PARTNER_BJAZ_HM_MEMBER_DTLS'
 {%- endset -%}
