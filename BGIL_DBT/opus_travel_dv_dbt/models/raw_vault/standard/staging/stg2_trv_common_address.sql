@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
--- TRAVEL STANDARD-MODEL stage() pass for stitch_common_address -- serves SAT_COMMON_ADDRESS.
+-- TRAVEL STANDARD-MODEL stage() pass for stitch_trv_common_address -- serves SAT_COMMON_ADDRESS.
 -- LOCATION_HKEY hashed once here (namespaced: 'HUB_LOCATION|' || raw key), same formula as the
 -- former per-table stg2s and the HUB_LOCATION feeds, so keys are unchanged.
 {%- set yaml_metadata -%}
-source_model: 'stitch_common_address'
+source_model: 'stitch_trv_common_address'
 hashed_columns:
   LOCATION_HKEY: 'LOCATION_NK'
   HASHDIFF:
