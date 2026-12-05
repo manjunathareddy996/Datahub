@@ -16,6 +16,7 @@
     "sat_common_address": "satfeed_mt_sat_common_address rewritten: 15-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns mapped, source_tag = stg2 RECORD_SOURCE, priority t0..t14, HASHDIFF computed in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
     "sat_common_admin_geography": "automate_dv.sat -> sat_multi_source (source_model list, DBT_RUN_TS); single-feeder satfeed, no stitch needed",
     "sat_common_classification": "satfeed_mt_sat_common_classification: 3-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, source_tag = stg2 RECORD_SOURCE, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS.",
-    "sat_common_communication_preference": "satfeed_mt_sat_common_communication_preference: 4-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, source_tag = stg2 RECORD_SOURCE, priority t0..t3, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept."
+    "sat_common_communication_preference": "satfeed_mt_sat_common_communication_preference: 4-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, source_tag = stg2 RECORD_SOURCE, priority t0..t3, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
+    "sat_common_consent": "satfeed_mt_sat_common_consent: UNION ALL -> stitch_incremental over the 2 live feeders (insured member t0, proposer t1; claim feeder dropped, its only column CUSTOMER_DIGITAL_CLAIM_FORM_CONSENT_RECEIVED was removed from source), HASHDIFF in satfeed; sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept."
   }
 }

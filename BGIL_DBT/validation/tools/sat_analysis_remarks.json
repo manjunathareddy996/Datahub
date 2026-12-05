@@ -7,7 +7,8 @@
   "MAXIMUS PARTNER": {
     "sat_common_address": "CARE_OF_NAME NULL in sat although ADDRESSEE is filled in source, even after refresh. Only stg2_mp__pd_prop_sp_pv supplies it; its LOCATION_HKEY uses different columns than pd_addr (so a party's pd_addr location never gets it) and can be NULL. Open - check: validation/rca/sat_common_address_null_checks.sql (B).",
     "sat_common_admin_geography": "CITYCLASSCODE (source column CITY_CLASS) is all NULL or ',' in source.",
-    "sat_common_classification": "PARTY_HKEY (stg2_mp__pd_prop_sp_pv: 'HUB_PARTY|' || BAGIC_EMPLOYEE_CODE) - BAGIC_EMPLOYEE_CODE is NULL in source, so the key is NULL and rows do not reach the sat."
+    "sat_common_classification": "PARTY_HKEY (stg2_mp__pd_prop_sp_pv: 'HUB_PARTY|' || BAGIC_EMPLOYEE_CODE) - BAGIC_EMPLOYEE_CODE is NULL in source, so the key is NULL and rows do not reach the sat.",
+    "sat_common_communication_preference": "PARTY_HKEY is built from BAGIC employee code, which is all NULL in source, so no rows load (MAXIMUS_PARTNER)."
   },
   "MAXIMUS TRAVEL": {
     "sat_common_admin_geography": "LOCATION_HKEY (LOCATION_HKEY__CUSTOMER_ANALYTICS_LOCATION in stg2_mt__clm_clmd_clmap_pv) is built from CUSTOMER_LOCATION_BY_STATE, CUSTOMER_LOCATION_BY_DISTRICT, CUSTOMER_LOCATION_BY_TEHSIL; all three are NULL in source, so the key is NULL and no rows reach the sat.",
