@@ -22,6 +22,7 @@ src_record_source_map:
 {% set metadata_dict = fromyaml(yaml_metadata) %}
 {{ sat_multi_source(src_pk=metadata_dict['src_pk'],
                     src_payload=metadata_dict['src_payload'],
+                    src_extra_columns=metadata_dict['src_extra_columns'],
                     src_hashdiff=metadata_dict['src_hashdiff'],
                     src_ldts=metadata_dict['src_ldts'],
                     src_source=metadata_dict['src_source'],
