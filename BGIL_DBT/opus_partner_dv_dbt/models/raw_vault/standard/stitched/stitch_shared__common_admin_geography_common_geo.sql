@@ -12,9 +12,9 @@
         'ldts_column': 'inc_job_updated_at',
         'columns': [
             {'src': 'pincode', 'tgt': 'pin_code'},
-            {'src': 'zone1', 'tgt': 'regioncode'},
+            {'src': 'zone1', 'tgt': 'region_code'},
             {'src': 'state', 'tgt': 'region_name'},
-            {'src': 'zone2', 'tgt': 'subzonecode'},
+            {'src': 'zone2', 'tgt': 'sub_zone_code'},
             {'src': 'zone', 'tgt': 'zone_code'}
         ],
         'source_tag': 'OPUS_PARTNER_BJAZ_PINCODE'
@@ -26,22 +26,22 @@
         'ldts_column': 'inc_job_updated_at',
         'columns': [
             {'src': 'pincode', 'tgt': 'pin_code'},
-            {'src': 'zone1', 'tgt': 'regioncode'},
+            {'src': 'zone1', 'tgt': 'region_code'},
             {'src': 'state', 'tgt': 'region_name'},
-            {'src': 'zone2', 'tgt': 'subzonecode'},
+            {'src': 'zone2', 'tgt': 'sub_zone_code'},
             {'src': 'zone_pin', 'tgt': 'zone_code'}
         ],
         'source_tag': 'OPUS_PARTNER_BJAZ_PINCODE_MASTER'
     }
 ] -%}
 
-{%- set output_columns = ['pin_code', 'regioncode', 'region_name', 'subzonecode', 'zone_code'] -%}
+{%- set output_columns = ['pin_code', 'region_code', 'region_name', 'sub_zone_code', 'zone_code'] -%}
 
 {%- set coalesce_rules = {
     'pin_code':      ['t0', 't1'],
-    'regioncode':   ['t0', 't1'],
+    'region_code':   ['t0', 't1'],
     'region_name':   ['t0', 't1'],
-    'subzonecode':  ['t0', 't1'],
+    'sub_zone_code':  ['t0', 't1'],
     'zone_code':     ['t0', 't1']
 } %}
 

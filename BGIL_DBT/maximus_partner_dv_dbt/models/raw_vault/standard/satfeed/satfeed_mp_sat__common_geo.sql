@@ -33,17 +33,17 @@
         'columns': [
             {'src': 'LATITUDE', 'tgt': 'latitude'},
             {'src': 'LONGITUDE', 'tgt': 'longitude'},
-            {'src': 'REGIONCODE', 'tgt': 'regioncode'},
+            {'src': 'REGION_CODE', 'tgt': 'region_code'},
             {'src': 'REGION_NAME', 'tgt': 'region_name'}
         ],
         'source_tag': 'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['latitude', 'longitude', 'regioncode', 'region_name'] -%}
+{%- set output_columns = ['latitude', 'longitude', 'region_code', 'region_name'] -%}
 {%- set coalesce_rules = {
     'latitude':    ['t0', 't1'],
     'longitude':   ['t0', 't1'],
-    'regioncode':  ['t1'],
+    'region_code':  ['t1'],
     'region_name': ['t1']
 } -%}
 {%- set payload = output_columns | map('upper') | list %}

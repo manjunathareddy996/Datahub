@@ -11,9 +11,9 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'PIN_CODE'
-      - 'REGIONCODE'
+      - 'REGION_CODE'
       - 'REGION_NAME'
-      - 'SUBZONECODE'
+      - 'SUB_ZONE_CODE'
       - 'ZONE_CODE'
 derived_columns:
   LOCATION_NK: "'HUB_LOCATION|' || PARENT_BK"

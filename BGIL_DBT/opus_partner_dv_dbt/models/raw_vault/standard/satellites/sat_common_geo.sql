@@ -13,9 +13,9 @@ source_model:
   - 'stg2_shared__common_admin_geography_common_geo'
 src_pk: 'LOCATION_HKEY'
 src_payload:
-  - 'REGIONCODE'
+  - 'REGION_CODE'
   - 'REGION_NAME'
-  - 'SUBZONECODE'
+  - 'SUB_ZONE_CODE'
   - 'ZONE_CODE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
@@ -35,5 +35,5 @@ src_record_source_map:
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
                     src_column_map={
-                        'stg2_shared__common_admin_geography_common_geo': ['REGIONCODE', 'REGION_NAME', 'SUBZONECODE', 'ZONE_CODE']
+                        'stg2_shared__common_admin_geography_common_geo': ['REGION_CODE', 'REGION_NAME', 'SUB_ZONE_CODE', 'ZONE_CODE']
                     }) }}
