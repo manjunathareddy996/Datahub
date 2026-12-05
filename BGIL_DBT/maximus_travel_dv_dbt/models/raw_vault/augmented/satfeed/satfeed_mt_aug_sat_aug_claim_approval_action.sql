@@ -9,13 +9,7 @@
         CLAIM_HKEY as CLAIM_HKEY,
         ACTION_CLOSURE_DATE,
         ACTION_REMARKS,
-        APPROVAL_DECISION,
-        APPROVAL_STATUS,
-        APPROVER_REFERENCE,
-        APPROVER_REMARKS,
         LAST_UPDATED_BY_REFERENCE,
-        REQUESTOR_REFERENCE,
-        REQUESTOR_REMARKS,
         HASHDIFF_CLAIM_APPROVAL_ACTION as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clma_msp_msd_prop_pv__sat_aug_claim_approval_action') }}
@@ -25,13 +19,7 @@ union all
         CLAIM_HKEY as CLAIM_HKEY,
         ACTION_CLOSURE_DATE,
         ACTION_REMARKS,
-        APPROVAL_DECISION,
-        APPROVAL_STATUS,
-        APPROVER_REFERENCE,
-        APPROVER_REMARKS,
         LAST_UPDATED_BY_REFERENCE,
-        REQUESTOR_REFERENCE,
-        REQUESTOR_REMARKS,
         HASHDIFF_CLAIM_APPROVAL_ACTION as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clmrsk_rska_msp_msd_prop_pv__sat_aug_claim_approval_action') }}

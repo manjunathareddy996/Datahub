@@ -38,8 +38,6 @@ hashed_columns:
       - 'NON_ADMISSIBLE_AMOUNT'
       - 'NON_ADMISSIBLE_REMARKS'
       - 'PROVIDER_FACILITY_NAME'
-      - 'REVIEWED_AMOUNT'
-      - 'REVIEW_DESCRIPTION'
 derived_columns:
   CLAIM_BK: "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
@@ -65,8 +63,6 @@ derived_columns:
   NON_ADMISSIBLE_AMOUNT: 'non_admissible_amount'
   NON_ADMISSIBLE_REMARKS: 'non_admissible_remarks'
   PROVIDER_FACILITY_NAME: 'facility_name'
-  REVIEWED_AMOUNT: 'reviewed_value'
-  REVIEW_DESCRIPTION: 'review_description'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
   LOAD_DATETIME: 'REC_REFRESH_AT'
 {%- endset -%}

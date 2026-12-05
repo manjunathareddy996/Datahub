@@ -53,7 +53,6 @@ hashed_columns:
       - 'APPROVED_AMOUNT'
       - 'BENEFIT_HEAD_CODE'
       - 'CLAIMED_AMOUNT'
-      - 'COVERAGE_REFERENCE'
       - 'DEDUCTION_AMOUNT'
       - 'DEDUCTION_REASON'
       - 'HEAD_DESCRIPTION'
@@ -61,11 +60,7 @@ hashed_columns:
   HASHDIFF_CLAIM_FRAUD:
     is_hashdiff: true
     columns:
-      - 'FRAUD_SCORE'
-      - 'FRAUD_TRIGGER_REASON'
-      - 'FRAUD_TYPE'
       - 'INVESTIGATION_REFERENCE'
-      - 'INVESTIGATION_REFERRED_INDICATOR'
       - 'INVESTIGATION_STATUS'
   HASHDIFF_CLAIM_HEADER:
     is_hashdiff: true
@@ -237,7 +232,6 @@ derived_columns:
   COUNTRY_OF_BIRTH: 'cast(null as varchar)'
   COUNTRY_OF_INCIDENT: 'country_of_loss'
   COUNTRY_OF_RESIDENCE: 'cast(null as varchar)'
-  COVERAGE_REFERENCE: 'cast(null as varchar)'
   CURRENCY_OF_LOSS: 'loss_amount_currency'
   DATE_OF_BIRTH: 'cast(null as varchar)'
   DEDUCTION_AMOUNT: 'difference_in_amount'
@@ -253,9 +247,6 @@ derived_columns:
   FIRST_NAME: 'cast(null as varchar)'
   FIR_DATE: 'fir_date'
   FIR_NUMBER: 'fir'
-  FRAUD_SCORE: 'cast(null as varchar)'
-  FRAUD_TRIGGER_REASON: 'cast(null as varchar)'
-  FRAUD_TYPE: 'cast(null as varchar)'
   GENDER_CODE: 'cast(null as varchar)'
   HANDLING_ORG_UNIT_CODE: 'cast(null as varchar)'
   HEAD_DESCRIPTION: 'subcover_name'
@@ -265,7 +256,6 @@ derived_columns:
   INTIMATED_BY_ROLE: 'cast(null as varchar)'
   INTIMATION_CHANNEL: 'cast(null as varchar)'
   INVESTIGATION_REFERENCE: 'investigation_number'
-  INVESTIGATION_REFERRED_INDICATOR: 'cast(null as varchar)'
   INVESTIGATION_STATUS: 'cast(null as varchar)'
   LANDLINE_NUMBER: 'hospital_contact_no'
   LANDMARK: 'cast(null as varchar)'

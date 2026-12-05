@@ -18,25 +18,13 @@ hashed_columns:
     columns:
       - 'ACTION_CLOSURE_DATE'
       - 'ACTION_REMARKS'
-      - 'APPROVAL_DECISION'
-      - 'APPROVAL_STATUS'
-      - 'APPROVER_REFERENCE'
-      - 'APPROVER_REMARKS'
       - 'LAST_UPDATED_BY_REFERENCE'
-      - 'REQUESTOR_REFERENCE'
-      - 'REQUESTOR_REMARKS'
 derived_columns:
   CLAIM_BK: "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
   ACTION_CLOSURE_DATE: 'cast(null as varchar)'
   ACTION_REMARKS: 'remarks'
-  APPROVAL_DECISION: 'approvereject'
-  APPROVAL_STATUS: 'current_status'
-  APPROVER_REFERENCE: 'coalesce(approved_by, approver)'
-  APPROVER_REMARKS: 'approver_remarks'
   LAST_UPDATED_BY_REFERENCE: 'cast(null as varchar)'
-  REQUESTOR_REFERENCE: 'requested_by'
-  REQUESTOR_REMARKS: 'requestor_remarks'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
   LOAD_DATETIME: 'REC_REFRESH_AT'
 {%- endset -%}

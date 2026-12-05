@@ -12,9 +12,7 @@
 source_model: 'satfeed_mt_aug_sat_aug_claim_settlement'
 src_pk: 'CLAIM_HKEY'
 src_payload:
-  - 'INTEREST_APPLICABLE_INDICATOR'
   - 'LINKED_CLAIM_PAYABLE_AMOUNT'
-  - 'ONE_TIME_SETTLEMENT_INDICATOR'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

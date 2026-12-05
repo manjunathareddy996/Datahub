@@ -43,13 +43,6 @@ models:
       - name: w0_claimno
         description: >
           fk_join hop to clm_clmd.CLAIMNO
-  - name: resolved_mt__clm_clmd_claim_history
-    description: >
-      1 walk column(s) onto clm_clmd_claim_history.
-    columns:
-      - name: w0_claimno
-        description: >
-          fk_join hop to clm_clmd.CLAIMNO
   - name: resolved_mt__clm_clmd_clmpty
     description: >
       1 walk column(s) onto clm_clmd_clmpty.

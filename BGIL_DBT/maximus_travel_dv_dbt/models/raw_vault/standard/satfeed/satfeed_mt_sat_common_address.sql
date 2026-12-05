@@ -48,8 +48,7 @@
             {'src': 'LANDMARK', 'tgt': 'landmark'},
             {'src': 'LOCALITY', 'tgt': 'locality'},
             {'src': 'POSTAL_CODE', 'tgt': 'postal_code'},
-            {'src': 'STATE_NAME', 'tgt': 'state_name'},
-            {'src': 'STREET_NAME', 'tgt': 'street_name'}
+            {'src': 'STATE_NAME', 'tgt': 'state_name'}
         ],
         'source_tag': 'MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     },
@@ -249,7 +248,7 @@
         'source_tag': 'MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST'
     }
 ] -%}
-{%- set output_columns = ['address_line_1', 'address_line_2', 'address_line_3', 'address_type_code', 'care_of_name', 'city', 'country_code', 'country_name', 'district', 'landmark', 'locality', 'postal_code', 'post_office_name', 'state_code', 'state_name', 'street_name'] -%}
+{%- set output_columns = ['address_line_1', 'address_line_2', 'address_line_3', 'address_type_code', 'care_of_name', 'city', 'country_code', 'country_name', 'district', 'landmark', 'locality', 'postal_code', 'post_office_name', 'state_code', 'state_name'] -%}
 {%- set coalesce_rules = {
     'address_line_1': ['t1', 't3', 't4', 't5', 't6', 't8', 't9', 't11', 't13', 't14'],
     'address_line_2': ['t6', 't8', 't9', 't11', 't13', 't14'],
@@ -265,8 +264,7 @@
     'postal_code': ['t0', 't1', 't2', 't5', 't6', 't7', 't8', 't9', 't11', 't12', 't13', 't14'],
     'post_office_name': ['t7', 't10', 't12'],
     'state_code': ['t14'],
-    'state_name': ['t0', 't1', 't2', 't5', 't6', 't7', 't8', 't9', 't11', 't12', 't13'],
-    'street_name': ['t1']
+    'state_name': ['t0', 't1', 't2', 't5', 't6', 't7', 't8', 't9', 't11', 't12', 't13']
 } -%}
 {%- set payload = output_columns | map('upper') | list %}
 select

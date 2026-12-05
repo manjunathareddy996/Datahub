@@ -29,7 +29,6 @@ src_payload:
   - 'POST_OFFICE_NAME'
   - 'STATE_CODE'
   - 'STATE_NAME'
-  - 'STREET_NAME'
   - 'ADDRESS'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
@@ -51,5 +50,5 @@ src_record_source_map:
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
                     src_column_map={
-                        'satfeed_mt_sat_common_address': ['ADDRESS_TYPE_CODE', 'CARE_OF_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DISTRICT', 'LANDMARK', 'LOCALITY', 'POSTAL_CODE', 'POST_OFFICE_NAME', 'STATE_CODE', 'STATE_NAME', 'STREET_NAME', 'ADDRESS']
+                        'satfeed_mt_sat_common_address': ['ADDRESS_TYPE_CODE', 'CARE_OF_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DISTRICT', 'LANDMARK', 'LOCALITY', 'POSTAL_CODE', 'POST_OFFICE_NAME', 'STATE_CODE', 'STATE_NAME', 'ADDRESS']
                     }) }}

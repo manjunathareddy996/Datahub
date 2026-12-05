@@ -13,7 +13,6 @@ source_model: 'satfeed_mt_aug_sat_aug_claim_recovery_salvage'
 src_pk: 'CLAIM_HKEY'
 src_payload:
   - 'RECOVERY_TYPE'
-  - 'SALVAGE_RETAINED_BY_INSURED_INDICATOR'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

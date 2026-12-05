@@ -2402,7 +2402,7 @@
    "stg2_mxm__common_address"
   ],
   "stitched": false,
-  "total": 17
+  "total": 15
  },
  "MAXIMUS MOTOR|standard|sat_common_admin_geography": {
   "common": 0,
@@ -4979,17 +4979,11 @@
   "total": 9
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_approval_action": {
-  "common": 9,
+  "common": 3,
   "common_cols": [
    "ACTION_CLOSURE_DATE",
    "ACTION_REMARKS",
-   "APPROVAL_DECISION",
-   "APPROVAL_STATUS",
-   "APPROVER_REFERENCE",
-   "APPROVER_REMARKS",
-   "LAST_UPDATED_BY_REFERENCE",
-   "REQUESTOR_REFERENCE",
-   "REQUESTOR_REMARKS"
+   "LAST_UPDATED_BY_REFERENCE"
   ],
   "has_issue": true,
   "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 2 feeders into sat because of common columns",
@@ -4999,7 +4993,7 @@
    "satfeed_mt_aug_sat_aug_claim_approval_action"
   ],
   "stitched": false,
-  "total": 9
+  "total": 3
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_assessment_summary": {
   "common": 10,
@@ -5026,14 +5020,13 @@
   "total": 10
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_benefit_head": {
-  "common": 16,
+  "common": 15,
   "common_cols": [
    "AMOUNT_IN_EXCESS_OF_SUM_INSURED",
    "BENEFIT_LIMIT_AMOUNT_USD",
    "CLAIMED_AMOUNT_BREAKUP",
    "COVER_SUM_INSURED_AMOUNT",
    "COVER_SUM_INSURED_CURRENCY",
-   "COVER_TAKEN_INDICATOR",
    "DEDUCTIBLE_AMOUNT",
    "DEDUCTIBLE_COMMENT",
    "DEDUCTIBLE_WAIVED_INDICATOR",
@@ -5053,14 +5046,13 @@
    "satfeed_mt_aug_sat_aug_claim_benefit_head"
   ],
   "stitched": false,
-  "total": 16
+  "total": 15
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_co_ri_share": {
-  "common": 3,
+  "common": 2,
   "common_cols": [
    "CO_INSURANCE_APPLICABLE_INDICATOR",
-   "CO_INSURANCE_LOSS_RESERVE_AMOUNT",
-   "CO_INSURANCE_TYPE"
+   "CO_INSURANCE_LOSS_RESERVE_AMOUNT"
   ],
   "has_issue": true,
   "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 2 feeders into sat because of common columns",
@@ -5070,7 +5062,7 @@
    "satfeed_mt_aug_sat_aug_claim_co_ri_share"
   ],
   "stitched": false,
-  "total": 3
+  "total": 2
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_deduction_waiver": {
   "common": 0,
@@ -5148,7 +5140,7 @@
    "satfeed_mt_aug_sat_aug_claim_expense_line"
   ],
   "stitched": false,
-  "total": 12
+  "total": 2
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_followup_task": {
   "common": 0,
@@ -5164,21 +5156,11 @@
   "total": 13
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_fraud": {
-  "common": 13,
+  "common": 3,
   "common_cols": [
-   "ANALYTICS_ALERT_DATE",
-   "ANALYTICS_TRIGGER_DISPOSITION_DESCRIPTION",
-   "ANALYTICS_TRIGGER_FEEDBACK",
-   "FRAUD_APPROVER_REFERENCE",
-   "FRAUD_APPROVER_REMARKS",
-   "FRAUD_CLASSIFICATION",
-   "FRAUD_REFERRAL_RAISED_BY_REFERENCE",
-   "FRAUD_SEVERITY",
    "FRAUD_SEVERITY_GRADE",
-   "LIFECYCLE_MANAGEMENT_TRIGGER_SELECTED",
    "MATERIAL_NON_DISCLOSURE_INDICATOR",
-   "NON_DISCLOSURE_INDICATOR",
-   "RISK_ACCEPTANCE_PRIORITY"
+   "NON_DISCLOSURE_INDICATOR"
   ],
   "has_issue": true,
   "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 4 feeders into sat because of common columns",
@@ -5188,7 +5170,7 @@
    "satfeed_mt_aug_sat_aug_claim_fraud"
   ],
   "stitched": false,
-  "total": 13
+  "total": 3
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_header": {
   "common": 16,
@@ -5258,14 +5240,12 @@
   "total": 2
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_pa_detail": {
-  "common": 6,
+  "common": 4,
   "common_cols": [
-   "DATE_OF_DEATH",
    "DEATH_INDICATOR",
    "DEATH_OR_HOSPITALISATION_INDICATOR",
    "DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR",
-   "DECEASED_INSURED_WITH_INSURER_INDICATOR",
-   "PERSONAL_ACCIDENT_CLAIMANT_REFERENCE"
+   "DECEASED_INSURED_WITH_INSURER_INDICATOR"
   ],
   "has_issue": true,
   "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 2 feeders into sat because of common columns",
@@ -5275,7 +5255,7 @@
    "satfeed_mt_aug_sat_aug_claim_pa_detail"
   ],
   "stitched": false,
-  "total": 6
+  "total": 4
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_payment_tranche": {
   "common": 16,
@@ -5318,7 +5298,7 @@
    "satfeed_mt_aug_sat_aug_claim_provider_billing"
   ],
   "stitched": false,
-  "total": 23
+  "total": 21
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_quality_audit": {
   "common": 0,
@@ -5334,10 +5314,9 @@
   "total": 1
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_recovery_salvage": {
-  "common": 2,
+  "common": 1,
   "common_cols": [
-   "RECOVERY_TYPE",
-   "SALVAGE_RETAINED_BY_INSURED_INDICATOR"
+   "RECOVERY_TYPE"
   ],
   "has_issue": true,
   "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 2 feeders into sat because of common columns",
@@ -5347,14 +5326,12 @@
    "satfeed_mt_aug_sat_aug_claim_recovery_salvage"
   ],
   "stitched": false,
-  "total": 2
+  "total": 1
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_settlement": {
-  "common": 3,
+  "common": 1,
   "common_cols": [
-   "INTEREST_APPLICABLE_INDICATOR",
-   "LINKED_CLAIM_PAYABLE_AMOUNT",
-   "ONE_TIME_SETTLEMENT_INDICATOR"
+   "LINKED_CLAIM_PAYABLE_AMOUNT"
   ],
   "has_issue": true,
   "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 3 feeders into sat because of common columns",
@@ -5364,22 +5341,14 @@
    "satfeed_mt_aug_sat_aug_claim_settlement"
   ],
   "stitched": false,
-  "total": 3
+  "total": 1
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_sla_tracking": {
-  "common": 11,
+  "common": 3,
   "common_cols": [
    "CASE_MANAGEMENT_INDICATOR",
-   "CLAIM_ACTION_REASON_CODE",
-   "FURTHER_EXECUTION_REQUIRED_INDICATOR",
    "LOSS_MANAGEMENT_CASE_STATUS",
-   "LOSS_MANAGEMENT_INTERIM_UPDATE",
-   "OUTSTANDING_REQUIREMENT_STATUS",
-   "PRIORITY_SERVICE_INDICATOR",
-   "REGISTRATION_TAT_BREACH_INDICATOR",
-   "RISK_PRIORITY_REVIEW_FEEDBACK",
-   "WORKFLOW_TRIGGER_REASON",
-   "WORK_BUCKET_DESCRIPTION"
+   "LOSS_MANAGEMENT_INTERIM_UPDATE"
   ],
   "has_issue": true,
   "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 2 feeders into sat because of common columns",
@@ -5389,7 +5358,7 @@
    "satfeed_mt_aug_sat_aug_claim_sla_tracking"
   ],
   "stitched": false,
-  "total": 11
+  "total": 3
  },
  "MAXIMUS TRAVEL|augmented|sat_aug_claim_status_history": {
   "common": 0,
@@ -7003,11 +6972,10 @@
   "total": 1
  },
  "MAXIMUS TRAVEL|standard|sat_claim_benefit_head": {
-  "common": 7,
+  "common": 6,
   "common_cols": [
    "APPROVED_AMOUNT",
    "CLAIMED_AMOUNT",
-   "COVERAGE_REFERENCE",
    "DEDUCTION_AMOUNT",
    "DEDUCTION_REASON",
    "HEAD_DESCRIPTION",
@@ -7021,12 +6989,11 @@
    "satfeed_mt_sat_claim_benefit_head"
   ],
   "stitched": false,
-  "total": 7
+  "total": 6
  },
  "MAXIMUS TRAVEL|standard|sat_claim_co_ri_share": {
-  "common": 3,
+  "common": 2,
   "common_cols": [
-   "CO_INSURANCE_OUR_SHARE_PERCENTAGE",
    "EXPENSE_SHARE_AMOUNT",
    "LEADER_INDICATOR"
   ],
@@ -7038,7 +7005,7 @@
    "satfeed_mt_sat_claim_co_ri_share"
   ],
   "stitched": false,
-  "total": 3
+  "total": 2
  },
  "MAXIMUS TRAVEL|standard|sat_claim_fnol": {
   "common": 14,
@@ -7069,13 +7036,9 @@
   "total": 14
  },
  "MAXIMUS TRAVEL|standard|sat_claim_fraud": {
-  "common": 6,
+  "common": 2,
   "common_cols": [
-   "FRAUD_SCORE",
-   "FRAUD_TRIGGER_REASON",
-   "FRAUD_TYPE",
    "INVESTIGATION_REFERENCE",
-   "INVESTIGATION_REFERRED_INDICATOR",
    "INVESTIGATION_STATUS"
   ],
   "has_issue": true,
@@ -7086,7 +7049,7 @@
    "satfeed_mt_sat_claim_fraud"
   ],
   "stitched": false,
-  "total": 6
+  "total": 2
  },
  "MAXIMUS TRAVEL|standard|sat_claim_header": {
   "common": 14,
@@ -7895,7 +7858,7 @@
    "satfeed_mt_sat_loss_event_detail"
   ],
   "stitched": false,
-  "total": 8
+  "total": 2
  },
  "MAXIMUS TRAVEL|standard|sat_loss_event_notification": {
   "common": 0,
@@ -7921,7 +7884,7 @@
    "satfeed_mt_sat_loss_location_address"
   ],
   "stitched": false,
-  "total": 4
+  "total": 2
  },
  "MAXIMUS TRAVEL|standard|sat_org_unit_definition": {
   "common": 2,
@@ -10454,7 +10417,7 @@
    "stg2_common_address"
   ],
   "stitched": false,
-  "total": 10
+  "total": 9
  },
  "OPUS HEALTH|standard|sat_common_business_audit": {
   "common": 0,
@@ -13574,7 +13537,7 @@
    "stg2_motor__common_address"
   ],
   "stitched": false,
-  "total": 14
+  "total": 12
  },
  "OPUS MOTOR|standard|sat_common_admin_geography": {
   "common": 0,

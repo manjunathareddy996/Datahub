@@ -10,7 +10,21 @@
     "sat_common_classification": "PARTY_HKEY (stg2_mp__pd_prop_sp_pv: 'HUB_PARTY|' || BAGIC_EMPLOYEE_CODE) - BAGIC_EMPLOYEE_CODE is NULL in source, so the key is NULL and rows do not reach the sat."
   },
   "MAXIMUS TRAVEL": {
-    "sat_common_admin_geography": "LOCATION_HKEY (LOCATION_HKEY__CUSTOMER_ANALYTICS_LOCATION in stg2_mt__clm_clmd_clmap_pv) is built from CUSTOMER_LOCATION_BY_STATE, CUSTOMER_LOCATION_BY_DISTRICT, CUSTOMER_LOCATION_BY_TEHSIL; all three are NULL in source, so the key is NULL and no rows reach the sat."
+    "sat_common_admin_geography": "LOCATION_HKEY (LOCATION_HKEY__CUSTOMER_ANALYTICS_LOCATION in stg2_mt__clm_clmd_clmap_pv) is built from CUSTOMER_LOCATION_BY_STATE, CUSTOMER_LOCATION_BY_DISTRICT, CUSTOMER_LOCATION_BY_TEHSIL; all three are NULL in source, so the key is NULL and no rows reach the sat.",
+    "sat_party_policy_history": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_loss_event_notification": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_claim_settlement": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_party_claim_history": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_party_portfolio_summary": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_party_relationship_profile": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_policy_renewal": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_claim_litigation": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_aug_claim_litigation": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_aug_claim_quality_audit": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_aug_claim_survey_appointment": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_aug_party_risk_analytics": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_aug_party_loyalty_classification": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
+    "sat_aug_claim_status_history": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted."
   },
   "OPUS TRAVEL": {
     "sat_common_classification": "CATEGORY_CODE is NULL in the sat because its source columns are NULL in source: USER_TYPE (BA_TRV_DATA_POLICY_DTLS) and CUSTOMERTYPE (BJAZ_TRV_LOADER_DATA)."

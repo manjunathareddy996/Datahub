@@ -75,17 +75,12 @@ hashed_columns:
   HASHDIFF_CLAIM_CO_RI_SHARE:
     is_hashdiff: true
     columns:
-      - 'CO_INSURANCE_OUR_SHARE_PERCENTAGE'
       - 'EXPENSE_SHARE_AMOUNT'
       - 'LEADER_INDICATOR'
   HASHDIFF_CLAIM_FRAUD:
     is_hashdiff: true
     columns:
-      - 'FRAUD_SCORE'
-      - 'FRAUD_TRIGGER_REASON'
-      - 'FRAUD_TYPE'
       - 'INVESTIGATION_REFERENCE'
-      - 'INVESTIGATION_REFERRED_INDICATOR'
       - 'INVESTIGATION_STATUS'
   HASHDIFF_CLAIM_HEALTH_DETAIL:
     is_hashdiff: true
@@ -315,7 +310,6 @@ derived_columns:
   COURT_NAME: 'cast(null as varchar)'
   COURT_TYPE: 'cast(null as varchar)'
   CO_INSURANCE_INDICATOR: 'cast(null as varchar)'
-  CO_INSURANCE_OUR_SHARE_PERCENTAGE: 'cast(null as varchar)'
   CURRENCY_CODE: 'total_si_policy_currency'
   CURRENCY_OF_LOSS: 'cast(null as varchar)'
   DATE_OF_BIRTH: 'cast(null as varchar)'
@@ -330,9 +324,6 @@ derived_columns:
   FINAL_INDICATOR: 'payment_type_interimfinal'
   FIRST_NAME: 'cast(null as varchar)'
   FIRST_YEAR_INDICATOR: 'cast(null as varchar)'
-  FRAUD_SCORE: 'cast(null as varchar)'
-  FRAUD_TRIGGER_REASON: 'fraud_trigger_type'
-  FRAUD_TYPE: 'fraud_type'
   GENDER_CODE: 'cast(null as varchar)'
   GROSS_AMOUNT: 'cast(null as varchar)'
   GSTIN: 'cast(null as varchar)'
@@ -352,7 +343,6 @@ derived_columns:
   INSURANCE_REPOSITORY_NAME: 'cast(null as varchar)'
   INTEREST_PAID_AMOUNT: 'interest_amount'
   INVESTIGATION_REFERENCE: 'cast(null as varchar)'
-  INVESTIGATION_REFERRED_INDICATOR: 'cast(null as varchar)'
   INVESTIGATION_STATUS: 'cast(null as varchar)'
   LANDMARK: 'cast(null as varchar)'
   LAST_NAME: 'cast(null as varchar)'

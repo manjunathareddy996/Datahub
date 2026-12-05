@@ -18,13 +18,11 @@ hashed_columns:
     columns:
       - 'CO_INSURANCE_APPLICABLE_INDICATOR'
       - 'CO_INSURANCE_LOSS_RESERVE_AMOUNT'
-      - 'CO_INSURANCE_TYPE'
 derived_columns:
   CLAIM_BK: "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
   CO_INSURANCE_APPLICABLE_INDICATOR: 'coalesce(coinsurance_applicable, coinsurance_applicability)'
   CO_INSURANCE_LOSS_RESERVE_AMOUNT: 'cast(null as varchar)'
-  CO_INSURANCE_TYPE: 'coinsurance_type'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
   LOAD_DATETIME: 'REC_REFRESH_AT'
 {%- endset -%}

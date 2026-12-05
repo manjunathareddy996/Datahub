@@ -16,21 +16,17 @@ hashed_columns:
   HASHDIFF_CLAIM_PA_DETAIL:
     is_hashdiff: true
     columns:
-      - 'DATE_OF_DEATH'
       - 'DEATH_INDICATOR'
       - 'DEATH_OR_HOSPITALISATION_INDICATOR'
       - 'DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR'
       - 'DECEASED_INSURED_WITH_INSURER_INDICATOR'
-      - 'PERSONAL_ACCIDENT_CLAIMANT_REFERENCE'
 derived_columns:
   CLAIM_BK: "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
-  DATE_OF_DEATH: 'cast(null as varchar)'
   DEATH_INDICATOR: 'deceased'
   DEATH_OR_HOSPITALISATION_INDICATOR: 'death_or_hospitalization'
   DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR: 'deceased_or_ptd'
   DECEASED_INSURED_WITH_INSURER_INDICATOR: 'deceased_person_insured_with_bagic'
-  PERSONAL_ACCIDENT_CLAIMANT_REFERENCE: 'cast(null as varchar)'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW'
   LOAD_DATETIME: 'REC_REFRESH_AT'
 {%- endset -%}

@@ -8,7 +8,6 @@
     select
         CLAIM_HKEY as CLAIM_HKEY,
         RECOVERY_TYPE,
-        SALVAGE_RETAINED_BY_INSURED_INDICATOR,
         HASHDIFF_CLAIM_RECOVERY_SALVAGE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clmap_pv__sat_aug_claim_recovery_salvage') }}
@@ -17,7 +16,6 @@ union all
     select
         CLAIM_HKEY as CLAIM_HKEY,
         RECOVERY_TYPE,
-        SALVAGE_RETAINED_BY_INSURED_INDICATOR,
         HASHDIFF_CLAIM_RECOVERY_SALVAGE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clmrsk_rska_msp_msd_prop_pv__sat_aug_claim_recovery_salvage') }}
