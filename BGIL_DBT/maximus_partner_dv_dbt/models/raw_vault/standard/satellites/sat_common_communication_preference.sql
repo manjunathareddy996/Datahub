@@ -17,6 +17,8 @@ src_payload:
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
+src_extra_columns:
+  - 'DBT_RUN_TS'
 src_record_source_map:
   satfeed_mp_sat__common_communication_preference: 'MAXIMUS_PARTNER'
 {%- endset -%}
