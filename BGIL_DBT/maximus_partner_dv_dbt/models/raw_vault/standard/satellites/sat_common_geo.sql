@@ -12,7 +12,7 @@ src_pk: 'LOCATION_HKEY'
 src_payload:
   - 'LATITUDE'
   - 'LONGITUDE'
-  - 'REGIONCODE'
+  - 'REGION_CODE'
   - 'REGION_NAME'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
@@ -32,5 +32,5 @@ src_record_source_map:
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
                     src_column_map={
-                        'satfeed_mp_sat__common_geo': ['LATITUDE', 'LONGITUDE', 'REGIONCODE', 'REGION_NAME']
+                        'satfeed_mp_sat__common_geo': ['LATITUDE', 'LONGITUDE', 'REGION_CODE', 'REGION_NAME']
                     }) }}
