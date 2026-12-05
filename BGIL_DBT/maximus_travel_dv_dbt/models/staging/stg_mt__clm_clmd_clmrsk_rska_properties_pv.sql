@@ -132,7 +132,16 @@ with source as (
     nullif(trim(to_varchar("TYPE_OF_TRANSPORT")), '') as type_of_transport,
     nullif(trim(to_varchar("VENDOR_SCORE")), '') as vendor_score,
     nullif(trim(to_varchar("WEATHER_CONDITION")), '') as weather_condition,
-    nullif(trim(to_varchar("WHO_IS_AT_FAULT")), '') as who_is_at_fault
+    nullif(trim(to_varchar("WHO_IS_AT_FAULT")), '') as who_is_at_fault,
+    nullif(trim(to_varchar("ACCIDENTDEATH")), '') as accidentdeath, -- NEW IN SOURCE
+    nullif(trim(to_varchar("ADMISSIBLE_DAYS")), '') as admissible_days, -- NEW IN SOURCE
+    nullif(trim(to_varchar("AUTO_ADMISSIBILITY_IF_LINKED_CLAIM_APPROVED")), '') as auto_admissibility_if_linked_claim_approved, -- NEW IN SOURCE
+    nullif(trim(to_varchar("DATE_OF_ADMISSION")), '') as date_of_admission, -- NEW IN SOURCE
+    nullif(trim(to_varchar("DATE_OF_DISCHARGE")), '') as date_of_discharge, -- NEW IN SOURCE
+    nullif(trim(to_varchar("DISALLOWED_DAYS")), '') as disallowed_days, -- NEW IN SOURCE
+    nullif(trim(to_varchar("DISALLOWED_REASON")), '') as disallowed_reason, -- NEW IN SOURCE
+    nullif(trim(to_varchar("LINKED_MEDICAL_CLAIM")), '') as linked_medical_claim, -- NEW IN SOURCE
+    nullif(trim(to_varchar("NUMBER_OF_SEMESTERS")), '') as number_of_semesters -- NEW IN SOURCE
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW') }}
 
 )
