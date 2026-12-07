@@ -2,6 +2,7 @@
 
 -- TRAVEL STANDARD-MODEL sat() for SAT_RISK_PERSON_INSURED (parent HUB_RISK_OBJECT).
 
+-- MERGED: includes the former SAT_AUG_RISK_PERSON_INSURED columns (DATE_OF_BIRTH).
 {%- set yaml_metadata -%}
 source_model:
   - 'stg2_risk_person_insured_bjaz_trv_loader_data_member1'
@@ -15,6 +16,7 @@ src_payload:
   - 'INSURED_MEMBER_NAME'
   - 'PRE_EXISTING_DISEASE_DESCRIPTION'
   - 'RELATIONSHIP_TO_PROPOSER'
+  - 'DATE_OF_BIRTH'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

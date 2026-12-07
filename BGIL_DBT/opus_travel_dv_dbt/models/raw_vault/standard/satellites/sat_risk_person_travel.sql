@@ -9,6 +9,7 @@
 -- sources at the per-member stage() layer -- data_5b has one slot for each, not separate
 -- per-source or code/name variants.
 
+-- MERGED: includes the former SAT_AUG_RISK_PERSON_TRAVEL columns (ALTITUDE_LIMIT, MODE_OF_TRANSPORT).
 {%- set yaml_metadata -%}
 source_model:
   - 'stg2_risk_person_travel_bjaz_trv_loader_data_member1'
@@ -27,6 +28,8 @@ src_payload:
   - 'TRIP_START_DATE'
   - 'TRIP_TYPE'
   - 'VISA_TYPE'
+  - 'ALTITUDE_LIMIT'
+  - 'MODE_OF_TRANSPORT'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

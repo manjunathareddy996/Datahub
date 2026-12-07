@@ -45,7 +45,9 @@
             {'src': 'departuredate',     'tgt': 'departuredate'},
             {'src': 'noofjourneydays',   'tgt': 'noofjourneydays'},
             {'src': 'prjourney',         'tgt': 'prjourney'},
-            {'src': 'returndate',        'tgt': 'returndate'}
+            {'src': 'returndate',        'tgt': 'returndate'},
+            {'src': 'modeoftransport',   'tgt': 'modeoftransport'},
+            {'src': 'altitude',          'tgt': 'altitude'}
         ],
         'source_tag': 'OPUS_TRAVEL_BJAZ_TRV_LOADER_DATA'
     },
@@ -66,7 +68,7 @@
 ] -%}
 {%- set output_columns = [
     'member1passportno', 'member2passportno', 'member3passportno', 'member4passportno', 'member5passportno',
-    'areaplan', 'departuredate', 'noofjourneydays', 'prjourney', 'returndate',
+    'areaplan', 'departuredate', 'noofjourneydays', 'prjourney', 'returndate', 'modeoftransport', 'altitude',
     'destination', 'no_of_days', 'travel_area_plan_nm', 'travel_area_plan_no', 'type_of_visa'
 ] -%}
 {%- set coalesce_rules = {
@@ -80,6 +82,8 @@
     'noofjourneydays':     ['t1'],
     'prjourney':           ['t1'],
     'returndate':          ['t1'],
+    'modeoftransport':     ['t1'],
+    'altitude':            ['t1'],
     'destination':         ['t2'],
     'no_of_days':          ['t2'],
     'travel_area_plan_nm': ['t2'],

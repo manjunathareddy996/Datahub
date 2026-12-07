@@ -1,0 +1,36 @@
+[0m15:47:48.565012 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7aa847153bf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7aa8473b0f80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7aa8473b2420>]}
+
+
+============================== 15:47:48.567642 | 45330705-2615-4448-adb8-bb544ddd2e1e ==============================
+[0m15:47:48.567642 [info ] [MainThread]: Running with dbt=1.12.8
+[0m15:47:48.568147 [debug] [MainThread]: running dbt with arguments {'log_path': '/home/mallareddygari-reddy/Projects/BGIL_Datahub/DataHub/BGIL_DBT/opus_travel_dv_dbt/logs', 'maximum_seed_size_mib': '1', 'hints_enabled': 'True', 'log_format': 'default', 'quiet': 'False', 'indirect_selection': 'eager', 'profiles_dir': '/home/mallareddygari-reddy/Projects/BGIL_Datahub/DataHub/BGIL_DBT/opus_travel_dv_dbt', 'target_path': 'None', 'no_print': 'None', 'partial_parse': 'False', 'cache_selected_only': 'False', 'debug': 'False', 'send_anonymous_usage_stats': 'True', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'invocation_command': 'dbt parse --no-partial-parse', 'use_experimental_parser': 'False', 'log_cache_events': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'static_parser': 'True', 'version_check': 'True', 'write_json': 'True', 'use_colors': 'True', 'empty': 'None'}
+[0m15:47:48.618463 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m15:47:48.618815 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m15:47:48.619045 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m15:47:48.677261 [debug] [MainThread]: Snowflake adapter: Replaced underscores (_) with hyphens (-) in Snowflake account name to form a valid account URL.
+[0m15:47:48.759692 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '45330705-2615-4448-adb8-bb544ddd2e1e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7aa84071fef0>]}
+[0m15:47:48.845122 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '45330705-2615-4448-adb8-bb544ddd2e1e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7aa84653d130>]}
+[0m15:47:48.845817 [info ] [MainThread]: Registered adapter: snowflake=1.12.6
+[0m15:47:48.891930 [debug] [MainThread]: checksum: e46edfcd5e1fab579a7677c4609a3b109ed55e4040360936e00b3856f02ac76d, vars: {}, profile: opus_travel_dbt, target: dev, version: 1.12.8
+[0m15:47:48.892412 [debug] [MainThread]: Partial parsing not enabled
+[0m15:47:48.931859 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Compilation Error
+  unexpected EOF, expected string, got "') }}
+      ) = 1
+  )
+  
+  SELECT
+      {{ unique_key }},
+      {%- for col in output_columns %}
+      {{ col }},
+      {%- endfor %}
+      record_source,
+      inc_job_updated_at
+  FROM final
+  
+  {% endmacro %}"
+[0m15:47:48.933130 [debug] [MainThread]: Resource report: {"command_name": "parse", "command_success": false, "command_wall_clock_time": 0.4184745, "process_in_blocks": "416", "process_kernel_time": 0.085807, "process_mem_max_rss": "143760", "process_out_blocks": "16", "process_user_time": 1.171373}
+[0m15:47:48.933623 [debug] [MainThread]: Command `dbt parse` failed at 15:47:48.933560 after 0.42 seconds
+[0m15:47:48.933880 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7aa8465da1e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7aa84720b140>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7aa84090a2d0>]}
+[0m15:47:48.934138 [debug] [MainThread]: Flushing usage events
+[0m15:47:49.927174 [debug] [MainThread]: An error was encountered while trying to flush usage events

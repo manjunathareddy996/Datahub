@@ -2,6 +2,7 @@
 
 -- TRAVEL STANDARD-MODEL sat() for SAT_COVERAGE_LIMITS (parent HUB_COVERAGE).
 
+-- MERGED: includes the former SAT_AUG_COVERAGE_LIMITS columns (CURRENCY_CODE, DEDUCTIBLE_DESCRIPTION, LIMIT_DESCRIPTION).
 {%- set yaml_metadata -%}
 source_model:
   - 'stg2_coverage_limits_bjaz_trv_plan'
@@ -11,6 +12,9 @@ src_pk: 'COVERAGE_HKEY'
 src_payload:
   - 'DEDUCTIBLE_AMOUNT'
   - 'LIMIT_AMOUNT'
+  - 'CURRENCY_CODE'
+  - 'DEDUCTIBLE_DESCRIPTION'
+  - 'LIMIT_DESCRIPTION'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

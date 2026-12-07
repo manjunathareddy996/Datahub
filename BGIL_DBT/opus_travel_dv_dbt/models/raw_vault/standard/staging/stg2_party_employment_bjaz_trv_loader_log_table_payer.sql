@@ -1,4 +1,5 @@
 {{ config(materialized='view') }}
+-- MERGED: also carries the augmented columns EMPLOYEE_NUMBER (was stg2_aug_party_employment_bjaz_trv_loader_log_table_empno).
 
 -- TRAVEL STANDARD-MODEL per-table stage() for SAT_PARTY_EMPLOYMENT, table 'BJAZ_TRV_LOADER_LOG_TABLE' (payer anchor).
 
@@ -11,11 +12,13 @@ hashed_columns:
     columns:
       - 'DESIGNATION'
       - 'EMPLOYMENT_STATUS'
+      - 'EMPLOYEE_NUMBER'
 derived_columns:
   PARENT_BK: 'premiumpayerid'
   PARENT_NK: "'HUB_PARTY|' || (premiumpayerid)"
   DESIGNATION: 'designation'
   EMPLOYMENT_STATUS: 'empstatus'
+  EMPLOYEE_NUMBER: 'empno'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_TRAVEL_BJAZ_TRV_LOADER_LOG_TABLE'
 {%- endset -%}

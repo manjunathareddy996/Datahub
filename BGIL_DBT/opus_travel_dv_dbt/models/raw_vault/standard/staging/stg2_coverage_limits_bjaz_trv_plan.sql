@@ -1,4 +1,5 @@
 {{ config(materialized='view') }}
+-- MERGED: also carries the augmented columns CURRENCY_CODE, DEDUCTIBLE_DESCRIPTION, LIMIT_DESCRIPTION (was stg2_aug_coverage_limits_bjaz_trv_plan_currency, stg2_aug_coverage_limits_bjaz_trv_plan_deductible_desc, stg2_aug_coverage_limits_bjaz_trv_plan_limit_desc).
 
 -- TRAVEL STANDARD-MODEL per-table stage() for SAT_COVERAGE_LIMITS, table 'BJAZ_TRV_PLAN'.
 
@@ -11,11 +12,17 @@ hashed_columns:
     columns:
       - 'DEDUCTIBLE_AMOUNT'
       - 'LIMIT_AMOUNT'
+      - 'CURRENCY_CODE'
+      - 'DEDUCTIBLE_DESCRIPTION'
+      - 'LIMIT_DESCRIPTION'
 derived_columns:
   PARENT_BK: 'cover_code'
   PARENT_NK: "'HUB_COVERAGE|' || (cover_code)"
   DEDUCTIBLE_AMOUNT: 'deductable_amt'
   LIMIT_AMOUNT: 'limit'
+  CURRENCY_CODE: 'currency'
+  DEDUCTIBLE_DESCRIPTION: 'deductible_desc'
+  LIMIT_DESCRIPTION: 'limit_desc'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_TRAVEL_BJAZ_TRV_PLAN'
 {%- endset -%}

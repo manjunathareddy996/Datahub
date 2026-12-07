@@ -1,4 +1,5 @@
 {{ config(materialized='view') }}
+-- MERGED: also carries the augmented columns DATE_OF_BIRTH (was stg2_aug_risk_person_insured_bjaz_trv_loader_data_member2).
 
 -- TRAVEL STANDARD-MODEL per-table stage() for SAT_RISK_PERSON_INSURED, table 'BJAZ_TRV_LOADER_DATA', traveller MEMBER2.
 
@@ -13,6 +14,7 @@ hashed_columns:
       - 'GENDER'
       - 'INSURED_MEMBER_NAME'
       - 'RELATIONSHIP_TO_PROPOSER'
+      - 'DATE_OF_BIRTH'
 derived_columns:
   PARENT_BK: "policy_ref || '|MEMBER2'"
   PARENT_NK: "'HUB_RISK_OBJECT|' || (policy_ref || '|MEMBER2')"
@@ -20,6 +22,7 @@ derived_columns:
   GENDER: 'member2gender'
   INSURED_MEMBER_NAME: 'member2name'
   RELATIONSHIP_TO_PROPOSER: 'member2relation'
+  DATE_OF_BIRTH: 'member2dob'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_TRAVEL_BJAZ_TRV_LOADER_DATA'
 {%- endset -%}

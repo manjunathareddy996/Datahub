@@ -7,6 +7,7 @@
 -- header. Only that one branch populates it; AutomateDV nulls it for the other two
 -- source_model entries automatically.
 
+-- MERGED: includes the former SAT_AUG_FINTXN_PREMIUM columns (SPECIAL_DISCOUNT_AMOUNT, SPECIAL_DISCOUNT_PERCENTAGE).
 {%- set yaml_metadata -%}
 source_model:
   - 'stg2_fintxn_premium_ba_trv_data_policy_dtls'
@@ -21,6 +22,8 @@ src_payload:
   - 'GROSS_PREMIUM'
   - 'LOADING_AMOUNT'
   - 'NET_PREMIUM'
+  - 'SPECIAL_DISCOUNT_AMOUNT'
+  - 'SPECIAL_DISCOUNT_PERCENTAGE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

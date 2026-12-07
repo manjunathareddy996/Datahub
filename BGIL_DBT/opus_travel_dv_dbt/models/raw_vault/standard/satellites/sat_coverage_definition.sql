@@ -5,6 +5,7 @@
 -- Limit column on BJAZ_TRV_LOADER_DATA is its own coverage instance, keyed by
 -- POLICY_REF || benefit-name literal (see hub_coverage.sql).
 
+-- MERGED: includes the former SAT_AUG_COVERAGE_DEFINITION columns (COVERAGE_SEQUENCE, EFFECTIVE_DATE).
 {%- set yaml_metadata -%}
 source_model:
   - 'stg2_coverage_definition_bjaz_trv_plan'
@@ -32,6 +33,8 @@ src_payload:
   - 'COVERAGE_NAME'
   - 'FREE_COVER_LIMIT'
   - 'PERIL_COVERED'
+  - 'COVERAGE_SEQUENCE'
+  - 'EFFECTIVE_DATE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

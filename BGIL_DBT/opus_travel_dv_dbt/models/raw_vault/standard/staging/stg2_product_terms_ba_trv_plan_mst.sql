@@ -1,4 +1,5 @@
 {{ config(materialized='view') }}
+-- MERGED: also carries the augmented columns MULTI_YEAR_INDICATOR, AGE_ELIGIBILITY_BYPASS_INDICATOR, CFT_ELIGIBLE_INDICATOR (was stg2_aug_product_terms_ba_trv_plan_mst_multi_year_yn, stg2_aug_product_terms_ba_trv_plan_mst_age_bypass_yn, stg2_aug_product_terms_ba_trv_plan_mst_cft_yn).
 
 -- TRAVEL STANDARD-MODEL per-table stage() for SAT_PRODUCT_TERMS, table 'BA_TRV_PLAN_MST'.
 
@@ -15,6 +16,9 @@ hashed_columns:
       - 'MAXIMUM_POLICY_TERM'
       - 'MINIMUM_ENTRY_AGE'
       - 'MINIMUM_POLICY_TERM'
+      - 'MULTI_YEAR_INDICATOR'
+      - 'AGE_ELIGIBILITY_BYPASS_INDICATOR'
+      - 'CFT_ELIGIBLE_INDICATOR'
 derived_columns:
   PARENT_BK: 'plan_no'
   PARENT_NK: "'HUB_PRODUCT|' || (plan_no)"
@@ -24,6 +28,9 @@ derived_columns:
   MAXIMUM_POLICY_TERM: 'plan_max_days'
   MINIMUM_ENTRY_AGE: 'plan_min_age_from'
   MINIMUM_POLICY_TERM: 'plan_min_days'
+  MULTI_YEAR_INDICATOR: 'multi_year_yn'
+  AGE_ELIGIBILITY_BYPASS_INDICATOR: 'age_bypass_yn'
+  CFT_ELIGIBLE_INDICATOR: 'cft_yn'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_TRAVEL_BA_TRV_PLAN_MST'
 {%- endset -%}

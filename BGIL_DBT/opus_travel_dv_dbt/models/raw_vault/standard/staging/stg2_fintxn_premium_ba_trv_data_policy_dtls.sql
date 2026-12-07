@@ -1,4 +1,5 @@
 {{ config(materialized='view') }}
+-- MERGED: also carries the augmented columns SPECIAL_DISCOUNT_PERCENTAGE, SPECIAL_DISCOUNT_AMOUNT (was stg2_aug_fintxn_premium_ba_trv_data_policy_dtls_sp_discount_per, stg2_aug_fintxn_premium_ba_trv_data_policy_dtls_sp_discount_amt).
 
 -- TRAVEL STANDARD-MODEL per-table stage() for SAT_FINTXN_PREMIUM, table 'BA_TRV_DATA_POLICY_DTLS'.
 -- data_7 sync (MAPPER_NOTE_TRAVEL_DATA7_SYNC.md): DISCOUNT_PER folded augmentation ->
@@ -21,6 +22,8 @@ hashed_columns:
       - 'LOADING_AMOUNT'
       - 'NET_PREMIUM'
       - 'COLLECTION_MODE'
+      - 'SPECIAL_DISCOUNT_PERCENTAGE'
+      - 'SPECIAL_DISCOUNT_AMOUNT'
 derived_columns:
   PARENT_BK: 'transaction_id'
   PARENT_NK: "'HUB_FINANCIAL_TRANSACTION|' || (transaction_id)"
@@ -30,6 +33,8 @@ derived_columns:
   LOADING_AMOUNT: 'loading_amt'
   NET_PREMIUM: 'net_premium'
   COLLECTION_MODE: 'payment_mode'
+  SPECIAL_DISCOUNT_PERCENTAGE: 'sp_discount_per'
+  SPECIAL_DISCOUNT_AMOUNT: 'sp_discount_amt'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_TRAVEL_BA_TRV_DATA_POLICY_DTLS'
 {%- endset -%}

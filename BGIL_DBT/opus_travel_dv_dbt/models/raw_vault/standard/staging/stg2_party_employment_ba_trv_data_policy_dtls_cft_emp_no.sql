@@ -1,21 +1,22 @@
 {{ config(materialized='view') }}
+-- MERGED from stg2_aug_party_employment_ba_trv_data_policy_dtls_cft_emp_no.
 
--- TRAVEL AUGMENTED per-table stage() for SAT_AUG_COVERAGE_DEFINITION, table 'BJAZ_TRV_PLAN'.
+-- TRAVEL MERGED per-table stage() for SAT_PARTY_EMPLOYMENT, table 'BA_TRV_DATA_POLICY_DTLS'.
 
 {%- set yaml_metadata -%}
-source_model: 'stg_travel__bjaz_trv_plan'
+source_model: 'stg_travel__ba_trv_data_policy_dtls'
 hashed_columns:
-  COVERAGE_HKEY: 'PARENT_NK'
+  PARTY_HKEY: 'PARENT_NK'
   HASHDIFF:
     is_hashdiff: true
     columns:
-      - 'EFFECTIVE_DATE'
+      - 'EMPLOYEE_NUMBER'
 derived_columns:
-  PARENT_BK: 'cover_code'
-  PARENT_NK: "'HUB_COVERAGE|' || (cover_code)"
-  EFFECTIVE_DATE: 'eff_date'
+  PARENT_BK: 'payer_part_id'
+  PARENT_NK: "'HUB_PARTY|' || (payer_part_id)"
+  EMPLOYEE_NUMBER: 'cft_emp_no'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
-  RECORD_SOURCE: '!OPUS_TRAVEL_BJAZ_TRV_PLAN'
+  RECORD_SOURCE: '!OPUS_TRAVEL_BA_TRV_DATA_POLICY_DTLS'
 {%- endset -%}
 
 {% set metadata_dict = fromyaml(yaml_metadata) %}

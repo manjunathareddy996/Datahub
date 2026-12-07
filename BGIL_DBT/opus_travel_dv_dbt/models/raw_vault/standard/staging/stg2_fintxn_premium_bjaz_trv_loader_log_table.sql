@@ -1,4 +1,5 @@
 {{ config(materialized='view') }}
+-- MERGED: also carries the augmented columns SPECIAL_DISCOUNT_AMOUNT (was stg2_aug_fintxn_premium_bjaz_trv_loader_log_table_spdiscount).
 
 -- TRAVEL STANDARD-MODEL per-table stage() for SAT_FINTXN_PREMIUM, table
 -- 'BJAZ_TRV_LOADER_LOG_TABLE'. Round-2 fix: reuses the degenerate
@@ -17,6 +18,7 @@ hashed_columns:
       - 'DISCOUNT_AMOUNT'
       - 'GROSS_PREMIUM'
       - 'LOADING_AMOUNT'
+      - 'SPECIAL_DISCOUNT_AMOUNT'
 derived_columns:
   PARENT_BK: 'policynumber'
   PARENT_NK: "'HUB_FINANCIAL_TRANSACTION|' || (policynumber)"
@@ -24,6 +26,7 @@ derived_columns:
   DISCOUNT_AMOUNT: 'discount'
   GROSS_PREMIUM: 'grosspremium'
   LOADING_AMOUNT: 'loading'
+  SPECIAL_DISCOUNT_AMOUNT: 'spdiscount'
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
   RECORD_SOURCE: '!OPUS_TRAVEL_BJAZ_TRV_LOADER_LOG_TABLE'
 {%- endset -%}
