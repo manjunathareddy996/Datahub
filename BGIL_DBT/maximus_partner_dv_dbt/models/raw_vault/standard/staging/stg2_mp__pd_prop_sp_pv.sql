@@ -512,6 +512,44 @@ hashed_columns:
       - 'AVERAGECLAIMAMOUNT'
       - 'CLAIMVOLUME'
       - 'QUALITY_RATING'
+      - 'ASSESSMENTERRORDESCRIPTION'
+      - 'ASSESSMENTREPORTQUALITYSCORE'
+      - 'AVERAGE_ADMISSION_TIME'
+      - 'AVERAGE_DISCHARGE_TIME'
+      - 'AVERAGELENGTHOFSTAYMEDICALCASES'
+      - 'AVERAGELENGTHOFSTAYSURGICALCASES'
+      - 'BED_OCCUPANCY_RATE'
+      - 'CERTIFICATIONNUMBER'
+      - 'CERTIFICATIONTYPE'
+      - 'CITYSCORE'
+      - 'CSECTIONRATE'
+      - 'DISCOUNTSCORE'
+      - 'DISCREPANCYNOTED'
+      - 'EMPANELMENTRECOMMENDATION'
+      - 'EVALUATIONLOGINFORMATION'
+      - 'EVALUATIONRECOMMENDATION'
+      - 'EVALUATIONREPORTREFERENCE'
+      - 'ILMREVIEWFEEDBACK'
+      - 'ILMREVIEWREMARKS'
+      - 'MEDICALRECORDSCODINGPROCEDURE'
+      - 'MONTHLYCASEVOLUMEOTHERINDUSTRYDEDICATED'
+      - 'MONTHLYCASEVOLUMEOTHERINDUSTRYTOTAL'
+      - 'MONTHLYCASEVOLUMEOTHERINSURERDEDICATED'
+      - 'MONTHLYCASEVOLUMEOTHERINSURERTOTAL'
+      - 'PROACTIVEDECISIONMAKINGSCORE'
+      - 'PROVIDERGRADE'
+      - 'PROVIDERQUALIFIER'
+      - 'QRSEVALUATIONDATE'
+      - 'QRSSTATUS'
+      - 'QRSTYPE'
+      - 'QUALITYCHECKSTAFFCOUNTDEDICATED'
+      - 'QUALITYCHECKSTAFFCOUNTTOTAL'
+      - 'REGIONALCOORDINATORREMARK'
+      - 'REGULARMEDICALAUDITINDICATOR'
+      - 'REPAIRERCONDUCTFEEDBACK'
+      - 'SITEVISITCONDUCTEDBY'
+      - 'SITEVISITCONDUCTEDINDICATOR'
+      - 'SITEVISITDATE'
   HASHDIFF_PROVIDER_TARIFF:
     is_hashdiff: true
     columns:
@@ -966,6 +1004,44 @@ derived_columns:
   TARIFFLINEREMARKS: "step_down_option_for_room_rent_remarks"
   TARIFFMASTERUPLOADEDINDICATOR: "tariff_master_upload"
   TARIFFSTANDARDISEDINDICATOR: "tariff_standardization"
+  ASSESSMENTERRORDESCRIPTION: "error_committed_during_assessment"
+  ASSESSMENTREPORTQUALITYSCORE: "quality_of_assessment_report"
+  AVERAGE_ADMISSION_TIME: "average_admission_time"
+  AVERAGE_DISCHARGE_TIME: "average_discharge_time"
+  AVERAGELENGTHOFSTAYMEDICALCASES: "average_length_of_stay_for_medical_cases"
+  AVERAGELENGTHOFSTAYSURGICALCASES: "average_length_of_stay_for_surgical_cases"
+  BED_OCCUPANCY_RATE: "bed_occupancy_rate_in_hospital"
+  CERTIFICATIONNUMBER: "certification_no"
+  CERTIFICATIONTYPE: "certification"
+  CITYSCORE: "score_of_city"
+  CSECTIONRATE: "c_section_rate"
+  DISCOUNTSCORE: "score_of_discount"
+  DISCREPANCYNOTED: "discrepancy"
+  EMPANELMENTRECOMMENDATION: "recommendation"
+  EVALUATIONLOGINFORMATION: "evaluation_log_information"
+  EVALUATIONRECOMMENDATION: "final_rating_and_recommendation"
+  EVALUATIONREPORTREFERENCE: "evaluation_report"
+  ILMREVIEWFEEDBACK: "ilm_feedback"
+  ILMREVIEWREMARKS: "ilm_remarks"
+  MEDICALRECORDSCODINGPROCEDURE: "coding_procedure_followed_by_medical_records_department"
+  MONTHLYCASEVOLUMEOTHERINDUSTRYDEDICATED: "volume_of_cases_from_other_industry_monthlyfor_bagic"
+  MONTHLYCASEVOLUMEOTHERINDUSTRYTOTAL: "volume_of_cases_from_other_industry_monthly_total"
+  MONTHLYCASEVOLUMEOTHERINSURERDEDICATED: "volume_of_cases_from_other_insurance_company_monthlyfor_bagic"
+  MONTHLYCASEVOLUMEOTHERINSURERTOTAL: "volume_of_cases_from_other_insurance_company_monthlytotal"
+  PROACTIVEDECISIONMAKINGSCORE: "proactive_approach_in_decision_making"
+  PROVIDERGRADE: "hospital_grade"
+  PROVIDERQUALIFIER: "hospital_qualifier"
+  QRSEVALUATIONDATE: "(qrs_date)::timestamp_ntz"
+  QRSSTATUS: "qrs_status"
+  QRSTYPE: "qrs_type"
+  QUALITYCHECKSTAFFCOUNTDEDICATED: "quality_check_for_bagic"
+  QUALITYCHECKSTAFFCOUNTTOTAL: "quality_check_total"
+  REGIONALCOORDINATORREMARK: "rc_regional_coordinators_remark"
+  REGULARMEDICALAUDITINDICATOR: "medical_audit_on_regular_basis"
+  REPAIRERCONDUCTFEEDBACK: "feed_back_from_repairer_behavior"
+  SITEVISITCONDUCTEDBY: "hospital_visited_by"
+  SITEVISITCONDUCTEDINDICATOR: "hospital_visited"
+  SITEVISITDATE: "(hospital_visit_date)::timestamp_ntz"
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
 {%- endset -%}
