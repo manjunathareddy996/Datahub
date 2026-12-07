@@ -1,6 +1,7 @@
 {{ config(materialized='view') }}
+-- MERGED from stg2_aug_rolesat_bjaz_clm_supp_extn__lnk_role_provider.
 
--- PARTNER AUGMENTED (unconfirmed) per-table stage() for SAT_AUG_LNK_ROLE_PROVIDER
+-- PARTNER MERGED (unconfirmed) per-table stage() for SAT_LNK_ROLE_PROVIDER
 -- (HUB_PARTY grain, role-special: 'provider'), table 'BJAZ_CLM_SUPP_EXTN'.
 -- Reuses the exact PARTY_HKEY formula (partner_id) from the matching standard-model
 -- stg2_rolesat_*__lnk_role_provider.sql. Same table also plays 'surveyor' -- see stg2_rolesat_bjaz_clm_supp_extn__lnk_role_surveyor.sql.
