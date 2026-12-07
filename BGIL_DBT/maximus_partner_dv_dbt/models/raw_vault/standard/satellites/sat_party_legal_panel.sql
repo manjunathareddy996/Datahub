@@ -5,6 +5,7 @@
 -- separate pipelines, one shared vault. This model declares ONLY Maximus's sources and only the
 -- payload Maximus populates, which is what removes any need to back-patch the other project.
 
+-- MERGED: includes the former SAT_AUG_PARTY_LEGAL_PANEL payload (AVERAGEINSURERCASEALLOCATIONCOUNT, AVERAGETOTALCASEALLOCATIONCOUNT, COURTBENCHNAME, COURTNAME, ECOURTMAPPEDINDICATOR, MACT_CASES_HANDLED_OTHER_COMPANY_COUNT, NOOFBRIEFS).
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__pd_prop_sp_pv'
 src_pk: 'PARTY_HKEY'
@@ -15,6 +16,13 @@ src_payload:
   - 'JUNIORS_COUNT'
   - 'PANEL_CATEGORY'
   - 'PENDINGCASESCOUNT'
+  - 'AVERAGEINSURERCASEALLOCATIONCOUNT'
+  - 'AVERAGETOTALCASEALLOCATIONCOUNT'
+  - 'COURTBENCHNAME'
+  - 'COURTNAME'
+  - 'ECOURTMAPPEDINDICATOR'
+  - 'MACT_CASES_HANDLED_OTHER_COMPANY_COUNT'
+  - 'NOOFBRIEFS'
 src_hashdiff: 'HASHDIFF_PARTY_LEGAL_PANEL'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

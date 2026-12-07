@@ -26,6 +26,7 @@ hashed_columns:
     columns:
       - 'CARD_NUMBER_MASKED'
       - 'CARD_TYPE'
+      - 'PAYMENTGATEWAYNAME'
   HASHDIFF_PARTY_AGENT_LICENCE_LINE:
     is_hashdiff: true
     columns:
@@ -81,6 +82,16 @@ hashed_columns:
       - 'PASSPORT_NUMBER'
       - 'TAN_NUMBER'
       - 'VOTER_ID_NUMBER'
+      - 'ADDRESSPROOFTYPE'
+      - 'EIAACCOUNTDETAILS'
+      - 'EIA_AVAILABLE_INDICATOR'
+      - 'EIA_CREDIT_REQUIRED_INDICATOR'
+      - 'EIA_LINKED_DATE'
+      - 'EIA_REQUIRED_INDICATOR'
+      - 'NAMEASPERIDENTIFICATION'
+      - 'OVDCATEGORYOTHERDETAIL'
+      - 'PASSPORT_FILE_NUMBER'
+      - 'PASSPORT_ISSUING_COUNTRY'
   HASHDIFF_PARTY_PAYOUT_PROFILE:
     is_hashdiff: true
     columns:
@@ -88,6 +99,29 @@ hashed_columns:
       - 'PAYOUTHOLDREASON'
       - 'TDSAPPLICABLEINDICATOR'
       - 'TDS_RATE'
+      - 'DEFAULTCREDITGLACCOUNTCODE'
+      - 'DEFAULTDEBITGLACCOUNTCODE'
+      - 'FLOAT_ACCOUNT_ACCESS_INDICATOR'
+      - 'FLOATREPLENISHMENTCONDITION'
+      - 'INTERIMPAYMENTINDICATOR'
+      - 'LOWER_TDS_CERTIFICATE_REFERENCE'
+      - 'PAYCLAIMSCANCELMONTHLYINDICATOR'
+      - 'PAYEECODE'
+      - 'PAYEENAME'
+      - 'PAYEETYPE'
+      - 'PAYMENTDETAILSDESCRIPTION'
+      - 'PAYMENT_MODE'
+      - 'PAYMENTPLAN'
+      - 'PAYMENTSCHEDULE'
+      - 'REWARD_SCHEME_APPLICABLE_INDICATOR'
+      - 'SERVICETAXAPPLICABLEINDICATOR'
+      - 'TDSCERTIFICATEISSUEDATE'
+      - 'TDSCERTIFICATENUMBER'
+      - 'TDSCERTIFICATETYPE'
+      - 'TDS_CODE'
+      - 'TDS_CODE_DESCRIPTION'
+      - 'TDSDETAILDESCRIPTION'
+      - 'TDSSECTIONCODE'
 derived_columns:
   FINANCIAL_ACCOUNT_BK: "account_code"
   FINANCIAL_ACCOUNT_NK: "'HUB_FINANCIAL_ACCOUNT|' || (account_code)"
@@ -154,6 +188,40 @@ derived_columns:
   TDS_RATE: "tds_rate"
   GST_APPLICABLE_INDICATOR: "cast(null as varchar)"
   PAYOUTHOLDREASON: "cast(null as varchar)"
+  PAYMENTGATEWAYNAME: "gateway_name"
+  ADDRESSPROOFTYPE: "cast(null as varchar)"
+  EIAACCOUNTDETAILS: "cast(null as varchar)"
+  EIA_AVAILABLE_INDICATOR: "cast(null as varchar)"
+  EIA_CREDIT_REQUIRED_INDICATOR: "cast(null as varchar)"
+  EIA_LINKED_DATE: "cast(null as varchar)"
+  EIA_REQUIRED_INDICATOR: "cast(null as varchar)"
+  NAMEASPERIDENTIFICATION: "cast(null as varchar)"
+  OVDCATEGORYOTHERDETAIL: "cast(null as varchar)"
+  PASSPORT_FILE_NUMBER: "passport_file_no"
+  PASSPORT_ISSUING_COUNTRY: "passport_issue_country"
+  DEFAULTCREDITGLACCOUNTCODE: "acc_code_cr"
+  DEFAULTDEBITGLACCOUNTCODE: "acc_code_dr"
+  FLOAT_ACCOUNT_ACCESS_INDICATOR: "cast(null as varchar)"
+  FLOATREPLENISHMENTCONDITION: "cast(null as varchar)"
+  INTERIMPAYMENTINDICATOR: "cast(null as varchar)"
+  LOWER_TDS_CERTIFICATE_REFERENCE: "cast(null as varchar)"
+  PAYCLAIMSCANCELMONTHLYINDICATOR: "cast(null as varchar)"
+  PAYEECODE: "cast(null as varchar)"
+  PAYEENAME: "cast(null as varchar)"
+  PAYEETYPE: "payee_type"
+  PAYMENTDETAILSDESCRIPTION: "cast(null as varchar)"
+  PAYMENT_MODE: "cast(null as varchar)"
+  PAYMENTPLAN: "cast(null as varchar)"
+  PAYMENTSCHEDULE: "cast(null as varchar)"
+  REWARD_SCHEME_APPLICABLE_INDICATOR: "cast(null as varchar)"
+  SERVICETAXAPPLICABLEINDICATOR: "cast(null as varchar)"
+  TDSCERTIFICATEISSUEDATE: "(certificate_issue_date)::timestamp_ntz"
+  TDSCERTIFICATENUMBER: "tds_certificate_no"
+  TDSCERTIFICATETYPE: "certificate_type"
+  TDS_CODE: "cast(null as varchar)"
+  TDS_CODE_DESCRIPTION: "cast(null as varchar)"
+  TDSDETAILDESCRIPTION: "cast(null as varchar)"
+  TDSSECTIONCODE: "tds_section_code"
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
 {%- endset -%}

@@ -5,6 +5,7 @@
 -- separate pipelines, one shared vault. This model declares ONLY Maximus's sources and only the
 -- payload Maximus populates, which is what removes any need to back-patch the other project.
 
+-- MERGED: includes the former SAT_AUG_PARTY_FRAUD_PROFILE payload (BLACKLISTDATE, FRAUDSUSPICIONENDDATE, FRAUD_SUSPICION_REASON, FRAUDSUSPICIONSTARTDATE).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mp_sat__party_fraud_profile'
 src_pk: 'PARTY_HKEY'
@@ -14,6 +15,10 @@ src_payload:
   - 'NEGATIVE_LIST_REASON'
   - 'WATCHENDDATE'
   - 'WATCH_START_DATE'
+  - 'BLACKLISTDATE'
+  - 'FRAUDSUSPICIONENDDATE'
+  - 'FRAUD_SUSPICION_REASON'
+  - 'FRAUDSUSPICIONSTARTDATE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

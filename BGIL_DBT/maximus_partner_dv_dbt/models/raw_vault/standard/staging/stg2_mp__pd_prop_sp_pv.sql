@@ -50,6 +50,7 @@ hashed_columns:
       - 'GO_GREEN_OPT_IN_INDICATOR'
       - 'PREFERRED_CHANNEL_CODE'
       - 'PREFERRED_LANGUAGE_CODE'
+      - 'PREFERREDALERTMODE'
   HASHDIFF_COMMON_CONSENT:
     is_hashdiff: true
     columns:
@@ -176,6 +177,10 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'INCOME_SOURCE'
+      - 'CHEQUE_RECEIPTING_BLOCKED_INDICATOR'
+      - 'CHEQUE_RECEIPTING_BLOCK_REASON'
+      - 'DECLAREDINCOMEAMOUNT'
+      - 'INCOME_TAX_RETURN_FILED_LAST_TWO_YEARS_INDICATOR'
   HASHDIFF_PARTY_FRAUD_PROFILE:
     is_hashdiff: true
     columns:
@@ -184,6 +189,10 @@ hashed_columns:
       - 'NEGATIVE_LIST_REASON'
       - 'WATCHENDDATE'
       - 'WATCH_START_DATE'
+      - 'BLACKLISTDATE'
+      - 'FRAUDSUSPICIONENDDATE'
+      - 'FRAUD_SUSPICION_REASON'
+      - 'FRAUDSUSPICIONSTARTDATE'
   HASHDIFF_PARTY_HEALTH_PROFILE:
     is_hashdiff: true
     columns:
@@ -226,6 +235,16 @@ hashed_columns:
       - 'PASSPORT_NUMBER'
       - 'TAN_NUMBER'
       - 'VOTER_ID_NUMBER'
+      - 'ADDRESSPROOFTYPE'
+      - 'EIAACCOUNTDETAILS'
+      - 'EIA_AVAILABLE_INDICATOR'
+      - 'EIA_CREDIT_REQUIRED_INDICATOR'
+      - 'EIA_LINKED_DATE'
+      - 'EIA_REQUIRED_INDICATOR'
+      - 'NAMEASPERIDENTIFICATION'
+      - 'OVDCATEGORYOTHERDETAIL'
+      - 'PASSPORT_FILE_NUMBER'
+      - 'PASSPORT_ISSUING_COUNTRY'
   HASHDIFF_PARTY_IDENTITY:
     is_hashdiff: true
     columns:
@@ -246,6 +265,18 @@ hashed_columns:
       - 'PARTY_SUB_TYPE_CODE'
       - 'PARTY_TYPE_CODE'
       - 'SALUTATION'
+      - 'BENEFICIARYNAMELIST'
+      - 'BLOCKUNBLOCKSTATUS'
+      - 'CLAIMAPPLICANTDATEOFBIRTH'
+      - 'CLAIMAPPLICANTNAME'
+      - 'CLAIMAPPLICANTSALUTATION'
+      - 'COUNTRYOFCITIZENSHIP'
+      - 'PARTYENDDATE'
+      - 'PARTYREMARKS'
+      - 'RECORDEFFECTIVEDATE'
+      - 'RECORDENDDATE'
+      - 'SOURCELASTMODIFIEDDATE'
+      - 'STATUSREASONOTHERDETAIL'
   HASHDIFF_PARTY_INDIVIDUAL_DEMOGRAPHICS:
     is_hashdiff: true
     columns:
@@ -260,6 +291,29 @@ hashed_columns:
       - 'SPOUSE_NAME'
       - 'VEHICLE_OWNED_INDICATOR'
       - 'YEARS_IN_CITY'
+      - 'BASICQUALIFICATIONDETAILS'
+      - 'BASIC_QUALIFICATION_ROLL_NUMBER'
+      - 'EDUCATIONINSTITUTENAME'
+      - 'FATHERORSPOUSENAME'
+      - 'INCOMEBANDLOWERBOUND'
+      - 'INCOMEBANDUPPERBOUND'
+      - 'MARRIAGE_ANNIVERSARY_DATE'
+      - 'MATRICULATIONQUALIFICATIONDETAIL'
+      - 'MONTHLYGROSSINCOME'
+      - 'MOTHERSMAIDENNAME'
+      - 'NUMBER_OF_DAUGHTERS'
+      - 'NUMBER_OF_SONS'
+      - 'OCCUPATIONLIST'
+      - 'OTHEROCCUPATION'
+      - 'OTHERQUALIFICATION'
+      - 'PERSONAL_DETAILS_DESCRIPTION'
+      - 'POSTGRADUATE_QUALIFICATION'
+      - 'PROFESSIONAL_QUALIFICATION'
+      - 'QUALIFICATIONBOARDNAME'
+      - 'QUALIFICATIONDETAIL'
+      - 'QUALIFICATIONPASSINGMONTH'
+      - 'UNDERGRADUATE_QUALIFICATION'
+      - 'YEAR_OF_PASSING_QUALIFICATION'
   HASHDIFF_PARTY_KYC:
     is_hashdiff: true
     columns:
@@ -274,12 +328,43 @@ hashed_columns:
       - 'JUNIORS_COUNT'
       - 'PANEL_CATEGORY'
       - 'PENDINGCASESCOUNT'
+      - 'AVERAGEINSURERCASEALLOCATIONCOUNT'
+      - 'AVERAGETOTALCASEALLOCATIONCOUNT'
+      - 'COURTBENCHNAME'
+      - 'COURTNAME'
+      - 'ECOURTMAPPEDINDICATOR'
+      - 'MACT_CASES_HANDLED_OTHER_COMPANY_COUNT'
+      - 'NOOFBRIEFS'
   HASHDIFF_PARTY_ONBOARDING_JOURNEY:
     is_hashdiff: true
     columns:
       - 'ONBOARDING_START_DATE'
       - 'PREVIOUS_EMPLOYER_NAME'
       - 'PRIOR_WORK_EXPERIENCE_YEARS'
+      - 'APPLICATION_REJECTION_REASON'
+      - 'APPOINTMENTLETTERISSUEDATE'
+      - 'APPROVEDBYREFERENCE'
+      - 'ASSIGNEDTOILMINDICATOR'
+      - 'CALCULATORURNNUMBER'
+      - 'CANDIDATE_BACKGROUND_DESCRIPTION'
+      - 'CLAIMSTEAMRECOMMENDATION'
+      - 'CLOSUREBYREFERENCE'
+      - 'COMMUNICATIONSKILLSRATING'
+      - 'DECLARATIONTEXT'
+      - 'ENROLMENTFORMRECEIVEDINDICATOR'
+      - 'GROUPCOMPANYSOURCEDINDICATOR'
+      - 'INITIATEDBYREFERENCE'
+      - 'INSURANCEBANKINGFINANCIALSERVICESEXPERIENCE'
+      - 'MANDATORYDOCUMENTSUBMITTEDINDICATOR'
+      - 'PREVIOUS_EMPLOYER_LOCATION'
+      - 'PREVIOUS_EMPLOYER_PARENT_INTERMEDIARY_CODE'
+      - 'PREVIOUS_EMPLOYER_PARENT_SUB_INTERMEDIARY_CODE'
+      - 'PREVIOUSENGAGEMENTDETAIL'
+      - 'PREVIOUS_NON_GENERAL_INSURER_NAME'
+      - 'REASON_FOR_LEAVING_PREVIOUS_EMPLOYER'
+      - 'REGISTEREDINDICATOR'
+      - 'TRAINEDPRODUCTREFERENCE'
+      - 'TRAININGREQUIREDINDICATOR'
   HASHDIFF_PARTY_ORGANISATION_PROFILE:
     is_hashdiff: true
     columns:
@@ -303,10 +388,43 @@ hashed_columns:
       - 'PAYOUTHOLDREASON'
       - 'TDSAPPLICABLEINDICATOR'
       - 'TDS_RATE'
+      - 'DEFAULTCREDITGLACCOUNTCODE'
+      - 'DEFAULTDEBITGLACCOUNTCODE'
+      - 'FLOAT_ACCOUNT_ACCESS_INDICATOR'
+      - 'FLOATREPLENISHMENTCONDITION'
+      - 'INTERIMPAYMENTINDICATOR'
+      - 'LOWER_TDS_CERTIFICATE_REFERENCE'
+      - 'PAYCLAIMSCANCELMONTHLYINDICATOR'
+      - 'PAYEECODE'
+      - 'PAYEENAME'
+      - 'PAYEETYPE'
+      - 'PAYMENTDETAILSDESCRIPTION'
+      - 'PAYMENT_MODE'
+      - 'PAYMENTPLAN'
+      - 'PAYMENTSCHEDULE'
+      - 'REWARD_SCHEME_APPLICABLE_INDICATOR'
+      - 'SERVICETAXAPPLICABLEINDICATOR'
+      - 'TDSCERTIFICATEISSUEDATE'
+      - 'TDSCERTIFICATENUMBER'
+      - 'TDSCERTIFICATETYPE'
+      - 'TDS_CODE'
+      - 'TDS_CODE_DESCRIPTION'
+      - 'TDSDETAILDESCRIPTION'
+      - 'TDSSECTIONCODE'
   HASHDIFF_PARTY_RELATIONSHIP_PROFILE:
     is_hashdiff: true
     columns:
       - 'REFERREDBYREFERENCE'
+      - 'EMPLOYEERELATIONSHIPDETAIL'
+      - 'EXISTINGCUSTOMERINDICATOR'
+      - 'GROUPCOMPANYRELATIONSHIPDECLARATION'
+      - 'HNIRELATIONSHIPDETAIL'
+      - 'PRIVERELATIONSHIPDETAIL'
+      - 'REFERENCECODE'
+      - 'REFERENCENAME'
+      - 'RELATEDTOINSURERGROUPINDICATOR'
+      - 'RELATIONSHIPOWNERMANAGERNAME'
+      - 'TRANSACTSWITHOTHEROFFICEINDICATOR'
   HASHDIFF_PRODUCT_DEFINITION:
     is_hashdiff: true
     columns:
@@ -387,7 +505,7 @@ derived_columns:
   AGENTCODE: "irda_code"
   LICENCEEXPIRYDATE: "license_expiry_date"
   LICENCEISSUEDATE: "license_issue_date"
-  LICENCECATEGORY: "sur_license_type"
+  LICENCECATEGORY: "sur_license_type"
   LICENCE_CATEGORY: "sur_license_type"
   CONSENTFORDATASHARINGINDICATOR: "customer_consent_for_data_sharing"
   PREFERREDCUSTOMERINDICATOR: "priority_customer"
@@ -506,7 +624,7 @@ derived_columns:
   OCCUPATIONCODE: "occupation"
   OCCUPATION_DESCRIPTION: "primary_profession"
   SPOUSE_NAME: "spouse_name"
-  CKYCNUMBER: "ckyc_number"
+  CKYCNUMBER: "ckyc_number"
   CKYC_NUMBER: "ckyc_number"
   CKYC_REGISTRATION_STATUS: "ckyc_status"
   PANEL_CATEGORY: "category_of_appointment"
@@ -550,6 +668,124 @@ derived_columns:
   ROOMCATEGORY: "coalesce(hospital_room_master, other_room, rooms_allowed_for_step_down, type_of_room_applicable)"
   SERVICE_DESCRIPTION: "coalesce(medicine_name, service_name)"
   PACKAGE_RATE: "package_rate"
+  PREFERREDALERTMODE: "preferred_mode_of_alert"
+  CHEQUE_RECEIPTING_BLOCKED_INDICATOR: "cheque_receipting_blocked"
+  CHEQUE_RECEIPTING_BLOCK_REASON: "remarks_for_cheque_receipting_blocked"
+  DECLAREDINCOMEAMOUNT: "income2"
+  INCOME_TAX_RETURN_FILED_LAST_TWO_YEARS_INDICATOR: "filed_it_last_2_years"
+  BLACKLISTDATE: "(date_of_blacklisting)::timestamp_ntz"
+  FRAUDSUSPICIONENDDATE: "(suspected_fraud_expiry_date)::timestamp_ntz"
+  FRAUD_SUSPICION_REASON: "reason_suspected_fraud"
+  FRAUDSUSPICIONSTARTDATE: "(suspected_fraud_effective_date)::timestamp_ntz"
+  ADDRESSPROOFTYPE: "address_proof"
+  EIAACCOUNTDETAILS: "eia_details"
+  EIA_AVAILABLE_INDICATOR: "eia_available"
+  EIA_CREDIT_REQUIRED_INDICATOR: "eia_credit_required"
+  EIA_LINKED_DATE: "eia_when_linked"
+  EIA_REQUIRED_INDICATOR: "eia_required"
+  NAMEASPERIDENTIFICATION: "coalesce(name_as_per_aadhaar, name_as_per_ckyc, name_as_per_pan)"
+  OVDCATEGORYOTHERDETAIL: "proof_of_address_submitted_for_current_permanent_overseas_addressothers"
+  PASSPORT_FILE_NUMBER: "passport_file_no"
+  PASSPORT_ISSUING_COUNTRY: "passport_issue_country"
+  BENEFICIARYNAMELIST: "beneficiary_names"
+  BLOCKUNBLOCKSTATUS: "blockunblock_status"
+  CLAIMAPPLICANTDATEOFBIRTH: "(claim_applicant_dob)::timestamp_ntz"
+  CLAIMAPPLICANTNAME: "claim_applicant_name"
+  CLAIMAPPLICANTSALUTATION: "claim_applicant_name_prefix"
+  COUNTRYOFCITIZENSHIP: "country_of_citizenship"
+  PARTYENDDATE: "cast(null as timestamp_ntz)"
+  PARTYREMARKS: "additional_remarks"
+  RECORDEFFECTIVEDATE: "(effective_date)::timestamp_ntz"
+  RECORDENDDATE: "(end_date)::timestamp_ntz"
+  SOURCELASTMODIFIEDDATE: "cast(null as timestamp_ntz)"
+  STATUSREASONOTHERDETAIL: "other_reasons"
+  BASICQUALIFICATIONDETAILS: "basic_qualifications_details"
+  BASIC_QUALIFICATION_ROLL_NUMBER: "roll_no_for_basic_qualification"
+  EDUCATIONINSTITUTENAME: "institute_name"
+  FATHERORSPOUSENAME: "fatherspouse_name"
+  INCOMEBANDLOWERBOUND: "cast(null as varchar)"
+  INCOMEBANDUPPERBOUND: "cast(null as varchar)"
+  MARRIAGE_ANNIVERSARY_DATE: "(date_of_marriage)::timestamp_ntz"
+  MATRICULATIONQUALIFICATIONDETAIL: "matriculat"
+  MONTHLYGROSSINCOME: "monthly_gross_income"
+  MOTHERSMAIDENNAME: "mothers_maiden_name"
+  NUMBER_OF_DAUGHTERS: "number_of_daughters"
+  NUMBER_OF_SONS: "number_of_son"
+  OCCUPATIONLIST: "occupation_list"
+  OTHEROCCUPATION: "other_occupation"
+  OTHERQUALIFICATION: "other_qualification"
+  PERSONAL_DETAILS_DESCRIPTION: "personal_details"
+  POSTGRADUATE_QUALIFICATION: "postgrad"
+  PROFESSIONAL_QUALIFICATION: "professional_qualification"
+  QUALIFICATIONBOARDNAME: "board_name_for_basic_qualification"
+  QUALIFICATIONDETAIL: "qualification_details"
+  QUALIFICATIONPASSINGMONTH: "month_of_passing"
+  UNDERGRADUATE_QUALIFICATION: "undergrad"
+  YEAR_OF_PASSING_QUALIFICATION: "year_of_passing"
+  AVERAGEINSURERCASEALLOCATIONCOUNT: "average_bagic_allocationfor_bagic"
+  AVERAGETOTALCASEALLOCATIONCOUNT: "average_bagic_allocationtotal"
+  COURTBENCHNAME: "court_bench_name"
+  COURTNAME: "court_name"
+  ECOURTMAPPEDINDICATOR: "mapped_with_ecourt"
+  MACT_CASES_HANDLED_OTHER_COMPANY_COUNT: "no_of_mact_case_handled_other_company"
+  NOOFBRIEFS: "no_of_briefs"
+  APPLICATION_REJECTION_REASON: "rejected_reason"
+  APPOINTMENTLETTERISSUEDATE: "(date_of_issue_of_appointment)::timestamp_ntz"
+  APPROVEDBYREFERENCE: "approved_by"
+  ASSIGNEDTOILMINDICATOR: "assign_to_ilm"
+  CALCULATORURNNUMBER: "calculator_urn_number"
+  CANDIDATE_BACKGROUND_DESCRIPTION: "background_of_candidate"
+  CLAIMSTEAMRECOMMENDATION: "claims_team_recommendation"
+  CLOSUREBYREFERENCE: "closure_by"
+  COMMUNICATIONSKILLSRATING: "communication_skills"
+  DECLARATIONTEXT: "declaration"
+  ENROLMENTFORMRECEIVEDINDICATOR: "investigator_enrollment_form"
+  GROUPCOMPANYSOURCEDINDICATOR: "search_from_gc"
+  INITIATEDBYREFERENCE: "initiated_by"
+  INSURANCEBANKINGFINANCIALSERVICESEXPERIENCE: "insurancebankingfinancial_experience"
+  MANDATORYDOCUMENTSUBMITTEDINDICATOR: "mandatory_document"
+  PREVIOUS_EMPLOYER_LOCATION: "previous_company_location"
+  PREVIOUS_EMPLOYER_PARENT_INTERMEDIARY_CODE: "previous_company_parent_imd_code"
+  PREVIOUS_EMPLOYER_PARENT_SUB_INTERMEDIARY_CODE: "previous_company_parent_subimd_code"
+  PREVIOUSENGAGEMENTDETAIL: "previous_details"
+  PREVIOUS_NON_GENERAL_INSURER_NAME: "name_of_nongeneral_insurer_worked_for"
+  REASON_FOR_LEAVING_PREVIOUS_EMPLOYER: "reason_for_leaving_remarks"
+  REGISTEREDINDICATOR: "register_flag"
+  TRAINEDPRODUCTREFERENCE: "which_product_training"
+  TRAININGREQUIREDINDICATOR: "requirement_of_training"
+  DEFAULTCREDITGLACCOUNTCODE: "cast(null as varchar)"
+  DEFAULTDEBITGLACCOUNTCODE: "cast(null as varchar)"
+  FLOAT_ACCOUNT_ACCESS_INDICATOR: "agent_float_access"
+  FLOATREPLENISHMENTCONDITION: "nf_balance_will_be_replenished_after_clearance_of_receipts"
+  INTERIMPAYMENTINDICATOR: "interim_payment"
+  LOWER_TDS_CERTIFICATE_REFERENCE: "lower_tds_certificate"
+  PAYCLAIMSCANCELMONTHLYINDICATOR: "pay_claims_cancel_monthly"
+  PAYEECODE: "pay_code"
+  PAYEENAME: "payee"
+  PAYEETYPE: "cast(null as varchar)"
+  PAYMENTDETAILSDESCRIPTION: "payment_details"
+  PAYMENT_MODE: "payment_mode"
+  PAYMENTPLAN: "payment_plan"
+  PAYMENTSCHEDULE: "payment_schedule"
+  REWARD_SCHEME_APPLICABLE_INDICATOR: "applicable_for_reward"
+  SERVICETAXAPPLICABLEINDICATOR: "service_tax"
+  TDSCERTIFICATEISSUEDATE: "cast(null as timestamp_ntz)"
+  TDSCERTIFICATENUMBER: "cast(null as varchar)"
+  TDSCERTIFICATETYPE: "cast(null as varchar)"
+  TDS_CODE: "tds_code"
+  TDS_CODE_DESCRIPTION: "tds_code_desc"
+  TDSDETAILDESCRIPTION: "tds_details"
+  TDSSECTIONCODE: "cast(null as varchar)"
+  EMPLOYEERELATIONSHIPDETAIL: "relationship_with_employee"
+  EXISTINGCUSTOMERINDICATOR: "are_you_an_existing_bajaj_allianz_customer"
+  GROUPCOMPANYRELATIONSHIPDECLARATION: "provide_a_declaration_to_confirm_that_the_service_provider_relationship_with_any_bajaj_group"
+  HNIRELATIONSHIPDETAIL: "relationship_with_hni"
+  PRIVERELATIONSHIPDETAIL: "relationship_with_prive"
+  REFERENCECODE: "reference_code"
+  REFERENCENAME: "reference"
+  RELATEDTOINSURERGROUPINDICATOR: "any_relation_with_bajaj_group"
+  RELATIONSHIPOWNERMANAGERNAME: "name_of_the_zonal_or_national_manager"
+  TRANSACTSWITHOTHEROFFICEINDICATOR: "transacts_business_with_other_bagic_office_also"
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
 {%- endset -%}

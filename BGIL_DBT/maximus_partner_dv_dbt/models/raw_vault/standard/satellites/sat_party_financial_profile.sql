@@ -5,11 +5,16 @@
 -- separate pipelines, one shared vault. This model declares ONLY Maximus's sources and only the
 -- payload Maximus populates, which is what removes any need to back-patch the other project.
 
+-- MERGED: includes the former SAT_AUG_PARTY_FINANCIAL_PROFILE payload (CHEQUE_RECEIPTING_BLOCKED_INDICATOR, CHEQUE_RECEIPTING_BLOCK_REASON, DECLAREDINCOMEAMOUNT, INCOME_TAX_RETURN_FILED_LAST_TWO_YEARS_INDICATOR).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mp_sat__party_financial_profile'
 src_pk: 'PARTY_HKEY'
 src_payload:
   - 'INCOME_SOURCE'
+  - 'CHEQUE_RECEIPTING_BLOCKED_INDICATOR'
+  - 'CHEQUE_RECEIPTING_BLOCK_REASON'
+  - 'DECLAREDINCOMEAMOUNT'
+  - 'INCOME_TAX_RETURN_FILED_LAST_TWO_YEARS_INDICATOR'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

@@ -32,6 +32,18 @@ hashed_columns:
       - 'PARTY_SUB_TYPE_CODE'
       - 'PARTY_TYPE_CODE'
       - 'SALUTATION'
+      - 'BENEFICIARYNAMELIST'
+      - 'BLOCKUNBLOCKSTATUS'
+      - 'CLAIMAPPLICANTDATEOFBIRTH'
+      - 'CLAIMAPPLICANTNAME'
+      - 'CLAIMAPPLICANTSALUTATION'
+      - 'COUNTRYOFCITIZENSHIP'
+      - 'PARTYENDDATE'
+      - 'PARTYREMARKS'
+      - 'RECORDEFFECTIVEDATE'
+      - 'RECORDENDDATE'
+      - 'SOURCELASTMODIFIEDDATE'
+      - 'STATUSREASONOTHERDETAIL'
   HASHDIFF_PARTY_INDIVIDUAL_DEMOGRAPHICS:
     is_hashdiff: true
     columns:
@@ -108,6 +120,18 @@ derived_columns:
   INDUSTRY_CODE: "cast(null as varchar)"
   GROUP_NAME: "cast(null as varchar)"
   PARENT_ENTITY_NAME: "cast(null as varchar)"
+  BENEFICIARYNAMELIST: "cast(null as varchar)"
+  BLOCKUNBLOCKSTATUS: "cast(null as varchar)"
+  CLAIMAPPLICANTDATEOFBIRTH: "cast(null as timestamp_ntz)"
+  CLAIMAPPLICANTNAME: "cast(null as varchar)"
+  CLAIMAPPLICANTSALUTATION: "cast(null as varchar)"
+  COUNTRYOFCITIZENSHIP: "cast(null as varchar)"
+  PARTYENDDATE: "(party_end_date)::timestamp_ntz"
+  PARTYREMARKS: "cast(null as varchar)"
+  RECORDEFFECTIVEDATE: "cast(null as timestamp_ntz)"
+  RECORDENDDATE: "cast(null as timestamp_ntz)"
+  SOURCELASTMODIFIEDDATE: "(party_last_modification_date)::timestamp_ntz"
+  STATUSREASONOTHERDETAIL: "cast(null as varchar)"
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL'
 {%- endset -%}

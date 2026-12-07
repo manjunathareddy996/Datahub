@@ -10,6 +10,7 @@ select
     GO_GREEN_OPT_IN_INDICATOR,
     PREFERRED_CHANNEL_CODE,
     PREFERRED_LANGUAGE_CODE,
+    PREFERREDALERTMODE,
     LOAD_DATETIME,
     RECORD_SOURCE
 from {{ ref('stg2_mp__pd_prop_sp_pv') }}
