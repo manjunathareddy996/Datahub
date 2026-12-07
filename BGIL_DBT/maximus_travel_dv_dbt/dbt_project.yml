@@ -49,12 +49,12 @@ models:
 
     staging:
       +materialized: view
-      +schema: BGIL_DATA_MODEL
+      +schema: INTERMEDIATE
       +tags: ["stg1"]
 
     raw_vault:
       standard:
-        +schema: BGIL_DATA_MODEL
+        +schema: INTERMEDIATE
         staging:
           +materialized: view
           +tags: ["standard_stg2"]
@@ -77,20 +77,23 @@ models:
           +materialized: view
           +tags: ["audit"]
         hubs:
+          +schema: TRANSACTIONAL
           +materialized: incremental
           +tags: ["hub"]
           +on_schema_change: append_new_columns
         links:
+          +schema: TRANSACTIONAL
           +materialized: incremental
           +tags: ["lnk"]
           +on_schema_change: append_new_columns
         satellites:
+          +schema: TRANSACTIONAL
           +materialized: incremental
           +tags: ["standard_sat"]
           +incremental_strategy: append
           +on_schema_change: append_new_columns
       augmented:
-        +schema: BGIL_DATA_MODEL
+        +schema: INTERMEDIATE
         +tags: ["aug"]
         staging:
           +materialized: view
@@ -99,6 +102,7 @@ models:
           +materialized: view
           +tags: ["aug_satfeed"]
         satellites:
+          +schema: TRANSACTIONAL
           +materialized: incremental
           +tags: ["aug_sat"]
           +incremental_strategy: append

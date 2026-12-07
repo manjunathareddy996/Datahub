@@ -8,7 +8,7 @@ opus_travel_dbt:
       role: INGESTION_PREPROD_ROLE
       warehouse: BAGIC_DPM_MAXI_RAW_WH
       database: BAGIC_PREPROD_CURATED_DB
-      schema: BGIL_DATA_MODEL
+      schema: INTERMEDIATE
       threads: 7
 
     prod:
@@ -16,7 +16,7 @@ opus_travel_dbt:
       role: EMPOWER_FOUNDATION_ROLE
       warehouse: BAGIC_DPM_MAXI_RAW_WH
       database: BAGIC_PREPROD_CURATED_DB
-      schema: BGIL_DATA_MODEL
+      schema: INTERMEDIATE
       account: 'not needed'
       user: 'not needed' 
       threads: 4

@@ -30,12 +30,12 @@ models:
       - "{% if target.name == 'dev' %}UPDATE BAGIC_PREPROD_CURATED_DB.UTILS.MAXI_RAW_DBT_MODEL_RUN_LOG SET status = 'SUCCESS' WHERE model_name = '{{ this.name }}' AND run_id = '{{ invocation_id }}' AND status = 'RUNNING'{% endif %}"
     staging:
       +materialized: view
-      +schema: BGIL_DATA_MODEL
+      +schema: INTERMEDIATE
       +tags: ["stg1"]
 
     raw_vault:
       standard:
-        +schema: BGIL_DATA_MODEL
+        +schema: INTERMEDIATE
         stitched:
           +materialized: view
           +tags: ["stitch"]
@@ -43,14 +43,17 @@ models:
           +materialized: view
           +tags: ["standard_stg2"]
         hubs:
+          +schema: TRANSACTIONAL
           +materialized: incremental
           +tags: ["hub"]
           +on_schema_change: append_new_columns
         links:
+          +schema: TRANSACTIONAL
           +materialized: incremental
           +tags: ["lnk"]
           +on_schema_change: append_new_columns
         satellites:
+          +schema: TRANSACTIONAL
           +materialized: incremental
           +tags: ["standard_sat"]
           +on_schema_change: append_new_columns
@@ -58,12 +61,13 @@ models:
           +materialized: view
           +tags: ["ref"]
       augmented:
-        +schema: BGIL_DATA_MODEL
+        +schema: INTERMEDIATE
         +tags: ["aug"]
         staging:
           +materialized: view
           +tags: ["aug_stg2"]
         satellites:
+          +schema: TRANSACTIONAL
           +materialized: incremental
           +tags: ["aug_sat"]
           +on_schema_change: append_new_columns

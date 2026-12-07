@@ -51,7 +51,7 @@
     {%- else -%}
         {%- set sat_rel = adapter.get_relation(
                 database=this.database if this else target.database,
-                schema=this.schema if this else target.schema,
+                schema=var('vault_schema', 'TRANSACTIONAL'),  {#-- sats live in TRANSACTIONAL; this.schema is the stitched view's INTERMEDIATE --#}
                 identifier=target_sat) -%}
         {%- if sat_rel is none -%}
             {%- set from_date = "'" ~ sentinel ~ "'" -%}
