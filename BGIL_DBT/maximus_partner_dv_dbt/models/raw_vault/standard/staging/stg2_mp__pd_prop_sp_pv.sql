@@ -38,11 +38,16 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'CITYCLASSCODE'
+      - 'UNIONTERRITORYINDICATOR'
   HASHDIFF_COMMON_CLASSIFICATION:
     is_hashdiff: true
     columns:
       - 'CATEGORY_CODE'
       - 'TIER_CODE'
+      - 'CATEGORYVALUE'
+      - 'HNIFLAG'
+      - 'PRIVEFLAG'
+      - 'PROFILECODE'
   HASHDIFF_COMMON_COMMUNICATION_PREFERENCE:
     is_hashdiff: true
     columns:
@@ -66,6 +71,9 @@ hashed_columns:
       - 'MOBILE_NUMBER'
       - 'SOCIALMEDIAHANDLE'
       - 'STD_CODE'
+      - 'CONTACT_PERSON_NAME'
+      - 'CONTACTVERIFICATIONREQUIREDINDICATOR'
+      - 'WEBSITEURL'
   HASHDIFF_COMMON_GEO:
     is_hashdiff: true
     columns:
@@ -99,6 +107,9 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'RELATIONSHIP_TO_INSURED'
+      - 'NOMINEEDETAIL'
+      - 'RELATEDPARTYRELATIONSHIPTYPE'
+      - 'RELATIONSHIPOTHERDETAIL'
   HASHDIFF_LNK_ROLE_PROVIDER:
     is_hashdiff: true
     columns:
@@ -173,6 +184,14 @@ hashed_columns:
     columns:
       - 'EMPLOYER_NAME'
       - 'EMPLOYMENT_STATUS'
+      - 'EMPLOYERDETAILS'
+      - 'INSURANCEINDUSTRYEXPERIENCEINDICATOR'
+      - 'INSUREDOCCUPATIONDETAIL'
+      - 'INVESTIGATIONFIELDEXPERIENCEYEARS'
+      - 'OVERALLEXPERIENCEDESCRIPTION'
+      - 'SKILLSETDESCRIPTION'
+      - 'TOTALWORKEXPERIENCEYEARS'
+      - 'TOTAL_YEARS_OF_EXPERIENCE'
   HASHDIFF_PARTY_FINANCIAL_PROFILE:
     is_hashdiff: true
     columns:
@@ -201,11 +220,22 @@ hashed_columns:
       - 'HEIGHT'
       - 'PRE_EXISTING_DISEASE_DESCRIPTION'
       - 'WEIGHT'
+      - 'DISABILITY_BODY_LOCATION'
   HASHDIFF_PARTY_HIERARCHY:
     is_hashdiff: true
     columns:
       - 'HIERARCHY_LEVEL'
       - 'REPORTING_PARENT_REFERENCE'
+      - 'BRANCHMANAGERUSERIDENTIFIER'
+      - 'DISTRIBUTIONCLASSIFICATION'
+      - 'DISTRIBUTORCODE'
+      - 'RELATIONSHIP_ASSOCIATE_EMPLOYEE_CODE'
+      - 'SELLINGDEALERREFERENCE'
+      - 'SERVICINGAGENTREFERENCE'
+      - 'TECHNICALSECTIONCODE'
+      - 'TRANSFERCASEINDICATOR'
+      - 'TRANSFER_INDICATOR'
+      - 'ZONECODE'
   HASHDIFF_PARTY_IDENTIFICATION:
     is_hashdiff: true
     columns:
@@ -319,6 +349,20 @@ hashed_columns:
     columns:
       - 'CKYC_NUMBER'
       - 'CKYC_REGISTRATION_STATUS'
+      - 'CKYCDETAILS'
+      - 'CKYCNUMBERHELDINDICATOR'
+      - 'HOSPITALDOCUMENTSAVAILABLEINDICATOR'
+      - 'KYCDETAIL'
+      - 'KYCRELATEDDETAIL'
+      - 'OPTIONAL_PROOF_OF_POSSESSION_TYPE'
+      - 'PANAADHAARLINKED'
+      - 'PANAPPLIEDINDICATOR'
+      - 'PANAPPNO'
+      - 'PRIMARY_PROOF_OF_POSSESSION_TYPE'
+      - 'PROOFOFADDRESSSTATUS'
+      - 'PROOFOFIDENTITYSTATUS'
+      - 'REQUIREDDOCUMENTSSUBMITTEDINDICATOR'
+      - 'SERVICETAXCERTIFICATESUBMITTEDINDICATOR'
   HASHDIFF_PARTY_LEGAL_PANEL:
     is_hashdiff: true
     columns:
@@ -381,6 +425,24 @@ hashed_columns:
       - 'NUMBEROFEMPLOYEES'
       - 'PAID_UP_CAPITAL'
       - 'PARENT_ENTITY_NAME'
+      - 'ALTERNATELOCATIONDETAILS'
+      - 'BUSINESS_DESCRIPTION'
+      - 'BUSINESSSECTORCODE'
+      - 'CLIENTGEOGRAPHY'
+      - 'COORDINATINGOFFICEADDRESS'
+      - 'CREDITLIMITCINNUMBER'
+      - 'DEDICATEDSTAFFCOUNTFORINSURER'
+      - 'DEDICATEDTEAMLEADERCOUNTFORINSURER'
+      - 'GOVERNMENTBODYTYPE'
+      - 'INFRASTRUCTURE_SUB_SECTOR'
+      - 'OTHERRELATEDENTITIES'
+      - 'OWNERSHIPTYPE'
+      - 'REGISTERED_BUSINESS_TRUST_INDICATOR'
+      - 'REGISTERED_COMPANY_INDICATOR'
+      - 'REPRESENTED_BUSINESS_NAME'
+      - 'TOTALTEAMLEADERCOUNT'
+      - 'TOTALTEAMSTRENGTH'
+      - 'YEAROFESTABLISHMENT'
   HASHDIFF_PARTY_PAYOUT_PROFILE:
     is_hashdiff: true
     columns:
@@ -433,6 +495,17 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'CREDITPERIOD'
+      - 'ADVANCEAMOUNT'
+      - 'ADVANCEPAYMENTAPPLICABLEINDICATOR'
+      - 'ADVANCEPAYMENTENDDATE'
+      - 'ADVANCEPAYMENTSTARTDATE'
+      - 'BANKACCOUNTDETAILTEXT'
+      - 'CHARGEFILEREFERENCE'
+      - 'CREDITCARDACCEPTEDINDICATOR'
+      - 'CREDITLIMITAMOUNT'
+      - 'CREDITTERMSDETAIL'
+      - 'DEDUCTCLAIMSINDICATOR'
+      - 'ZEROCHARGEBACKPROGRAMMEENROLLEDINDICATOR'
   HASHDIFF_PROVIDER_QUALITY:
     is_hashdiff: true
     columns:
@@ -451,6 +524,23 @@ hashed_columns:
       - 'SERVICE_DESCRIPTION'
       - 'TARIFF_RATE'
       - 'TARIFFTIER'
+      - 'DELAYEDSUBMISSIONDISCOUNTAPPLICABLEINDICATOR'
+      - 'DISCOUNTANDLOADINGTERMS'
+      - 'DISCOUNTTYPE'
+      - 'FLATRATEBASISINDICATOR'
+      - 'HOSPITALSPECIFICBILLITEMCODE'
+      - 'NEGOTIATIONENDDATE'
+      - 'NEGOTIATIONREMARKS'
+      - 'NEGOTIATIONSTARTDATE'
+      - 'PACKAGEACCEPTANCEDATE'
+      - 'PACKAGETYPE'
+      - 'STEPDOWNAPPLICABLEINDICATOR'
+      - 'SURCHARGEPERCENTAGE'
+      - 'TARIFFDOCUMENTREFERENCE'
+      - 'TARIFFDOCUMENTSAVAILABLEINDICATOR'
+      - 'TARIFFLINEREMARKS'
+      - 'TARIFFMASTERUPLOADEDINDICATOR'
+      - 'TARIFFSTANDARDISEDINDICATOR'
 derived_columns:
   DISTRIBUTION_CHANNEL_BK: "agent_channel"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (agent_channel)"
@@ -786,6 +876,96 @@ derived_columns:
   RELATEDTOINSURERGROUPINDICATOR: "any_relation_with_bajaj_group"
   RELATIONSHIPOWNERMANAGERNAME: "name_of_the_zonal_or_national_manager"
   TRANSACTSWITHOTHEROFFICEINDICATOR: "transacts_business_with_other_bagic_office_also"
+  UNIONTERRITORYINDICATOR: "ut_flag"
+  CATEGORYVALUE: "category_value"
+  HNIFLAG: "hni_flag"
+  PRIVEFLAG: "prive_flag"
+  PROFILECODE: "profile"
+  CONTACT_PERSON_NAME: "contact_person_name"
+  CONTACTVERIFICATIONREQUIREDINDICATOR: "number_validation_required"
+  WEBSITEURL: "webaddress"
+  NOMINEEDETAIL: "nominee_detail"
+  RELATEDPARTYRELATIONSHIPTYPE: "relationship"
+  RELATIONSHIPOTHERDETAIL: "other_relationship"
+  EMPLOYERDETAILS: "employers_details"
+  INSURANCEINDUSTRYEXPERIENCEINDICATOR: "whether_you_have_worked_with_insurance_or_not"
+  INSUREDOCCUPATIONDETAIL: "insured_occupation_details"
+  INVESTIGATIONFIELDEXPERIENCEYEARS: "total_working_experience_in_investigation_field"
+  OVERALLEXPERIENCEDESCRIPTION: "overall_experience"
+  SKILLSETDESCRIPTION: "skills"
+  TOTALWORKEXPERIENCEYEARS: "no_of_years_of_work_experience"
+  TOTAL_YEARS_OF_EXPERIENCE: "years_of_experience"
+  DISABILITY_BODY_LOCATION: "location_of_disability"
+  BRANCHMANAGERUSERIDENTIFIER: "bm_username"
+  DISTRIBUTIONCLASSIFICATION: "distribution"
+  DISTRIBUTORCODE: "dstr"
+  RELATIONSHIP_ASSOCIATE_EMPLOYEE_CODE: "ra_ecode"
+  SELLINGDEALERREFERENCE: "selling_dealer"
+  SERVICINGAGENTREFERENCE: "servicing_agent"
+  TECHNICALSECTIONCODE: "technical_section"
+  TRANSFERCASEINDICATOR: "transfer_case"
+  TRANSFER_INDICATOR: "transfer"
+  ZONECODE: "zone"
+  CKYCDETAILS: "claim_ckyc_details"
+  CKYCNUMBERHELDINDICATOR: "do_you_have_ckyc_number"
+  HOSPITALDOCUMENTSAVAILABLEINDICATOR: "view_hospital_docs"
+  KYCDETAIL: "kyc_details"
+  KYCRELATEDDETAIL: "kyc_related_details"
+  OPTIONAL_PROOF_OF_POSSESSION_TYPE: "pop_optional"
+  PANAADHAARLINKED: "pan_aadhaar_linked"
+  PANAPPLIEDINDICATOR: "pan_applied_for"
+  PANAPPNO: "pan_application_no"
+  PRIMARY_PROOF_OF_POSSESSION_TYPE: "pop_primary"
+  PROOFOFADDRESSSTATUS: "poa_status"
+  PROOFOFIDENTITYSTATUS: "poi_status"
+  REQUIREDDOCUMENTSSUBMITTEDINDICATOR: "submission_of_required_documents"
+  SERVICETAXCERTIFICATESUBMITTEDINDICATOR: "service_tax_copy"
+  ALTERNATELOCATIONDETAILS: "alternate_location_details"
+  BUSINESS_DESCRIPTION: "business_details"
+  BUSINESSSECTORCODE: "sector_selection"
+  CLIENTGEOGRAPHY: "client_geography"
+  COORDINATINGOFFICEADDRESS: "address_of_the_coordinating_office"
+  CREDITLIMITCINNUMBER: "credit_limit_cin_no"
+  DEDICATEDSTAFFCOUNTFORINSURER: "staff_strength_for_bagic"
+  DEDICATEDTEAMLEADERCOUNTFORINSURER: "team_leader_for_bagic"
+  GOVERNMENTBODYTYPE: "type_of_government"
+  INFRASTRUCTURE_SUB_SECTOR: "infrastructure_subsector"
+  OTHERRELATEDENTITIES: "other_entities"
+  OWNERSHIPTYPE: "ownership"
+  REGISTERED_BUSINESS_TRUST_INDICATOR: "is_the_organisation_a_registered_business_trust"
+  REGISTERED_COMPANY_INDICATOR: "are_you_registered_company"
+  REPRESENTED_BUSINESS_NAME: "business_company"
+  TOTALTEAMLEADERCOUNT: "team_leader_total"
+  TOTALTEAMSTRENGTH: "total_team_strength"
+  YEAROFESTABLISHMENT: "year_of_establishment_of_contractors_firm"
+  ADVANCEAMOUNT: "advance_amount"
+  ADVANCEPAYMENTAPPLICABLEINDICATOR: "advance_payment_applicable"
+  ADVANCEPAYMENTENDDATE: "(advance_payment_end_date)::timestamp_ntz"
+  ADVANCEPAYMENTSTARTDATE: "(advance_payment_start_date)::timestamp_ntz"
+  BANKACCOUNTDETAILTEXT: "provider_bank_details"
+  CHARGEFILEREFERENCE: "charge_file_details"
+  CREDITCARDACCEPTEDINDICATOR: "credit_card_accepted"
+  CREDITLIMITAMOUNT: "credit_limit"
+  CREDITTERMSDETAIL: "credit_details"
+  DEDUCTCLAIMSINDICATOR: "deduct_claims_flag"
+  ZEROCHARGEBACKPROGRAMMEENROLLEDINDICATOR: "enrolled_in_zero_chargeback_pgrm"
+  DELAYEDSUBMISSIONDISCOUNTAPPLICABLEINDICATOR: "delayed_submission_discount_applicable"
+  DISCOUNTANDLOADINGTERMS: "discount_and_loading"
+  DISCOUNTTYPE: "discount_type"
+  FLATRATEBASISINDICATOR: "flat_rate_basis"
+  HOSPITALSPECIFICBILLITEMCODE: "hospital_speciific_item_codes_in_bill"
+  NEGOTIATIONENDDATE: "(hospital_tariff_under_negotiation_end_date)::timestamp_ntz"
+  NEGOTIATIONREMARKS: "hospital_tariff_under_negotiation_remarks"
+  NEGOTIATIONSTARTDATE: "(hospital_tariff_under_negotiation_start_date)::timestamp_ntz"
+  PACKAGEACCEPTANCEDATE: "(package_acceptance_date)::timestamp_ntz"
+  PACKAGETYPE: "package_type"
+  STEPDOWNAPPLICABLEINDICATOR: "step_down_applicable"
+  SURCHARGEPERCENTAGE: "surcharge"
+  TARIFFDOCUMENTREFERENCE: "hospital_tariff_docs"
+  TARIFFDOCUMENTSAVAILABLEINDICATOR: "view_tariff_docs"
+  TARIFFLINEREMARKS: "step_down_option_for_room_rent_remarks"
+  TARIFFMASTERUPLOADEDINDICATOR: "tariff_master_upload"
+  TARIFFSTANDARDISEDINDICATOR: "tariff_standardization"
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
 {%- endset -%}

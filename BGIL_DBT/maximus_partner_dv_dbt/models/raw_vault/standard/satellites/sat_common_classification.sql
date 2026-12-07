@@ -5,6 +5,7 @@
 -- separate pipelines, one shared vault. This model declares ONLY Maximus's sources and only the
 -- payload Maximus populates, which is what removes any need to back-patch the other project.
 -- Shared table (OPUS + MAXIMUS partner): uses custom sat_multi_source instead of automate_dv.sat.
+-- MERGED: includes the former SAT_AUG_COMMON_CLASSIFICATION payload (CATEGORYVALUE, HNIFLAG, PRIVEFLAG, PROFILECODE).
 {%- set yaml_metadata -%}
 source_model:
   - 'satfeed_mp_sat__common_classification'
@@ -12,6 +13,10 @@ src_pk: 'PARTY_HKEY'
 src_payload:
   - 'CATEGORY_CODE'
   - 'TIER_CODE'
+  - 'CATEGORYVALUE'
+  - 'HNIFLAG'
+  - 'PRIVEFLAG'
+  - 'PROFILECODE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
@@ -27,5 +32,5 @@ src_record_source_map:
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
                     src_column_map={
-                        'satfeed_mp_sat__common_classification': ['CATEGORY_CODE', 'TIER_CODE']
+                        'satfeed_mp_sat__common_classification': ['CATEGORY_CODE', 'TIER_CODE', 'CATEGORYVALUE', 'HNIFLAG', 'PRIVEFLAG', 'PROFILECODE']
                     }) }}

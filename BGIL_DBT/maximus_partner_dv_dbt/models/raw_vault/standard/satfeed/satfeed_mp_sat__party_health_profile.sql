@@ -11,6 +11,7 @@ select
     HEIGHT,
     PRE_EXISTING_DISEASE_DESCRIPTION,
     WEIGHT,
+    DISABILITY_BODY_LOCATION,
     LOAD_DATETIME,
     RECORD_SOURCE
 from {{ ref('stg2_mp__pd_prop_sp_pv') }}
