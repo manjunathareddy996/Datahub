@@ -11,7 +11,7 @@
 
     select
         CLAIM_HKEY as CLAIM_HKEY,
-        FIR_DATE as FIR_DATE,
+        FIR_DATE::timestamp_ntz as FIR_DATE,
         FIR_NUMBER as FIR_NUMBER,
         FIR_TIME as FIR_TIME,
         HASHDIFF_CLAIM_TP_FORENSIC as HASHDIFF,

@@ -196,7 +196,8 @@ def aug_satfeed_body(sat, stage_models, slot_by_model):
         for c in sat["cdk"]:
             sel.append(c)
         for c in sat["payload"]:
-            sel.append(c)
+            cast = V.ts_cast(sat["emit_name"], c, c)
+            sel.append(c if cast == c else "%s as %s" % (cast, c))
         sel.append("%s as %s" % (sat["hashdiff_stage"], sat["hashdiff_sat"]))
         parts.append("    select\n        " + ",\n        ".join(sel)
                      + ",\n        LOAD_DATETIME, RECORD_SOURCE\n"

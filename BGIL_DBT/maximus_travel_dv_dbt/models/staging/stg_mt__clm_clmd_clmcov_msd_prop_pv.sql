@@ -24,7 +24,7 @@ with source as (
     "PARENT_RECORD_HASH" as parent_record_hash,
     "PARENT_KEY_HASH" as parent_key_hash,
     "KEY_HASH" as key_hash,
-    try_to_timestamp_ntz(trim(to_varchar("INC_JOB_CREATED_AT"))) as inc_job_created_at,
+    nullif(trim(to_varchar("INC_JOB_CREATED_AT")), '')::timestamp_ntz as inc_job_created_at,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("1ST_REMINDER_DATE")), '') as col_1st_reminder_date,
     nullif(trim(to_varchar("2ND_REMINDER_DATE")), '') as col_2nd_reminder_date,
@@ -35,7 +35,7 @@ with source as (
     nullif(trim(to_varchar("COVER_NAME")), '') as cover_name,
     cast(null as varchar) as cover_taken, -- DROPPED FROM SOURCE (COVER_TAKEN): still referenced downstream, see impact report
     nullif(trim(to_varchar("DOCUMENT_DETAILS")), '') as document_details,
-    try_to_timestamp_ntz(nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), ''))::date as document_received_date,
+    nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), '')::timestamp_ntz::date as document_received_date,
     nullif(trim(to_varchar("DOCUMENT_TYPE_INWARD")), '') as document_type_inward,
     nullif(trim(to_varchar("INTIMATION_DATE")), '') as intimation_date,
     nullif(trim(to_varchar("INWARD_DATE")), '') as inward_date,

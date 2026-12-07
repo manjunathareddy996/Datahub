@@ -12,7 +12,7 @@
     select
         RISK_OBJECT_HKEY as RISK_OBJECT_HKEY,
         MEMBER_SEQUENCE as MEMBER_SEQUENCE,
-        DATE_OF_BIRTH as DATE_OF_BIRTH,
+        DATE_OF_BIRTH::timestamp_ntz as DATE_OF_BIRTH,
         HASHDIFF_RISK_PERSON_MEMBER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_rskp_msp_msd_prop_pv') }}
@@ -21,7 +21,7 @@ union all
     select
         RISK_OBJECT_HKEY as RISK_OBJECT_HKEY,
         MEMBER_SEQUENCE as MEMBER_SEQUENCE,
-        DATE_OF_BIRTH as DATE_OF_BIRTH,
+        DATE_OF_BIRTH::timestamp_ntz as DATE_OF_BIRTH,
         HASHDIFF_RISK_PERSON_MEMBER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl_msp_imsd_inp_pv') }}

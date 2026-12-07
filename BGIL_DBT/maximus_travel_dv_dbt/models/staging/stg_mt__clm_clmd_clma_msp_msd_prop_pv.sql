@@ -24,7 +24,7 @@ with source as (
     "PARENT_RECORD_HASH" as parent_record_hash,
     "PARENT_KEY_HASH" as parent_key_hash,
     "KEY_HASH" as key_hash,
-    try_to_timestamp_ntz(trim(to_varchar("INC_JOB_CREATED_AT"))) as inc_job_created_at,
+    nullif(trim(to_varchar("INC_JOB_CREATED_AT")), '')::timestamp_ntz as inc_job_created_at,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("1ST_REMINDER_DATE")), '') as col_1st_reminder_date,
     nullif(trim(to_varchar("2ND_REMINDER_DATE")), '') as col_2nd_reminder_date,
@@ -49,7 +49,7 @@ with source as (
     nullif(trim(to_varchar("DISALLOWED_BREAKUP")), '') as disallowed_breakup,
     nullif(trim(to_varchar("DISEASE_CATEGORY")), '') as disease_category,
     nullif(trim(to_varchar("DOCUMENT_DETAILS")), '') as document_details,
-    try_to_timestamp_ntz(nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), ''))::date as document_received_date,
+    nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), '')::timestamp_ntz::date as document_received_date,
     nullif(trim(to_varchar("DOCUMENT_TYPE_INWARD")), '') as document_type_inward,
     cast(null as varchar) as fraud_approver, -- DROPPED FROM SOURCE (FRAUD_APPROVER): still referenced downstream, see impact report
     cast(null as varchar) as fraud_approver_remarks, -- DROPPED FROM SOURCE (FRAUD_APPROVER_REMARKS): still referenced downstream, see impact report
@@ -60,7 +60,7 @@ with source as (
     nullif(trim(to_varchar("ICD_CODE")), '') as icd_code,
     nullif(trim(to_varchar("ICD_DESCRIPTION")), '') as icd_description,
     nullif(trim(to_varchar("INTIMATION_DATE")), '') as intimation_date,
-    try_to_timestamp_ntz(nullif(trim(to_varchar("INWARD_DATE")), ''))::date as inward_date,
+    nullif(trim(to_varchar("INWARD_DATE")), '')::timestamp_ntz::date as inward_date,
     nullif(trim(to_varchar("INWARD_NUMBER")), '') as inward_number,
     nullif(trim(to_varchar("LAST_UPDATED_BY")), '') as last_updated_by,
     nullif(trim(to_varchar("MODE_OF_INWARD")), '') as mode_of_inward,

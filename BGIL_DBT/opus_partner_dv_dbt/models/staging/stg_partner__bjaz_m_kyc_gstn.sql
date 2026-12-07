@@ -18,11 +18,11 @@ with source as (
     nullif(trim("EFFECTIVE_REGISTRATION_DATE"::varchar), '') as effective_registration_date,
     nullif(trim("STATUS"::varchar), '') as status,
     nullif(trim("AUTH_STATUS"::varchar), '') as auth_status,
-    try_to_timestamp_ntz(regexp_replace("EXPIRY_DATE"::varchar, '^Z[ ]*', '')) as expiry_date,
+    to_timestamp_ntz(nullif(regexp_replace("EXPIRY_DATE"::varchar, '^Z[ ]*', ''), '')) as expiry_date,
     "AUTH_ID"::number as auth_id,
-    try_to_timestamp_ntz(regexp_replace("CREATED_DATE"::varchar, '^Z[ ]*', '')) as created_date,
-    try_to_timestamp_ntz(regexp_replace("MODIFY_DATE"::varchar, '^Z[ ]*', '')) as modify_date,
-    try_to_timestamp_ntz(regexp_replace("GG_CHANGE_DATE"::varchar, '^Z[ ]*', '')) as gg_change_date,
+    to_timestamp_ntz(nullif(regexp_replace("CREATED_DATE"::varchar, '^Z[ ]*', ''), '')) as created_date,
+    to_timestamp_ntz(nullif(regexp_replace("MODIFY_DATE"::varchar, '^Z[ ]*', ''), '')) as modify_date,
+    to_timestamp_ntz(nullif(regexp_replace("GG_CHANGE_DATE"::varchar, '^Z[ ]*', ''), '')) as gg_change_date,
     cast(null as varchar) as taxpayer_type,  -- TAXPAYER_TYPE not present in source table
     cast(null as varchar) as gstin_status,  -- GSTIN_STATUS not present in source table
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at

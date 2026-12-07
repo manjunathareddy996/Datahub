@@ -11,7 +11,7 @@
 
     select
         POLICY_HKEY as POLICY_HKEY,
-        EFFECTIVE_DATE as EFFECTIVE_DATE,
+        EFFECTIVE_DATE::timestamp_ntz as EFFECTIVE_DATE,
         HASHDIFF_COMMON_LIFECYCLE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_polp_sp_pv') }}

@@ -31,8 +31,8 @@ with source as (
     nullif(trim("UDF5"::varchar), '') as udf5,
     nullif(trim("RESERVED_FIELD1"::varchar), '') as reserved_field1,
     nullif(trim("RESERVED_FIELD2"::varchar), '') as reserved_field2,
-    try_to_timestamp_ntz(regexp_replace("CREATED_DATE"::varchar, '^Z[ ]*', '')) as created_date,
-    try_to_timestamp_ntz(regexp_replace("MODIFY_DATE"::varchar, '^Z[ ]*', '')) as modify_date,
+    to_timestamp_ntz(nullif(regexp_replace("CREATED_DATE"::varchar, '^Z[ ]*', ''), '')) as created_date,
+    to_timestamp_ntz(nullif(regexp_replace("MODIFY_DATE"::varchar, '^Z[ ]*', ''), '')) as modify_date,
     nullif(trim("BUSINESS_TYPE"::varchar), '') as business_type,
     cast(null as number) as premium_amount,  -- PREMIUM_AMOUNT not present in source table
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at

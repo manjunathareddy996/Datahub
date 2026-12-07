@@ -7,7 +7,7 @@
 
     select
         RISK_OBJECT_HKEY as RISK_OBJECT_HKEY,
-        ARRIVAL_DATE,
+        ARRIVAL_DATE::timestamp_ntz as ARRIVAL_DATE,
         ARRIVAL_TIME,
         DEPARTURE_AIRPORT_CODE,
         DEPARTURE_COUNTRY,
@@ -15,7 +15,7 @@
         FLIGHT_NUMBER,
         ONWARD_OR_RETURN_INDICATOR,
         PNR_NUMBER,
-        TRAVEL_DATE,
+        TRAVEL_DATE::timestamp_ntz as TRAVEL_DATE,
         TRIP_NUMBER,
         HASHDIFF_RISK_TRAVEL_TRIP_ITINERARY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
@@ -24,7 +24,7 @@
 union all
     select
         RISK_OBJECT_HKEY as RISK_OBJECT_HKEY,
-        ARRIVAL_DATE,
+        ARRIVAL_DATE::timestamp_ntz as ARRIVAL_DATE,
         ARRIVAL_TIME,
         DEPARTURE_AIRPORT_CODE,
         DEPARTURE_COUNTRY,
@@ -32,7 +32,7 @@ union all
         FLIGHT_NUMBER,
         ONWARD_OR_RETURN_INDICATOR,
         PNR_NUMBER,
-        TRAVEL_DATE,
+        TRAVEL_DATE::timestamp_ntz as TRAVEL_DATE,
         TRIP_NUMBER,
         HASHDIFF_RISK_TRAVEL_TRIP_ITINERARY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE

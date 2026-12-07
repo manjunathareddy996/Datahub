@@ -25,7 +25,7 @@ with source as (
     "KEY_HASH" as key_hash,
     "RECORD_HASH" as record_hash,
     "PARENT_TABLE_NAME" as parent_table_name,
-    try_to_timestamp_ntz(trim(to_varchar("INC_JOB_CREATED_AT"))) as inc_job_created_at,
+    nullif(trim(to_varchar("INC_JOB_CREATED_AT")), '')::timestamp_ntz as inc_job_created_at,
     nullif(trim(to_varchar("INC_JOB_ID")), '') as inc_job_id,
     nullif(trim(to_varchar("FILE_NAME")), '') as file_name,
     nullif(trim(to_varchar("FILE_TIMESTAMP")), '') as file_timestamp,

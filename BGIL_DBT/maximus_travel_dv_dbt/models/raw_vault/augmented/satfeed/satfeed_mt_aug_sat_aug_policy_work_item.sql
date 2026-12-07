@@ -7,9 +7,9 @@
 
     select
         POLICY_HKEY as POLICY_HKEY,
-        COMPLETED_DATE,
+        COMPLETED_DATE::timestamp_ntz as COMPLETED_DATE,
         RAISED_BY_REFERENCE,
-        RAISED_DATE,
+        RAISED_DATE::timestamp_ntz as RAISED_DATE,
         TASK_REMARKS,
         TASK_STATUS,
         TASK_TYPE,

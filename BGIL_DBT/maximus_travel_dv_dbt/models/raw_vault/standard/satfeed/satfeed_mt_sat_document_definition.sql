@@ -20,8 +20,8 @@
 -- source_tag = the stg2's own RECORD_SOURCE (actual source table); a key fed by several feeders gets
 -- them comma-joined. Coalesce priority per column = feeder order t0 -> t9 (same order as the old union).
 -- HASHDIFF is computed here over the stitched payload (automate_dv.hash, same form as stage()).
--- ISSUE_DATE / RECEIVED_DATE are DATE in stg_ but stitch_incremental emits every column as text, so they are
--- cast back to DATE in the select below.
+-- ISSUE_DATE / RECEIVED_DATE: stitch_incremental emits every column as text, so they are
+-- cast to TIMESTAMP_NTZ in the select below (plain cast, no TRY_TO_*, so bad values fail loudly).
 -- The stg2s stay: hubfeeds/links/other sats still read them.
 {%- set sources = [
     {
@@ -171,7 +171,7 @@ select
     s.parent_bk as DOCUMENT_HKEY,
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     {%- for col in payload %}
-    {% if col in date_columns %}TRY_TO_DATE(s.{{ col }}){% else %}s.{{ col }}{% endif %} as {{ col }},
+    {% if col in date_columns %}s.{{ col }}::timestamp_ntz{% else %}s.{{ col }}{% endif %} as {{ col }},
     {%- endfor %}
     s.inc_job_updated_at as LOAD_DATETIME,
     s.record_source as RECORD_SOURCE

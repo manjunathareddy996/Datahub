@@ -24,7 +24,7 @@ with source as (
     "PARENT_RECORD_HASH" as parent_record_hash,
     "PARENT_KEY_HASH" as parent_key_hash,
     "KEY_HASH" as key_hash,
-    try_to_timestamp_ntz(trim(to_varchar("INC_JOB_CREATED_AT"))) as inc_job_created_at,
+    nullif(trim(to_varchar("INC_JOB_CREATED_AT")), '')::timestamp_ntz as inc_job_created_at,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("ACTUAL_ADMISSIBLE_AMOUNT_IN_INR")), '') as actual_admissible_amount_in_inr,
     nullif(trim(to_varchar("ACTUAL_BILL_AMOUNT")), '') as actual_bill_amount,
@@ -71,7 +71,7 @@ with source as (
     cast(null as varchar) as expense_payee_party_code, -- DROPPED FROM SOURCE (EXPENSE_PAYEE_PARTY_CODE): still referenced downstream, see impact report
     cast(null as varchar) as expense_payment_amount, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_AMOUNT): still referenced downstream, see impact report
     cast(null as varchar) as expense_payment_approved_by, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_APPROVED_BY): still referenced downstream, see impact report
-    cast(null as varchar) as expense_payment_date, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_DATE): still referenced downstream, see impact report
+    cast(null as timestamp_ntz) as expense_payment_date, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_DATE): still referenced downstream, see impact report
     cast(null as varchar) as expense_payment_reference_no, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_REFERENCE_NO): still referenced downstream, see impact report
     cast(null as varchar) as expense_payment_type, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_TYPE): still referenced downstream, see impact report
     cast(null as varchar) as expense_portal_payment_reference_number, -- DROPPED FROM SOURCE (EXPENSE_PORTAL_PAYMENT_REFERENCE_NUMBER): still referenced downstream, see impact report

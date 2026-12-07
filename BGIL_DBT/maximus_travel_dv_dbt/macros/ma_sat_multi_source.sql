@@ -172,6 +172,8 @@
  
 {#-- Grouping key for Option B: parent key + record source. Each source's set of
      child rows for a parent is an independent group. --#}
+{#-- Payload columns registered in timestamp_payload_columns() keep TIMESTAMP_NTZ; the rest stay VARCHAR. --#}
+{%- set ts_payload_cols = timestamp_payload_columns().get(this.identifier | upper, []) | map('upper') | list -%}
 WITH source_data AS (
 {% for model_name in source_model %}
     SELECT
@@ -184,9 +186,9 @@ WITH source_data AS (
         {#-- Payload cast to VARCHAR so all UNION ALL branches share a type. --#}
         {%- for col in superset %}
         {%- if col | upper in src_cols_upper %}
-        CAST(a.{{ col }} AS VARCHAR) AS {{ col }},
+        CAST(a.{{ col }} AS {{ 'TIMESTAMP_NTZ' if col | upper in ts_payload_cols else 'VARCHAR' }}) AS {{ col }},
         {%- else %}
-        CAST(NULL AS VARCHAR) AS {{ col }},
+        CAST(NULL AS {{ 'TIMESTAMP_NTZ' if col | upper in ts_payload_cols else 'VARCHAR' }}) AS {{ col }},
         {%- endif %}
         {%- endfor %}
         a.{{ src_ldts }},

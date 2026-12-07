@@ -205,6 +205,8 @@
     {%- endif -%}
 
     {#-- Generate source_data CTE with UNION ALL --#}
+{#-- Payload columns registered in timestamp_payload_columns() keep TIMESTAMP_NTZ; the rest stay VARCHAR. --#}
+{%- set ts_payload_cols = timestamp_payload_columns().get(this.identifier | upper, []) | map('upper') | list -%}
 WITH source_data AS (
     {%- for model_name in source_model %}
     {%- set current_source_group = src_record_source_map[model_name] -%}
@@ -218,9 +220,9 @@ WITH source_data AS (
         {#-- Payload is cast to VARCHAR so every UNION ALL branch agrees on type. --#}
         {%- for col in superset %}
         {%- if col | upper in src_cols_upper %}
-        CAST(a.{{ col }} AS VARCHAR) AS {{ col }},
+        CAST(a.{{ col }} AS {{ 'TIMESTAMP_NTZ' if col | upper in ts_payload_cols else 'VARCHAR' }}) AS {{ col }},
         {%- else %}
-        CAST(NULL AS VARCHAR) AS {{ col }},
+        CAST(NULL AS {{ 'TIMESTAMP_NTZ' if col | upper in ts_payload_cols else 'VARCHAR' }}) AS {{ col }},
         {%- endif %}
         {%- endfor %}
         {%- if src_eff is not none %}

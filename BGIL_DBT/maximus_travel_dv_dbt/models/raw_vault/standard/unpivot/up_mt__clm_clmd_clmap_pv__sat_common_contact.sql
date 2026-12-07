@@ -38,8 +38,8 @@ with src as (
     select *
     from {{ ref('resolved_mt__clm_clmd_clmap_pv') }}
     {%- if not is_full_load %}
-    where try_to_timestamp_ntz(to_varchar(rec_refresh_at)) > (
-        select coalesce(max(try_to_timestamp_ntz(to_varchar(LOAD_DATETIME))), '1900-01-01'::timestamp_ntz)
+    where rec_refresh_at > (
+        select coalesce(max(LOAD_DATETIME::timestamp_ntz), '1900-01-01'::timestamp_ntz)
         from {{ sat_rel }}
         where RECORD_SOURCE = 'MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     )

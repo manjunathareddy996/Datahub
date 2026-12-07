@@ -8,7 +8,7 @@
     select
         QUOTE_HKEY as QUOTE_HKEY,
         ARRIVAL_COUNTRY,
-        ARRIVAL_DATE,
+        ARRIVAL_DATE::timestamp_ntz as ARRIVAL_DATE,
         ARRIVAL_TIME,
         DEPARTURE_AIRPORT_CODE,
         DEPARTURE_COUNTRY,
@@ -18,7 +18,7 @@
         FLIGHT_NUMBER,
         GEOGRAPHICAL_ZONE,
         TRIP_DURATION_TYPE,
-        TRIP_START_DATE,
+        TRIP_START_DATE::timestamp_ntz as TRIP_START_DATE,
         HASHDIFF_QUOTE_TRAVEL_TRIP as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__uwr_qpd_polp_msp_imsd_inp_pv__sat_aug_quote_travel_trip') }}

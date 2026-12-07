@@ -8,7 +8,7 @@
     select
         DOCUMENT_HKEY as DOCUMENT_HKEY,
         COURIER_NAME,
-        INWARD_DATE,
+        INWARD_DATE::timestamp_ntz as INWARD_DATE,
         PROOF_OF_DELIVERY_NUMBER,
         SENDER_NAME,
         SPECIAL_ENCLOSURES_DESCRIPTION,

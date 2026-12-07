@@ -16,7 +16,7 @@ hashed_columns:
 derived_columns:
   DOCUMENT_BK: "document_id"
   DOCUMENT_NK: "'HUB_DOCUMENT|' || (document_id)"
-  ISSUE_DATE: "document_generation_date"
+  ISSUE_DATE: "(document_generation_date)::timestamp_ntz"
   DOCUMENT_NAME: "document_name"
   DOCUMENT_TYPE: "document_type"
   LOAD_DATETIME: 'REC_REFRESH_AT'

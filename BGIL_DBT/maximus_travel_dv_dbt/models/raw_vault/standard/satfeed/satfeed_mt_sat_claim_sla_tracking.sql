@@ -11,7 +11,7 @@
 
     select
         CLAIM_HKEY as CLAIM_HKEY,
-        LAST_ACTION_DATE as LAST_ACTION_DATE,
+        LAST_ACTION_DATE::timestamp_ntz as LAST_ACTION_DATE,
         HASHDIFF_CLAIM_SLA_TRACKING as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd') }}

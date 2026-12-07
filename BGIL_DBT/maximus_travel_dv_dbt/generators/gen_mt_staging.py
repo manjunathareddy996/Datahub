@@ -56,9 +56,13 @@ def cast_body(view, info, why):
     for c in cols:
         if c.upper() in LINEAGE:
             continue
-        if c.upper() in LOAD_TS:
+        if c.upper() == "REC_REFRESH_AT":
+            # LOAD_DATETIME source -> TIMESTAMP_NTZ, same as Maximus Partner stg1.
+            lines.append("    %s::timestamp_ntz as %s," % (N.quote_source_column(c), N.cast_alias(c)))
+        elif c.upper() in LOAD_TS:
             # Load timestamp -> TIMESTAMP_NTZ so it can serve as an incremental watermark.
-            lines.append("    try_to_timestamp_ntz(trim(to_varchar(%s))) as %s,"
+            # Plain cast, never TRY_TO_*: a bad value must fail the run, not silently become NULL.
+            lines.append("    nullif(trim(to_varchar(%s)), '')::timestamp_ntz as %s,"
                          % (N.quote_source_column(c), N.cast_alias(c)))
         else:
             lines.append("    nullif(trim(to_varchar(%s)), '') as %s,"

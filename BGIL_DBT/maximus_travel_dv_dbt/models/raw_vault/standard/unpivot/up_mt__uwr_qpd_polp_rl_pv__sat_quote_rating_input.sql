@@ -50,8 +50,8 @@ with src as (
     select *
     from {{ ref('resolved_mt__uwr_qpd_polp_rl_pv') }}
     {%- if not is_full_load %}
-    where try_to_timestamp_ntz(to_varchar(rec_refresh_at)) > (
-        select coalesce(max(try_to_timestamp_ntz(to_varchar(LOAD_DATETIME))), '1900-01-01'::timestamp_ntz)
+    where rec_refresh_at > (
+        select coalesce(max(LOAD_DATETIME::timestamp_ntz), '1900-01-01'::timestamp_ntz)
         from {{ sat_rel }}
         where RECORD_SOURCE = 'MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_POLICY_PROPERTY_RULE_LIST_PIVOT_VW'
     )

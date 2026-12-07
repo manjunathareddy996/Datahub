@@ -24,7 +24,7 @@ hashed_columns:
 derived_columns:
   DOCUMENT_NK: "'HUB_DOCUMENT|' || PARENT_BK"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
-  EXPIRY_DATE: 'TRY_TO_DATE(EXPIRY_DATE)'
+  EXPIRY_DATE: 'TO_DATE(EXPIRY_DATE)'
 {%- endset -%}
 
 {% set metadata_dict = fromyaml(yaml_metadata) %}

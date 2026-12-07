@@ -201,6 +201,16 @@ def link_body(link, entry, feed):
 
 
 # --------------------------------------------------------------------------- satellites
+_TS_COLS = None
+def ts_cast(sat_name, col, expr):
+    """Wrap a satfeed payload expression in a plain ::timestamp_ntz cast when (sat, col) is listed in
+    sat_timestamp_columns.json. Applied after the stage layer, so the stage hashdiff is unchanged."""
+    global _TS_COLS
+    if _TS_COLS is None:
+        import json as _j, os as _o
+        with open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "sat_timestamp_columns.json")) as fh:
+            _TS_COLS = {k.upper(): {c.upper() for c in v} for k, v in _j.load(fh).items()}
+    return "%s::timestamp_ntz" % expr if col.upper() in _TS_COLS.get(sat_name.upper(), ()) else expr
 def satfeed_body(sat, feeders, spec, layer):
     """One view per satellite. Unions the feeders, null-pads to the SATELLITE and renames the
     stage's per-satellite hashdiff to the sibling's bare HASHDIFF (BD7)."""
@@ -230,7 +240,7 @@ def satfeed_body(sat, feeders, spec, layer):
         for c in sat["cdk"]:
             sel.append("%s as %s" % (cols.get(c, c), c))
         for c in sat["payload"]:
-            sel.append("%s as %s" % (cols.get(c, c), c))
+            sel.append("%s as %s" % (ts_cast(sat["emit_name"], c, cols.get(c, c)), c))
         sel.append("%s as %s" % (sat["hashdiff_stage"], sat["hashdiff_sat"]))
         model = stage_model_for(f, spec, sat)
         body = ("    select\n        " + ",\n        ".join(sel)

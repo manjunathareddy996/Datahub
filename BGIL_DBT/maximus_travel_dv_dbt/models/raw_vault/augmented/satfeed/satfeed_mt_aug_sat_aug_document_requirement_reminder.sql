@@ -8,7 +8,7 @@
     select
         DOCUMENT_HKEY__CLAIM_INWARD_DOCUMENT_SET as DOCUMENT_HKEY,
         REMINDER_SEQUENCE,
-        REMINDER_DATE,
+        REMINDER_DATE::timestamp_ntz as REMINDER_DATE,
         HASHDIFF_DOCUMENT_REQUIREMENT_REMINDER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clma_msp_msd_prop_pv__sat_aug_document_requirement_reminder') }}

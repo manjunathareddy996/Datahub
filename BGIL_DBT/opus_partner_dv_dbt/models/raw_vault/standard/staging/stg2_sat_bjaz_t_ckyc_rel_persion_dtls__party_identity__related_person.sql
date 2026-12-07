@@ -52,7 +52,7 @@ derived_columns:
   PARENT_NK: "'HUB_PARTY|' || (part_id)"
   AGE: "cast(null as varchar)"
   DATE_OF_BIRTH: "cast(null as varchar)"
-  DATE_OF_DEATH: "cast(null as varchar)"
+  DATE_OF_DEATH: "cast(null as timestamp_ntz)"
   FIRST_NAME: 'fname'
   GENDER_CODE: "cast(null as varchar)"
   LAST_NAME: 'lname'

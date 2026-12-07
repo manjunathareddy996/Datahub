@@ -38,4 +38,7 @@ derived_columns:
                       derived_columns=metadata_dict['derived_columns']) }}
 {%- endset -%}
 
-{{ stage_sql | replace("SELECT * FROM columns_to_select", "SELECT *, " ~ dbt_run_ts_expr ~ " AS DBT_RUN_TS FROM columns_to_select") }}
+{#-- stitch_incremental emits every column as text; RISK_* dates are cast to TIMESTAMP_NTZ here, AFTER the
+     HASHDIFF CTE, so the hash is unchanged. Plain cast (no TRY_TO_*): a bad value fails the run. --#}
+{%- set ts_replace = "* REPLACE (RISK_EXPIRY_DATE::timestamp_ntz AS RISK_EXPIRY_DATE, RISK_INCEPTION_DATE::timestamp_ntz AS RISK_INCEPTION_DATE)" -%}
+{{ stage_sql | replace("SELECT * FROM columns_to_select", "SELECT " ~ ts_replace ~ ", " ~ dbt_run_ts_expr ~ " AS DBT_RUN_TS FROM columns_to_select") }}

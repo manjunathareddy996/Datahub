@@ -10,7 +10,7 @@ select
     NEGATIVE_LIST_INDICATOR,
     NEGATIVE_LIST_REASON,
     WATCHENDDATE,
-    WATCH_START_DATE,
+    WATCH_START_DATE::timestamp_ntz as WATCH_START_DATE,
     LOAD_DATETIME,
     RECORD_SOURCE
 from {{ ref('stg2_mp__pd_prop_sp_pv') }}

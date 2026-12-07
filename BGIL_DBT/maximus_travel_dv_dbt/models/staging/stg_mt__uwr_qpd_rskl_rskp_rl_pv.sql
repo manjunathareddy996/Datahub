@@ -24,7 +24,7 @@ with source as (
     "PARENT_RECORD_HASH" as parent_record_hash,
     "PARENT_KEY_HASH" as parent_key_hash,
     "KEY_HASH" as key_hash,
-    try_to_timestamp_ntz(trim(to_varchar("INC_JOB_CREATED_AT"))) as inc_job_created_at,
+    nullif(trim(to_varchar("INC_JOB_CREATED_AT")), '')::timestamp_ntz as inc_job_created_at,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("UNNAMED_COLUMN_ORD7")), '') as unnamed_column_ord7,
     nullif(trim(to_varchar("AUTO_ADJUSTED_AMOUNT")), '') as auto_adjusted_amount,

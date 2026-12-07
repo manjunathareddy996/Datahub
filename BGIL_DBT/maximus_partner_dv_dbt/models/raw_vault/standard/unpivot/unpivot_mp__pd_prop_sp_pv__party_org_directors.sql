@@ -8,7 +8,7 @@
     select
         bagic_employee_code as parent_bk,
         'AUTHORISED_SIGNATORY' as personrole,
-        cast(null as varchar) as cessationdate,
+        cast(null as timestamp_ntz) as cessationdate,
         authorized_signature as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
@@ -18,7 +18,7 @@
     select
         bagic_employee_code as parent_bk,
         'EMPLOYEE' as personrole,
-        cast(null as varchar) as cessationdate,
+        cast(null as timestamp_ntz) as cessationdate,
         name_of_the_employee as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
@@ -28,7 +28,7 @@
     select
         bagic_employee_code as parent_bk,
         'HEAD_FRAUD_PREVENTION_LOSS_MITIGATION' as personrole,
-        cast(null as varchar) as cessationdate,
+        cast(null as timestamp_ntz) as cessationdate,
         name_of_the_head_fraud_prevention_and_loss_mitigation as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
@@ -38,7 +38,7 @@
     select
         bagic_employee_code as parent_bk,
         'INVESTIGATION_OFFICER' as personrole,
-        cast(null as varchar) as cessationdate,
+        cast(null as timestamp_ntz) as cessationdate,
         name_of_the_investigation_officer as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
@@ -48,7 +48,7 @@
     select
         bagic_employee_code as parent_bk,
         'MARKETING_HEAD' as personrole,
-        cast(null as varchar) as cessationdate,
+        cast(null as timestamp_ntz) as cessationdate,
         marketing_head_name as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
@@ -58,7 +58,7 @@
     select
         bagic_employee_code as parent_bk,
         'MEDICAL_DIRECTOR' as personrole,
-        cast(null as varchar) as cessationdate,
+        cast(null as timestamp_ntz) as cessationdate,
         medical_director_name as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
@@ -68,7 +68,7 @@
     select
         bagic_employee_code as parent_bk,
         'MEDICAL_SUPERINTENDENT' as personrole,
-        cast(null as varchar) as cessationdate,
+        cast(null as timestamp_ntz) as cessationdate,
         medical_superintendent_name as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
@@ -78,7 +78,7 @@
     select
         bagic_employee_code as parent_bk,
         'OWNER' as personrole,
-        cast(null as varchar) as cessationdate,
+        cast(null as timestamp_ntz) as cessationdate,
         owners_full_name as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
@@ -88,7 +88,7 @@
     select
         bagic_employee_code as parent_bk,
         type_of_principal as personrole,
-        date_of_acceptance_of_resignation as cessationdate,
+        date_of_acceptance_of_resignation::timestamp_ntz as cessationdate,
         cast(null as varchar) as director_name,
         rec_refresh_at as rec_refresh_at,
         'MAXIMUS_PARTNER_BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source

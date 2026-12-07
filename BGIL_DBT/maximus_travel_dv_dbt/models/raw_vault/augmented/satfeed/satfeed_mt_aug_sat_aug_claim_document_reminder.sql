@@ -9,7 +9,7 @@
         CLAIM_HKEY as CLAIM_HKEY,
         REMINDER_SEQUENCE,
         REQUIREMENT_TYPE_NAME,
-        REMINDER_DATE,
+        REMINDER_DATE::timestamp_ntz as REMINDER_DATE,
         HASHDIFF_CLAIM_DOCUMENT_REMINDER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clmcov_msd_prop_pv__sat_aug_claim_document_reminder') }}
