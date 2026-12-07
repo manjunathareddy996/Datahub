@@ -62,6 +62,9 @@ hashed_columns:
     columns:
       - 'INVESTIGATION_REFERENCE'
       - 'INVESTIGATION_STATUS'
+      - 'FRAUD_SEVERITY_GRADE'
+      - 'MATERIAL_NON_DISCLOSURE_INDICATOR'
+      - 'NON_DISCLOSURE_INDICATOR'
   HASHDIFF_CLAIM_HEADER:
     is_hashdiff: true
     columns:
@@ -108,6 +111,10 @@ hashed_columns:
     columns:
       - 'DISABILITY_PERCENTAGE'
       - 'DISABILITY_TYPE'
+      - 'DEATH_INDICATOR'
+      - 'DEATH_OR_HOSPITALISATION_INDICATOR'
+      - 'DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR'
+      - 'DECEASED_INSURED_WITH_INSURER_INDICATOR'
   HASHDIFF_CLAIM_REPUDIATION:
     is_hashdiff: true
     columns:
@@ -134,6 +141,21 @@ hashed_columns:
       - 'INCIDENT_DATE'
       - 'LOSS_AMOUNT_FOREIGN'
       - 'LOSS_AMOUNT_INR'
+      - 'ACCIDENTAL_INDICATOR'
+      - 'AFFECTED_ITEMS_DESCRIPTION'
+      - 'BAGGAGE_DELIVERY_DATE'
+      - 'BAGGAGE_DELIVERY_TIME'
+      - 'BENEFIT_DAYS_AVAILED'
+      - 'CLAIMED_EVENT_DURATION'
+      - 'CLAIM_LINE_INSURED_PERSON_RELATIONSHIP'
+      - 'INCIDENT_DESCRIPTION'
+      - 'INCIDENT_TIME'
+      - 'NUMBER_OF_BAGS_AFFECTED'
+      - 'PURPOSE_OF_VISIT'
+      - 'RELEASE_DATE'
+      - 'RELEASE_TIME'
+      - 'TRIP_DESTINATION_COUNTRY'
+      - 'WEATHER_CONDITION_AT_INCIDENT'
   HASHDIFF_COMMON_ADDRESS:
     is_hashdiff: true
     columns:
@@ -301,6 +323,28 @@ derived_columns:
   SYSTEM_OF_MEDICINE: 'system_of_medicine'
   REPUDIATION_REMARKS: 'cast(null as varchar)'
   FIR_TIME: 'fir_time'
+  FRAUD_SEVERITY_GRADE: 'severity_of_fraud'
+  MATERIAL_NON_DISCLOSURE_INDICATOR: 'non_disclosure'
+  NON_DISCLOSURE_INDICATOR: 'cast(null as varchar)'
+  DEATH_INDICATOR: 'deceased'
+  DEATH_OR_HOSPITALISATION_INDICATOR: 'death_or_hospitalization'
+  DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR: 'deceased_or_ptd'
+  DECEASED_INSURED_WITH_INSURER_INDICATOR: 'deceased_person_insured_with_bagic'
+  ACCIDENTAL_INDICATOR: 'accidental'
+  AFFECTED_ITEMS_DESCRIPTION: 'pcs_descreption'
+  BAGGAGE_DELIVERY_DATE: 'baggage_delivery_date'
+  BAGGAGE_DELIVERY_TIME: 'baggage_delivery_time'
+  BENEFIT_DAYS_AVAILED: 'cast(null as varchar)'
+  CLAIMED_EVENT_DURATION: 'total_duration'
+  CLAIM_LINE_INSURED_PERSON_RELATIONSHIP: 'pertinent_person_insuredspousechildren'
+  INCIDENT_DESCRIPTION: 'description_of_incident'
+  INCIDENT_TIME: 'time_of_incident'
+  NUMBER_OF_BAGS_AFFECTED: 'number_of_bags'
+  PURPOSE_OF_VISIT: 'purpose_of_visit'
+  RELEASE_DATE: 'date_of_release'
+  RELEASE_TIME: 'time_of_release'
+  TRIP_DESTINATION_COUNTRY: 'trip_end_country'
+  WEATHER_CONDITION_AT_INCIDENT: 'weather_condition'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW'
 {%- endset -%}

@@ -8,11 +8,13 @@
 -- The sibling does not build this satellite, so this build ESTABLISHES its contract
 -- (BUILD_RULES 7.3): bare HASHDIFF, CLAIM_HKEY, single-active.
 
+-- MERGED: includes the former SAT_AUG_CLAIM_RECOVERY_SALVAGE payload (RECOVERY_TYPE).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_claim_recovery_salvage'
 src_pk: 'CLAIM_HKEY'
 src_payload:
   - 'NET_RECOVERY_AMOUNT'
+  - 'RECOVERY_TYPE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

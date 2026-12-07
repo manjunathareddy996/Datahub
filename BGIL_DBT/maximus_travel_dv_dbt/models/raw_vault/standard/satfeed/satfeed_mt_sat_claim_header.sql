@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
--- FEED for SAT_CLAIM_HEADER (target track): unions 5 feeder(s).
+-- FEED for SAT_CLAIM_HEADER (target track): unions 6 feeder(s) (merged with the former aug feed).
 --
 -- Payload is the union over ALL feeders, null-padded to the SATELLITE -- not to any one
--- feeder group (BUILD_RULES 6). 14 payload column(s), 0 child-key column(s).
+-- feeder group (BUILD_RULES 6). 30 payload column(s), 0 child-key column(s).
 --
 -- The hashdiff is renamed here from the wide stage's HASHDIFF_CLAIM_HEADER to the bare HASHDIFF the sibling
 -- writes on all 45 of its satellites. The wide stage cannot use the bare name because
@@ -25,6 +25,22 @@
         NOTIFICATION_DATE::timestamp_ntz as NOTIFICATION_DATE,
         PRIORITY_CODE as PRIORITY_CODE,
         REGISTRATION_DATE::timestamp_ntz as REGISTRATION_DATE,
+        ADD_ON_COVERS_CLAIMED as ADD_ON_COVERS_CLAIMED,
+        CERTIFICATE_OF_INSURANCE_STATUS as CERTIFICATE_OF_INSURANCE_STATUS,
+        CLAIM_CLOSE_REASON as CLAIM_CLOSE_REASON,
+        CLAIM_LOCATION_CODE as CLAIM_LOCATION_CODE,
+        CLAIM_STATE as CLAIM_STATE,
+        CLONE_TYPE as CLONE_TYPE,
+        HEAD_OFFICE_ORG_UNIT_CODE as HEAD_OFFICE_ORG_UNIT_CODE,
+        LOSS_CAUSE_DESCRIPTION as LOSS_CAUSE_DESCRIPTION,
+        PRIMARY_CAUSE_OF_LOSS_CODE as PRIMARY_CAUSE_OF_LOSS_CODE,
+        PRIMARY_CAUSE_OF_LOSS_DESCRIPTION as PRIMARY_CAUSE_OF_LOSS_DESCRIPTION,
+        REGISTRATION_ORG_UNIT_CODE as REGISTRATION_ORG_UNIT_CODE,
+        REGISTRATION_TIME as REGISTRATION_TIME,
+        REOPENING_TYPE as REOPENING_TYPE,
+        ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR as ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR,
+        SECONDARY_CAUSE_OF_LOSS_CODE as SECONDARY_CAUSE_OF_LOSS_CODE,
+        SECONDARY_CAUSE_OF_LOSS_DESCRIPTION as SECONDARY_CAUSE_OF_LOSS_DESCRIPTION,
         HASHDIFF_CLAIM_HEADER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd') }}
@@ -46,6 +62,22 @@ union all
         NOTIFICATION_DATE::timestamp_ntz as NOTIFICATION_DATE,
         PRIORITY_CODE as PRIORITY_CODE,
         REGISTRATION_DATE::timestamp_ntz as REGISTRATION_DATE,
+        null as ADD_ON_COVERS_CLAIMED,
+        null as CERTIFICATE_OF_INSURANCE_STATUS,
+        null as CLAIM_CLOSE_REASON,
+        null as CLAIM_LOCATION_CODE,
+        null as CLAIM_STATE,
+        null as CLONE_TYPE,
+        null as HEAD_OFFICE_ORG_UNIT_CODE,
+        null as LOSS_CAUSE_DESCRIPTION,
+        null as PRIMARY_CAUSE_OF_LOSS_CODE,
+        null as PRIMARY_CAUSE_OF_LOSS_DESCRIPTION,
+        null as REGISTRATION_ORG_UNIT_CODE,
+        null as REGISTRATION_TIME,
+        null as REOPENING_TYPE,
+        null as ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR,
+        null as SECONDARY_CAUSE_OF_LOSS_CODE,
+        null as SECONDARY_CAUSE_OF_LOSS_DESCRIPTION,
         HASHDIFF_CLAIM_HEADER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clma_msp_msd_prop_pv') }}
@@ -67,6 +99,22 @@ union all
         NOTIFICATION_DATE::timestamp_ntz as NOTIFICATION_DATE,
         PRIORITY_CODE as PRIORITY_CODE,
         REGISTRATION_DATE::timestamp_ntz as REGISTRATION_DATE,
+        ADD_ON_COVERS_CLAIMED as ADD_ON_COVERS_CLAIMED,
+        CERTIFICATE_OF_INSURANCE_STATUS as CERTIFICATE_OF_INSURANCE_STATUS,
+        CLAIM_CLOSE_REASON as CLAIM_CLOSE_REASON,
+        CLAIM_LOCATION_CODE as CLAIM_LOCATION_CODE,
+        CLAIM_STATE as CLAIM_STATE,
+        CLONE_TYPE as CLONE_TYPE,
+        HEAD_OFFICE_ORG_UNIT_CODE as HEAD_OFFICE_ORG_UNIT_CODE,
+        LOSS_CAUSE_DESCRIPTION as LOSS_CAUSE_DESCRIPTION,
+        PRIMARY_CAUSE_OF_LOSS_CODE as PRIMARY_CAUSE_OF_LOSS_CODE,
+        PRIMARY_CAUSE_OF_LOSS_DESCRIPTION as PRIMARY_CAUSE_OF_LOSS_DESCRIPTION,
+        REGISTRATION_ORG_UNIT_CODE as REGISTRATION_ORG_UNIT_CODE,
+        REGISTRATION_TIME as REGISTRATION_TIME,
+        REOPENING_TYPE as REOPENING_TYPE,
+        ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR as ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR,
+        SECONDARY_CAUSE_OF_LOSS_CODE as SECONDARY_CAUSE_OF_LOSS_CODE,
+        SECONDARY_CAUSE_OF_LOSS_DESCRIPTION as SECONDARY_CAUSE_OF_LOSS_DESCRIPTION,
         HASHDIFF_CLAIM_HEADER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmap_pv') }}
@@ -88,6 +136,22 @@ union all
         NOTIFICATION_DATE::timestamp_ntz as NOTIFICATION_DATE,
         PRIORITY_CODE as PRIORITY_CODE,
         REGISTRATION_DATE::timestamp_ntz as REGISTRATION_DATE,
+        null as ADD_ON_COVERS_CLAIMED,
+        null as CERTIFICATE_OF_INSURANCE_STATUS,
+        null as CLAIM_CLOSE_REASON,
+        null as CLAIM_LOCATION_CODE,
+        null as CLAIM_STATE,
+        null as CLONE_TYPE,
+        null as HEAD_OFFICE_ORG_UNIT_CODE,
+        null as LOSS_CAUSE_DESCRIPTION,
+        null as PRIMARY_CAUSE_OF_LOSS_CODE,
+        null as PRIMARY_CAUSE_OF_LOSS_DESCRIPTION,
+        null as REGISTRATION_ORG_UNIT_CODE,
+        null as REGISTRATION_TIME,
+        null as REOPENING_TYPE,
+        null as ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR,
+        null as SECONDARY_CAUSE_OF_LOSS_CODE,
+        null as SECONDARY_CAUSE_OF_LOSS_DESCRIPTION,
         HASHDIFF_CLAIM_HEADER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmcov_msd_prop_pv') }}
@@ -109,7 +173,60 @@ union all
         NOTIFICATION_DATE::timestamp_ntz as NOTIFICATION_DATE,
         PRIORITY_CODE as PRIORITY_CODE,
         REGISTRATION_DATE::timestamp_ntz as REGISTRATION_DATE,
+        null as ADD_ON_COVERS_CLAIMED,
+        null as CERTIFICATE_OF_INSURANCE_STATUS,
+        null as CLAIM_CLOSE_REASON,
+        null as CLAIM_LOCATION_CODE,
+        null as CLAIM_STATE,
+        null as CLONE_TYPE,
+        null as HEAD_OFFICE_ORG_UNIT_CODE,
+        null as LOSS_CAUSE_DESCRIPTION,
+        null as PRIMARY_CAUSE_OF_LOSS_CODE,
+        null as PRIMARY_CAUSE_OF_LOSS_DESCRIPTION,
+        null as REGISTRATION_ORG_UNIT_CODE,
+        null as REGISTRATION_TIME,
+        null as REOPENING_TYPE,
+        null as ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR,
+        null as SECONDARY_CAUSE_OF_LOSS_CODE,
+        null as SECONDARY_CAUSE_OF_LOSS_DESCRIPTION,
         HASHDIFF_CLAIM_HEADER as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmrsk_rska_properties_pv') }}
+    where CLAIM_HKEY is not null
+union all
+    select
+        CLAIM_HKEY as CLAIM_HKEY,
+        null as CATASTROPHE_CODE,
+        null as CLAIM_CATEGORY,
+        null as CLAIM_HANDLER_REFERENCE,
+        null as CLAIM_REFERENCE_NUMBER,
+        null as CLAIM_STATUS,
+        null as CLAIM_SUB_STATUS,
+        null as CLAIM_TYPE,
+        null as HANDLING_ORG_UNIT_CODE,
+        null as INTIMATED_BY_ROLE,
+        null as INTIMATION_CHANNEL,
+        null as LOSS_DATE,
+        null as NOTIFICATION_DATE,
+        null as PRIORITY_CODE,
+        null as REGISTRATION_DATE,
+        ADD_ON_COVERS_CLAIMED,
+        CERTIFICATE_OF_INSURANCE_STATUS,
+        CLAIM_CLOSE_REASON,
+        CLAIM_LOCATION_CODE,
+        CLAIM_STATE,
+        CLONE_TYPE,
+        HEAD_OFFICE_ORG_UNIT_CODE,
+        LOSS_CAUSE_DESCRIPTION,
+        PRIMARY_CAUSE_OF_LOSS_CODE,
+        PRIMARY_CAUSE_OF_LOSS_DESCRIPTION,
+        REGISTRATION_ORG_UNIT_CODE,
+        REGISTRATION_TIME,
+        REOPENING_TYPE,
+        ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR,
+        SECONDARY_CAUSE_OF_LOSS_CODE,
+        SECONDARY_CAUSE_OF_LOSS_DESCRIPTION,
+        HASHDIFF_CLAIM_HEADER as HASHDIFF,
+        LOAD_DATETIME, RECORD_SOURCE
+    from {{ ref('stg2_mt_aug__clm_clmd_clmrsk_rska_msp_msd_prop_pv__sat_aug_claim_header') }}
     where CLAIM_HKEY is not null

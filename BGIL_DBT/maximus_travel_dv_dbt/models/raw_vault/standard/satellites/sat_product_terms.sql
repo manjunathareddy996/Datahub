@@ -10,11 +10,13 @@
 -- the sibling does not carry, the SIBLING WINS and the difference is a modeller item
 -- in the build report -- it is not resolved here.
 
+-- MERGED: includes the former SAT_AUG_PRODUCT_TERMS payload (CHILD_POLICY_MAXIMUM_DURATION).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_product_terms'
 src_pk: 'PRODUCT_HKEY'
 src_payload:
   - 'FREE_LOOK_PERIOD'
+  - 'CHILD_POLICY_MAXIMUM_DURATION'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

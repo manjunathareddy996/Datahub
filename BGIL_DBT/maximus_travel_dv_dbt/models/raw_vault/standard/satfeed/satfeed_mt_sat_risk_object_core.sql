@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
--- FEED for SAT_RISK_OBJECT_CORE (target track): unions 6 feeder(s).
+-- FEED for SAT_RISK_OBJECT_CORE (target track): unions 6 feeder(s) (merged with the former aug feed).
 --
 -- Payload is the union over ALL feeders, null-padded to the SATELLITE -- not to any one
--- feeder group (BUILD_RULES 6). 6 payload column(s), 0 child-key column(s).
+-- feeder group (BUILD_RULES 6). 9 payload column(s), 0 child-key column(s).
 --
 -- The hashdiff is renamed here from the wide stage's HASHDIFF_RISK_OBJECT_CORE to the bare HASHDIFF the sibling
 -- writes on all 45 of its satellites. The wide stage cannot use the bare name because
@@ -17,6 +17,9 @@
         RISK_OBJECT_DESCRIPTION as RISK_OBJECT_DESCRIPTION,
         RISK_OBJECT_REFERENCE_NUMBER as RISK_OBJECT_REFERENCE_NUMBER,
         RISK_OBJECT_TYPE as RISK_OBJECT_TYPE,
+        null as RISK_ENTRY_DATE,
+        null as RISK_LEVEL_EXCHANGE_RATE,
+        null as RISK_LINE_SEQUENCE_NUMBER,
         HASHDIFF_RISK_OBJECT_CORE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmap_pv') }}
@@ -30,6 +33,9 @@ union all
         RISK_OBJECT_DESCRIPTION as RISK_OBJECT_DESCRIPTION,
         RISK_OBJECT_REFERENCE_NUMBER as RISK_OBJECT_REFERENCE_NUMBER,
         RISK_OBJECT_TYPE as RISK_OBJECT_TYPE,
+        null as RISK_ENTRY_DATE,
+        null as RISK_LEVEL_EXCHANGE_RATE,
+        null as RISK_LINE_SEQUENCE_NUMBER,
         HASHDIFF_RISK_OBJECT_CORE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmrsk') }}
@@ -43,6 +49,9 @@ union all
         RISK_OBJECT_DESCRIPTION as RISK_OBJECT_DESCRIPTION,
         RISK_OBJECT_REFERENCE_NUMBER as RISK_OBJECT_REFERENCE_NUMBER,
         RISK_OBJECT_TYPE as RISK_OBJECT_TYPE,
+        RISK_ENTRY_DATE as RISK_ENTRY_DATE,
+        RISK_LEVEL_EXCHANGE_RATE as RISK_LEVEL_EXCHANGE_RATE,
+        RISK_LINE_SEQUENCE_NUMBER as RISK_LINE_SEQUENCE_NUMBER,
         HASHDIFF_RISK_OBJECT_CORE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins') }}
@@ -56,6 +65,9 @@ union all
         RISK_OBJECT_DESCRIPTION as RISK_OBJECT_DESCRIPTION,
         RISK_OBJECT_REFERENCE_NUMBER as RISK_OBJECT_REFERENCE_NUMBER,
         RISK_OBJECT_TYPE as RISK_OBJECT_TYPE,
+        RISK_ENTRY_DATE as RISK_ENTRY_DATE,
+        RISK_LEVEL_EXCHANGE_RATE as RISK_LEVEL_EXCHANGE_RATE,
+        RISK_LINE_SEQUENCE_NUMBER as RISK_LINE_SEQUENCE_NUMBER,
         HASHDIFF_RISK_OBJECT_CORE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_rskp_sp_pv') }}
@@ -69,6 +81,9 @@ union all
         RISK_OBJECT_DESCRIPTION as RISK_OBJECT_DESCRIPTION,
         RISK_OBJECT_REFERENCE_NUMBER as RISK_OBJECT_REFERENCE_NUMBER,
         RISK_OBJECT_TYPE as RISK_OBJECT_TYPE,
+        null as RISK_ENTRY_DATE,
+        null as RISK_LEVEL_EXCHANGE_RATE,
+        null as RISK_LINE_SEQUENCE_NUMBER,
         HASHDIFF_RISK_OBJECT_CORE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl') }}
@@ -82,6 +97,9 @@ union all
         RISK_OBJECT_DESCRIPTION as RISK_OBJECT_DESCRIPTION,
         RISK_OBJECT_REFERENCE_NUMBER as RISK_OBJECT_REFERENCE_NUMBER,
         RISK_OBJECT_TYPE as RISK_OBJECT_TYPE,
+        RISK_ENTRY_DATE as RISK_ENTRY_DATE,
+        RISK_LEVEL_EXCHANGE_RATE as RISK_LEVEL_EXCHANGE_RATE,
+        RISK_LINE_SEQUENCE_NUMBER as RISK_LINE_SEQUENCE_NUMBER,
         HASHDIFF_RISK_OBJECT_CORE as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl_rskp_rl_pv') }}

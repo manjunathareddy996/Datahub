@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
--- FEED for SAT_COVERAGE_DEFINITION (target track): unions 5 feeder(s).
+-- FEED for SAT_COVERAGE_DEFINITION (target track): unions 5 feeder(s) (merged with the former aug feed).
 --
 -- Payload is the union over ALL feeders, null-padded to the SATELLITE -- not to any one
--- feeder group (BUILD_RULES 6). 3 payload column(s), 0 child-key column(s).
+-- feeder group (BUILD_RULES 6). 5 payload column(s), 0 child-key column(s).
 --
 -- The hashdiff is renamed here from the wide stage's HASHDIFF_COVERAGE_DEFINITION to the bare HASHDIFF the sibling
 -- writes on all 45 of its satellites. The wide stage cannot use the bare name because
@@ -14,6 +14,8 @@
         COVERAGE_DESCRIPTION as COVERAGE_DESCRIPTION,
         COVERAGE_NAME as COVERAGE_NAME,
         PERIL_COVERED as PERIL_COVERED,
+        null as COVERAGE_PLAN_VARIANT,
+        null as LEADING_COVER_INDICATOR,
         HASHDIFF_COVERAGE_DEFINITION as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_cov') }}
@@ -24,6 +26,8 @@ union all
         COVERAGE_DESCRIPTION as COVERAGE_DESCRIPTION,
         COVERAGE_NAME as COVERAGE_NAME,
         PERIL_COVERED as PERIL_COVERED,
+        COVERAGE_PLAN_VARIANT as COVERAGE_PLAN_VARIANT,
+        LEADING_COVER_INDICATOR as LEADING_COVER_INDICATOR,
         HASHDIFF_COVERAGE_DEFINITION as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_cov_covp_sp_pv') }}
@@ -34,6 +38,8 @@ union all
         COVERAGE_DESCRIPTION as COVERAGE_DESCRIPTION,
         COVERAGE_NAME as COVERAGE_NAME,
         PERIL_COVERED as PERIL_COVERED,
+        COVERAGE_PLAN_VARIANT as COVERAGE_PLAN_VARIANT,
+        LEADING_COVER_INDICATOR as LEADING_COVER_INDICATOR,
         HASHDIFF_COVERAGE_DEFINITION as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_rskp_sp_pv') }}
@@ -44,6 +50,8 @@ union all
         COVERAGE_DESCRIPTION as COVERAGE_DESCRIPTION,
         COVERAGE_NAME as COVERAGE_NAME,
         PERIL_COVERED as PERIL_COVERED,
+        COVERAGE_PLAN_VARIANT as COVERAGE_PLAN_VARIANT,
+        LEADING_COVER_INDICATOR as LEADING_COVER_INDICATOR,
         HASHDIFF_COVERAGE_DEFINITION as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl_rskc_rskc_prop_rl_pv') }}
@@ -54,6 +62,8 @@ union all
         COVERAGE_DESCRIPTION as COVERAGE_DESCRIPTION,
         COVERAGE_NAME as COVERAGE_NAME,
         PERIL_COVERED as PERIL_COVERED,
+        COVERAGE_PLAN_VARIANT as COVERAGE_PLAN_VARIANT,
+        LEADING_COVER_INDICATOR as LEADING_COVER_INDICATOR,
         HASHDIFF_COVERAGE_DEFINITION as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl_rskp_rl_pv') }}

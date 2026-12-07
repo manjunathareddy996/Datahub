@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
--- FEED for SAT_PARTY_IDENTITY (target track): unions 14 feeder(s).
+-- FEED for SAT_PARTY_IDENTITY (target track): unions 15 feeder(s) (merged with the former aug feed).
 --
 -- Payload is the union over ALL feeders, null-padded to the SATELLITE -- not to any one
--- feeder group (BUILD_RULES 6). 15 payload column(s), 0 child-key column(s).
+-- feeder group (BUILD_RULES 6). 20 payload column(s), 0 child-key column(s).
 --
 -- The hashdiff is renamed here from the wide stage's HASHDIFF_PARTY_IDENTITY to the bare HASHDIFF the sibling
 -- writes on all 45 of its satellites. The wide stage cannot use the bare name because
@@ -26,6 +26,11 @@
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmap_pv') }}
@@ -48,6 +53,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmpty') }}
@@ -70,6 +80,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmrsk_party') }}
@@ -92,6 +107,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv') }}
@@ -114,6 +134,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_clmrsk_rska_properties_pv') }}
@@ -136,6 +161,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        CREATED_BY_USER_REFERENCE as CREATED_BY_USER_REFERENCE,
+        GUARDIAN_NAME as GUARDIAN_NAME,
+        PARTY_COUNTRY as PARTY_COUNTRY,
+        RECORD_LAST_MODIFIED_DATE as RECORD_LAST_MODIFIED_DATE,
+        SOURCE_REFERENCE_CODE as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_mbr') }}
@@ -158,6 +188,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        CREATED_BY_USER_REFERENCE as CREATED_BY_USER_REFERENCE,
+        GUARDIAN_NAME as GUARDIAN_NAME,
+        PARTY_COUNTRY as PARTY_COUNTRY,
+        RECORD_LAST_MODIFIED_DATE as RECORD_LAST_MODIFIED_DATE,
+        SOURCE_REFERENCE_CODE as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_mbr_pp_sp_pv') }}
@@ -180,6 +215,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_rskp_msp_msd_prop_pv') }}
@@ -202,6 +242,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_rskp_sp_pv') }}
@@ -224,6 +269,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_policy_relation') }}
@@ -246,6 +296,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        CREATED_BY_USER_REFERENCE as CREATED_BY_USER_REFERENCE,
+        GUARDIAN_NAME as GUARDIAN_NAME,
+        PARTY_COUNTRY as PARTY_COUNTRY,
+        RECORD_LAST_MODIFIED_DATE as RECORD_LAST_MODIFIED_DATE,
+        SOURCE_REFERENCE_CODE as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_prp') }}
@@ -268,6 +323,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        CREATED_BY_USER_REFERENCE as CREATED_BY_USER_REFERENCE,
+        GUARDIAN_NAME as GUARDIAN_NAME,
+        PARTY_COUNTRY as PARTY_COUNTRY,
+        RECORD_LAST_MODIFIED_DATE as RECORD_LAST_MODIFIED_DATE,
+        SOURCE_REFERENCE_CODE as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_prp_pp_sp_pv') }}
@@ -290,6 +350,11 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl_msp_imsd_inp_pv') }}
@@ -312,7 +377,39 @@ union all
         PARTY_SUB_TYPE_CODE as PARTY_SUB_TYPE_CODE,
         PARTY_TYPE_CODE as PARTY_TYPE_CODE,
         SALUTATION as SALUTATION,
+        null as CREATED_BY_USER_REFERENCE,
+        null as GUARDIAN_NAME,
+        null as PARTY_COUNTRY,
+        null as RECORD_LAST_MODIFIED_DATE,
+        null as SOURCE_REFERENCE_CODE,
         HASHDIFF_PARTY_IDENTITY as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl_rskp_rl_pv') }}
     where PARTY_HKEY__POLICYHOLDER is not null
+union all
+    select
+        PARTY_HKEY__CLAIMANT as PARTY_HKEY,
+        null as AGE,
+        null as COUNTRY_OF_BIRTH,
+        null as COUNTRY_OF_RESIDENCE,
+        null as DATE_OF_BIRTH,
+        null as FIRST_NAME,
+        null as GENDER_CODE,
+        null as LAST_NAME,
+        null as MIDDLE_NAME,
+        null as NATIONALITY,
+        null as PARTY_FULL_NAME,
+        null as PARTY_LEGAL_NAME,
+        null as PARTY_STATUS,
+        null as PARTY_SUB_TYPE_CODE,
+        null as PARTY_TYPE_CODE,
+        null as SALUTATION,
+        CREATED_BY_USER_REFERENCE,
+        GUARDIAN_NAME,
+        PARTY_COUNTRY,
+        RECORD_LAST_MODIFIED_DATE::timestamp_ntz as RECORD_LAST_MODIFIED_DATE,
+        SOURCE_REFERENCE_CODE,
+        HASHDIFF_PARTY_IDENTITY as HASHDIFF,
+        LOAD_DATETIME, RECORD_SOURCE
+    from {{ ref('stg2_mt_aug__clm_clmd_clmrsk_rska_msp_msd_prop_pv__sat_aug_party_identity') }}
+    where PARTY_HKEY__CLAIMANT is not null

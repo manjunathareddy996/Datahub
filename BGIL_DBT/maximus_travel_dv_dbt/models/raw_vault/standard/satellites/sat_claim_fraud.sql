@@ -8,12 +8,16 @@
 -- The sibling does not build this satellite, so this build ESTABLISHES its contract
 -- (BUILD_RULES 7.3): bare HASHDIFF, CLAIM_HKEY, single-active.
 
+-- MERGED: includes the former SAT_AUG_CLAIM_FRAUD payload (FRAUD_SEVERITY_GRADE, MATERIAL_NON_DISCLOSURE_INDICATOR, NON_DISCLOSURE_INDICATOR).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_claim_fraud'
 src_pk: 'CLAIM_HKEY'
 src_payload:
   - 'INVESTIGATION_REFERENCE'
   - 'INVESTIGATION_STATUS'
+  - 'FRAUD_SEVERITY_GRADE'
+  - 'MATERIAL_NON_DISCLOSURE_INDICATOR'
+  - 'NON_DISCLOSURE_INDICATOR'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

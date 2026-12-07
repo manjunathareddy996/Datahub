@@ -63,6 +63,11 @@ hashed_columns:
       - 'PARTY_SUB_TYPE_CODE'
       - 'PARTY_TYPE_CODE'
       - 'SALUTATION'
+      - 'CREATED_BY_USER_REFERENCE'
+      - 'GUARDIAN_NAME'
+      - 'PARTY_COUNTRY'
+      - 'RECORD_LAST_MODIFIED_DATE'
+      - 'SOURCE_REFERENCE_CODE'
   HASHDIFF_PARTY_ORGANISATION_PROFILE:
     is_hashdiff: true
     columns:
@@ -135,6 +140,11 @@ derived_columns:
   REGISTERED_BUSINESS_TRUST_INDICATOR: 'cast(null as varchar)'
   REGISTERED_COMPANY_DECLARED_INDICATOR: 'cast(null as varchar)'
   TRADE_NAME: 'cast(null as varchar)'
+  CREATED_BY_USER_REFERENCE: 'created_by'
+  GUARDIAN_NAME: 'cast(null as varchar)'
+  PARTY_COUNTRY: 'cast(null as varchar)'
+  RECORD_LAST_MODIFIED_DATE: 'party_last_modification_date'
+  SOURCE_REFERENCE_CODE: 'cast(null as varchar)'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS'
 {%- endset -%}

@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
--- FEED for SAT_FINTXN_TAX (target track): unions 2 feeder(s).
+-- FEED for SAT_FINTXN_TAX (target track): unions 4 feeder(s) (merged with the former aug feed).
 --
 -- Payload is the union over ALL feeders, null-padded to the SATELLITE -- not to any one
--- feeder group (BUILD_RULES 6). 13 payload column(s), 1 child-key column(s).
+-- feeder group (BUILD_RULES 6). 31 payload column(s), 1 child-key column(s).
 --
 -- The hashdiff is renamed here from the wide stage's HASHDIFF_FINTXN_TAX to the bare HASHDIFF the sibling
 -- writes on all 45 of its satellites. The wide stage cannot use the bare name because
@@ -25,6 +25,24 @@
         TAX_RATE as TAX_RATE,
         TDS_AMOUNT as TDS_AMOUNT,
         TDS_RATE as TDS_RATE,
+        null as INVOICE_MODE,
+        null as SUPPLIER_INVOICE_NUMBER,
+        null as TDS_CERTIFICATE_NUMBER,
+        null as TDS_DEMAND_DRAFT_PAYABLE_AT,
+        null as TDS_DEMAND_DRAFT_STATE,
+        null as TDS_NON_DEDUCTION_INDICATOR,
+        null as TDS_NON_DEDUCTION_REASON,
+        null as TDS_REMITTANCE_MODE,
+        null as TDS_REMITTANCE_PORTAL_REFERENCE_NUMBER,
+        null as TDS_SEPARATE_CHEQUE_INDICATOR,
+        null as TDS_SEPARATE_PAYMENT_INDICATOR,
+        null as TDS_SOURCE_SYSTEM_REFERENCE_NUMBER,
+        null as TDS_WAIVED_INDICATOR,
+        null as TDS_WAIVED_REASON,
+        null as UGST_AMOUNT,
+        null as UGST_RATE,
+        null as UTGST_AMOUNT,
+        null as VAT_REGISTRATION_NUMBER,
         HASHDIFF_FINTXN_TAX as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_up__clm_clmd_clmpay_payp_pv__sat_fintxn_tax') }}
@@ -46,7 +64,103 @@ union all
         TAX_RATE as TAX_RATE,
         TDS_AMOUNT as TDS_AMOUNT,
         TDS_RATE as TDS_RATE,
+        null as INVOICE_MODE,
+        null as SUPPLIER_INVOICE_NUMBER,
+        null as TDS_CERTIFICATE_NUMBER,
+        null as TDS_DEMAND_DRAFT_PAYABLE_AT,
+        null as TDS_DEMAND_DRAFT_STATE,
+        null as TDS_NON_DEDUCTION_INDICATOR,
+        null as TDS_NON_DEDUCTION_REASON,
+        null as TDS_REMITTANCE_MODE,
+        null as TDS_REMITTANCE_PORTAL_REFERENCE_NUMBER,
+        null as TDS_SEPARATE_CHEQUE_INDICATOR,
+        null as TDS_SEPARATE_PAYMENT_INDICATOR,
+        null as TDS_SOURCE_SYSTEM_REFERENCE_NUMBER,
+        null as TDS_WAIVED_INDICATOR,
+        null as TDS_WAIVED_REASON,
+        null as UGST_AMOUNT,
+        null as UGST_RATE,
+        null as UTGST_AMOUNT,
+        null as VAT_REGISTRATION_NUMBER,
         HASHDIFF_FINTXN_TAX as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_up__clm_clmd_clmrsk_rska_msp_msd_prop_pv__sat_fintxn_tax') }}
     where FINANCIAL_TRANSACTION_HKEY__CLAIM_BILL_INVOICE is not null
+union all
+    select
+        FINANCIAL_TRANSACTION_HKEY__CLAIM_PAYMENT as FINANCIAL_TRANSACTION_HKEY,
+        TAX_TYPE,
+        null as CGST_AMOUNT,
+        null as CGST_RATE,
+        null as IGST_AMOUNT,
+        null as IGST_RATE,
+        null as PLACE_OF_SUPPLY,
+        null as SGST_AMOUNT,
+        null as SGST_RATE,
+        null as TAX_APPLICABLE_INDICATOR,
+        null as TAX_INVOICE_DATE,
+        null as TAX_INVOICE_NUMBER,
+        null as TAX_RATE,
+        null as TDS_AMOUNT,
+        null as TDS_RATE,
+        INVOICE_MODE,
+        SUPPLIER_INVOICE_NUMBER,
+        TDS_CERTIFICATE_NUMBER,
+        TDS_DEMAND_DRAFT_PAYABLE_AT,
+        TDS_DEMAND_DRAFT_STATE,
+        TDS_NON_DEDUCTION_INDICATOR,
+        TDS_NON_DEDUCTION_REASON,
+        TDS_REMITTANCE_MODE,
+        TDS_REMITTANCE_PORTAL_REFERENCE_NUMBER,
+        TDS_SEPARATE_CHEQUE_INDICATOR,
+        TDS_SEPARATE_PAYMENT_INDICATOR,
+        TDS_SOURCE_SYSTEM_REFERENCE_NUMBER,
+        TDS_WAIVED_INDICATOR,
+        TDS_WAIVED_REASON,
+        UGST_AMOUNT,
+        UGST_RATE,
+        UTGST_AMOUNT,
+        VAT_REGISTRATION_NUMBER,
+        HASHDIFF_FINTXN_TAX as HASHDIFF,
+        LOAD_DATETIME, RECORD_SOURCE
+    from {{ ref('stg2_mt_aug__clm_clmd_clmpay_payp_pv__sat_aug_fintxn_tax') }}
+    where FINANCIAL_TRANSACTION_HKEY__CLAIM_PAYMENT is not null
+union all
+    select
+        FINANCIAL_TRANSACTION_HKEY__CLAIM_PAYMENT as FINANCIAL_TRANSACTION_HKEY,
+        TAX_TYPE,
+        null as CGST_AMOUNT,
+        null as CGST_RATE,
+        null as IGST_AMOUNT,
+        null as IGST_RATE,
+        null as PLACE_OF_SUPPLY,
+        null as SGST_AMOUNT,
+        null as SGST_RATE,
+        null as TAX_APPLICABLE_INDICATOR,
+        null as TAX_INVOICE_DATE,
+        null as TAX_INVOICE_NUMBER,
+        null as TAX_RATE,
+        null as TDS_AMOUNT,
+        null as TDS_RATE,
+        INVOICE_MODE,
+        SUPPLIER_INVOICE_NUMBER,
+        TDS_CERTIFICATE_NUMBER,
+        TDS_DEMAND_DRAFT_PAYABLE_AT,
+        TDS_DEMAND_DRAFT_STATE,
+        TDS_NON_DEDUCTION_INDICATOR,
+        TDS_NON_DEDUCTION_REASON,
+        TDS_REMITTANCE_MODE,
+        TDS_REMITTANCE_PORTAL_REFERENCE_NUMBER,
+        TDS_SEPARATE_CHEQUE_INDICATOR,
+        TDS_SEPARATE_PAYMENT_INDICATOR,
+        TDS_SOURCE_SYSTEM_REFERENCE_NUMBER,
+        TDS_WAIVED_INDICATOR,
+        TDS_WAIVED_REASON,
+        UGST_AMOUNT,
+        UGST_RATE,
+        UTGST_AMOUNT,
+        VAT_REGISTRATION_NUMBER,
+        HASHDIFF_FINTXN_TAX as HASHDIFF,
+        LOAD_DATETIME, RECORD_SOURCE
+    from {{ ref('stg2_mt_aug__clm_clmd_clmrsk_rska_msp_msd_prop_pv__sat_aug_fintxn_tax') }}
+    where FINANCIAL_TRANSACTION_HKEY__CLAIM_PAYMENT is not null

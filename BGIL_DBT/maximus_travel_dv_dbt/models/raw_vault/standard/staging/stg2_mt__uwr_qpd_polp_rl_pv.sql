@@ -125,6 +125,8 @@ hashed_columns:
       - 'RECEIPT_DATE'
       - 'RECEIPT_NUMBER'
       - 'RECEIPT_TYPE'
+      - 'COLLECTION_DATE'
+      - 'PORTAL_PAYMENT_MODE_CODE'
   HASHDIFF_LNK_ROLE_CUSTOMER:
     is_hashdiff: true
     columns:
@@ -306,6 +308,8 @@ derived_columns:
   SENDER_NAME: 'cast(null as varchar)'
   SPECIAL_ENCLOSURES_DETAILS: 'cast(null as varchar)'
   SPECIAL_ENCLOSURES_INDICATOR: 'cast(null as varchar)'
+  COLLECTION_DATE: 'cast(null as varchar)'
+  PORTAL_PAYMENT_MODE_CODE: 'portal_payment_mode'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_POLICY_PROPERTY_RULE_LIST_PIVOT_VW'
 {%- endset -%}

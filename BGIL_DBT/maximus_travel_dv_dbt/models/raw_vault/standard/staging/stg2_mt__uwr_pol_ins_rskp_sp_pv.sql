@@ -57,12 +57,15 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'CONDITION_DESCRIPTION'
+      - 'SUB_CONDITION_VALUE'
   HASHDIFF_COVERAGE_DEFINITION:
     is_hashdiff: true
     columns:
       - 'COVERAGE_DESCRIPTION'
       - 'COVERAGE_NAME'
       - 'PERIL_COVERED'
+      - 'COVERAGE_PLAN_VARIANT'
+      - 'LEADING_COVER_INDICATOR'
   HASHDIFF_PARTY_IDENTITY:
     is_hashdiff: true
     columns:
@@ -159,10 +162,12 @@ hashed_columns:
     columns:
       - 'DEPOSIT_PREMIUM_INDICATOR'
       - 'RATE_BASIS'
+      - 'DEPOSIT_PREMIUM_BASIS'
   HASHDIFF_PRODUCT_TERMS:
     is_hashdiff: true
     columns:
       - 'FREE_LOOK_PERIOD'
+      - 'CHILD_POLICY_MAXIMUM_DURATION'
   HASHDIFF_RISK_OBJECT_CORE:
     is_hashdiff: true
     columns:
@@ -172,6 +177,9 @@ hashed_columns:
       - 'RISK_OBJECT_DESCRIPTION'
       - 'RISK_OBJECT_REFERENCE_NUMBER'
       - 'RISK_OBJECT_TYPE'
+      - 'RISK_ENTRY_DATE'
+      - 'RISK_LEVEL_EXCHANGE_RATE'
+      - 'RISK_LINE_SEQUENCE_NUMBER'
   HASHDIFF_RISK_OBJECT_VALUATION:
     is_hashdiff: true
     columns:
@@ -186,6 +194,16 @@ hashed_columns:
       - 'PRE_EXISTING_DISEASE_DESCRIPTION'
       - 'PRE_EXISTING_DISEASE_INDICATOR'
       - 'SMOKER_INDICATOR'
+      - 'ALCOHOL_USE_INDICATOR'
+      - 'EMPLOYEE_NUMBER'
+      - 'GOOD_HEALTH_DECLARATION_INDICATOR'
+      - 'INSURED_SAME_AS_POLICYHOLDER_INDICATOR'
+      - 'MEDICAL_CHECK_REQUIRED_INDICATOR'
+      - 'NOMINEE_DETAILS'
+      - 'OTHER_INSURANCE_HELD_DETAIL'
+      - 'PREVIOUS_CLAIM_DECLARATION_DETAIL'
+      - 'RECREATIONAL_DRUG_USE_INDICATOR'
+      - 'RELATIONSHIP_TO_PRIMARY_INSURED'
   HASHDIFF_RISK_PERSON_TRAVEL:
     is_hashdiff: true
     columns:
@@ -195,6 +213,30 @@ hashed_columns:
       - 'TRIP_END_DATE'
       - 'TRIP_START_DATE'
       - 'TRIP_TYPE'
+      - 'ARRIVAL_COUNTRY'
+      - 'ARRIVAL_DATE'
+      - 'ARRIVAL_TIME'
+      - 'COVER_TRIP_TYPE'
+      - 'DEPARTURE_AIRPORT_CODE'
+      - 'DEPARTURE_COUNTRY'
+      - 'DEPARTURE_TIME'
+      - 'DESTINATION_CONTINENT'
+      - 'FLIGHT_ITINERARY_DETAIL'
+      - 'FLIGHT_NUMBER'
+      - 'GUIDED_TOUR_INDICATOR'
+      - 'OVERSEAS_STAY_DAYS'
+      - 'PLAN_NAME'
+      - 'PRIORITY_MEMBER_INDICATOR'
+      - 'RISK_COVER_EXPIRY_DATE'
+      - 'RISK_COVER_INCEPTION_DATE'
+      - 'RISK_PLAN_CODE'
+      - 'STANDARD_RISK_INDICATOR'
+      - 'TRIP_COVERAGE_BASIS'
+      - 'TRIP_DESCRIPTION'
+      - 'TRIP_DURATION_TYPE'
+      - 'TRIP_ORIGIN_PLACE'
+      - 'UHC_CODE'
+      - 'VISA_APPLICATION_NUMBER'
 derived_columns:
   COVERAGE_BK: "nullif(trim(case when nullif(trim(cover_code),'') is not null then 'COV:' || nullif(trim(cover_code), '') end),'')"
   COVERAGE_NK: "'HUB_COVERAGE|' || (nullif(trim(case when nullif(trim(cover_code),'') is not null then 'COV:' || nullif(trim(cover_code), '') end),''))"
@@ -305,6 +347,48 @@ derived_columns:
   SUM_INSURED_BREAK_UP_DETAIL: 'cast(null as varchar)'
   INSURED_VALUE_IN_SUM_INSURED_CURRENCY: 'sum_insured_in_si_currency'
   INSURED_VALUE_IN_TRANSACTION_CURRENCY: 'risk_sum_insured_in_transaction_currency'
+  SUB_CONDITION_VALUE: 'sub1'
+  COVERAGE_PLAN_VARIANT: 'cover_plan'
+  LEADING_COVER_INDICATOR: 'leading_cover'
+  DEPOSIT_PREMIUM_BASIS: 'minimum_deposit_premium_type'
+  CHILD_POLICY_MAXIMUM_DURATION: 'child_policy_max_duration'
+  RISK_ENTRY_DATE: 'entry_date'
+  RISK_LEVEL_EXCHANGE_RATE: 'forex_rate_at_risk_level'
+  RISK_LINE_SEQUENCE_NUMBER: 'cast(null as varchar)'
+  ALCOHOL_USE_INDICATOR: 'drink_alcohol'
+  EMPLOYEE_NUMBER: 'employee_number'
+  GOOD_HEALTH_DECLARATION_INDICATOR: 'good_health_declaration_flag'
+  INSURED_SAME_AS_POLICYHOLDER_INDICATOR: 'is_the_insured_same_as_policy_holder'
+  MEDICAL_CHECK_REQUIRED_INDICATOR: 'medical_check'
+  NOMINEE_DETAILS: 'nominee_details'
+  OTHER_INSURANCE_HELD_DETAIL: 'insurance_details_if_any_healthpa_etc'
+  PREVIOUS_CLAIM_DECLARATION_DETAIL: 'claim_details'
+  RECREATIONAL_DRUG_USE_INDICATOR: 'do_you_do_recreational_drug_use'
+  RELATIONSHIP_TO_PRIMARY_INSURED: 'relationship_to_insured'
+  ARRIVAL_COUNTRY: 'cast(null as varchar)'
+  ARRIVAL_DATE: 'cast(null as varchar)'
+  ARRIVAL_TIME: 'cast(null as varchar)'
+  COVER_TRIP_TYPE: 'cast(null as varchar)'
+  DEPARTURE_AIRPORT_CODE: 'cast(null as varchar)'
+  DEPARTURE_COUNTRY: 'cast(null as varchar)'
+  DEPARTURE_TIME: 'cast(null as varchar)'
+  DESTINATION_CONTINENT: 'cast(null as varchar)'
+  FLIGHT_ITINERARY_DETAIL: 'flight_details'
+  FLIGHT_NUMBER: 'cast(null as varchar)'
+  GUIDED_TOUR_INDICATOR: 'guided_tours'
+  OVERSEAS_STAY_DAYS: 'total_stay_overseas_in_days'
+  PLAN_NAME: 'plan_name'
+  PRIORITY_MEMBER_INDICATOR: 'priority_member'
+  RISK_COVER_EXPIRY_DATE: 'risk_expiry_date'
+  RISK_COVER_INCEPTION_DATE: 'risk_inception_date'
+  RISK_PLAN_CODE: 'risk_plan'
+  STANDARD_RISK_INDICATOR: 'standard_risk_ace'
+  TRIP_COVERAGE_BASIS: 'cast(null as varchar)'
+  TRIP_DESCRIPTION: 'trip_details'
+  TRIP_DURATION_TYPE: 'cast(null as varchar)'
+  TRIP_ORIGIN_PLACE: 'place_of_origin'
+  UHC_CODE: 'uhc_code'
+  VISA_APPLICATION_NUMBER: 'visa_application_number'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
 {%- endset -%}

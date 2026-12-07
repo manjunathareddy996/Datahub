@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
--- FEED for SAT_PARTY_EMPLOYMENT (target track): unions 4 feeder(s).
+-- FEED for SAT_PARTY_EMPLOYMENT (target track): unions 4 feeder(s) (merged with the former aug feed).
 --
 -- Payload is the union over ALL feeders, null-padded to the SATELLITE -- not to any one
--- feeder group (BUILD_RULES 6). 4 payload column(s), 0 child-key column(s).
+-- feeder group (BUILD_RULES 6). 7 payload column(s), 0 child-key column(s).
 --
 -- The hashdiff is renamed here from the wide stage's HASHDIFF_PARTY_EMPLOYMENT to the bare HASHDIFF the sibling
 -- writes on all 45 of its satellites. The wide stage cannot use the bare name because
@@ -15,6 +15,9 @@
         OCCUPATION_CODE as OCCUPATION_CODE,
         OCCUPATION_DESCRIPTION as OCCUPATION_DESCRIPTION,
         PROFESSIONAL_REGISTRATION_NUMBER as PROFESSIONAL_REGISTRATION_NUMBER,
+        null as EMPLOYER_DETAILS_NARRATIVE,
+        null as PRIMARY_PROFESSION,
+        null as USED_CAR_DEALER_OCCUPATION_INDICATOR,
         HASHDIFF_PARTY_EMPLOYMENT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_mbr') }}
@@ -26,6 +29,9 @@ union all
         OCCUPATION_CODE as OCCUPATION_CODE,
         OCCUPATION_DESCRIPTION as OCCUPATION_DESCRIPTION,
         PROFESSIONAL_REGISTRATION_NUMBER as PROFESSIONAL_REGISTRATION_NUMBER,
+        EMPLOYER_DETAILS_NARRATIVE as EMPLOYER_DETAILS_NARRATIVE,
+        PRIMARY_PROFESSION as PRIMARY_PROFESSION,
+        USED_CAR_DEALER_OCCUPATION_INDICATOR as USED_CAR_DEALER_OCCUPATION_INDICATOR,
         HASHDIFF_PARTY_EMPLOYMENT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_mbr_pp_sp_pv') }}
@@ -37,6 +43,9 @@ union all
         OCCUPATION_CODE as OCCUPATION_CODE,
         OCCUPATION_DESCRIPTION as OCCUPATION_DESCRIPTION,
         PROFESSIONAL_REGISTRATION_NUMBER as PROFESSIONAL_REGISTRATION_NUMBER,
+        null as EMPLOYER_DETAILS_NARRATIVE,
+        null as PRIMARY_PROFESSION,
+        null as USED_CAR_DEALER_OCCUPATION_INDICATOR,
         HASHDIFF_PARTY_EMPLOYMENT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_prp') }}
@@ -48,6 +57,9 @@ union all
         OCCUPATION_CODE as OCCUPATION_CODE,
         OCCUPATION_DESCRIPTION as OCCUPATION_DESCRIPTION,
         PROFESSIONAL_REGISTRATION_NUMBER as PROFESSIONAL_REGISTRATION_NUMBER,
+        EMPLOYER_DETAILS_NARRATIVE as EMPLOYER_DETAILS_NARRATIVE,
+        PRIMARY_PROFESSION as PRIMARY_PROFESSION,
+        USED_CAR_DEALER_OCCUPATION_INDICATOR as USED_CAR_DEALER_OCCUPATION_INDICATOR,
         HASHDIFF_PARTY_EMPLOYMENT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_prp_pp_sp_pv') }}

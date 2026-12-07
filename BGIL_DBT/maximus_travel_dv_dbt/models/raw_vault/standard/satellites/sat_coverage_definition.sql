@@ -10,6 +10,7 @@
 -- the sibling does not carry, the SIBLING WINS and the difference is a modeller item
 -- in the build report -- it is not resolved here.
 
+-- MERGED: includes the former SAT_AUG_COVERAGE_DEFINITION payload (COVERAGE_PLAN_VARIANT, LEADING_COVER_INDICATOR).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_coverage_definition'
 src_pk: 'COVERAGE_HKEY'
@@ -17,6 +18,8 @@ src_payload:
   - 'COVERAGE_DESCRIPTION'
   - 'COVERAGE_NAME'
   - 'PERIL_COVERED'
+  - 'COVERAGE_PLAN_VARIANT'
+  - 'LEADING_COVER_INDICATOR'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

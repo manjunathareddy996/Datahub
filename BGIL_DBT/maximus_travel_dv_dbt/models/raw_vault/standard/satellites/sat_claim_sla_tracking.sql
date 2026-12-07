@@ -8,11 +8,15 @@
 -- The sibling does not build this satellite, so this build ESTABLISHES its contract
 -- (BUILD_RULES 7.3): bare HASHDIFF, CLAIM_HKEY, single-active.
 
+-- MERGED: includes the former SAT_AUG_CLAIM_SLA_TRACKING payload (CASE_MANAGEMENT_INDICATOR, LOSS_MANAGEMENT_CASE_STATUS, LOSS_MANAGEMENT_INTERIM_UPDATE).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_claim_sla_tracking'
 src_pk: 'CLAIM_HKEY'
 src_payload:
   - 'LAST_ACTION_DATE'
+  - 'CASE_MANAGEMENT_INDICATOR'
+  - 'LOSS_MANAGEMENT_CASE_STATUS'
+  - 'LOSS_MANAGEMENT_INTERIM_UPDATE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

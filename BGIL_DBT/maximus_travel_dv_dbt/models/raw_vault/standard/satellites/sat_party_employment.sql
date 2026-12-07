@@ -10,6 +10,7 @@
 -- the sibling does not carry, the SIBLING WINS and the difference is a modeller item
 -- in the build report -- it is not resolved here.
 
+-- MERGED: includes the former SAT_AUG_PARTY_EMPLOYMENT payload (EMPLOYER_DETAILS_NARRATIVE, PRIMARY_PROFESSION, USED_CAR_DEALER_OCCUPATION_INDICATOR).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_party_employment'
 src_pk: 'PARTY_HKEY'
@@ -18,6 +19,9 @@ src_payload:
   - 'OCCUPATION_CODE'
   - 'OCCUPATION_DESCRIPTION'
   - 'PROFESSIONAL_REGISTRATION_NUMBER'
+  - 'EMPLOYER_DETAILS_NARRATIVE'
+  - 'PRIMARY_PROFESSION'
+  - 'USED_CAR_DEALER_OCCUPATION_INDICATOR'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

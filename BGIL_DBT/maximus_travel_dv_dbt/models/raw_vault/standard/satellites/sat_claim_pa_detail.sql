@@ -8,12 +8,17 @@
 -- The sibling does not build this satellite, so this build ESTABLISHES its contract
 -- (BUILD_RULES 7.3): bare HASHDIFF, CLAIM_HKEY, single-active.
 
+-- MERGED: includes the former SAT_AUG_CLAIM_PA_DETAIL payload (DEATH_INDICATOR, DEATH_OR_HOSPITALISATION_INDICATOR, DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR, DECEASED_INSURED_WITH_INSURER_INDICATOR).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_claim_pa_detail'
 src_pk: 'CLAIM_HKEY'
 src_payload:
   - 'DISABILITY_PERCENTAGE'
   - 'DISABILITY_TYPE'
+  - 'DEATH_INDICATOR'
+  - 'DEATH_OR_HOSPITALISATION_INDICATOR'
+  - 'DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR'
+  - 'DECEASED_INSURED_WITH_INSURER_INDICATOR'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

@@ -138,6 +138,8 @@ hashed_columns:
     columns:
       - 'EXPENSE_SHARE_AMOUNT'
       - 'LEADER_INDICATOR'
+      - 'CO_INSURANCE_APPLICABLE_INDICATOR'
+      - 'CO_INSURANCE_LOSS_RESERVE_AMOUNT'
   HASHDIFF_CLAIM_FNOL:
     is_hashdiff: true
     columns:
@@ -160,6 +162,9 @@ hashed_columns:
     columns:
       - 'INVESTIGATION_REFERENCE'
       - 'INVESTIGATION_STATUS'
+      - 'FRAUD_SEVERITY_GRADE'
+      - 'MATERIAL_NON_DISCLOSURE_INDICATOR'
+      - 'NON_DISCLOSURE_INDICATOR'
   HASHDIFF_CLAIM_HEADER:
     is_hashdiff: true
     columns:
@@ -177,6 +182,22 @@ hashed_columns:
       - 'NOTIFICATION_DATE'
       - 'PRIORITY_CODE'
       - 'REGISTRATION_DATE'
+      - 'ADD_ON_COVERS_CLAIMED'
+      - 'CERTIFICATE_OF_INSURANCE_STATUS'
+      - 'CLAIM_CLOSE_REASON'
+      - 'CLAIM_LOCATION_CODE'
+      - 'CLAIM_STATE'
+      - 'CLONE_TYPE'
+      - 'HEAD_OFFICE_ORG_UNIT_CODE'
+      - 'LOSS_CAUSE_DESCRIPTION'
+      - 'PRIMARY_CAUSE_OF_LOSS_CODE'
+      - 'PRIMARY_CAUSE_OF_LOSS_DESCRIPTION'
+      - 'REGISTRATION_ORG_UNIT_CODE'
+      - 'REGISTRATION_TIME'
+      - 'REOPENING_TYPE'
+      - 'ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR'
+      - 'SECONDARY_CAUSE_OF_LOSS_CODE'
+      - 'SECONDARY_CAUSE_OF_LOSS_DESCRIPTION'
   HASHDIFF_CLAIM_HEALTH_DETAIL:
     is_hashdiff: true
     columns:
@@ -305,6 +326,16 @@ hashed_columns:
     columns:
       - 'CREDIT_SCORE'
       - 'INCOME_SOURCE'
+      - 'BANKING_DETAILS_NARRATIVE'
+      - 'CHEQUE_RECEIPTING_BLOCKED_INDICATOR'
+      - 'CHEQUE_RECEIPTING_BLOCK_REASON'
+      - 'CREDIT_CARD_DETAILS_NARRATIVE'
+      - 'CREDIT_LIMIT_REFERENCE'
+      - 'HIGH_NET_WORTH_INDIVIDUAL_INDICATOR'
+      - 'INCOME_SEGMENT'
+      - 'INCOME_TAX_RETURN_FILED_LAST_TWO_YEARS_INDICATOR'
+      - 'LOWER_TDS_CERTIFICATE_REFERENCE'
+      - 'MONTHLY_INCOME_DECLARED'
   HASHDIFF_PARTY_IDENTITY:
     is_hashdiff: true
     columns:
@@ -665,6 +696,37 @@ derived_columns:
   LATEST_POLICY_PRODUCT_NAME: 'latest_policy_product_name'
   LATEST_POLICY_SUB_CHANNEL: 'latest_policy_sub_channnel'
   MULTI_CHANNEL_PURCHASE_INDICATOR: 'customer_taking_policies_from_multiple_channels'
+  CO_INSURANCE_APPLICABLE_INDICATOR: 'coalesce(coinsurance_applicable, coinsurance_applicability)'
+  CO_INSURANCE_LOSS_RESERVE_AMOUNT: 'cast(null as varchar)'
+  FRAUD_SEVERITY_GRADE: 'cast(null as varchar)'
+  MATERIAL_NON_DISCLOSURE_INDICATOR: 'cast(null as varchar)'
+  NON_DISCLOSURE_INDICATOR: 'non_disclosure'
+  ADD_ON_COVERS_CLAIMED: 'add_on_covers'
+  CERTIFICATE_OF_INSURANCE_STATUS: 'coi_status'
+  CLAIM_CLOSE_REASON: 'claim_close_reason'
+  CLAIM_LOCATION_CODE: 'claim_location'
+  CLAIM_STATE: 'stateclaim'
+  CLONE_TYPE: 'clone_type'
+  HEAD_OFFICE_ORG_UNIT_CODE: 'ho_id'
+  LOSS_CAUSE_DESCRIPTION: 'cast(null as varchar)'
+  PRIMARY_CAUSE_OF_LOSS_CODE: 'cast(null as varchar)'
+  PRIMARY_CAUSE_OF_LOSS_DESCRIPTION: 'cast(null as varchar)'
+  REGISTRATION_ORG_UNIT_CODE: 'claim_registration_location_'
+  REGISTRATION_TIME: 'claim_registration_time'
+  REOPENING_TYPE: 'claim_reopening_type'
+  ROADSIDE_ASSISTANCE_REQUIRED_INDICATOR: 'required_road_side_assistance'
+  SECONDARY_CAUSE_OF_LOSS_CODE: 'cast(null as varchar)'
+  SECONDARY_CAUSE_OF_LOSS_DESCRIPTION: 'cast(null as varchar)'
+  BANKING_DETAILS_NARRATIVE: 'cast(null as varchar)'
+  CHEQUE_RECEIPTING_BLOCKED_INDICATOR: 'cast(null as varchar)'
+  CHEQUE_RECEIPTING_BLOCK_REASON: 'cast(null as varchar)'
+  CREDIT_CARD_DETAILS_NARRATIVE: 'cast(null as varchar)'
+  CREDIT_LIMIT_REFERENCE: 'cast(null as varchar)'
+  HIGH_NET_WORTH_INDIVIDUAL_INDICATOR: 'cast(null as varchar)'
+  INCOME_SEGMENT: 'customer_income_segment'
+  INCOME_TAX_RETURN_FILED_LAST_TWO_YEARS_INDICATOR: 'cast(null as varchar)'
+  LOWER_TDS_CERTIFICATE_REFERENCE: 'cast(null as varchar)'
+  MONTHLY_INCOME_DECLARED: 'cast(null as varchar)'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
 {%- endset -%}

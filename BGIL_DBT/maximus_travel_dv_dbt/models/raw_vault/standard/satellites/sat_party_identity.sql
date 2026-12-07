@@ -10,6 +10,7 @@
 -- the sibling does not carry, the SIBLING WINS and the difference is a modeller item
 -- in the build report -- it is not resolved here.
 
+-- MERGED: includes the former SAT_AUG_PARTY_IDENTITY payload (CREATED_BY_USER_REFERENCE, GUARDIAN_NAME, PARTY_COUNTRY, RECORD_LAST_MODIFIED_DATE, SOURCE_REFERENCE_CODE).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_party_identity'
 src_pk: 'PARTY_HKEY'
@@ -29,6 +30,11 @@ src_payload:
   - 'PARTY_SUB_TYPE_CODE'
   - 'PARTY_TYPE_CODE'
   - 'SALUTATION'
+  - 'CREATED_BY_USER_REFERENCE'
+  - 'GUARDIAN_NAME'
+  - 'PARTY_COUNTRY'
+  - 'RECORD_LAST_MODIFIED_DATE'
+  - 'SOURCE_REFERENCE_CODE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

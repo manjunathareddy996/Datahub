@@ -46,6 +46,9 @@ hashed_columns:
     columns:
       - 'INVESTIGATION_REFERENCE'
       - 'INVESTIGATION_STATUS'
+      - 'FRAUD_SEVERITY_GRADE'
+      - 'MATERIAL_NON_DISCLOSURE_INDICATOR'
+      - 'NON_DISCLOSURE_INDICATOR'
   HASHDIFF_CLAIM_HEADER:
     is_hashdiff: true
     columns:
@@ -197,6 +200,9 @@ derived_columns:
   SENDER_NAME: 'sender_name'
   SPECIAL_ENCLOSURES_DETAILS: 'special_enclosures_details'
   SPECIAL_ENCLOSURES_INDICATOR: 'special_enclosures_flag'
+  FRAUD_SEVERITY_GRADE: 'cast(null as varchar)'
+  MATERIAL_NON_DISCLOSURE_INDICATOR: 'cast(null as varchar)'
+  NON_DISCLOSURE_INDICATOR: 'cast(null as varchar)'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
 {%- endset -%}

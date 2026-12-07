@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
--- FEED for SAT_COVERAGE_CONDITIONS (target track): unions 4 feeder(s).
+-- FEED for SAT_COVERAGE_CONDITIONS (target track): unions 4 feeder(s) (merged with the former aug feed).
 --
 -- Payload is the union over ALL feeders, null-padded to the SATELLITE -- not to any one
--- feeder group (BUILD_RULES 6). 1 payload column(s), 0 child-key column(s).
+-- feeder group (BUILD_RULES 6). 2 payload column(s), 0 child-key column(s).
 --
 -- The hashdiff is renamed here from the wide stage's HASHDIFF_COVERAGE_CONDITIONS to the bare HASHDIFF the sibling
 -- writes on all 45 of its satellites. The wide stage cannot use the bare name because
@@ -12,6 +12,7 @@
     select
         COVERAGE_HKEY as COVERAGE_HKEY,
         CONDITION_DESCRIPTION as CONDITION_DESCRIPTION,
+        null as SUB_CONDITION_VALUE,
         HASHDIFF_COVERAGE_CONDITIONS as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_cov_covp_sp_pv') }}
@@ -20,6 +21,7 @@ union all
     select
         COVERAGE_HKEY as COVERAGE_HKEY,
         CONDITION_DESCRIPTION as CONDITION_DESCRIPTION,
+        SUB_CONDITION_VALUE as SUB_CONDITION_VALUE,
         HASHDIFF_COVERAGE_CONDITIONS as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_ins_rskp_sp_pv') }}
@@ -28,6 +30,7 @@ union all
     select
         COVERAGE_HKEY as COVERAGE_HKEY,
         CONDITION_DESCRIPTION as CONDITION_DESCRIPTION,
+        null as SUB_CONDITION_VALUE,
         HASHDIFF_COVERAGE_CONDITIONS as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl_rskc_rskc_prop_rl_pv') }}
@@ -36,6 +39,7 @@ union all
     select
         COVERAGE_HKEY as COVERAGE_HKEY,
         CONDITION_DESCRIPTION as CONDITION_DESCRIPTION,
+        SUB_CONDITION_VALUE as SUB_CONDITION_VALUE,
         HASHDIFF_COVERAGE_CONDITIONS as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_rskl_rskp_rl_pv') }}

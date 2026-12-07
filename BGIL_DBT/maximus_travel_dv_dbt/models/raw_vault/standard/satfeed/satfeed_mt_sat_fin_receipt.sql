@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
--- FEED for SAT_FIN_RECEIPT (target track): unions 3 feeder(s).
+-- FEED for SAT_FIN_RECEIPT (target track): unions 3 feeder(s) (merged with the former aug feed).
 --
 -- Payload is the union over ALL feeders, null-padded to the SATELLITE -- not to any one
--- feeder group (BUILD_RULES 6). 6 payload column(s), 0 child-key column(s).
+-- feeder group (BUILD_RULES 6). 8 payload column(s), 0 child-key column(s).
 --
 -- The hashdiff is renamed here from the wide stage's HASHDIFF_FIN_RECEIPT to the bare HASHDIFF the sibling
 -- writes on all 45 of its satellites. The wide stage cannot use the bare name because
@@ -17,6 +17,8 @@
         RECEIPT_DATE::timestamp_ntz as RECEIPT_DATE,
         RECEIPT_NUMBER as RECEIPT_NUMBER,
         RECEIPT_TYPE as RECEIPT_TYPE,
+        COLLECTION_DATE as COLLECTION_DATE,
+        PORTAL_PAYMENT_MODE_CODE as PORTAL_PAYMENT_MODE_CODE,
         HASHDIFF_FIN_RECEIPT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_policy_payment_information') }}
@@ -30,6 +32,8 @@ union all
         RECEIPT_DATE::timestamp_ntz as RECEIPT_DATE,
         RECEIPT_NUMBER as RECEIPT_NUMBER,
         RECEIPT_TYPE as RECEIPT_TYPE,
+        COLLECTION_DATE as COLLECTION_DATE,
+        PORTAL_PAYMENT_MODE_CODE as PORTAL_PAYMENT_MODE_CODE,
         HASHDIFF_FIN_RECEIPT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_pol_polp_sp_pv') }}
@@ -43,6 +47,8 @@ union all
         RECEIPT_DATE::timestamp_ntz as RECEIPT_DATE,
         RECEIPT_NUMBER as RECEIPT_NUMBER,
         RECEIPT_TYPE as RECEIPT_TYPE,
+        COLLECTION_DATE as COLLECTION_DATE,
+        PORTAL_PAYMENT_MODE_CODE as PORTAL_PAYMENT_MODE_CODE,
         HASHDIFF_FIN_RECEIPT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__uwr_qpd_polp_rl_pv') }}

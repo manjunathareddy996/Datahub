@@ -8,12 +8,15 @@
 -- The sibling does not build this satellite, so this build ESTABLISHES its contract
 -- (BUILD_RULES 7.3): bare HASHDIFF, CLAIM_HKEY, single-active.
 
+-- MERGED: includes the former SAT_AUG_CLAIM_CO_RI_SHARE payload (CO_INSURANCE_APPLICABLE_INDICATOR, CO_INSURANCE_LOSS_RESERVE_AMOUNT).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_claim_co_ri_share'
 src_pk: 'CLAIM_HKEY'
 src_payload:
   - 'EXPENSE_SHARE_AMOUNT'
   - 'LEADER_INDICATOR'
+  - 'CO_INSURANCE_APPLICABLE_INDICATOR'
+  - 'CO_INSURANCE_LOSS_RESERVE_AMOUNT'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

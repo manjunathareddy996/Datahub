@@ -10,6 +10,7 @@
 -- the sibling does not carry, the SIBLING WINS and the difference is a modeller item
 -- in the build report -- it is not resolved here.
 
+-- MERGED: includes the former SAT_AUG_RISK_OBJECT_CORE payload (RISK_ENTRY_DATE, RISK_LEVEL_EXCHANGE_RATE, RISK_LINE_SEQUENCE_NUMBER).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_risk_object_core'
 src_pk: 'RISK_OBJECT_HKEY'
@@ -20,6 +21,9 @@ src_payload:
   - 'RISK_OBJECT_DESCRIPTION'
   - 'RISK_OBJECT_REFERENCE_NUMBER'
   - 'RISK_OBJECT_TYPE'
+  - 'RISK_ENTRY_DATE'
+  - 'RISK_LEVEL_EXCHANGE_RATE'
+  - 'RISK_LINE_SEQUENCE_NUMBER'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

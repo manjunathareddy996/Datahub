@@ -49,6 +49,8 @@ hashed_columns:
       - 'RECEIPT_DATE'
       - 'RECEIPT_NUMBER'
       - 'RECEIPT_TYPE'
+      - 'COLLECTION_DATE'
+      - 'PORTAL_PAYMENT_MODE_CODE'
   HASHDIFF_INSTRUMENT_DEFINITION:
     is_hashdiff: true
     columns:
@@ -81,6 +83,8 @@ derived_columns:
   TRANSACTION_TYPE: 'cast(null as varchar)'
   ACCOUNT_CATEGORY_CODE: 'cast(null as varchar)'
   BANK_BRANCH_CODE: 'cast(null as varchar)'
+  COLLECTION_DATE: 'collection_date'
+  PORTAL_PAYMENT_MODE_CODE: 'cast(null as varchar)'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_POLICY_PAYMENT_INFORMATION'
 {%- endset -%}

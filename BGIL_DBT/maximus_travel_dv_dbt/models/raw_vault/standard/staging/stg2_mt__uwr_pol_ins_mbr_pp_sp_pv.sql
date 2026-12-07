@@ -123,6 +123,9 @@ hashed_columns:
       - 'OCCUPATION_CODE'
       - 'OCCUPATION_DESCRIPTION'
       - 'PROFESSIONAL_REGISTRATION_NUMBER'
+      - 'EMPLOYER_DETAILS_NARRATIVE'
+      - 'PRIMARY_PROFESSION'
+      - 'USED_CAR_DEALER_OCCUPATION_INDICATOR'
   HASHDIFF_PARTY_FRAUD_PROFILE:
     is_hashdiff: true
     columns:
@@ -139,6 +142,9 @@ hashed_columns:
       - 'HEIGHT'
       - 'PRE_EXISTING_DISEASE_DESCRIPTION'
       - 'WEIGHT'
+      - 'DISABILITY_BODY_LOCATION'
+      - 'ICD_DIAGNOSIS_CODE'
+      - 'SURGERY_HISTORY_DESCRIPTION'
   HASHDIFF_PARTY_IDENTITY:
     is_hashdiff: true
     columns:
@@ -157,6 +163,11 @@ hashed_columns:
       - 'PARTY_SUB_TYPE_CODE'
       - 'PARTY_TYPE_CODE'
       - 'SALUTATION'
+      - 'CREATED_BY_USER_REFERENCE'
+      - 'GUARDIAN_NAME'
+      - 'PARTY_COUNTRY'
+      - 'RECORD_LAST_MODIFIED_DATE'
+      - 'SOURCE_REFERENCE_CODE'
   HASHDIFF_PARTY_INDIVIDUAL_DEMOGRAPHICS:
     is_hashdiff: true
     columns:
@@ -166,6 +177,24 @@ hashed_columns:
       - 'MARITAL_STATUS'
       - 'SPOUSE_NAME'
       - 'YEARS_IN_CITY'
+      - 'AGE_BAND'
+      - 'BASIC_QUALIFICATION_BOARD_NAME'
+      - 'BASIC_QUALIFICATION_DETAILS'
+      - 'BASIC_QUALIFICATION_ROLL_NUMBER'
+      - 'DATE_OF_MARRIAGE'
+      - 'EDUCATIONAL_INSTITUTE_NAME'
+      - 'MOTHER_MAIDEN_NAME'
+      - 'NOMINEE_DETAILS_DESCRIPTION'
+      - 'NUMBER_OF_DAUGHTERS'
+      - 'NUMBER_OF_SONS'
+      - 'OTHER_QUALIFICATION_DESCRIPTION'
+      - 'OTHER_RELATIONSHIP_DESCRIPTION'
+      - 'PERSONAL_DETAILS_DESCRIPTION'
+      - 'PROFESSIONAL_QUALIFICATION'
+      - 'QUALIFICATION_DETAILS'
+      - 'QUALIFICATION_MONTH_OF_PASSING'
+      - 'RELATIONSHIP_TO_PRIMARY_INSURED'
+      - 'YEAR_OF_PASSING_QUALIFICATION'
   HASHDIFF_PARTY_KYC:
     is_hashdiff: true
     columns:
@@ -320,6 +349,35 @@ derived_columns:
   REGISTERED_BUSINESS_TRUST_INDICATOR: 'is_the_organisation_a_registered_business_trust'
   REGISTERED_COMPANY_DECLARED_INDICATOR: 'are_you_registered_company'
   TRADE_NAME: 'trade_name'
+  EMPLOYER_DETAILS_NARRATIVE: 'employers_details'
+  PRIMARY_PROFESSION: 'cast(null as varchar)'
+  USED_CAR_DEALER_OCCUPATION_INDICATOR: 'cast(null as varchar)'
+  DISABILITY_BODY_LOCATION: 'location_of_disability'
+  ICD_DIAGNOSIS_CODE: 'icd'
+  SURGERY_HISTORY_DESCRIPTION: 'surgery_details'
+  CREATED_BY_USER_REFERENCE: 'cast(null as varchar)'
+  GUARDIAN_NAME: 'cast(null as varchar)'
+  PARTY_COUNTRY: 'country'
+  RECORD_LAST_MODIFIED_DATE: 'cast(null as varchar)'
+  SOURCE_REFERENCE_CODE: 'reference_code'
+  AGE_BAND: 'cast(null as varchar)'
+  BASIC_QUALIFICATION_BOARD_NAME: 'cast(null as varchar)'
+  BASIC_QUALIFICATION_DETAILS: 'cast(null as varchar)'
+  BASIC_QUALIFICATION_ROLL_NUMBER: 'cast(null as varchar)'
+  DATE_OF_MARRIAGE: 'date_of_marriage'
+  EDUCATIONAL_INSTITUTE_NAME: 'cast(null as varchar)'
+  MOTHER_MAIDEN_NAME: 'coalesce(mothers_maiden_name, mother_maiden_name)'
+  NOMINEE_DETAILS_DESCRIPTION: 'cast(null as varchar)'
+  NUMBER_OF_DAUGHTERS: 'number_of_daughters'
+  NUMBER_OF_SONS: 'number_of_son'
+  OTHER_QUALIFICATION_DESCRIPTION: 'cast(null as varchar)'
+  OTHER_RELATIONSHIP_DESCRIPTION: 'other_relationship'
+  PERSONAL_DETAILS_DESCRIPTION: 'personal_details'
+  PROFESSIONAL_QUALIFICATION: 'cast(null as varchar)'
+  QUALIFICATION_DETAILS: 'cast(null as varchar)'
+  QUALIFICATION_MONTH_OF_PASSING: 'cast(null as varchar)'
+  RELATIONSHIP_TO_PRIMARY_INSURED: 'relationship'
+  YEAR_OF_PASSING_QUALIFICATION: 'cast(null as varchar)'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
 {%- endset -%}

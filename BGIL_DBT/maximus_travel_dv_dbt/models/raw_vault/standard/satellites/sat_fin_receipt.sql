@@ -10,6 +10,7 @@
 -- the sibling does not carry, the SIBLING WINS and the difference is a modeller item
 -- in the build report -- it is not resolved here.
 
+-- MERGED: includes the former SAT_AUG_FIN_RECEIPT payload (COLLECTION_DATE, PORTAL_PAYMENT_MODE_CODE).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_fin_receipt'
 src_pk: 'FINANCIAL_TRANSACTION_HKEY'
@@ -20,6 +21,8 @@ src_payload:
   - 'RECEIPT_DATE'
   - 'RECEIPT_NUMBER'
   - 'RECEIPT_TYPE'
+  - 'COLLECTION_DATE'
+  - 'PORTAL_PAYMENT_MODE_CODE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

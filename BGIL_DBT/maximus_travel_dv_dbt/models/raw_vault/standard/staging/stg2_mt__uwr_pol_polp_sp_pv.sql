@@ -146,6 +146,8 @@ hashed_columns:
       - 'RECEIPT_DATE'
       - 'RECEIPT_NUMBER'
       - 'RECEIPT_TYPE'
+      - 'COLLECTION_DATE'
+      - 'PORTAL_PAYMENT_MODE_CODE'
   HASHDIFF_LNK_ROLE_CUSTOMER:
     is_hashdiff: true
     columns:
@@ -270,6 +272,13 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'GEOGRAPHICAL_SCOPE'
+      - 'CUSTOMISED_PRODUCT_INDICATOR'
+      - 'EXCLUDED_COUNTRIES_DESCRIPTION'
+      - 'EXCLUDED_COUNTRIES_REMARKS'
+      - 'EXCLUDED_EVENTS_DESCRIPTION'
+      - 'EXCLUDED_EVENTS_REMARKS'
+      - 'MANDATORY_QUESTIONNAIRE_INDICATOR'
+      - 'UNDERWRITING_RULES_BYPASSED_INDICATOR'
   HASHDIFF_PRODUCT_DEFINITION:
     is_hashdiff: true
     columns:
@@ -438,6 +447,15 @@ derived_columns:
   GST_TYPE: 'gst_type'
   STAMP_DUTY_RECEIPT_NUMBER: 'stamp_receipt_no'
   TOTAL_TAX_AMOUNT: 'total_taxes'
+  COLLECTION_DATE: 'cast(null as varchar)'
+  PORTAL_PAYMENT_MODE_CODE: 'portal_payment_mode'
+  CUSTOMISED_PRODUCT_INDICATOR: 'customized'
+  EXCLUDED_COUNTRIES_DESCRIPTION: 'excluded_country_details'
+  EXCLUDED_COUNTRIES_REMARKS: 'excluded_countries_remarks'
+  EXCLUDED_EVENTS_DESCRIPTION: 'excluded_event_details'
+  EXCLUDED_EVENTS_REMARKS: 'excluded_events_remarks'
+  MANDATORY_QUESTIONNAIRE_INDICATOR: 'mandatory_questionnaire'
+  UNDERWRITING_RULES_BYPASSED_INDICATOR: 'bypass_rules'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_POLICY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
 {%- endset -%}

@@ -10,6 +10,7 @@
 -- the sibling does not carry, the SIBLING WINS and the difference is a modeller item
 -- in the build report -- it is not resolved here.
 
+-- MERGED: includes the former SAT_AUG_PARTY_HEALTH_PROFILE payload (DISABILITY_BODY_LOCATION, ICD_DIAGNOSIS_CODE, SURGERY_HISTORY_DESCRIPTION).
 {%- set yaml_metadata -%}
 source_model: 'satfeed_mt_sat_party_health_profile'
 src_pk: 'PARTY_HKEY'
@@ -20,6 +21,9 @@ src_payload:
   - 'HEIGHT'
   - 'PRE_EXISTING_DISEASE_DESCRIPTION'
   - 'WEIGHT'
+  - 'DISABILITY_BODY_LOCATION'
+  - 'ICD_DIAGNOSIS_CODE'
+  - 'SURGERY_HISTORY_DESCRIPTION'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

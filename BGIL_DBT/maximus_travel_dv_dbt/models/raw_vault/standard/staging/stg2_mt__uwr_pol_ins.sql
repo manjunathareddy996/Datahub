@@ -33,6 +33,9 @@ hashed_columns:
       - 'RISK_OBJECT_DESCRIPTION'
       - 'RISK_OBJECT_REFERENCE_NUMBER'
       - 'RISK_OBJECT_TYPE'
+      - 'RISK_ENTRY_DATE'
+      - 'RISK_LEVEL_EXCHANGE_RATE'
+      - 'RISK_LINE_SEQUENCE_NUMBER'
   HASHDIFF_RISK_OBJECT_VALUATION:
     is_hashdiff: true
     columns:
@@ -53,6 +56,9 @@ derived_columns:
   RISK_OBJECT_TYPE: 'cast(null as varchar)'
   INSURED_VALUE_IN_SUM_INSURED_CURRENCY: 'cast(null as varchar)'
   INSURED_VALUE_IN_TRANSACTION_CURRENCY: 'cast(null as varchar)'
+  RISK_ENTRY_DATE: 'cast(null as varchar)'
+  RISK_LEVEL_EXCHANGE_RATE: 'cast(null as varchar)'
+  RISK_LINE_SEQUENCE_NUMBER: 'risk_serial_number'
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS'
 {%- endset -%}
