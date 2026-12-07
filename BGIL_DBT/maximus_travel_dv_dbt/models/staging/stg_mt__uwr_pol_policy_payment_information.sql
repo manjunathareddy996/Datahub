@@ -45,7 +45,7 @@ with source as (
     nullif(trim(to_varchar("TRANSACTION_DATE")), '') as transaction_date,
     nullif(trim(to_varchar("TRANSACTION_ID")), '') as transaction_id,
     nullif(trim(to_varchar("POLICY_PAYMENT_INFORMATION")), '') as policy_payment_information,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_POLICY_PAYMENT_INFORMATION') }}
 

@@ -25,7 +25,7 @@ with source as (
     "PARENT_KEY_HASH" as parent_key_hash,
     "KEY_HASH" as key_hash,
     try_to_timestamp_ntz(trim(to_varchar("INC_JOB_CREATED_AT"))) as inc_job_created_at,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("ACCIDENTAL")), '') as accidental,
     nullif(trim(to_varchar("ACTUAL_DATE_OF_ADMISSION_DOA")), '') as actual_date_of_admission_doa,
     nullif(trim(to_varchar("ACTUAL_DATE_OF_DISCHARGE_DOD")), '') as actual_date_of_discharge_dod,

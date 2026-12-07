@@ -72,7 +72,7 @@ with source as (
     nullif(trim(to_varchar("TOTAL_LOADING_AMOUNT")), '') as total_loading_amount,
     nullif(trim(to_varchar("UPDATE_PARTY_INDICATOR")), '') as update_party_indicator,
     nullif(trim(to_varchar("QUOTE_PARAM_DETAILS")), '') as quote_param_details,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS') }}
 

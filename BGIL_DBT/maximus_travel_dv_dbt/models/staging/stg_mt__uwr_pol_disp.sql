@@ -48,7 +48,7 @@ with source as (
     nullif(trim(to_varchar("SERIAL_NO")), '') as serial_no,
     nullif(trim(to_varchar("STATE")), '') as state,
     nullif(trim(to_varchar("DISPATCH_DETAILS")), '') as dispatch_details,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_DISPATCH_DETAILS') }}
 

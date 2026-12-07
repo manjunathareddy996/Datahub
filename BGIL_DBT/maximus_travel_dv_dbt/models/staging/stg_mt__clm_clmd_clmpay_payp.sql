@@ -34,7 +34,7 @@ with source as (
     nullif(trim(to_varchar("PARAMETERNAME")), '') as parametername,
     nullif(trim(to_varchar("PARAMETERVALUE")), '') as parametervalue,
     nullif(trim(to_varchar("PAYMENTPROPERTY")), '') as paymentproperty,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_PAYMENT_PAYMENTPROPERTY') }}
 

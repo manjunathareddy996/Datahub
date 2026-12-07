@@ -34,7 +34,7 @@ with source as (
     nullif(trim(to_varchar("PROPERTY")), '') as property,
     nullif(trim(to_varchar("SEQUENCE_NUMBER")), '') as sequence_number,
     nullif(trim(to_varchar("MULTI_SET_DETAIL")), '') as multi_set_detail,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_MULTI_SET_PROPERTY_MULTI_SET_DETAIL') }}
 

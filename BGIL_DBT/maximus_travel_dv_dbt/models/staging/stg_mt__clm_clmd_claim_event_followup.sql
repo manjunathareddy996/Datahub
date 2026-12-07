@@ -45,7 +45,7 @@ with source as (
     nullif(trim(to_varchar("LAST_UPDATED_DATE")), '') as last_updated_date,
     nullif(trim(to_varchar("PRIORITY_INDICATOR")), '') as priority_indicator,
     nullif(trim(to_varchar("CLAIM_EVENT_FOLLOWUP")), '') as claim_event_followup,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_EVENT_FOLLOWUP') }}
 

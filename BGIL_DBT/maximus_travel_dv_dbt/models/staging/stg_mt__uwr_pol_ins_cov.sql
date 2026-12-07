@@ -40,7 +40,7 @@ with source as (
     nullif(trim(to_varchar("NET_PREMIUM")), '') as net_premium,
     nullif(trim(to_varchar("TOTAL_PREMIUM")), '') as total_premium,
     nullif(trim(to_varchar("COVER_DETAILS")), '') as cover_details,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS') }}
 

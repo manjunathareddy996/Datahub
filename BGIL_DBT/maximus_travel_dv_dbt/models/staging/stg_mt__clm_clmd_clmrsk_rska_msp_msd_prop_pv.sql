@@ -25,7 +25,7 @@ with source as (
     "PARENT_KEY_HASH" as parent_key_hash,
     "KEY_HASH" as key_hash,
     try_to_timestamp_ntz(trim(to_varchar("INC_JOB_CREATED_AT"))) as inc_job_created_at,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("ACTUAL_ADMISSIBLE_AMOUNT_IN_INR")), '') as actual_admissible_amount_in_inr,
     nullif(trim(to_varchar("ACTUAL_BILL_AMOUNT")), '') as actual_bill_amount,
     nullif(trim(to_varchar("ACTUAL_BILL_CURRENCY")), '') as actual_bill_currency,

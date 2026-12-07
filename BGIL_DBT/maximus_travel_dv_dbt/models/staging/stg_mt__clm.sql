@@ -33,7 +33,7 @@ with source as (
     nullif(trim(to_varchar("ERROR_CODE")), '') as error_code,
     nullif(trim(to_varchar("ERROR_DESCRIPTION")), '') as error_description,
     nullif(trim(to_varchar("DATA")), '') as data,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_CLM_VW_DATA') }}
 

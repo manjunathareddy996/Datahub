@@ -34,7 +34,7 @@ with source as (
     nullif(trim(to_varchar("MULTI_SET_PROPERTY")), '') as multi_set_property,
     nullif(trim(to_varchar("PROPERTIES")), '') as properties,
     nullif(trim(to_varchar("CLAIM_ATTRIBUTE")), '') as claim_attribute,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE') }}
 

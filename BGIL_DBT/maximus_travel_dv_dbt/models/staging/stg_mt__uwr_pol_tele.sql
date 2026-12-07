@@ -37,7 +37,7 @@ with source as (
     nullif(trim(to_varchar("TELE_VARIFICATION_STATUS")), '') as tele_varification_status,
     nullif(trim(to_varchar("TRANSACTION_ID")), '') as transaction_id,
     nullif(trim(to_varchar("TELE_VERIFICATION_DETAILS")), '') as tele_verification_details,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_TELE_VERIFICATION_DETAILS') }}
 

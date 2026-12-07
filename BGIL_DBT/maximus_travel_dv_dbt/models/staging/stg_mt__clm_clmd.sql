@@ -63,7 +63,7 @@ with source as (
     nullif(trim(to_varchar("SUBCLAIMNO")), '') as subclaimno,
     nullif(trim(to_varchar("VAHAN_REGISTRATION_VERIFIED")), '') as vahan_registration_verified,
     nullif(trim(to_varchar("CLAIM_DETAILS")), '') as claim_details,
-    nullif(trim(to_varchar("REC_REFRESH_AT")), '') as rec_refresh_at,
+    "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("REC_REFRESHED_BY")), '') as rec_refreshed_by,
     nullif(trim(to_varchar("NO_OF_DAYS_AVAILED_CONV")), '') as no_of_days_availed_conv
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS') }}
