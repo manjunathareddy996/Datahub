@@ -8,7 +8,7 @@
 -- The sibling does not build this satellite, so this build ESTABLISHES its contract
 -- (BUILD_RULES 7.3): bare HASHDIFF, POLICY_HKEY, single-active.
 
--- Source: satfeed_mt_sat_policy_premium_summary (still a UNION ALL of 5 feeders; stitch to follow);
+-- Source: satfeed_mt_sat_policy_premium_summary (stitch_incremental over 5 feeder stg2s, one row per POLICY_HKEY);
 -- converted automate_dv.sat -> sat_multi_source.
 {%- set yaml_metadata -%}
 source_model:
