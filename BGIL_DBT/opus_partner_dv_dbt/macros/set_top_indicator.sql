@@ -14,7 +14,8 @@
 {% macro set_top_indicator(src_pk, src_hashdiff='HASHDIFF', src_ldts='LOAD_DATETIME', src_source='RECORD_SOURCE', src_cdk=none, multi_active=false, per_source=false, lob_expr=none, by_lob=false) %}
 {%- if by_lob and not lob_expr -%}
     {%- set lob_expr = "split_part(" ~ src_source ~ ",'_',1) || '_' || split_part(" ~ src_source ~ ",'_',2)" -%}
-{%- endif -%}= src_pk ~ (', ' ~ src_source if (multi_active or per_source) else '') ~ (', ' ~ lob_expr if lob_expr else '') -%}
+{%- endif -%}
+{%- set grp = src_pk ~ (', ' ~ src_source if (multi_active or per_source) else '') ~ (', ' ~ lob_expr if lob_expr else '') -%}
 {%- set join_cols = [src_pk, src_ldts, src_hashdiff, src_source] + ([src_cdk] if src_cdk else []) -%}
 
 alter table {{ this }} add column if not exists TOP_INDICATOR varchar(1);
