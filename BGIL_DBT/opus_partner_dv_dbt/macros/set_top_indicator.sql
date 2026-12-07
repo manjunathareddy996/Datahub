@@ -34,5 +34,4 @@ using (
 on {% for c in join_cols %}t.{{ c }} = r.{{ c }}{% if not loop.last %} and {% endif %}{% endfor %}
 when matched and (t.TOP_INDICATOR is null or t.TOP_INDICATOR <> r.NEW_IND)
     then update set TOP_INDICATOR = r.NEW_IND
-
-{ 0.000000e+00ndmacro {% endmacro %}
+{% endmacro %}
