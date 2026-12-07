@@ -5,7 +5,7 @@
 with source as (
 
     select
-    nullif(trim(to_varchar("DOCUMENT_GENERATION_DATE")), '') as document_generation_date,
+    try_to_timestamp_ntz(nullif(trim(to_varchar("DOCUMENT_GENERATION_DATE")), ''))::date as document_generation_date,
     nullif(trim(to_varchar("DOCUMENT_ID")), '') as document_id,
     nullif(trim(to_varchar("DOCUMENT_NAME")), '') as document_name,
     nullif(trim(to_varchar("DOCUMENT_TYPE")), '') as document_type,

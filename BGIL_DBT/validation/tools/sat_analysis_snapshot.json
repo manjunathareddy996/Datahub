@@ -8577,16 +8577,11 @@
   "total": 1
  },
  "MAXIMUS TRAVEL|standard|sat_product_definition": {
-  "common": 4,
-  "common_cols": [
-   "LINE_OF_BUSINESS",
-   "PRODUCT_CATEGORY",
-   "PRODUCT_NAME",
-   "UIN"
-  ],
-  "has_issue": true,
-  "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 7 feeders into sat because of common columns",
-  "macro": "automatedv.sat",
+  "common": 0,
+  "common_cols": [],
+  "has_issue": false,
+  "issue": "no issue",
+  "macro": "custom: sat_multi_source",
   "rel": "maximus_travel_dv_dbt/models/raw_vault/standard/satellites/sat_product_definition.sql",
   "sources": [
    "satfeed_mt_sat_product_definition"
@@ -16498,22 +16493,14 @@
   "total": 1
  },
  "OPUS TRAVEL|standard|sat_product_definition": {
-  "common": 5,
-  "common_cols": [
-   "PRODUCT_CATEGORY",
-   "PRODUCT_CODE",
-   "PRODUCT_DISPLAY_NAME",
-   "PRODUCT_NAME",
-   "PRODUCT_STATUS"
-  ],
-  "has_issue": true,
-  "issue": "1) Need to use stitch, currently passing 3 source models as union into sat because of common columns",
+  "common": 0,
+  "common_cols": [],
+  "has_issue": false,
+  "issue": "no issue",
   "macro": "custom: sat_multi_source",
   "rel": "opus_travel_dv_dbt/models/raw_vault/standard/satellites/sat_product_definition.sql",
   "sources": [
-   "stg2_product_definition_ba_trv_data_policy_dtls",
-   "stg2_product_definition_ba_trv_plan_mst",
-   "stg2_product_definition_bjaz_trv_loader_data"
+   "stg2_product_definition_trv"
   ],
   "stitched": false,
   "total": 5

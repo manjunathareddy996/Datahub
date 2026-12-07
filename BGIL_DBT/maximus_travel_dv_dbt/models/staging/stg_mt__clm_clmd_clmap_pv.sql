@@ -113,7 +113,7 @@ with source as (
     cast(null as varchar) as description_of_loss, -- DROPPED FROM SOURCE (DESCRIPTION_OF_LOSS): still referenced downstream, see impact report
     nullif(trim(to_varchar("DISEASE_CATEGORY")), '') as disease_category,
     nullif(trim(to_varchar("DOCUMENT_DETAILS")), '') as document_details,
-    nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), '') as document_received_date,
+    try_to_timestamp_ntz(nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), ''))::date as document_received_date,
     nullif(trim(to_varchar("DOCUMENT_TYPE_INWARD")), '') as document_type_inward,
     cast(null as varchar) as do_you_want_third_party_involvemnt, -- DROPPED FROM SOURCE (DO_YOU_WANT_THIRD_PARTY_INVOLVEMNT): still referenced downstream, see impact report
     cast(null as varchar) as do_you_want_to_retain_salvage, -- DROPPED FROM SOURCE (DO_YOU_WANT_TO_RETAIN_SALVAGE): still referenced downstream, see impact report
@@ -155,7 +155,7 @@ with source as (
     cast(null as varchar) as investigationflag, -- DROPPED FROM SOURCE (INVESTIGATIONFLAG): still referenced downstream, see impact report
     nullif(trim(to_varchar("INVESTIGATION_ID")), '') as investigation_id,
     nullif(trim(to_varchar("INVESTIGATION_STATUS")), '') as investigation_status,
-    nullif(trim(to_varchar("INWARD_DATE")), '') as inward_date,
+    try_to_timestamp_ntz(nullif(trim(to_varchar("INWARD_DATE")), ''))::date as inward_date,
     nullif(trim(to_varchar("INWARD_NUMBER")), '') as inward_number,
     nullif(trim(to_varchar("INWARD_PROPERTY_ID")), '') as inward_property_id,
     cast(null as varchar) as isvalid, -- DROPPED FROM SOURCE (ISVALID): still referenced downstream, see impact report

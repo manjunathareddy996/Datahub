@@ -9,7 +9,9 @@
     "sat_common_admin_geography": "CITYCLASSCODE (source column CITY_CLASS) is all NULL or ',' in source.",
     "sat_common_classification": "PARTY_HKEY (stg2_mp__pd_prop_sp_pv: 'HUB_PARTY|' || BAGIC_EMPLOYEE_CODE) - BAGIC_EMPLOYEE_CODE is NULL in source, so the key is NULL and rows do not reach the sat.",
     "sat_common_communication_preference": "PARTY_HKEY is built from BAGIC employee code, which is all NULL in source, so no rows load (MAXIMUS_PARTNER).",
-    "sat_common_consent": "PARTY_HKEY is built from BAGIC employee code, which is all NULL in source (MAXIMUS_PARTNER)."
+    "sat_common_consent": "PARTY_HKEY is built from BAGIC employee code, which is all NULL in source (MAXIMUS_PARTNER).",
+    "sat_provider_banking": "BAGIC_EMPLOYEE_CODE is having null values in the source table. Using this column as PARTY_HKEY.",
+    "sat_provider_tariff": "BAGIC_EMPLOYEE_CODE is having null values in the source table. Using this column as PARTY_HKEY."
   },
   "MAXIMUS TRAVEL": {
     "sat_common_admin_geography": "LOCATION_HKEY (LOCATION_HKEY__CUSTOMER_ANALYTICS_LOCATION in stg2_mt__clm_clmd_clmap_pv) is built from CUSTOMER_LOCATION_BY_STATE, CUSTOMER_LOCATION_BY_DISTRICT, CUSTOMER_LOCATION_BY_TEHSIL; all three are NULL in source, so the key is NULL and no rows reach the sat.",

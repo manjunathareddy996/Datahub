@@ -49,7 +49,7 @@ with source as (
     nullif(trim(to_varchar("DISALLOWED_BREAKUP")), '') as disallowed_breakup,
     nullif(trim(to_varchar("DISEASE_CATEGORY")), '') as disease_category,
     nullif(trim(to_varchar("DOCUMENT_DETAILS")), '') as document_details,
-    nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), '') as document_received_date,
+    try_to_timestamp_ntz(nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), ''))::date as document_received_date,
     nullif(trim(to_varchar("DOCUMENT_TYPE_INWARD")), '') as document_type_inward,
     cast(null as varchar) as fraud_approver, -- DROPPED FROM SOURCE (FRAUD_APPROVER): still referenced downstream, see impact report
     cast(null as varchar) as fraud_approver_remarks, -- DROPPED FROM SOURCE (FRAUD_APPROVER_REMARKS): still referenced downstream, see impact report
@@ -60,7 +60,7 @@ with source as (
     nullif(trim(to_varchar("ICD_CODE")), '') as icd_code,
     nullif(trim(to_varchar("ICD_DESCRIPTION")), '') as icd_description,
     nullif(trim(to_varchar("INTIMATION_DATE")), '') as intimation_date,
-    nullif(trim(to_varchar("INWARD_DATE")), '') as inward_date,
+    try_to_timestamp_ntz(nullif(trim(to_varchar("INWARD_DATE")), ''))::date as inward_date,
     nullif(trim(to_varchar("INWARD_NUMBER")), '') as inward_number,
     nullif(trim(to_varchar("LAST_UPDATED_BY")), '') as last_updated_by,
     nullif(trim(to_varchar("MODE_OF_INWARD")), '') as mode_of_inward,

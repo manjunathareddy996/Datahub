@@ -35,7 +35,7 @@ with source as (
     nullif(trim(to_varchar("COVER_NAME")), '') as cover_name,
     cast(null as varchar) as cover_taken, -- DROPPED FROM SOURCE (COVER_TAKEN): still referenced downstream, see impact report
     nullif(trim(to_varchar("DOCUMENT_DETAILS")), '') as document_details,
-    nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), '') as document_received_date,
+    try_to_timestamp_ntz(nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), ''))::date as document_received_date,
     nullif(trim(to_varchar("DOCUMENT_TYPE_INWARD")), '') as document_type_inward,
     nullif(trim(to_varchar("INTIMATION_DATE")), '') as intimation_date,
     nullif(trim(to_varchar("INWARD_DATE")), '') as inward_date,

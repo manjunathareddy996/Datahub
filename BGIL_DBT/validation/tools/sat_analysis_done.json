@@ -3,7 +3,8 @@
   "OPUS PARTNER": {
     "sat_agreement_commercial_terms": "automate_dv.sat -> sat_multi_source (source_model list, DBT_RUN_TS)",
     "sat_agreement_definition": "automate_dv.sat -> sat_multi_source (source_model list, DBT_RUN_TS)",
-    "sat_common_address": "KYC branches merged into stitch_common_address; sat reads ONE stg2 (stg2_common_address). Dropped stitch_kyc_common_address + stg2_kyc_common_address; hub_location repointed."
+    "sat_common_address": "KYC branches merged into stitch_common_address; sat reads ONE stg2 (stg2_common_address). Dropped stitch_kyc_common_address + stg2_kyc_common_address; hub_location repointed.",
+    "sat_document_definition": "3 per-table stg2s (KYC OCR/POA/POI) replaced by new stitch_document_definition (stitch_incremental over the stg_ tables, key_column = the old PARENT_BK expressions so DOCUMENT_HKEY is unchanged, priority OCR->POA->POI) -> new stg2_document_definition_partner -> sat (sat_multi_source + DBT_RUN_TS). Old stg2s deleted."
   },
   "MAXIMUS PARTNER": {
     "sat_common_address": "3 stg2s stitched in new satfeed_mp_sat__common_address using the stitch_incremental macro (source_tag = stg2 RECORD_SOURCE, coalesce t0 pd_addr > t1 addr_prop_pv > t2 prop_sp_pv, HASHDIFF computed in satfeed); sat reads the satfeed via sat_multi_source + DBT_RUN_TS. Old stg2s kept (used by hubfeeds/links).",
@@ -19,6 +20,7 @@
     "sat_common_classification": "satfeed_mt_sat_common_classification: 3-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, source_tag = stg2 RECORD_SOURCE, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS.",
     "sat_common_communication_preference": "satfeed_mt_sat_common_communication_preference: 4-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, source_tag = stg2 RECORD_SOURCE, priority t0..t3, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
     "sat_common_consent": "satfeed_mt_sat_common_consent: UNION ALL -> stitch_incremental over the 2 live feeders (insured member t0, proposer t1; claim feeder dropped, its only column CUSTOMER_DIGITAL_CLAIM_FORM_CONSENT_RECEIVED was removed from source), HASHDIFF in satfeed; sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
-    "sat_common_geo": "satfeed_mt_sat_common_geo: 3-feeder UNION ALL -> stitch_incremental (shared LOCATION_HKEY, all 3 geo columns, priority t0..t2, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept."
+    "sat_common_geo": "satfeed_mt_sat_common_geo: 3-feeder UNION ALL -> stitch_incremental (shared LOCATION_HKEY, all 3 geo columns, priority t0..t2, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
+    "sat_document_definition": "satfeed_mt_sat_document_definition: 10-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, priority t0..t9, HASHDIFF in satfeed); RECORD_VALID_INDICATOR dropped (its only source ISVALID removed from source); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept."
   }
 }
