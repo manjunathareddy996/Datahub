@@ -17,30 +17,14 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'CASE_MANAGEMENT_INDICATOR'
-      - 'CLAIM_ACTION_REASON_CODE'
-      - 'FURTHER_EXECUTION_REQUIRED_INDICATOR'
       - 'LOSS_MANAGEMENT_CASE_STATUS'
       - 'LOSS_MANAGEMENT_INTERIM_UPDATE'
-      - 'OUTSTANDING_REQUIREMENT_STATUS'
-      - 'PRIORITY_SERVICE_INDICATOR'
-      - 'REGISTRATION_TAT_BREACH_INDICATOR'
-      - 'RISK_PRIORITY_REVIEW_FEEDBACK'
-      - 'WORKFLOW_TRIGGER_REASON'
-      - 'WORK_BUCKET_DESCRIPTION'
 derived_columns:
   CLAIM_BK: "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
   CASE_MANAGEMENT_INDICATOR: 'cast(null as varchar)'
-  CLAIM_ACTION_REASON_CODE: 'reasonop'
-  FURTHER_EXECUTION_REQUIRED_INDICATOR: 'execution_required'
   LOSS_MANAGEMENT_CASE_STATUS: 'cast(null as varchar)'
   LOSS_MANAGEMENT_INTERIM_UPDATE: 'cast(null as varchar)'
-  OUTSTANDING_REQUIREMENT_STATUS: 'claim_requirement_status'
-  PRIORITY_SERVICE_INDICATOR: 'priority_service'
-  REGISTRATION_TAT_BREACH_INDICATOR: 'tat_exceeded_for_delay_in_registration'
-  RISK_PRIORITY_REVIEW_FEEDBACK: 'risk_priority_feedback'
-  WORKFLOW_TRIGGER_REASON: 'reasontrigger'
-  WORK_BUCKET_DESCRIPTION: 'bucket_description'
   RECORD_SOURCE: '!MAXIMUS_TRAVEL_NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
   LOAD_DATETIME: 'REC_REFRESH_AT'
 {%- endset -%}

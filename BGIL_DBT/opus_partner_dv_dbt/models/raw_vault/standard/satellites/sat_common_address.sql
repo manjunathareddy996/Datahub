@@ -14,9 +14,6 @@ source_model:
   - 'stg2_common_address'
 src_pk: 'LOCATION_HKEY'
 src_payload:
-  - 'ADDRESS_LINE_1'
-  - 'ADDRESS_LINE_2'
-  - 'ADDRESS_LINE_3'
   - 'BUILDING_NAME'
   - 'CITY'
   - 'COUNTRY_CODE'
@@ -25,7 +22,7 @@ src_payload:
   - 'POSTAL_CODE'
   - 'STATE_NAME'
   - 'STREET_NAME'
-  - 'ADDRESS_VARIANT'
+  - 'ADDRESS'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
@@ -46,5 +43,5 @@ src_record_source_map:
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
                     src_column_map={
-                        'stg2_common_address': ['ADDRESS_LINE_1', 'ADDRESS_LINE_2', 'ADDRESS_LINE_3', 'BUILDING_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DOOR_NUMBER', 'POSTAL_CODE', 'STATE_NAME', 'STREET_NAME', 'ADDRESS_VARIANT']
+                        'stg2_common_address': ['BUILDING_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DOOR_NUMBER', 'POSTAL_CODE', 'STATE_NAME', 'STREET_NAME', 'ADDRESS']
                     }) }}

@@ -70,7 +70,7 @@ hashed_columns:
     columns:
       - 'LATITUDE'
       - 'LONGITUDE'
-      - 'REGIONCODE'
+      - 'REGION_CODE'
       - 'REGION_NAME'
   HASHDIFF_LNK_ROLE_AGENT:
     is_hashdiff: true
@@ -383,7 +383,7 @@ derived_columns:
   REGION_NAME: "area"
   LATITUDE: "latitude"
   LONGITUDE: "longitude"
-  REGIONCODE: "region"
+  REGION_CODE: "region"
   AGENTCODE: "irda_code"
   LICENCEEXPIRYDATE: "license_expiry_date"
   LICENCEISSUEDATE: "license_issue_date"

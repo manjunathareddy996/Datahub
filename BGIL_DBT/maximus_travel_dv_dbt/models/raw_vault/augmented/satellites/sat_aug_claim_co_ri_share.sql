@@ -14,7 +14,6 @@ src_pk: 'CLAIM_HKEY'
 src_payload:
   - 'CO_INSURANCE_APPLICABLE_INDICATOR'
   - 'CO_INSURANCE_LOSS_RESERVE_AMOUNT'
-  - 'CO_INSURANCE_TYPE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

@@ -29,127 +29,125 @@ with source as (
     nullif(trim(to_varchar("ACTUAL_ADMISSIBLE_AMOUNT_IN_INR")), '') as actual_admissible_amount_in_inr,
     nullif(trim(to_varchar("ACTUAL_BILL_AMOUNT")), '') as actual_bill_amount,
     nullif(trim(to_varchar("ACTUAL_BILL_CURRENCY")), '') as actual_bill_currency,
-    nullif(trim(to_varchar("ADDRESS")), '') as address,
+    cast(null as varchar) as address, -- DROPPED FROM SOURCE (ADDRESS): still referenced downstream, see impact report
     nullif(trim(to_varchar("AGA_DISCOUNT_REPRICING")), '') as aga_discount_repricing,
     nullif(trim(to_varchar("AMOUNT_OF_EXPENSE")), '') as amount_of_expense,
     nullif(trim(to_varchar("APPLICABLE_DATE_OF_CONVERSION")), '') as applicable_date_of_conversion,
     nullif(trim(to_varchar("APPROVED_AMOUNT")), '') as approved_amount,
-    nullif(trim(to_varchar("APPROVED_BY")), '') as approved_by,
-    nullif(trim(to_varchar("APPROVER")), '') as approver,
-    nullif(trim(to_varchar("APPROVEREJECT")), '') as approvereject,
-    nullif(trim(to_varchar("APPROVER_REMARKS")), '') as approver_remarks,
-    nullif(trim(to_varchar("AWARD_AMOUNT")), '') as award_amount,
+    cast(null as varchar) as approved_by, -- DROPPED FROM SOURCE (APPROVED_BY): still referenced downstream, see impact report
+    cast(null as varchar) as approver, -- DROPPED FROM SOURCE (APPROVER): still referenced downstream, see impact report
+    cast(null as varchar) as approvereject, -- DROPPED FROM SOURCE (APPROVEREJECT): still referenced downstream, see impact report
+    cast(null as varchar) as approver_remarks, -- DROPPED FROM SOURCE (APPROVER_REMARKS): still referenced downstream, see impact report
+    cast(null as varchar) as award_amount, -- DROPPED FROM SOURCE (AWARD_AMOUNT): still referenced downstream, see impact report
     nullif(trim(to_varchar("BILL_AMOUNT")), '') as bill_amount,
     nullif(trim(to_varchar("BILL_BREAKUP")), '') as bill_breakup,
     nullif(trim(to_varchar("BILL_NO")), '') as bill_no,
     nullif(trim(to_varchar("BILL_PAYABLE_REASON")), '') as bill_payable_reason,
     nullif(trim(to_varchar("BILL_STATUS")), '') as bill_status,
     nullif(trim(to_varchar("BSI")), '') as bsi,
-    nullif(trim(to_varchar("CGST")), '') as cgst,
-    nullif(trim(to_varchar("CGST_PERCENTAGE")), '') as cgst_percentage,
-    nullif(trim(to_varchar("CLAIMANT_PARTY_CODE")), '') as claimant_party_code,
-    nullif(trim(to_varchar("CLAIMANT_STAKE_CODE")), '') as claimant_stake_code,
+    cast(null as varchar) as cgst, -- DROPPED FROM SOURCE (CGST): still referenced downstream, see impact report
+    cast(null as varchar) as cgst_percentage, -- DROPPED FROM SOURCE (CGST_PERCENTAGE): still referenced downstream, see impact report
+    cast(null as varchar) as claimant_party_code, -- DROPPED FROM SOURCE (CLAIMANT_PARTY_CODE): still referenced downstream, see impact report
+    cast(null as varchar) as claimant_stake_code, -- DROPPED FROM SOURCE (CLAIMANT_STAKE_CODE): still referenced downstream, see impact report
     nullif(trim(to_varchar("COINSURANCE_EXPENSE_AMOUNT")), '') as coinsurance_expense_amount,
     nullif(trim(to_varchar("CONFIRM_PAYMENT")), '') as confirm_payment,
     nullif(trim(to_varchar("CONVERSION_RATE_IN_INR")), '') as conversion_rate_in_inr,
     nullif(trim(to_varchar("CONVERSION_RATE_TO_POLICY_SI_CURRENCY")), '') as conversion_rate_to_policy_si_currency,
     nullif(trim(to_varchar("COUNTRY_OF_LOSS")), '') as country_of_loss,
-    nullif(trim(to_varchar("CURRENT_STATUS")), '') as current_status,
+    cast(null as varchar) as current_status, -- DROPPED FROM SOURCE (CURRENT_STATUS): still referenced downstream, see impact report
     nullif(trim(to_varchar("DEDUCTION_IN_SI_CURRENCY")), '') as deduction_in_si_currency,
-    nullif(trim(to_varchar("DEFENSE_CLASSIFICATION")), '') as defense_classification,
-    nullif(trim(to_varchar("DEFENSE_STATUS")), '') as defense_status,
-    nullif(trim(to_varchar("DEFENSE_TRIGGER_TYPE")), '') as defense_trigger_type,
-    nullif(trim(to_varchar("DEFENSE_TYPE")), '') as defense_type,
+    cast(null as varchar) as defense_classification, -- DROPPED FROM SOURCE (DEFENSE_CLASSIFICATION): still referenced downstream, see impact report
+    cast(null as varchar) as defense_status, -- DROPPED FROM SOURCE (DEFENSE_STATUS): still referenced downstream, see impact report
+    cast(null as varchar) as defense_trigger_type, -- DROPPED FROM SOURCE (DEFENSE_TRIGGER_TYPE): still referenced downstream, see impact report
+    cast(null as varchar) as defense_type, -- DROPPED FROM SOURCE (DEFENSE_TYPE): still referenced downstream, see impact report
     nullif(trim(to_varchar("DISALLOWANCE_REASON")), '') as disallowance_reason,
     nullif(trim(to_varchar("DISALLOWED_AMOUNT")), '') as disallowed_amount,
     nullif(trim(to_varchar("DISALLOWED_BREAKUP")), '') as disallowed_breakup,
     nullif(trim(to_varchar("DISCOUNT")), '') as discount,
     nullif(trim(to_varchar("DISEASE_CATEGORY")), '') as disease_category,
     nullif(trim(to_varchar("EXPENSE_AMOUNT")), '') as expense_amount,
-    nullif(trim(to_varchar("EXPENSE_FEE_HEADS")), '') as expense_fee_heads,
-    nullif(trim(to_varchar("EXPENSE_FEE_HEAD_CODE")), '') as expense_fee_head_code,
-    nullif(trim(to_varchar("EXPENSE_PAYEE_PARTY_CODE")), '') as expense_payee_party_code,
-    nullif(trim(to_varchar("EXPENSE_PAYEE_STAKE_CODE")), '') as expense_payee_stake_code,
-    nullif(trim(to_varchar("EXPENSE_PAYMENT_AMOUNT")), '') as expense_payment_amount,
-    nullif(trim(to_varchar("EXPENSE_PAYMENT_APPROVED_BY")), '') as expense_payment_approved_by,
-    nullif(trim(to_varchar("EXPENSE_PAYMENT_DATE")), '') as expense_payment_date,
-    nullif(trim(to_varchar("EXPENSE_PAYMENT_REFERENCE_NO")), '') as expense_payment_reference_no,
-    nullif(trim(to_varchar("EXPENSE_PAYMENT_TYPE")), '') as expense_payment_type,
-    nullif(trim(to_varchar("EXPENSE_PORTAL_PAYMENT_REFERENCE_NUMBER")), '') as expense_portal_payment_reference_number,
-    nullif(trim(to_varchar("EXPENSE_REFERENCE_TEXT")), '') as expense_reference_text,
+    cast(null as varchar) as expense_fee_heads, -- DROPPED FROM SOURCE (EXPENSE_FEE_HEADS): still referenced downstream, see impact report
+    cast(null as varchar) as expense_fee_head_code, -- DROPPED FROM SOURCE (EXPENSE_FEE_HEAD_CODE): still referenced downstream, see impact report
+    cast(null as varchar) as expense_payee_party_code, -- DROPPED FROM SOURCE (EXPENSE_PAYEE_PARTY_CODE): still referenced downstream, see impact report
+    cast(null as varchar) as expense_payment_amount, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_AMOUNT): still referenced downstream, see impact report
+    cast(null as varchar) as expense_payment_approved_by, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_APPROVED_BY): still referenced downstream, see impact report
+    cast(null as varchar) as expense_payment_date, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_DATE): still referenced downstream, see impact report
+    cast(null as varchar) as expense_payment_reference_no, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_REFERENCE_NO): still referenced downstream, see impact report
+    cast(null as varchar) as expense_payment_type, -- DROPPED FROM SOURCE (EXPENSE_PAYMENT_TYPE): still referenced downstream, see impact report
+    cast(null as varchar) as expense_portal_payment_reference_number, -- DROPPED FROM SOURCE (EXPENSE_PORTAL_PAYMENT_REFERENCE_NUMBER): still referenced downstream, see impact report
+    cast(null as varchar) as expense_reference_text, -- DROPPED FROM SOURCE (EXPENSE_REFERENCE_TEXT): still referenced downstream, see impact report
     nullif(trim(to_varchar("FACILITY_NAME")), '') as facility_name,
-    nullif(trim(to_varchar("FDR_FAVORING")), '') as fdr_favoring,
-    nullif(trim(to_varchar("FDR_PERIOD")), '') as fdr_period,
+    cast(null as varchar) as fdr_favoring, -- DROPPED FROM SOURCE (FDR_FAVORING): still referenced downstream, see impact report
+    cast(null as varchar) as fdr_period, -- DROPPED FROM SOURCE (FDR_PERIOD): still referenced downstream, see impact report
     nullif(trim(to_varchar("FINAL_ADMISSIBLE_AMOUNT_IN_BILL_CURRENCY")), '') as final_admissible_amount_in_bill_currency,
     nullif(trim(to_varchar("FINAL_ADMISSIBLE_AMOUNT_IN_POLICY_SI_CURRENCY")), '') as final_admissible_amount_in_policy_si_currency,
-    nullif(trim(to_varchar("FRAUD_APPROVER")), '') as fraud_approver,
-    nullif(trim(to_varchar("FRAUD_APPROVER_REMARKS")), '') as fraud_approver_remarks,
-    nullif(trim(to_varchar("FRAUD_CLASSIFICATION")), '') as fraud_classification,
-    nullif(trim(to_varchar("FRAUD_REQUESTED_BY")), '') as fraud_requested_by,
-    nullif(trim(to_varchar("FRAUD_TRIGGER_TYPE")), '') as fraud_trigger_type,
-    nullif(trim(to_varchar("FRAUD_TYPE")), '') as fraud_type,
-    nullif(trim(to_varchar("GST_APPLICABILITY")), '') as gst_applicability,
-    nullif(trim(to_varchar("GUARDIAN_NAME")), '') as guardian_name,
+    cast(null as varchar) as fraud_approver, -- DROPPED FROM SOURCE (FRAUD_APPROVER): still referenced downstream, see impact report
+    cast(null as varchar) as fraud_approver_remarks, -- DROPPED FROM SOURCE (FRAUD_APPROVER_REMARKS): still referenced downstream, see impact report
+    cast(null as varchar) as fraud_classification, -- DROPPED FROM SOURCE (FRAUD_CLASSIFICATION): still referenced downstream, see impact report
+    cast(null as varchar) as fraud_requested_by, -- DROPPED FROM SOURCE (FRAUD_REQUESTED_BY): still referenced downstream, see impact report
+    cast(null as varchar) as fraud_trigger_type, -- DROPPED FROM SOURCE (FRAUD_TRIGGER_TYPE): still referenced downstream, see impact report
+    cast(null as varchar) as fraud_type, -- DROPPED FROM SOURCE (FRAUD_TYPE): still referenced downstream, see impact report
+    cast(null as varchar) as gst_applicability, -- DROPPED FROM SOURCE (GST_APPLICABILITY): still referenced downstream, see impact report
+    cast(null as varchar) as guardian_name, -- DROPPED FROM SOURCE (GUARDIAN_NAME): still referenced downstream, see impact report
     nullif(trim(to_varchar("ICD_CODE")), '') as icd_code,
     nullif(trim(to_varchar("ICD_DESCRIPTION")), '') as icd_description,
-    nullif(trim(to_varchar("IGST")), '') as igst,
-    nullif(trim(to_varchar("IGST_PERCENTAGE")), '') as igst_percentage,
-    nullif(trim(to_varchar("INTEREST_AMOUNT")), '') as interest_amount,
+    cast(null as varchar) as igst, -- DROPPED FROM SOURCE (IGST): still referenced downstream, see impact report
+    cast(null as varchar) as igst_percentage, -- DROPPED FROM SOURCE (IGST_PERCENTAGE): still referenced downstream, see impact report
+    cast(null as varchar) as interest_amount, -- DROPPED FROM SOURCE (INTEREST_AMOUNT): still referenced downstream, see impact report
     nullif(trim(to_varchar("INVOICE_NUMBER")), '') as invoice_number,
-    nullif(trim(to_varchar("IS_INTEREST_APPLICABLE")), '') as is_interest_applicable,
+    cast(null as varchar) as is_interest_applicable, -- DROPPED FROM SOURCE (IS_INTEREST_APPLICABLE): still referenced downstream, see impact report
     nullif(trim(to_varchar("LOSS_REASON")), '') as loss_reason,
-    nullif(trim(to_varchar("MODE_OF_EXPENSE_PAYMENT")), '') as mode_of_expense_payment,
+    cast(null as varchar) as mode_of_expense_payment, -- DROPPED FROM SOURCE (MODE_OF_EXPENSE_PAYMENT): still referenced downstream, see impact report
     nullif(trim(to_varchar("NON_ADMISSIBLE_AMOUNT")), '') as non_admissible_amount,
     nullif(trim(to_varchar("NON_ADMISSIBLE_REMARKS")), '') as non_admissible_remarks,
-    nullif(trim(to_varchar("NO_PAYMENT_RELEASE_FLAG")), '') as no_payment_release_flag,
-    nullif(trim(to_varchar("NO_PAYMENT_RELEASE_REASON")), '') as no_payment_release_reason,
-    nullif(trim(to_varchar("PAN_NO")), '') as pan_no,
+    cast(null as varchar) as no_payment_release_flag, -- DROPPED FROM SOURCE (NO_PAYMENT_RELEASE_FLAG): still referenced downstream, see impact report
+    cast(null as varchar) as no_payment_release_reason, -- DROPPED FROM SOURCE (NO_PAYMENT_RELEASE_REASON): still referenced downstream, see impact report
+    cast(null as varchar) as pan_no, -- DROPPED FROM SOURCE (PAN_NO): still referenced downstream, see impact report
     nullif(trim(to_varchar("PARTICULAR")), '') as particular,
     nullif(trim(to_varchar("PARTY_NAME")), '') as party_name,
     nullif(trim(to_varchar("PARTY_NAME_CODE")), '') as party_name_code,
     nullif(trim(to_varchar("PARTY_NAME_STAKE")), '') as party_name_stake,
     nullif(trim(to_varchar("PAYEE_CODE")), '') as payee_code,
     nullif(trim(to_varchar("PAYEE_FUNCTION")), '') as payee_function,
-    nullif(trim(to_varchar("PAYMENT_DATE")), '') as payment_date,
+    cast(null as varchar) as payment_date, -- DROPPED FROM SOURCE (PAYMENT_DATE): still referenced downstream, see impact report
     nullif(trim(to_varchar("PAYMENT_ID")), '') as payment_id,
     nullif(trim(to_varchar("PAYMENT_MODE")), '') as payment_mode,
-    nullif(trim(to_varchar("PAYMENT_REFERENCE_NO")), '') as payment_reference_no,
+    cast(null as varchar) as payment_reference_no, -- DROPPED FROM SOURCE (PAYMENT_REFERENCE_NO): still referenced downstream, see impact report
     nullif(trim(to_varchar("PAYMENT_STATUS")), '') as payment_status,
-    nullif(trim(to_varchar("PAYMENT_TYPE_INTERIMFINAL")), '') as payment_type_interimfinal,
-    nullif(trim(to_varchar("PORTAL_PAYMENT_REFERENCE_NUMBER")), '') as portal_payment_reference_number,
+    cast(null as varchar) as payment_type_interimfinal, -- DROPPED FROM SOURCE (PAYMENT_TYPE_INTERIMFINAL): still referenced downstream, see impact report
+    cast(null as varchar) as portal_payment_reference_number, -- DROPPED FROM SOURCE (PORTAL_PAYMENT_REFERENCE_NUMBER): still referenced downstream, see impact report
     nullif(trim(to_varchar("RECOVERY_AMOUNT")), '') as recovery_amount,
-    nullif(trim(to_varchar("REFERENCE_TEXT")), '') as reference_text,
+    cast(null as varchar) as reference_text, -- DROPPED FROM SOURCE (REFERENCE_TEXT): still referenced downstream, see impact report
     nullif(trim(to_varchar("REMARKS")), '') as remarks,
-    nullif(trim(to_varchar("REQUESTED_BY")), '') as requested_by,
-    nullif(trim(to_varchar("REQUESTOR_REMARKS")), '') as requestor_remarks,
-    nullif(trim(to_varchar("REVIEWED_VALUE")), '') as reviewed_value,
-    nullif(trim(to_varchar("REVIEW_DESCRIPTION")), '') as review_description,
-    nullif(trim(to_varchar("SEVERITY_OF_DEFENSE")), '') as severity_of_defense,
-    nullif(trim(to_varchar("SEVERITY_OF_FRAUD")), '') as severity_of_fraud,
-    nullif(trim(to_varchar("SGST")), '') as sgst,
-    nullif(trim(to_varchar("SGST_PERCENTAGE")), '') as sgst_percentage,
-    nullif(trim(to_varchar("TDS_AMOUNT")), '') as tds_amount,
-    nullif(trim(to_varchar("TDS_APPLICABILITY")), '') as tds_applicability,
-    nullif(trim(to_varchar("TDS_APPLICABLE_FLAG")), '') as tds_applicable_flag,
-    nullif(trim(to_varchar("TDS_CERTIFICATE")), '') as tds_certificate,
-    nullif(trim(to_varchar("TDS_CLAIMANT_PARTY_CODE")), '') as tds_claimant_party_code,
-    nullif(trim(to_varchar("TDS_CLAIMANT_STAKE_CODE")), '') as tds_claimant_stake_code,
-    nullif(trim(to_varchar("TDS_DD_PAYABLE_AT")), '') as tds_dd_payable_at,
-    nullif(trim(to_varchar("TDS_DD_STATE")), '') as tds_dd_state,
-    nullif(trim(to_varchar("TDS_MAXIMUS_REFERENCE_NO")), '') as tds_maximus_reference_no,
-    nullif(trim(to_varchar("TDS_MODE_OF_PAYMENT")), '') as tds_mode_of_payment,
-    nullif(trim(to_varchar("TDS_NONDEDUCTION_FLAG")), '') as tds_nondeduction_flag,
-    nullif(trim(to_varchar("TDS_NONDEDUCTION_REASON")), '') as tds_nondeduction_reason,
-    nullif(trim(to_varchar("TDS_PAN_NUMBER")), '') as tds_pan_number,
-    nullif(trim(to_varchar("TDS_PORTAL_PAYMENT_REFERENCE_NUMBER")), '') as tds_portal_payment_reference_number,
-    nullif(trim(to_varchar("TDS_RATE")), '') as tds_rate,
-    nullif(trim(to_varchar("TDS_SEPARATE_CHEQUE_FLAG")), '') as tds_separate_cheque_flag,
-    nullif(trim(to_varchar("TDS_SEPARATE_PAYMENT_FLAG")), '') as tds_separate_payment_flag,
-    nullif(trim(to_varchar("TDS_WAIVED_FLAG")), '') as tds_waived_flag,
-    nullif(trim(to_varchar("TDS_WAIVED_REASON")), '') as tds_waived_reason,
+    cast(null as varchar) as requested_by, -- DROPPED FROM SOURCE (REQUESTED_BY): still referenced downstream, see impact report
+    cast(null as varchar) as requestor_remarks, -- DROPPED FROM SOURCE (REQUESTOR_REMARKS): still referenced downstream, see impact report
+    cast(null as varchar) as reviewed_value, -- DROPPED FROM SOURCE (REVIEWED_VALUE): still referenced downstream, see impact report
+    cast(null as varchar) as review_description, -- DROPPED FROM SOURCE (REVIEW_DESCRIPTION): still referenced downstream, see impact report
+    cast(null as varchar) as severity_of_defense, -- DROPPED FROM SOURCE (SEVERITY_OF_DEFENSE): still referenced downstream, see impact report
+    cast(null as varchar) as severity_of_fraud, -- DROPPED FROM SOURCE (SEVERITY_OF_FRAUD): still referenced downstream, see impact report
+    cast(null as varchar) as sgst, -- DROPPED FROM SOURCE (SGST): still referenced downstream, see impact report
+    cast(null as varchar) as sgst_percentage, -- DROPPED FROM SOURCE (SGST_PERCENTAGE): still referenced downstream, see impact report
+    cast(null as varchar) as tds_amount, -- DROPPED FROM SOURCE (TDS_AMOUNT): still referenced downstream, see impact report
+    cast(null as varchar) as tds_applicability, -- DROPPED FROM SOURCE (TDS_APPLICABILITY): still referenced downstream, see impact report
+    cast(null as varchar) as tds_applicable_flag, -- DROPPED FROM SOURCE (TDS_APPLICABLE_FLAG): still referenced downstream, see impact report
+    cast(null as varchar) as tds_certificate, -- DROPPED FROM SOURCE (TDS_CERTIFICATE): still referenced downstream, see impact report
+    cast(null as varchar) as tds_claimant_party_code, -- DROPPED FROM SOURCE (TDS_CLAIMANT_PARTY_CODE): still referenced downstream, see impact report
+    cast(null as varchar) as tds_dd_payable_at, -- DROPPED FROM SOURCE (TDS_DD_PAYABLE_AT): still referenced downstream, see impact report
+    cast(null as varchar) as tds_dd_state, -- DROPPED FROM SOURCE (TDS_DD_STATE): still referenced downstream, see impact report
+    cast(null as varchar) as tds_maximus_reference_no, -- DROPPED FROM SOURCE (TDS_MAXIMUS_REFERENCE_NO): still referenced downstream, see impact report
+    cast(null as varchar) as tds_mode_of_payment, -- DROPPED FROM SOURCE (TDS_MODE_OF_PAYMENT): still referenced downstream, see impact report
+    cast(null as varchar) as tds_nondeduction_flag, -- DROPPED FROM SOURCE (TDS_NONDEDUCTION_FLAG): still referenced downstream, see impact report
+    cast(null as varchar) as tds_nondeduction_reason, -- DROPPED FROM SOURCE (TDS_NONDEDUCTION_REASON): still referenced downstream, see impact report
+    cast(null as varchar) as tds_pan_number, -- DROPPED FROM SOURCE (TDS_PAN_NUMBER): still referenced downstream, see impact report
+    cast(null as varchar) as tds_portal_payment_reference_number, -- DROPPED FROM SOURCE (TDS_PORTAL_PAYMENT_REFERENCE_NUMBER): still referenced downstream, see impact report
+    cast(null as varchar) as tds_rate, -- DROPPED FROM SOURCE (TDS_RATE): still referenced downstream, see impact report
+    cast(null as varchar) as tds_separate_cheque_flag, -- DROPPED FROM SOURCE (TDS_SEPARATE_CHEQUE_FLAG): still referenced downstream, see impact report
+    cast(null as varchar) as tds_separate_payment_flag, -- DROPPED FROM SOURCE (TDS_SEPARATE_PAYMENT_FLAG): still referenced downstream, see impact report
+    cast(null as varchar) as tds_waived_flag, -- DROPPED FROM SOURCE (TDS_WAIVED_FLAG): still referenced downstream, see impact report
+    cast(null as varchar) as tds_waived_reason, -- DROPPED FROM SOURCE (TDS_WAIVED_REASON): still referenced downstream, see impact report
     nullif(trim(to_varchar("TERM_END_DATE")), '') as term_end_date,
     nullif(trim(to_varchar("TERM_START_DATE")), '') as term_start_date,
-    nullif(trim(to_varchar("TOTAL_GST_PERCENTAGE")), '') as total_gst_percentage,
+    cast(null as varchar) as total_gst_percentage, -- DROPPED FROM SOURCE (TOTAL_GST_PERCENTAGE): still referenced downstream, see impact report
     nullif(trim(to_varchar("TOTAL_SI_AMOUNT_IN_POLICY_SI_CURRENCY")), '') as total_si_amount_in_policy_si_currency,
     nullif(trim(to_varchar("TOTAL_SI_POLICY_CURRENCY")), '') as total_si_policy_currency,
     nullif(trim(to_varchar("TPA_FEE")), '') as tpa_fee,
@@ -158,8 +156,8 @@ with source as (
     nullif(trim(to_varchar("TYPE_OF_LOSS")), '') as type_of_loss,
     nullif(trim(to_varchar("TYPE_OF_PAYMENT")), '') as type_of_payment,
     nullif(trim(to_varchar("TYPE_OF_RECOVERY")), '') as type_of_recovery,
-    nullif(trim(to_varchar("UGST")), '') as ugst,
-    nullif(trim(to_varchar("UGST_PERCENTAGE")), '') as ugst_percentage
+    cast(null as varchar) as ugst, -- DROPPED FROM SOURCE (UGST): still referenced downstream, see impact report
+    cast(null as varchar) as ugst_percentage -- DROPPED FROM SOURCE (UGST_PERCENTAGE): still referenced downstream, see impact report
     from {{ source('maximus_travel_raw', 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW') }}
 
 )

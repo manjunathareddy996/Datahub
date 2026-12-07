@@ -25,7 +25,7 @@ with source as (
     sha2("DOC_BYTE_CODE"::varchar) as doc_byte_code_digest,
     nullif(trim("DOC_EXTENSION"::varchar), '') as doc_extension,
     nullif(trim("STATUS"::varchar), '') as status,
-    nullif(trim("EXPIRY_DATE"::varchar), '') as expiry_date,
+    try_to_timestamp_ntz(nullif(trim("EXPIRY_DATE"::varchar), ''))::date as expiry_date,
     nullif(trim("RESPONSE_CODE"::varchar), '') as response_code,
     nullif(trim("RESPONSE_MESSAGE"::varchar), '') as response_message,
     "REQUEST_CLOB"::varchar as request_clob,

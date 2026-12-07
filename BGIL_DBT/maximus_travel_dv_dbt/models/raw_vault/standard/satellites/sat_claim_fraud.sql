@@ -12,11 +12,7 @@
 source_model: 'satfeed_mt_sat_claim_fraud'
 src_pk: 'CLAIM_HKEY'
 src_payload:
-  - 'FRAUD_SCORE'
-  - 'FRAUD_TRIGGER_REASON'
-  - 'FRAUD_TYPE'
   - 'INVESTIGATION_REFERENCE'
-  - 'INVESTIGATION_REFERRED_INDICATOR'
   - 'INVESTIGATION_STATUS'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'

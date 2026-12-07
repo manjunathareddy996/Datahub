@@ -199,6 +199,14 @@ def main():
                 snap[key] = info
             data.setdefault((layer, f.stem), {})[lob] = info
     SNAPSHOT_FILE.write_text(json.dumps(snap, indent=1, sort_keys=True))
+    # Satellites deleted from every LOB but still worth showing: remark starts with 'Removed from'.
+    for _lob, _d in remarks.items():
+        if _lob.startswith("_"):
+            continue
+        for _sat, _txt in _d.items():
+            if str(_txt).startswith("Removed from"):
+                _layer = "augmented" if "sat_aug" in _sat else "standard"
+                data.setdefault((_layer, _sat), {})
     rows = []
     for (layer, sat) in sorted(data, key=lambda k: (k[0] != "standard", k[1])):
         for lob, _ in LOBS:

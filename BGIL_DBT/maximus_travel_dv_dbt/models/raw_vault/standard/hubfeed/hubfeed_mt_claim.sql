@@ -25,11 +25,6 @@ union all
 union all
     select CLAIM_HKEY as CLAIM_HKEY, CLAIM_BK as PARENT_BK,
            LOAD_DATETIME, RECORD_SOURCE
-    from {{ ref('stg2_mt__clm_clmd_claim_history') }}
-    where CLAIM_BK is not null
-union all
-    select CLAIM_HKEY as CLAIM_HKEY, CLAIM_BK as PARENT_BK,
-           LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt__clm_clmd_claim_reserve') }}
     where CLAIM_BK is not null
 union all

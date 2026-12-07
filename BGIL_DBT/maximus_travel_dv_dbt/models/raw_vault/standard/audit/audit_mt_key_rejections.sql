@@ -245,12 +245,6 @@ union all
            count(*) - count(CLAIM_BK) as rows_rejected
     from {{ ref('stg2_mt__clm_clmd_claim_event_followup') }}
 union all
-    select 'HUB_CLAIM' as hub, 'clm_clmd_claim_history' as feeder, '-' as instance,
-           count(*) as rows_in,
-           count(CLAIM_BK) as rows_keyed,
-           count(*) - count(CLAIM_BK) as rows_rejected
-    from {{ ref('stg2_mt__clm_clmd_claim_history') }}
-union all
     select 'HUB_CLAIM' as hub, 'clm_clmd_clmpty' as feeder, '-' as instance,
            count(*) as rows_in,
            count(CLAIM_BK) as rows_keyed,

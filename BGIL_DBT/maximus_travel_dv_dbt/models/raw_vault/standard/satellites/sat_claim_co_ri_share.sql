@@ -12,7 +12,6 @@
 source_model: 'satfeed_mt_sat_claim_co_ri_share'
 src_pk: 'CLAIM_HKEY'
 src_payload:
-  - 'CO_INSURANCE_OUR_SHARE_PERCENTAGE'
   - 'EXPENSE_SHARE_AMOUNT'
   - 'LEADER_INDICATOR'
 src_hashdiff: 'HASHDIFF'

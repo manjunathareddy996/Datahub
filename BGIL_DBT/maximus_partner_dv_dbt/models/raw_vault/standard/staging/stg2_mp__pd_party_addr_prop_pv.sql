@@ -39,7 +39,7 @@ hashed_columns:
     columns:
       - 'LATITUDE'
       - 'LONGITUDE'
-      - 'REGIONCODE'
+      - 'REGION_CODE'
       - 'REGION_NAME'
   HASHDIFF_LOCATION_PROFILE:
     is_hashdiff: true
@@ -74,7 +74,7 @@ derived_columns:
   LATITUDE: "geo_coordinate_latitude"
   LONGITUDE: "geo_coordinate_longitude"
   REGION_NAME: "cast(null as varchar)"
-  REGIONCODE: "cast(null as varchar)"
+  REGION_CODE: "cast(null as varchar)"
   LOCATIONTYPE: "location_type"
   LOCATION_NAME: "cast(null as varchar)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -7,9 +7,7 @@
 
     select
         CLAIM_HKEY as CLAIM_HKEY,
-        INTEREST_APPLICABLE_INDICATOR,
         LINKED_CLAIM_PAYABLE_AMOUNT,
-        ONE_TIME_SETTLEMENT_INDICATOR,
         HASHDIFF_CLAIM_SETTLEMENT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clmap_pv__sat_aug_claim_settlement') }}
@@ -17,9 +15,7 @@
 union all
     select
         CLAIM_HKEY as CLAIM_HKEY,
-        INTEREST_APPLICABLE_INDICATOR,
         LINKED_CLAIM_PAYABLE_AMOUNT,
-        ONE_TIME_SETTLEMENT_INDICATOR,
         HASHDIFF_CLAIM_SETTLEMENT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clmrsk_rska_msp_msd_prop_pv__sat_aug_claim_settlement') }}
@@ -27,9 +23,7 @@ union all
 union all
     select
         CLAIM_HKEY as CLAIM_HKEY,
-        INTEREST_APPLICABLE_INDICATOR,
         LINKED_CLAIM_PAYABLE_AMOUNT,
-        ONE_TIME_SETTLEMENT_INDICATOR,
         HASHDIFF_CLAIM_SETTLEMENT as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clmrsk_rska_properties_pv__sat_aug_claim_settlement') }}

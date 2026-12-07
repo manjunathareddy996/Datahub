@@ -29,8 +29,6 @@
         NON_ADMISSIBLE_AMOUNT,
         NON_ADMISSIBLE_REMARKS,
         PROVIDER_FACILITY_NAME,
-        REVIEWED_AMOUNT,
-        REVIEW_DESCRIPTION,
         HASHDIFF_CLAIM_PROVIDER_BILLING as HASHDIFF,
         LOAD_DATETIME, RECORD_SOURCE
     from {{ ref('stg2_mt_aug__clm_clmd_clmrsk_rska_msp_msd_prop_pv__sat_aug_claim_provider_billing') }}

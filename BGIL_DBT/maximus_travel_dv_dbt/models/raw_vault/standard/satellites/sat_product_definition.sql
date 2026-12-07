@@ -10,8 +10,11 @@
 -- the sibling does not carry, the SIBLING WINS and the difference is a modeller item
 -- in the build report -- it is not resolved here.
 
+-- Source: satfeed_mt_sat_product_definition, which now STITCHES the 7 feeders (stitch_incremental)
+-- into one row per PRODUCT_HKEY instead of a UNION ALL; converted automate_dv.sat -> sat_multi_source.
 {%- set yaml_metadata -%}
-source_model: 'satfeed_mt_sat_product_definition'
+source_model:
+  - 'satfeed_mt_sat_product_definition'
 src_pk: 'PRODUCT_HKEY'
 src_payload:
   - 'LINE_OF_BUSINESS'
@@ -21,13 +24,22 @@ src_payload:
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
+src_extra_columns:
+  - 'DBT_RUN_TS'
+src_record_source_map:
+  satfeed_mt_sat_product_definition: 'MAXIMUS_TRAVEL'
 {%- endset -%}
 
 {% set metadata_dict = fromyaml(yaml_metadata) %}
 
-{{ automate_dv.sat(src_pk=metadata_dict['src_pk'],
-                      src_payload=metadata_dict['src_payload'],
-                      src_hashdiff=metadata_dict['src_hashdiff'],
-                      src_ldts=metadata_dict['src_ldts'],
-                      src_source=metadata_dict['src_source'],
-                      source_model=metadata_dict['source_model']) }}
+{{ sat_multi_source(src_pk=metadata_dict['src_pk'],
+                    src_payload=metadata_dict['src_payload'],
+                    src_extra_columns=metadata_dict['src_extra_columns'],
+                    src_hashdiff=metadata_dict['src_hashdiff'],
+                    src_ldts=metadata_dict['src_ldts'],
+                    src_source=metadata_dict['src_source'],
+                    source_model=metadata_dict['source_model'],
+                    src_record_source_map=metadata_dict['src_record_source_map'],
+                    src_column_map={
+                        'satfeed_mt_sat_product_definition': ['LINE_OF_BUSINESS', 'PRODUCT_CATEGORY', 'PRODUCT_NAME', 'UIN']
+                    }) }}

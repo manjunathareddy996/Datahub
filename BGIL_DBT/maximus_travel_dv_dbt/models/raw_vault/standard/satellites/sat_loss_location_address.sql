@@ -13,8 +13,6 @@ source_model: 'satfeed_mt_sat_loss_location_address'
 src_pk: 'LOSS_EVENT_HKEY'
 src_payload:
   - 'ADDRESS_LINE_1'
-  - 'LATITUDE'
-  - 'LONGITUDE'
   - 'POSTAL_CODE'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'

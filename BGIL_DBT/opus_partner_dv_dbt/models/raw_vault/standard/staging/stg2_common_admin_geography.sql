@@ -1,20 +1,14 @@
 {{ config(materialized='view') }}
-
--- PARTNER STANDARD-MODEL stage() pass for stitch_shared__common_admin_geography_common_geo -- serves SAT_COMMON_ADMIN_GEOGRAPHY, SAT_COMMON_GEO.
+-- PARTNER STANDARD-MODEL stage() pass for stitch_common_admin_geography -- serves SAT_COMMON_ADMIN_GEOGRAPHY.
 -- LOCATION_HKEY hashed once here (namespaced: 'HUB_LOCATION|' || raw key).
-
 {%- set yaml_metadata -%}
-source_model: 'stitch_shared__common_admin_geography_common_geo'
+source_model: 'stitch_common_admin_geography'
 hashed_columns:
   LOCATION_HKEY: 'LOCATION_NK'
   HASHDIFF:
     is_hashdiff: true
     columns:
       - 'PIN_CODE'
-      - 'REGIONCODE'
-      - 'REGION_NAME'
-      - 'SUBZONECODE'
-      - 'ZONE_CODE'
 derived_columns:
   LOCATION_NK: "'HUB_LOCATION|' || PARENT_BK"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

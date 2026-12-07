@@ -86,6 +86,7 @@ select
     {%- for col in payload %}
     s.{{ col }} as {{ col }},
     {%- endfor %}
+    IFF(s.ADDRESS_LINE_1 IS NULL AND s.ADDRESS_LINE_2 IS NULL AND s.ADDRESS_LINE_3 IS NULL, NULL, TO_JSON(OBJECT_CONSTRUCT(REGEXP_REPLACE(s.record_source, 'MAXIMUS_PARTNER_', ''), ARRAY_TO_STRING(ARRAY_CONSTRUCT_COMPACT(s.ADDRESS_LINE_1, s.ADDRESS_LINE_2, s.ADDRESS_LINE_3), ', ')))) as ADDRESS,
     s.inc_job_updated_at as LOAD_DATETIME,
     s.record_source as RECORD_SOURCE
 from (

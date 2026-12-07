@@ -15,10 +15,7 @@ source_model:
 src_pk: 'LOCATION_HKEY'
 src_payload:
   - 'COUNTRY_CODE'
-  - 'DISTRICT_NAME'
   - 'STATE_CODE'
-  - 'STATE_NAME'
-  - 'TALUKA_NAME'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
@@ -39,5 +36,5 @@ src_record_source_map:
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
                     src_column_map={
-                        'satfeed_mt_sat_common_admin_geography': ['COUNTRY_CODE', 'DISTRICT_NAME', 'STATE_CODE', 'STATE_NAME', 'TALUKA_NAME']
+                        'satfeed_mt_sat_common_admin_geography': ['COUNTRY_CODE', 'STATE_CODE']
                     }) }}

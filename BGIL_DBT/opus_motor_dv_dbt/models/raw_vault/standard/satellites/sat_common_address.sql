@@ -8,9 +8,6 @@ src_pk:
   - 'LOCATION_HKEY'
   - 'SOURCE_SYSTEM'
 src_payload:
-  - 'ADDRESS_LINE_1'
-  - 'ADDRESS_LINE_2'
-  - 'ADDRESS_LINE_3'
   - 'CARE_OF_NAME'
   - 'CITY'
   - 'COUNTRY_CODE'
@@ -22,6 +19,7 @@ src_payload:
   - 'STATE_CODE'
   - 'STATE_NAME'
   - 'STREET_NAME'
+  - 'ADDRESS'
 src_hashdiff: 'HASHDIFF'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'

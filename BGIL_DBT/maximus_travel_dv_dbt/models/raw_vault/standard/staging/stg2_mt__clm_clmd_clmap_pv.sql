@@ -129,7 +129,6 @@ hashed_columns:
       - 'APPROVED_AMOUNT'
       - 'BENEFIT_HEAD_CODE'
       - 'CLAIMED_AMOUNT'
-      - 'COVERAGE_REFERENCE__SAT_CLAIM_BENEFIT_HEAD'
       - 'DEDUCTION_AMOUNT'
       - 'DEDUCTION_REASON'
       - 'HEAD_DESCRIPTION'
@@ -137,7 +136,6 @@ hashed_columns:
   HASHDIFF_CLAIM_CO_RI_SHARE:
     is_hashdiff: true
     columns:
-      - 'CO_INSURANCE_OUR_SHARE_PERCENTAGE'
       - 'EXPENSE_SHARE_AMOUNT'
       - 'LEADER_INDICATOR'
   HASHDIFF_CLAIM_FNOL:
@@ -160,11 +158,7 @@ hashed_columns:
   HASHDIFF_CLAIM_FRAUD:
     is_hashdiff: true
     columns:
-      - 'FRAUD_SCORE'
-      - 'FRAUD_TRIGGER_REASON'
-      - 'FRAUD_TYPE'
       - 'INVESTIGATION_REFERENCE'
-      - 'INVESTIGATION_REFERRED_INDICATOR'
       - 'INVESTIGATION_STATUS'
   HASHDIFF_CLAIM_HEADER:
     is_hashdiff: true
@@ -240,15 +234,11 @@ hashed_columns:
       - 'POST_OFFICE_NAME'
       - 'STATE_CODE__SAT_COMMON_ADDRESS'
       - 'STATE_NAME'
-      - 'STREET_NAME'
   HASHDIFF_COMMON_ADMIN_GEOGRAPHY:
     is_hashdiff: true
     columns:
       - 'COUNTRY_CODE'
-      - 'DISTRICT_NAME'
       - 'STATE_CODE'
-      - 'STATE_NAME__SAT_COMMON_ADMIN_GEOGRAPHY'
-      - 'TALUKA_NAME'
   HASHDIFF_COMMON_CLASSIFICATION:
     is_hashdiff: true
     columns:
@@ -280,14 +270,8 @@ hashed_columns:
   HASHDIFF_LOSS_EVENT_DETAIL:
     is_hashdiff: true
     columns:
-      - 'CAUSE_OF_LOSS'
       - 'FIR_DATE'
-      - 'FIR_NUMBER'
       - 'LOSS_DESCRIPTION'
-      - 'LOSS_TIME'
-      - 'POLICE_REPORT_TIME'
-      - 'POLICE_STATION_NAME'
-      - 'THIRD_PARTY_INVOLVED_INDICATOR'
   HASHDIFF_LOSS_EVENT_NOTIFICATION:
     is_hashdiff: true
     columns:
@@ -296,8 +280,6 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'ADDRESS_LINE_1__SAT_LOSS_LOCATION_ADDRESS'
-      - 'LATITUDE'
-      - 'LONGITUDE'
       - 'POSTAL_CODE__SAT_LOSS_LOCATION_ADDRESS'
   HASHDIFF_PARTY_BANKING:
     is_hashdiff: true
@@ -511,7 +493,6 @@ derived_columns:
   CARE_OF_NAME: 'cast(null as varchar)'
   CATASTROPHE_CODE: 'catastrophic_event_code'
   CATEGORY_CODE: 'customer_type_retail_or_institutional'
-  CAUSE_OF_LOSS: 'cause_of_loss'
   CHANNEL_NAME: 'intermediary_name'
   CHANNEL_REMARKS: 'cast(null as varchar)'
   CHANNEL_TYPE: 'cast(null as varchar)'
@@ -538,11 +519,9 @@ derived_columns:
   COVERAGE_END_DATE: 'pa_cover_expiry_date'
   COVERAGE_OPTED_INDICATOR: 'cast(null as varchar)'
   COVERAGE_REFERENCE: "'PA'"
-  COVERAGE_REFERENCE__SAT_CLAIM_BENEFIT_HEAD: 'cast(null as varchar)'
   COVERAGE_SEQUENCE: "'1'"
   COVERAGE_START_DATE: 'pa_cover_inception_date'
   CO_INSURANCE_INDICATOR: 'cast(null as varchar)'
-  CO_INSURANCE_OUR_SHARE_PERCENTAGE: 'coinsurance_contribution'
   CO_PAYMENT_PERCENTAGE: 'cast(null as varchar)'
   CREDIT_SCORE: 'creditscore'
   CURRENCY_CODE: 'cast(null as varchar)'
@@ -554,7 +533,6 @@ derived_columns:
   DISCHARGE_DATE: 'cast(null as varchar)'
   DISPATCH_REFERENCE: "coalesce(nullif(trim(pod_number), ''),'')"
   DISTRICT: 'cast(null as varchar)'
-  DISTRICT_NAME: 'customer_location_by_district'
   DOCUMENT_NAME: 'cast(null as varchar)'
   DOCUMENT_REFERENCE_NUMBER: 'cast(null as varchar)'
   DOCUMENT_TYPE: 'document_type_inward'
@@ -564,12 +542,8 @@ derived_columns:
   FIRST_NAME: 'cast(null as varchar)'
   FIRST_YEAR_INDICATOR: 'cast(null as varchar)'
   FIR_DATE: 'coalesce(police_reported_date, police_report_date)'
-  FIR_NUMBER: 'fir_gd_number'
   FNOL_CHANNEL: 'source_of_intimation'
   FNOL_TIME: 'claim_intimation_time'
-  FRAUD_SCORE: 'score'
-  FRAUD_TRIGGER_REASON: 'reason_for_ilm_flagging'
-  FRAUD_TYPE: 'cast(null as varchar)'
   GENDER_CODE: 'cast(null as varchar)'
   HANDLING_ORG_UNIT_CODE: 'claim_handling_location_codemact_location_code'
   HEAD_DESCRIPTION: 'cover_name'
@@ -581,23 +555,19 @@ derived_columns:
   INTIMATED_BY_ROLE: 'claim_reported_by'
   INTIMATION_CHANNEL: 'claim_intimation_type'
   INVESTIGATION_REFERENCE: 'investigation_id'
-  INVESTIGATION_REFERRED_INDICATOR: 'investigationflag'
   INVESTIGATION_STATUS: 'investigation_status'
   ISSUE_DATE: 'cast(null as varchar)'
   LANDMARK: 'landmark'
   LAST_NAME: 'cast(null as varchar)'
-  LATITUDE: 'latitude'
   LEADER_INDICATOR: 'leaderfollower'
   LENGTH_OF_STAY: 'cast(null as varchar)'
   LIMIT_AMOUNT: 'cast(null as varchar)'
   LINE_OF_BUSINESS: 'stored_lob_code'
   LOCALITY: 'coalesce(area, areaclaim)'
-  LONGITUDE: 'longitude'
   LOSS_AMOUNT_FOREIGN: 'cast(null as varchar)'
   LOSS_AMOUNT_INR: 'cast(null as varchar)'
   LOSS_DATE: 'date_of_accident'
   LOSS_DESCRIPTION: 'coalesce(description_of_loss, loss_description)'
-  LOSS_TIME: 'time_of_accident'
   MICR_CODE: 'micr_code'
   MIDDLE_NAME: 'cast(null as varchar)'
   NATIONALITY: 'cast(null as varchar)'
@@ -608,7 +578,6 @@ derived_columns:
   PARTY_STATUS: 'cast(null as varchar)'
   PARTY_SUB_TYPE_CODE: 'cast(null as varchar)'
   PARTY_TYPE_CODE: 'cast(null as varchar)'
-  POLICE_STATION_NAME: 'name_of_police_station'
   POLICYHOLDER_REFERENCE: 'cast(null as varchar)'
   POLICY_CHANNEL_TYPE: 'cast(null as varchar)'
   POLICY_REFERENCE_NUMBER: 'cast(null as varchar)'
@@ -653,15 +622,11 @@ derived_columns:
   STATE_CODE: 'stored_state_code'
   STATE_CODE__SAT_COMMON_ADDRESS: 'cast(null as varchar)'
   STATE_NAME: 'state'
-  STATE_NAME__SAT_COMMON_ADMIN_GEOGRAPHY: 'customer_location_by_state'
-  STREET_NAME: 'street'
   SUB_CHANNEL_CODE: 'cast(null as varchar)'
   SUB_CHANNEL_EFFECTIVE_DATE: 'cast(null as varchar)'
   SUB_LIMIT_APPLIED: 'cast(null as varchar)'
   SUM_INSURED: 'cast(null as varchar)'
   SUM_INSURED_TOTAL: 'cast(null as varchar)'
-  TALUKA_NAME: 'customer_location_by_tehsil'
-  THIRD_PARTY_INVOLVED_INDICATOR: 'tp_involvement_'
   TIER_CODE: 'cast(null as varchar)'
   TOTAL_CLAIM_AMOUNT: 'total_incurred_amount_for_claims_raised_by_customers'
   TOTAL_POLICY_COUNT: 'total_policies_purchased'
@@ -693,7 +658,6 @@ derived_columns:
   SENDER_NAME: 'cast(null as varchar)'
   SPECIAL_ENCLOSURES_DETAILS: 'cast(null as varchar)'
   SPECIAL_ENCLOSURES_INDICATOR: 'cast(null as varchar)'
-  POLICE_REPORT_TIME: 'police_report_time'
   CROSS_SELL_POLICIES_PURCHASED: 'cross_sell_policies_purchased'
   CUSTOMER_ACTIVE_YEARS: 'customer_active_period_with_bagic_in_year'
   LATEST_POLICY_ISSUANCE_LOCATION_NAME: 'latest_policy_location_name_of_policy_issuance'

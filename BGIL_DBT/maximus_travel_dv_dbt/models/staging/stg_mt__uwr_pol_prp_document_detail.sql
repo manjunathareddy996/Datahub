@@ -31,7 +31,7 @@ with source as (
     nullif(trim(to_varchar("INC_JOB_ID")), '') as inc_job_id,
     nullif(trim(to_varchar("FILE_NAME")), '') as file_name,
     nullif(trim(to_varchar("FILE_TIMESTAMP")), '') as file_timestamp,
-    nullif(trim(to_varchar("DOCUMENT_GENERATION_DATE")), '') as document_generation_date,
+    try_to_timestamp_ntz(nullif(trim(to_varchar("DOCUMENT_GENERATION_DATE")), ''))::date as document_generation_date,
     nullif(trim(to_varchar("DOCUMENT_ID")), '') as document_id,
     nullif(trim(to_varchar("DOCUMENT_NAME")), '') as document_name,
     nullif(trim(to_varchar("DOCUMENT_TYPE")), '') as document_type,
