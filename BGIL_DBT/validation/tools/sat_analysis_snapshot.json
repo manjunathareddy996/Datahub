@@ -15155,7 +15155,7 @@
   "macro": "custom: sat_multi_source",
   "rel": "opus_partner_dv_dbt/models/raw_vault/standard/satellites/sat_common_admin_geography.sql",
   "sources": [
-   "stg2_shared__common_admin_geography_common_geo"
+   "stg2_common_admin_geography"
   ],
   "stitched": false,
   "total": 1
@@ -15237,7 +15237,7 @@
   "macro": "custom: sat_multi_source",
   "rel": "opus_partner_dv_dbt/models/raw_vault/standard/satellites/sat_common_geo.sql",
   "sources": [
-   "stg2_shared__common_admin_geography_common_geo"
+   "stg2_common_geo_partner"
   ],
   "stitched": false,
   "total": 4

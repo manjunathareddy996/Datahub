@@ -6,11 +6,11 @@
 }}
 
 -- PARTNER STANDARD-MODEL sat() for SAT_COMMON_ADMIN_GEOGRAPHY (HUB_LOCATION grain) -- stitch-backed, 2 table(s).
--- Source: stg2_shared__common_admin_geography_common_geo.
+-- Source: stg2_common_admin_geography (own stitch: stitch_common_admin_geography).
 -- Shared table (OPUS + MAXIMUS partner): uses custom sat_multi_source instead of automate_dv.sat.
 {%- set yaml_metadata -%}
 source_model:
-  - 'stg2_shared__common_admin_geography_common_geo'
+  - 'stg2_common_admin_geography'
 src_pk: 'LOCATION_HKEY'
 src_payload:
   - 'PIN_CODE'
@@ -20,7 +20,7 @@ src_source: 'RECORD_SOURCE'
 src_extra_columns:
   - 'DBT_RUN_TS'
 src_record_source_map:
-  stg2_shared__common_admin_geography_common_geo: 'OPUS_PARTNER'
+  stg2_common_admin_geography: 'OPUS_PARTNER'
 {%- endset -%}
 {% set metadata_dict = fromyaml(yaml_metadata) %}
 {{ sat_multi_source(src_pk=metadata_dict['src_pk'],
@@ -32,5 +32,5 @@ src_record_source_map:
                     source_model=metadata_dict['source_model'],
                     src_record_source_map=metadata_dict['src_record_source_map'],
                     src_column_map={
-                        'stg2_shared__common_admin_geography_common_geo': ['PIN_CODE']
+                        'stg2_common_admin_geography': ['PIN_CODE']
                     }) }}
