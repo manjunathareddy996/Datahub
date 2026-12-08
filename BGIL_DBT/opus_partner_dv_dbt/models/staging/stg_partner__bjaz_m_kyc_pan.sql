@@ -20,7 +20,7 @@ with source as (
     to_timestamp_ntz(nullif(regexp_replace("MODIFY_DATE"::varchar, '^Z[ ]*', ''), '')) as modify_date,
     to_timestamp_ntz(nullif(regexp_replace("GG_CHANGE_DATE"::varchar, '^Z[ ]*', ''), '')) as gg_change_date,
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source(var('partner_source', 'partner_test_raw'), 'BJAZ_M_KYC_PAN') }}
+    from {{ source('partner_test_raw', 'BJAZ_M_KYC_PAN') }}
 
 )
 

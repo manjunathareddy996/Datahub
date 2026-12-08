@@ -33,7 +33,7 @@ with source as (
     "DIN"::number as din,
     nullif(trim("RE_TYPE_OTHERS_DESC"::varchar), '') as re_type_others_desc,
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source(var('partner_source', 'partner_test_raw'), 'BJAZ_T_CKYC_REL_PERSION_DTLS') }}
+    from {{ source('partner_test_raw', 'BJAZ_T_CKYC_REL_PERSION_DTLS') }}
 
 )
 

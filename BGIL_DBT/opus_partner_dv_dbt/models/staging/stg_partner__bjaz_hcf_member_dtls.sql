@@ -82,7 +82,7 @@ with source as (
     nullif(trim("PARAM3"::varchar), '') as param3,
     "GG_CHANGE_DATE"::timestamp_ntz as gg_change_date,
     "INC_JOB_UPDATED_AT"::timestamp_ntz as inc_job_updated_at
-    from {{ source(var('partner_source', 'partner_test_raw'), 'BJAZ_HCF_MEMBER_DTLS') }}
+    from {{ source('partner_test_raw', 'BJAZ_HCF_MEMBER_DTLS') }}
 
 )
 
