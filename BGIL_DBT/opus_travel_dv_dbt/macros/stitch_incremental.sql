@@ -75,7 +75,7 @@
 WITH affected_keys AS (
     {% for src in sources %}
     SELECT DISTINCT {{ src.key_column }} AS {{ unique_key }}
-    FROM {{ this.database }}.{{ this.schema }}.{{ src.model }}
+    FROM {{ ref(src.model) }}
     WHERE {{ src.key_column }} IS NOT NULL
     {%- if target_sat is not none %}
       AND {{ src.ldts_column }} >  CAST({{ from_date }} AS TIMESTAMP_NTZ)
@@ -94,7 +94,7 @@ WITH affected_keys AS (
         NULLIF(TRIM(TO_VARCHAR({{ col.src }})), '') AS {{ col.tgt }}
         {%- endfor %},
         {{ src.ldts_column }}
-    FROM {{ this.database }}.{{ this.schema }}.{{ src.model }}
+    FROM {{ ref(src.model) }}
     WHERE {{ src.key_column }} IS NOT NULL
 ),
 {%- endfor %}
