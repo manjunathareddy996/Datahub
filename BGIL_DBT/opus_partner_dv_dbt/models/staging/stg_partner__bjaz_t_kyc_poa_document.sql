@@ -47,7 +47,7 @@ with source as (
     nullif(trim("AWS_SERVICE"::varchar), '') as aws_service,
     cast(null as number) as auth_id,  -- AUTH_ID not present in source table
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_test_raw', 'BJAZ_T_KYC_POA_DOCUMENT') }}
+    from {{ source(var('partner_source', 'partner_test_raw'), 'BJAZ_T_KYC_POA_DOCUMENT') }}
 
 )
 

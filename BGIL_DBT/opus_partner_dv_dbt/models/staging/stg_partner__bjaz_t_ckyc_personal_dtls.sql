@@ -116,7 +116,7 @@ with source as (
     nullif(trim("DIS_PERCENT"::varchar), '') as dis_percent,
     nullif(trim("DIS_UDID_NUMBER"::varchar), '') as dis_udid_number,
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_test_raw', 'BJAZ_T_CKYC_PERSONAL_DTLS') }}
+    from {{ source(var('partner_source', 'partner_test_raw'), 'BJAZ_T_CKYC_PERSONAL_DTLS') }}
 
 )
 

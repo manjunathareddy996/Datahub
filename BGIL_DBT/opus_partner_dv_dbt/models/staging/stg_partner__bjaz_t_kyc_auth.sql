@@ -51,7 +51,7 @@ with source as (
     cast(null as varchar) as policy_name_consent,  -- POLICY_NAME_CONSENT not present in source table
     cast(null as varchar) as customer_kyc_consent,  -- CUSTOMER_KYC_CONSENT not present in source table
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_test_raw', 'BJAZ_T_KYC_AUTH') }}
+    from {{ source(var('partner_source', 'partner_test_raw'), 'BJAZ_T_KYC_AUTH') }}
 
 )
 
