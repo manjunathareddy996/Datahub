@@ -26,7 +26,7 @@ with source as (
     cast(null as varchar) as taxpayer_type,  -- TAXPAYER_TYPE not present in source table
     cast(null as varchar) as gstin_status,  -- GSTIN_STATUS not present in source table
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_raw', 'BJAZ_M_KYC_GSTN') }}
+    from {{ source('partner_test_raw', 'BJAZ_M_KYC_GSTN') }}
 
 )
 

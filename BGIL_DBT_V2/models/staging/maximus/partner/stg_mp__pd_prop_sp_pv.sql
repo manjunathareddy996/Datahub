@@ -1109,7 +1109,7 @@ with source as (
     nullif(trim(to_varchar("KEY_HASH")), '') as key_hash,
     nullif(trim(to_varchar("PARENT_KEY_HASH")), '') as parent_key_hash,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at
-    from {{ source('maximus_partner', 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW') }}
+    from {{ source('maximus_partner_test', 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW') }}
 
 )
 
