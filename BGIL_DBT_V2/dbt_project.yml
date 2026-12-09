@@ -1,0 +1,85 @@
+name: 'insurance_dbt'
+version: '1.0.0'
+config-version: 2
+profile: 'insurance_dbt'
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Common Partner project: Opus + Maximus, Partner + Travel LOBs (health / motor not in scope yet).
+# Loading logic is AutomateDV only. There are no custom incremental macros in this project.
+vars:
+  # Same var names as the old BGIL_DBT projects, so the copied source YAMLs work unchanged.
+  # opus_partner_dv_dbt
+  partner_raw_database: BAGIC_PROD_MIRROR_DB
+  partner_raw_schema: OPUS_GG_DWHSTAGE
+  partner_test_raw_database: BAGIC_PREPROD_CURATED_DB
+  partner_test_raw_schema: UTILS
+  # opus_travel_dv_dbt
+  travel_raw_database: BAGIC_PROD_MIRROR_DB
+  travel_raw_schema: OPUS_GG_DWHSTAGE
+  travel_test_raw_database: BAGIC_PREPROD_CURATED_DB
+  travel_test_raw_schema: UTILS
+  # maximus_partner_dv_dbt
+  maximus_partner_raw_database: BAGIC_PROD_MIRROR_DB
+  maximus_partner_raw_schema: MAXI_RAW
+  maximus_partner_test_raw_database: BAGIC_PREPROD_CURATED_DB
+  maximus_partner_test_raw_schema: UTILS
+  # maximus_travel_dv_dbt
+  mt_raw_database: BAGIC_PROD_MIRROR_DB
+  mt_raw_schema: MAXI_RAW
+
+models:
+  insurance_dbt:
+    +pre-hook:
+      - "{% if target.name == 'dev' %}INSERT INTO BAGIC_PREPROD_CURATED_DB.UTILS.DBT_MODEL_RUN_LOG (model_name, status, run_id, run_start_timestamp, materialization, schema_name, target_table) SELECT '{{ this.name }}', 'RUNNING', '{{ invocation_id }}', '{{ run_started_at }}'::TIMESTAMP_NTZ, '{{ config.get(\"materialized\", \"view\") }}', '{{ this.schema }}', '{{ this.database }}.{{ this.schema }}.{{ this.name }}'{% endif %}"
+    +post-hook:
+      - "{% if target.name == 'dev' %}UPDATE BAGIC_PREPROD_CURATED_DB.UTILS.DBT_MODEL_RUN_LOG SET status = 'SUCCESS' WHERE model_name = '{{ this.name }}' AND run_id = '{{ invocation_id }}' AND status = 'RUNNING'{% endif %}"
+
+    # stg1: one cast view per source table
+    staging:
+      +materialized: view
+      +schema: INTERMEDIATE
+      +tags: ["stg1"]
+
+    intermediate:
+      +schema: INTERMEDIATE
+      # stg2: per-source normalisation (hash key, typed payload, LOAD_DATETIME, RECORD_SOURCE)
+      stage_2:
+        +materialized: view
+        +tags: ["stg2"]
+      # intermediate stitch: unions/stitches ONE LOB's stg2 sources into a single row per key,
+      # passed as the single source_model of that LOB's sat
+      stitch:
+        +materialized: view
+        +tags: ["lob_stitch"]
+      # per-LOB sats (<sat>_op / _ot / _mp / _mt), loaded by AutomateDV
+      lob_sats:
+        +materialized: incremental
+        +tags: ["lob_sat"]
+
+    raw_vault:
+      +schema: TRANSACTIONAL
+      hubs:
+        +materialized: incremental
+        +tags: ["hub"]
+        +on_schema_change: append_new_columns
+      links:
+        +materialized: incremental
+        +tags: ["lnk"]
+        +on_schema_change: append_new_columns
+      # raw_vault stitch: stitches the four LOB sats into the single source_model of the merged sat
+      stitch:
+        +schema: INTERMEDIATE
+        +materialized: view
+        +tags: ["vault_stitch"]
+      satellites:
+        +materialized: incremental
+        +tags: ["sat"]

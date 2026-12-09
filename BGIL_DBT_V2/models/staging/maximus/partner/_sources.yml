@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: maximus_partner
+    database: "{{ var('maximus_partner_raw_database') }}"
+    schema: "{{ var('maximus_partner_raw_schema') }}"
+    tables:
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_DOCUMENT_DETAIL
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS_ADDRESS_PROPERTY_PIVOT_VW
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_RELATION
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_RELATED_PARTY
+
+  - name: maximus_partner_test
+    description: >
+      For testing. Same tables as maximus_partner, read from the curated test schema
+      (same pattern as partner_test_raw in opus_partner_dv_dbt).
+    database: "{{ var('maximus_partner_test_raw_database') }}"
+    schema: "{{ var('maximus_partner_test_raw_schema') }}"
+    tables:
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_DOCUMENT_DETAIL
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS_ADDRESS_PROPERTY_PIVOT_VW
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_RELATION
+      - name: BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_RELATED_PARTY

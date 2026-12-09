@@ -1,0 +1,21 @@
+insurance_dbt:
+  target: dev # default
+  outputs:
+    dev:
+      type: snowflake
+      account: "_" # overwritten by Snowflake CLI connection (env var) at deploy time
+      user: "_"    # overwritten by Snowflake CLI connection (env var) at deploy time
+      role: INGESTION_PREPROD_ROLE
+      warehouse: BAGIC_DPM_MAXI_RAW_WH
+      database: BAGIC_PREPROD_CURATED_DB
+      schema: INTERMEDIATE
+      threads: 7
+    prod:
+      type: snowflake
+      role: EMPOWER_FOUNDATION_ROLE
+      warehouse: BAGIC_DPM_MAXI_RAW_WH
+      database: BAGIC_PREPROD_CURATED_DB
+      schema: INTERMEDIATE
+      account: 'not needed'
+      user: 'not needed'
+      threads: 4

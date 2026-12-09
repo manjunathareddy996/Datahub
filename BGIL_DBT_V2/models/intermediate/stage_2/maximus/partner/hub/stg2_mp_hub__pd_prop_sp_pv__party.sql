@@ -1,0 +1,18 @@
+{{ config(materialized='view') }}
+-- stg2 for HUB_PARTY: old leg stg2_mp__pd_prop_sp_pv.PARTY_BK
+-- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
+{%- set yaml_metadata -%}
+source_model: 'stg_mp__pd_prop_sp_pv'
+hashed_columns:
+  PARTY_HKEY: 'PARENT_NK'
+derived_columns:
+  PARENT_BK: "bagic_employee_code"
+  PARENT_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  LOAD_DATETIME: 'REC_REFRESH_AT'
+  RECORD_SOURCE: '!MAXIMUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

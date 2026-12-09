@@ -1,0 +1,109 @@
+version: 2
+
+sources:
+  - name: partner_raw
+    description: >
+      Partner/Party/Intermediary/Provider/Member LOB source tables, landed into Snowflake
+      as-is from the upstream OPUS GG_DWHSTAGE extract. Database/schema below are
+      placeholders -- point them at wherever this project's raw ingestion actually lands
+      these tables before running this project.
+    database: "{{ var('partner_raw_database', 'RAW') }}"
+    schema: "{{ var('partner_raw_schema', 'GG_DWHSTAGE') }}"
+    tables:
+      - name: AZBJ_ADDRESS_EXTN
+      - name: AZBJ_PARTNER_EXTN
+      - name: BA_HCP_DT_MEM
+      - name: BJAZ_CLM_SUPP_EXTN
+      - name: BJAZ_CP_ADDRESS_LINK
+      - name: BJAZ_CTNGY_FF_DTLS_EXTN
+      - name: BJAZ_CTNGY_GC_MEM_DATA
+      - name: BJAZ_CTNGY_PA_MEM_DTLS
+      - name: BJAZ_EC_MEM_DTLS_EXTN
+      - name: BJAZ_HCF_MEMBER_DTLS
+      - name: BJAZ_HC_PART_EXTN
+      - name: BJAZ_HLT_ENSURE_MEM_DTLS
+      - name: BJAZ_HM_HOSPITAL_MASTER
+      - name: BJAZ_HM_MEMBER_DTLS
+      - name: BJAZ_INTERMEDIARY
+      - name: BJAZ_PA_DETL_EXTN
+      - name: BJAZ_PINCODE
+      - name: BJAZ_PINCODE_MASTER
+      - name: BJAZ_SH_MEM_DTLS_EXTN
+      - name: BJAZ_SPP_MEMBER_DTLS
+      - name: BJAZ_STARPKG_FF_DTLS
+      - name: CLM_BASES
+      - name: CLM_INTERESTED_PARTIES
+      - name: CLM_SUPPLIERS
+      - name: CP_ADDRESSES
+      - name: CP_PARTNERS
+      - name: OCP_INTERESTED_PARTIES
+      # KYC source tables (17 BJAZ_*KYC* tables)
+      - name: BJAZ_M_KYC_DRIVING_LICENCE
+      - name: BJAZ_M_KYC_GSTN
+      - name: BJAZ_M_KYC_PAN                  # KYC; staged in stg_partner__bjaz_m_kyc_pan
+      - name: BJAZ_M_KYC_PASSPORT             # KYC; staged in stg_partner__bjaz_m_kyc_passport
+      - name: BJAZ_M_KYC_VOTER
+      - name: BJAZ_T_CKYC_OTP
+      - name: BJAZ_T_CKYC_PERSONAL_DTLS
+      - name: BJAZ_T_CKYC_REL_PERSION_DTLS    # KYC; staged in stg_partner__bjaz_t_ckyc_rel_persion_dtls (PERSION is the source spelling)
+      - name: BJAZ_T_CKYC_SEARCH
+      - name: BJAZ_T_EKYC
+      - name: BJAZ_T_KYC_AUTH
+      - name: BJAZ_T_KYC_DETAILS
+      - name: BJAZ_T_KYC_INCOMING
+      - name: BJAZ_T_KYC_NAME_MATCH
+      - name: BJAZ_T_KYC_OCR
+      - name: BJAZ_T_KYC_POA_DOCUMENT
+      - name: BJAZ_T_KYC_POI_DOCUMENT
+
+  - name: partner_test_raw
+    description: >
+      For testing
+    database: "{{ var('partner_test_raw_database', 'RAW') }}"
+    schema: "{{ var('partner_test_raw_schema', 'INTERMEDIATE') }}"
+    tables:
+      - name: AZBJ_ADDRESS_EXTN
+      - name: AZBJ_PARTNER_EXTN
+      - name: BA_HCP_DT_MEM
+      - name: BJAZ_CLM_SUPP_EXTN
+      - name: BJAZ_CP_ADDRESS_LINK
+      - name: BJAZ_CTNGY_FF_DTLS_EXTN
+      - name: BJAZ_CTNGY_GC_MEM_DATA
+      - name: BJAZ_CTNGY_PA_MEM_DTLS
+      - name: BJAZ_EC_MEM_DTLS_EXTN
+      - name: BJAZ_HCF_MEMBER_DTLS
+      - name: BJAZ_HC_PART_EXTN
+      - name: BJAZ_HLT_ENSURE_MEM_DTLS
+      - name: BJAZ_HM_HOSPITAL_MASTER
+      - name: BJAZ_HM_MEMBER_DTLS
+      - name: BJAZ_INTERMEDIARY
+      - name: BJAZ_PA_DETL_EXTN
+      - name: BJAZ_PINCODE
+      - name: BJAZ_PINCODE_MASTER
+      - name: BJAZ_SH_MEM_DTLS_EXTN
+      - name: BJAZ_SPP_MEMBER_DTLS
+      - name: BJAZ_STARPKG_FF_DTLS
+      - name: CLM_BASES
+      - name: CLM_INTERESTED_PARTIES
+      - name: CLM_SUPPLIERS
+      - name: CP_ADDRESSES
+      - name: CP_PARTNERS
+      - name: OCP_INTERESTED_PARTIES
+      # KYC source tables (17 BJAZ_*KYC* tables)
+      - name: BJAZ_M_KYC_DRIVING_LICENCE
+      - name: BJAZ_M_KYC_GSTN
+      - name: BJAZ_M_KYC_PAN                  # KYC; staged in stg_partner__bjaz_m_kyc_pan
+      - name: BJAZ_M_KYC_PASSPORT             # KYC; staged in stg_partner__bjaz_m_kyc_passport
+      - name: BJAZ_M_KYC_VOTER
+      - name: BJAZ_T_CKYC_OTP
+      - name: BJAZ_T_CKYC_PERSONAL_DTLS
+      - name: BJAZ_T_CKYC_REL_PERSION_DTLS    # KYC; staged in stg_partner__bjaz_t_ckyc_rel_persion_dtls (PERSION is the source spelling)
+      - name: BJAZ_T_CKYC_SEARCH
+      - name: BJAZ_T_EKYC
+      - name: BJAZ_T_KYC_AUTH
+      - name: BJAZ_T_KYC_DETAILS
+      - name: BJAZ_T_KYC_INCOMING
+      - name: BJAZ_T_KYC_NAME_MATCH
+      - name: BJAZ_T_KYC_OCR
+      - name: BJAZ_T_KYC_POA_DOCUMENT
+      - name: BJAZ_T_KYC_POI_DOCUMENT
