@@ -57,7 +57,7 @@ with source as (
     nullif(trim("BGIL_CHANGE_DATA_CONSENT"::varchar), '') as bgil_change_data_consent,
     nullif(trim("BGIL_UPDATE_GOV_CONSENT"::varchar), '') as bgil_update_gov_consent,
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_test_raw', 'BJAZ_T_KYC_DETAILS') }}
+    from {{ source('partner_raw', 'BJAZ_T_KYC_DETAILS') }}
 
 )
 

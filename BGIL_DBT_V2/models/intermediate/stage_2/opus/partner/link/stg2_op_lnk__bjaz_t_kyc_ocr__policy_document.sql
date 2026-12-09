@@ -1,0 +1,22 @@
+{{ config(materialized='view') }}
+-- stg2 for LNK_POLICY_DOCUMENT: old stg2_link_bjaz_t_kyc_ocr__policy_document (opus_partner)
+-- Hub-key and link-key expressions copied from the old build (resolved down to this source).
+-- A NULL key hashes to NULL and automate_dv.link drops the row.
+{%- set yaml_metadata -%}
+source_model: 'stg_op__bjaz_t_kyc_ocr'
+hashed_columns:
+  POLICY_HKEY: 'POLICY_NK'
+  DOCUMENT_HKEY: 'DOCUMENT_NK'
+  POLICY_DOCUMENT_HKEY: 'POLICY_DOCUMENT_NK'
+derived_columns:
+  POLICY_NK: "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+  DOCUMENT_NK: "'HUB_DOCUMENT|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
+  POLICY_DOCUMENT_NK: "'LNK_POLICY_DOCUMENT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
+  LOAD_DATETIME: "INC_JOB_UPDATED_AT"
+  RECORD_SOURCE: '!OPUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

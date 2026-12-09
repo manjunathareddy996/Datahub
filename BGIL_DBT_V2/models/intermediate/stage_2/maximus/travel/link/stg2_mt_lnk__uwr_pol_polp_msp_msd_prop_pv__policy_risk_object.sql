@@ -1,0 +1,22 @@
+{{ config(materialized='view') }}
+-- stg2 for LNK_POLICY_RISK_OBJECT: old stg2_mt_lk__policy_risk_object (maximus_travel)
+-- Hub-key and link-key expressions copied from the old build (resolved down to this source).
+-- A NULL key hashes to NULL and automate_dv.link drops the row.
+{%- set yaml_metadata -%}
+source_model: 'resolved_mt__uwr_pol_polp_msp_msd_prop_pv'
+hashed_columns:
+  POLICY_HKEY: 'POLICY_NK'
+  RISK_OBJECT_HKEY: 'RISK_OBJECT_NK'
+  POLICY_RISK_OBJECT_HKEY: 'POLICY_RISK_OBJECT_NK'
+derived_columns:
+  POLICY_NK: "'HUB_POLICY|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),''))"
+  RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || (nullif(trim(case when coalesce(nullif(trim(pnr),''), nullif(trim(trip_no),'')) is not null then 'TRIP:' || coalesce(nullif(trim(pnr), ''), nullif(trim(trip_no), '')) end),''))"
+  POLICY_RISK_OBJECT_NK: "'LNK_POLICY_RISK_OBJECT|' || ((nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),''))) || '|' || ((nullif(trim(case when coalesce(nullif(trim(pnr),''), nullif(trim(trip_no),'')) is not null then 'TRIP:' || coalesce(nullif(trim(pnr), ''), nullif(trim(trip_no), '')) end),'')))"
+  LOAD_DATETIME: "REC_REFRESH_AT"
+  RECORD_SOURCE: '!MAXIMUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

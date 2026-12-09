@@ -1,0 +1,22 @@
+{{ config(materialized='view') }}
+-- stg2 for LNK_POLICY_PARTY: old stg2_link_bjaz_ctngy_pa_mem_dtls__policy_party (opus_partner); link-key parts reordered to the fixed order
+-- Hub-key and link-key expressions copied from the old build (resolved down to this source).
+-- A NULL key hashes to NULL and automate_dv.link drops the row.
+{%- set yaml_metadata -%}
+source_model: 'stg_op__bjaz_ctngy_pa_mem_dtls'
+hashed_columns:
+  POLICY_HKEY: 'POLICY_NK'
+  PARTY_HKEY: 'PARTY_NK'
+  POLICY_PARTY_HKEY: 'POLICY_PARTY_NK'
+derived_columns:
+  POLICY_NK: "'HUB_POLICY|' || contract_id"
+  PARTY_NK: "'HUB_PARTY|' || partner_id"
+  POLICY_PARTY_NK: "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id"
+  LOAD_DATETIME: "INC_JOB_UPDATED_AT"
+  RECORD_SOURCE: '!OPUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

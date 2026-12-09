@@ -23,7 +23,7 @@ with source as (
     nullif(trim("CATEGORY"::varchar), '') as category,
     nullif(trim("INPUT"::varchar), '') as input,
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_test_raw', 'BJAZ_T_CKYC_OTP') }}
+    from {{ source('partner_raw', 'BJAZ_T_CKYC_OTP') }}
 
 )
 
