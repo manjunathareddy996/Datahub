@@ -1,0 +1,18 @@
+{{ config(materialized='view') }}
+-- stg2 for HUB_DOCUMENT: old leg stg2_mt__uwr_pol_prp_document_detail.DOCUMENT_HKEY
+-- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
+{%- set yaml_metadata -%}
+source_model: 'stg_mt__uwr_pol_prp_document_detail'
+hashed_columns:
+  DOCUMENT_HKEY: 'PARENT_NK'
+derived_columns:
+  PARENT_BK: "nullif(trim(case when nullif(trim(document_id),'') is not null then 'DOC:' || nullif(trim(document_id), '') end),'')"
+  PARENT_NK: "'HUB_DOCUMENT|' || (nullif(trim(case when nullif(trim(document_id),'') is not null then 'DOC:' || nullif(trim(document_id), '') end),''))"
+  LOAD_DATETIME: 'REC_REFRESH_AT'
+  RECORD_SOURCE: '!MAXIMUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

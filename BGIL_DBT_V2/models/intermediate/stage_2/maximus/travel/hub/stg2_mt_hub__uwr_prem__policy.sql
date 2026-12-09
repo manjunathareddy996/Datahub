@@ -1,0 +1,18 @@
+{{ config(materialized='view') }}
+-- stg2 for HUB_POLICY: old leg stg2_mt__uwr_prem.POLICY_HKEY
+-- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
+{%- set yaml_metadata -%}
+source_model: 'resolved_mt__uwr_prem'
+hashed_columns:
+  POLICY_HKEY: 'PARENT_NK'
+derived_columns:
+  PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'')"
+  PARENT_NK: "'HUB_POLICY|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),''))"
+  LOAD_DATETIME: 'REC_REFRESH_AT'
+  RECORD_SOURCE: '!MAXIMUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

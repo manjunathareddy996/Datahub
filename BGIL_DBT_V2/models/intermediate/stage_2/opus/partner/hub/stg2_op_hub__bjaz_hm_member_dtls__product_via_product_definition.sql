@@ -1,0 +1,18 @@
+{{ config(materialized='view') }}
+-- stg2 for HUB_PRODUCT: old stg2_product_definition via stitch_product_definition source OPUS_PARTNER_BJAZ_HM_MEMBER_DTLS
+-- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
+{%- set yaml_metadata -%}
+source_model: 'stg_op__bjaz_hm_member_dtls'
+hashed_columns:
+  PRODUCT_HKEY: 'PARENT_NK'
+derived_columns:
+  PARENT_BK: "product_code"
+  PARENT_NK: "'HUB_PRODUCT|' || (product_code)"
+  LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
+  RECORD_SOURCE: '!OPUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

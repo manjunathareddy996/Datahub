@@ -1,0 +1,18 @@
+{{ config(materialized='view') }}
+-- stg2 for HUB_RISK_OBJECT: old leg stg2_mt__clm_clmd_clmap_pv.RISK_OBJECT_HKEY__CLAIMED_RISK_ITEM
+-- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
+{%- set yaml_metadata -%}
+source_model: 'resolved_mt__clm_clmd_clmap_pv'
+hashed_columns:
+  RISK_OBJECT_HKEY: 'PARENT_NK'
+derived_columns:
+  PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(w3_policyno),''), nullif(trim(risk_code),'')) is not null then 'RISK:' || nullif(trim(w3_policyno), '') || '#' || nullif(trim(risk_code), '') end),'')"
+  PARENT_NK: "'HUB_RISK_OBJECT|' || (nullif(trim(case when coalesce(nullif(trim(w3_policyno),''), nullif(trim(risk_code),'')) is not null then 'RISK:' || nullif(trim(w3_policyno), '') || '#' || nullif(trim(risk_code), '') end),''))"
+  LOAD_DATETIME: 'REC_REFRESH_AT'
+  RECORD_SOURCE: '!MAXIMUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

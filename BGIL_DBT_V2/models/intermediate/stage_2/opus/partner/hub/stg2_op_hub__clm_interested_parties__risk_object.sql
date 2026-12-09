@@ -1,0 +1,18 @@
+{{ config(materialized='view') }}
+-- stg2 for HUB_RISK_OBJECT: old leg stg2_hub_clm_interested_parties__risk_object
+-- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
+{%- set yaml_metadata -%}
+source_model: 'stg_op__clm_interested_parties'
+hashed_columns:
+  RISK_OBJECT_HKEY: 'PARENT_NK'
+derived_columns:
+  PARENT_BK: "ins_obj_uid"
+  PARENT_NK: "'HUB_RISK_OBJECT|' || (ins_obj_uid)"
+  LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
+  RECORD_SOURCE: '!OPUS'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}
