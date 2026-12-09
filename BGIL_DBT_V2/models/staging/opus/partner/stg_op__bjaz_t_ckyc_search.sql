@@ -58,7 +58,7 @@ with source as (
     nullif(trim("CUSTOMER_KYC_CONSENT"::varchar), '') as customer_kyc_consent,
     "NAME_MATCH_ID"::number as name_match_id,
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_raw', 'BJAZ_T_CKYC_SEARCH') }}
+    from {{ source('partner_test_raw', 'BJAZ_T_CKYC_SEARCH') }}
 
 )
 

@@ -26,7 +26,7 @@ with source as (
     "CONFIG_SCORE"::number as config_score,
     nullif(trim("REMARK"::varchar), '') as remark,
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_raw', 'BJAZ_T_KYC_NAME_MATCH') }}
+    from {{ source('partner_test_raw', 'BJAZ_T_KYC_NAME_MATCH') }}
 
 )
 

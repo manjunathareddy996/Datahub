@@ -36,7 +36,7 @@ with source as (
     nullif(trim("BUSINESS_TYPE"::varchar), '') as business_type,
     cast(null as number) as premium_amount,  -- PREMIUM_AMOUNT not present in source table
     to_timestamp_ntz(regexp_replace("INC_JOB_UPDATED_AT"::varchar, '^Z[ ]*', '')) as inc_job_updated_at
-    from {{ source('partner_raw', 'BJAZ_T_KYC_INCOMING') }}
+    from {{ source('partner_test_raw', 'BJAZ_T_KYC_INCOMING') }}
 
 )
 
