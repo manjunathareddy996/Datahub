@@ -11,7 +11,7 @@ hashed_columns:
 derived_columns:
   POLICY_NK: "'HUB_POLICY|' || ((policynumber))"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || ((policynumber))"
-  POLICY_RISK_OBJECT_NK: "'LNK_POLICY_RISK_OBJECT|' || (((policynumber)))) || '|' || (((policynumber))))"
+  POLICY_RISK_OBJECT_NK: "'LNK_POLICY_RISK_OBJECT|' || (policynumber) || '|' || (policynumber)"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}

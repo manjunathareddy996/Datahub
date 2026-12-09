@@ -11,7 +11,7 @@ hashed_columns:
 derived_columns:
   PRODUCT_NK: "'HUB_PRODUCT|' || ((plan))"
   COVERAGE_NK: "'HUB_COVERAGE|' || ((policy_ref || '|' || 'TRV_TRIP_CANCEL'))"
-  PRODUCT_COVERAGE_NK: "case when tripcancellation is not null then 'LNK_PRODUCT_COVERAGE|' || (((plan)))) || '|' || (((policy_ref || '|' || 'TRV_TRIP_CANCEL')))) end"
+  PRODUCT_COVERAGE_NK: "case when tripcancellation is not null then 'LNK_PRODUCT_COVERAGE|' || (plan) || '|' || (policy_ref || '|' || 'TRV_TRIP_CANCEL') end"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}

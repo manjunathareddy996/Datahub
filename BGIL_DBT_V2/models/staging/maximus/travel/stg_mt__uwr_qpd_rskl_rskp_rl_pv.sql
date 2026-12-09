@@ -26,7 +26,6 @@ with source as (
     "KEY_HASH" as key_hash,
     nullif(trim(to_varchar("INC_JOB_CREATED_AT")), '')::timestamp_ntz as inc_job_created_at,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
-    nullif(trim(to_varchar("UNNAMED_COLUMN_ORD7")), '') as unnamed_column_ord7,
     nullif(trim(to_varchar("AUTO_ADJUSTED_AMOUNT")), '') as auto_adjusted_amount,
     nullif(trim(to_varchar("BANCA_POLICY")), '') as banca_policy,
     nullif(trim(to_varchar("BASIC_DETAILS")), '') as basic_details,

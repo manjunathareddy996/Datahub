@@ -11,7 +11,7 @@ hashed_columns:
 derived_columns:
   PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   RELATED_PARTY_NK: "'HUB_PARTY|' || (party_code)"
-  PARTY_RELATIONSHIP_NK: "'LNK_PARTY_RELATIONSHIP|' || ((foreign_key))) || '||' || ((party_code)))"
+  PARTY_RELATIONSHIP_NK: "'LNK_PARTY_RELATIONSHIP|' || (foreign_key) || '||' || (party_code)"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!MAXIMUS'
 {%- endset -%}

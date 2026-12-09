@@ -11,7 +11,7 @@ hashed_columns:
 derived_columns:
   FINANCIAL_TRANSACTION_NK: "'HUB_FINANCIAL_TRANSACTION|' || ((policynumber))"
   POLICY_NK: "'HUB_POLICY|' || ((policynumber))"
-  FINTXN_POLICY_NK: "'LNK_FINTXN_POLICY|' || (((policynumber)))) || '|' || (((policynumber))))"
+  FINTXN_POLICY_NK: "'LNK_FINTXN_POLICY|' || (policynumber) || '|' || (policynumber)"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}

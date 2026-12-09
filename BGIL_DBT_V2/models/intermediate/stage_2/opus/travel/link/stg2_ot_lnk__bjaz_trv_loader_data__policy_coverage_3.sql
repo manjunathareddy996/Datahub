@@ -11,7 +11,7 @@ hashed_columns:
 derived_columns:
   POLICY_NK: "'HUB_POLICY|' || ((policy_ref))"
   COVERAGE_NK: "'HUB_COVERAGE|' || ((policy_ref || '|' || 'TRV_BOUNCED_HOTEL'))"
-  POLICY_COVERAGE_NK: "case when bouncedhotel is not null then 'LNK_POLICY_COVERAGE|' || (((policy_ref)))) || '|' || (((policy_ref || '|' || 'TRV_BOUNCED_HOTEL')))) end"
+  POLICY_COVERAGE_NK: "case when bouncedhotel is not null then 'LNK_POLICY_COVERAGE|' || (policy_ref) || '|' || (policy_ref || '|' || 'TRV_BOUNCED_HOTEL') end"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}

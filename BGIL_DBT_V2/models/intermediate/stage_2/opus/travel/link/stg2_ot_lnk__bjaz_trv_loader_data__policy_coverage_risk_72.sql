@@ -13,7 +13,7 @@ derived_columns:
   POLICY_NK: "'HUB_POLICY|' || ((policy_ref))"
   COVERAGE_NK: "'HUB_COVERAGE|' || ((policy_ref || '|' || 'TRV_TRIP_CANCEL'))"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || ((policy_ref || '|MEMBER2'))"
-  POLICY_COVERAGE_RISK_NK: "case when tripcancellation is not null and member2name is not null then 'LNK_POLICY_COVERAGE_RISK|' || (((policy_ref)))) || '|' || (((policy_ref || '|' || 'TRV_TRIP_CANCEL')))) || '|' || (((policy_ref || '|MEMBER2')))) end"
+  POLICY_COVERAGE_RISK_NK: "case when tripcancellation is not null and member2name is not null then 'LNK_POLICY_COVERAGE_RISK|' || (policy_ref) || '|' || (policy_ref || '|' || 'TRV_TRIP_CANCEL') || '|' || (policy_ref || '|MEMBER2') end"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}

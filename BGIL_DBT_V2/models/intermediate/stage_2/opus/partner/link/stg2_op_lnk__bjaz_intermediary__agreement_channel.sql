@@ -11,7 +11,7 @@ hashed_columns:
 derived_columns:
   AGREEMENT_NK: "'HUB_AGREEMENT|' || (intermediary_id)"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (intermediary_id)"
-  AGREEMENT_CHANNEL_NK: "'LNK_AGREEMENT_CHANNEL|' || ((intermediary_id))) || '|' || ((intermediary_id)))"
+  AGREEMENT_CHANNEL_NK: "'LNK_AGREEMENT_CHANNEL|' || (intermediary_id) || '|' || (intermediary_id)"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}
