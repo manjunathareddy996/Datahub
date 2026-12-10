@@ -1,0 +1,30 @@
+{{ config(materialized='incremental') }}
+-- Merged SAT_PARTY_KYC_REFERENCE: multi-active satellite, as in the old builds. Multi-active key (src_cdk) = KYC_REFERENCE_TYPE.
+-- Keyed on PARTY_SYSTEM_HKEY = hash(PARTY_HKEY, SOURCE_SYSTEM): each system has its own active set and history, so a
+-- change in one system never re-inserts the other system's rows. SOURCE_SYSTEM is the record source column
+-- (no RECORD_SOURCE column). PARTY_HKEY is kept as an extra column for joins to the parent.
+-- Loads union_party_kyc_reference (Opus + Maximus). No stitch: stitching would lose the multi-active rows.
+{%- set yaml_metadata -%}
+source_model: 'union_party_kyc_reference'
+src_pk: 'PARTY_SYSTEM_HKEY'
+src_extra_columns:
+  - 'PARTY_HKEY'
+  - 'DBT_RUN_TS'
+src_cdk:
+  - 'KYC_REFERENCE_TYPE'
+src_payload:
+  - 'KYC_REFERENCE_TYPE'
+  - 'VERIFICATION_STATUS'
+src_hashdiff: 'HASHDIFF'
+src_ldts: 'LOAD_DATETIME'
+src_source: 'SOURCE_SYSTEM'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.ma_sat(src_pk=metadata_dict['src_pk'],
+                       src_cdk=metadata_dict['src_cdk'],
+                       src_payload=metadata_dict['src_payload'],
+                       src_extra_columns=metadata_dict['src_extra_columns'],
+                       src_hashdiff=metadata_dict['src_hashdiff'],
+                       src_ldts=metadata_dict['src_ldts'],
+                       src_source=metadata_dict['src_source'],
+                       source_model=metadata_dict['source_model']) }}

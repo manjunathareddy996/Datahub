@@ -24,7 +24,7 @@ t0_raw as (
         nullif(trim(to_varchar(SOCIAL_MEDIA_HANDLE)), '') as socialmediahandle,
         nullif(trim(to_varchar(STD_CODE)), '') as std_code,
         REC_REFRESH_AT as ldts,
-        record_source || '_' || contact_point_type as ktag
+        record_source || '_' || CONTACT_POINT_TYPE as ktag
     from {{ ref('up_mt__clm_clmd_clmap_pv__sat_common_contact') }}
 ),
 t0 as (
@@ -45,14 +45,16 @@ t1_raw as (
         nullif(trim(case when nullif(trim(hospital_id),'') is not null then 'PROVIDER:' || nullif(trim(hospital_id), '') end),'') as parent_bk,
         to_variant(nullif(trim(to_varchar(hospital_contact_no)), '')) as landline_number__v,
         REC_REFRESH_AT as ldts,
-        'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW' as ktag
+        'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW_' || ('LANDLINE_HOSPITAL') as ktag
     from {{ ref('resolved_mt__clm_clmd_clmrsk_rska_properties_pv') }}
 ),
 t1 as (
-    select parent_bk, ldts
+    select
+        parent_bk,
+        max(ldts) as ldts
     from t1_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    group by parent_bk
 ),
 t2_raw as (
     select
@@ -67,7 +69,7 @@ t2_raw as (
         nullif(trim(to_varchar(SOCIAL_MEDIA_HANDLE)), '') as socialmediahandle,
         nullif(trim(to_varchar(STD_CODE)), '') as std_code,
         REC_REFRESH_AT as ldts,
-        record_source || '_' || contact_point_type as ktag
+        record_source || '_' || CONTACT_POINT_TYPE as ktag
     from {{ ref('up_mt__uwr_pol_ins_mbr_pa__sat_common_contact') }}
 ),
 t2 as (
@@ -96,7 +98,7 @@ t3_raw as (
         nullif(trim(to_varchar(SOCIAL_MEDIA_HANDLE)), '') as socialmediahandle,
         nullif(trim(to_varchar(STD_CODE)), '') as std_code,
         REC_REFRESH_AT as ldts,
-        record_source || '_' || contact_point_type as ktag
+        record_source || '_' || CONTACT_POINT_TYPE as ktag
     from {{ ref('up_mt__uwr_pol_ins_mbr_pa_address_prop_pv__sat_common_contact') }}
 ),
 t3 as (
@@ -125,7 +127,7 @@ t4_raw as (
         nullif(trim(to_varchar(SOCIAL_MEDIA_HANDLE)), '') as socialmediahandle,
         nullif(trim(to_varchar(STD_CODE)), '') as std_code,
         REC_REFRESH_AT as ldts,
-        record_source || '_' || contact_point_type as ktag
+        record_source || '_' || CONTACT_POINT_TYPE as ktag
     from {{ ref('up_mt__uwr_pol_ins_mbr_pp_sp_pv__sat_common_contact') }}
 ),
 t4 as (
@@ -154,7 +156,7 @@ t5_raw as (
         nullif(trim(to_varchar(SOCIAL_MEDIA_HANDLE)), '') as socialmediahandle,
         nullif(trim(to_varchar(STD_CODE)), '') as std_code,
         REC_REFRESH_AT as ldts,
-        record_source || '_' || contact_point_type as ktag
+        record_source || '_' || CONTACT_POINT_TYPE as ktag
     from {{ ref('up_mt__uwr_pol_prp_pa__sat_common_contact') }}
 ),
 t5 as (
@@ -183,7 +185,7 @@ t6_raw as (
         nullif(trim(to_varchar(SOCIAL_MEDIA_HANDLE)), '') as socialmediahandle,
         nullif(trim(to_varchar(STD_CODE)), '') as std_code,
         REC_REFRESH_AT as ldts,
-        record_source || '_' || contact_point_type as ktag
+        record_source || '_' || CONTACT_POINT_TYPE as ktag
     from {{ ref('up_mt__uwr_pol_prp_pa_address_prop_pv__sat_common_contact') }}
 ),
 t6 as (
@@ -212,7 +214,7 @@ t7_raw as (
         nullif(trim(to_varchar(SOCIAL_MEDIA_HANDLE)), '') as socialmediahandle,
         nullif(trim(to_varchar(STD_CODE)), '') as std_code,
         REC_REFRESH_AT as ldts,
-        record_source || '_' || contact_point_type as ktag
+        record_source || '_' || CONTACT_POINT_TYPE as ktag
     from {{ ref('up_mt__uwr_pol_prp_pp_sp_pv__sat_common_contact') }}
 ),
 t7 as (
