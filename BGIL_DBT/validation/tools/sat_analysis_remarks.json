@@ -2,16 +2,27 @@
   "_comment": "LOB -> {sat_name: remark}. Shown in the REMARKS column of SAT_ANALYSIS_ALL_LOBS.xlsx.",
   "OPUS PARTNER": {
     "sat_agreement_commercial_terms": "type_of_comm_arr (source of COMMISSIONSTRUCTURE) is all NULL in source BJAZ_INTERMEDIARY",
-    "sat_common_address": "ADDRESS_VARIANT all empty. Cause: stg2_common_address builds it with CONCAT_WS, which returns NULL if ANY part is NULL; OBJECT_AGG then drops NULLs -> {}. Fix: ARRAY_TO_STRING(ARRAY_CONSTRUCT_COMPACT(...), ' '). Check: validation/rca/sat_common_address_null_checks.sql (A)."
+    "sat_common_address": "ADDRESS_VARIANT all empty. Cause: stg2_common_address builds it with CONCAT_WS, which returns NULL if ANY part is NULL; OBJECT_AGG then drops NULLs -> {}. Fix: ARRAY_TO_STRING(ARRAY_CONSTRUCT_COMPACT(...), ' '). Check: validation/rca/sat_common_address_null_checks.sql (A). || V2: ADDRESS is a VARIANT only (one entry per source table: 'line1, line2, line3'); no address_line columns. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches).",
+    "sat_policy_premium_head": "V2 OPEN (null multi-active key): the old build of this LOB had no multi-active key but another LOB's did, so the merged ma_sat carries ADJUSTED_INDICATOR, COVERAGE_REFERENCE, PREMIUM_HEAD_CODE, SECTION as NULL for sources bjaz_hcf_member_dtls and bjaz_starpkg_ff_dtls. Decide: keep NULL key rows in the merged ma_sat, or keep this LOB as its own plain sat.",
+    "sat_policy_coverage_schedule": "V2 OPEN (null multi-active key): the old build of this LOB had no multi-active key but another LOB's did, so the merged ma_sat carries COVERAGE_REFERENCE as NULL for source ba_hcp_dt_mem. Decide: keep NULL key rows in the merged ma_sat, or keep this LOB as its own plain sat.",
+    "sat_lnk_policy_party_role": "V2 OPEN (null multi-active key): the old build of this LOB had no multi-active key but another LOB's did, so the merged ma_sat carries PARTY_ROLE_TYPE as NULL for source ocp_interested_parties. Decide: keep NULL key rows in the merged ma_sat, or keep this LOB as its own plain sat.",
+    "sat_party_kyc_reference": "V2 OPEN: old Opus build had no multi-active key (plain sat); Maximus Travel's was multi-active on KYC_REFERENCE_TYPE. The merged ma_sat uses KYC_REFERENCE_TYPE as the multi-active key for both. Confirm.",
+    "sat_aug_kyc_party": "V2: 26 payload columns have no source and are NULL (known gap carried over from the old build: no source stage builds them until the KYC build regenerates those feeds).",
+    "sat_common_contact": "V2 OPEN (variants): variant columns = MOBILE_NUMBER, EMAIL_ADDRESS, LANDLINE_NUMBER, ALTERNATE_EMAIL_ADDRESS (union of the old src_object_columns of the four LOBs; the spec named only MOBILE_NUMBER and EMAIL_ADDRESS). Confirm. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches).",
+    "sat_party_identification": "V2: variant columns AADHAAR_NUMBER, GSTIN, PAN_NUMBER, PASSPORT_NUMBER, VOTER_ID_NUMBER, CKYCNUMBER. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches)."
   },
   "MAXIMUS PARTNER": {
-    "sat_common_address": "CARE_OF_NAME NULL in sat although ADDRESSEE is filled in source, even after refresh. Only stg2_mp__pd_prop_sp_pv supplies it; its LOCATION_HKEY uses different columns than pd_addr (so a party's pd_addr location never gets it) and can be NULL. Open - check: validation/rca/sat_common_address_null_checks.sql (B).",
+    "sat_common_address": "CARE_OF_NAME NULL in sat although ADDRESSEE is filled in source, even after refresh. Only stg2_mp__pd_prop_sp_pv supplies it; its LOCATION_HKEY uses different columns than pd_addr (so a party's pd_addr location never gets it) and can be NULL. Open - check: validation/rca/sat_common_address_null_checks.sql (B). || V2: ADDRESS is a VARIANT only; built per source from address1..address3. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches).",
     "sat_common_admin_geography": "CITYCLASSCODE (source column CITY_CLASS) is all NULL or ',' in source.",
     "sat_common_classification": "PARTY_HKEY (stg2_mp__pd_prop_sp_pv: 'HUB_PARTY|' || BAGIC_EMPLOYEE_CODE) - BAGIC_EMPLOYEE_CODE is NULL in source, so the key is NULL and rows do not reach the sat.",
     "sat_common_communication_preference": "PARTY_HKEY is built from BAGIC employee code, which is all NULL in source, so no rows load (MAXIMUS_PARTNER).",
     "sat_common_consent": "PARTY_HKEY is built from BAGIC employee code, which is all NULL in source (MAXIMUS_PARTNER).",
     "sat_provider_banking": "BAGIC_EMPLOYEE_CODE is having null values in the source table. Using this column as PARTY_HKEY.",
-    "sat_provider_tariff": "BAGIC_EMPLOYEE_CODE is having null values in the source table. Using this column as PARTY_HKEY."
+    "sat_provider_tariff": "BAGIC_EMPLOYEE_CODE is having null values in the source table. Using this column as PARTY_HKEY.",
+    "sat_aug_party_contact_address_link": "V2 OPEN (null multi-active key): the old build of this LOB had no multi-active key but another LOB's did, so the merged ma_sat carries ADDRESS_USAGE_TYPE_CK as NULL for source stg_mp__pd_prop_sp_pv. Decide: keep NULL key rows in the merged ma_sat, or keep this LOB as its own plain sat.",
+    "sat_aug_party_correspondence": "V2 OPEN (null multi-active key): the old build of this LOB had no multi-active key but another LOB's did, so the merged ma_sat carries DISPATCH_REFERENCE_CK as NULL for source stg_mp__pd_prop_sp_pv. Decide: keep NULL key rows in the merged ma_sat, or keep this LOB as its own plain sat.",
+    "sat_common_contact": "V2 OPEN (variants): see OPUS PARTNER sat_common_contact. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches).",
+    "sat_party_identification": "V2: variant columns AADHAAR_NUMBER, GSTIN, PAN_NUMBER, PASSPORT_NUMBER, VOTER_ID_NUMBER, CKYCNUMBER. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches)."
   },
   "MAXIMUS TRAVEL": {
     "sat_common_admin_geography": "LOCATION_HKEY (LOCATION_HKEY__CUSTOMER_ANALYTICS_LOCATION in stg2_mt__clm_clmd_clmap_pv) is built from CUSTOMER_LOCATION_BY_STATE, CUSTOMER_LOCATION_BY_DISTRICT, CUSTOMER_LOCATION_BY_TEHSIL; all three are NULL in source, so the key is NULL and no rows reach the sat.",
@@ -30,9 +41,16 @@
     "sat_aug_party_loyalty_classification": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
     "sat_aug_claim_status_history": "Removed from maximus_travel: every payload column was fed only by source columns/views dropped from the source system. Sat, satfeed and its stg2 models deleted.",
     "sat_common_classification": "PARTY_HKEY is NULL in source (MAXIMUS_TRAVEL).",
-    "sat_common_consent": "PARTY_NK__INSURED_MEMBER (stg2_mt__uwr_pol_ins_mbr_pp_sp_pv, built from w0_party_code) is all NULL in source (MAXIMUS_TRAVEL)."
+    "sat_common_consent": "PARTY_NK__INSURED_MEMBER (stg2_mt__uwr_pol_ins_mbr_pp_sp_pv, built from w0_party_code) is all NULL in source (MAXIMUS_TRAVEL).",
+    "sat_common_contact": "V2 OPEN (variants): variant columns as OPUS PARTNER sat_common_contact. Entries from the unpivot / typed feeders are keyed <source table>_<CONTACT_POINT_TYPE>, as in the old satfeed (the spec said table name only). Confirm. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches).",
+    "sat_common_address": "V2: ADDRESS is a VARIANT only; built per source from the address lines. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches).",
+    "sat_party_identification": "V2: variant columns AADHAAR_NUMBER, GSTIN, PAN_NUMBER, PASSPORT_NUMBER, VOTER_ID_NUMBER, CKYCNUMBER; entries keyed <source table>_<IDENTIFICATION_TYPE_CODE> as in the old satfeed. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches)."
   },
   "OPUS TRAVEL": {
-    "sat_common_classification": "CATEGORY_CODE is NULL in the sat because its source columns are NULL in source: USER_TYPE (BA_TRV_DATA_POLICY_DTLS) and CUSTOMERTYPE (BJAZ_TRV_LOADER_DATA)."
+    "sat_common_classification": "CATEGORY_CODE is NULL in the sat because its source columns are NULL in source: USER_TYPE (BA_TRV_DATA_POLICY_DTLS) and CUSTOMERTYPE (BJAZ_TRV_LOADER_DATA).",
+    "sat_lnk_policy_party_role": "V2 OPEN (null multi-active key): the old build of this LOB had no multi-active key but another LOB's did, so the merged ma_sat carries ROLE_SEQUENCE as NULL for sources ba_trv_data_policy_dtls, bjaz_trv_loader_data and bjaz_trv_loader_log_table. Decide: keep NULL key rows in the merged ma_sat, or keep this LOB as its own plain sat.",
+    "sat_risk_person_travel": "V2: payload columns PASSPORT_NUMBER, TRIP_DURATION, TRIP_END_DATE, TRIP_START_DATE, TRIP_TYPE, VISA_TYPE have no Opus Travel source (null-padded in the old feeders too) and are NULL.",
+    "sat_common_contact": "V2 OPEN (variants): see OPUS PARTNER sat_common_contact. Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches).",
+    "sat_party_identification": "V2: variant columns AADHAAR_NUMBER, GSTIN, PASSPORT_NUMBER (no PAN/voter/CKYC source in Opus Travel). Check after the run: DESC TABLE must show VARIANT for the variant columns (cast ::variant is in the stitches)."
   }
 }
