@@ -9,6 +9,7 @@ hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   QUOTE_PARTY_HKEY: 'QUOTE_PARTY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   QUOTE_NK: "'HUB_QUOTE|' || (nullif(trim(case when nullif(trim(w0_policy_quote_number),'') is not null then nullif(trim(w0_policy_quote_number), '') end),''))"
   PARTY_NK: "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(nominee_name),'') is not null then 'NOMINEE:' || md5(upper(trim(nullif(trim(nominee_name), '')))) end),''))"
   QUOTE_PARTY_NK: "'LNK_QUOTE_PARTY|' || ((nullif(trim(case when nullif(trim(w0_policy_quote_number),'') is not null then nullif(trim(w0_policy_quote_number), '') end),''))) || '|' || ((nullif(trim(case when nullif(trim(nominee_name),'') is not null then 'NOMINEE:' || md5(upper(trim(nullif(trim(nominee_name), '')))) end),'')))"

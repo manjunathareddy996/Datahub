@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_pol_polp_sp_pv'
 hashed_columns:
   DOCUMENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(coi_number),'') is not null then 'COI:' || nullif(trim(coi_number), '') end),'')"
   PARENT_NK: "'HUB_DOCUMENT|' || (nullif(trim(case when nullif(trim(coi_number),'') is not null then 'COI:' || nullif(trim(coi_number), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

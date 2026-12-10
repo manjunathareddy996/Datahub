@@ -9,6 +9,7 @@ hashed_columns:
   PRODUCT_HKEY: 'PRODUCT_NK'
   PROPOSAL_PRODUCT_HKEY: 'PROPOSAL_PRODUCT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PROPOSAL_NK: "'HUB_PROPOSAL|' || ((travel_req_no))"
   PRODUCT_NK: "'HUB_PRODUCT|' || ((product_code))"
   PROPOSAL_PRODUCT_NK: "'LNK_PROPOSAL_PRODUCT|' || ((travel_req_no)) || '|' || ((product_code))"

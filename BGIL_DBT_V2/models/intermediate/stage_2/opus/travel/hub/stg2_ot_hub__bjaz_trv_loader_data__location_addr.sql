@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_loader_data'
 hashed_columns:
   LOCATION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "coalesce(building, '') || '|' || coalesce(streetname, '') || '|' || coalesce(subareacity, '') || '|' || coalesce(state, '') || '|' || coalesce(pincode, '')"
   PARENT_NK: "'HUB_LOCATION|' || (coalesce(building, '') || '|' || coalesce(streetname, '') || '|' || coalesce(subareacity, '') || '|' || coalesce(state, '') || '|' || coalesce(pincode, ''))"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

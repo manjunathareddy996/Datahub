@@ -9,6 +9,7 @@ hashed_columns:
   PRODUCT_HKEY: 'PRODUCT_NK'
   QUOTE_PRODUCT_HKEY: 'QUOTE_PRODUCT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   QUOTE_NK: "'HUB_QUOTE|' || (nullif(trim(case when nullif(trim(quotation_number),'') is not null then nullif(trim(quotation_number), '') end),''))"
   PRODUCT_NK: "'HUB_PRODUCT|' || (nullif(trim(case when nullif(trim(product_code),'') is not null then 'PROD:' || nullif(trim(product_code), '') end),''))"
   QUOTE_PRODUCT_NK: "'LNK_QUOTE_PRODUCT|' || ((nullif(trim(case when nullif(trim(quotation_number),'') is not null then nullif(trim(quotation_number), '') end),''))) || '|' || ((nullif(trim(case when nullif(trim(product_code),'') is not null then 'PROD:' || nullif(trim(product_code), '') end),'')))"

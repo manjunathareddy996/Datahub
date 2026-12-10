@@ -40,7 +40,8 @@ select
     PARTY_ROLE_TYPE,
     ROLE_SEQUENCE,
     HASHDIFF,
-    LOAD_DATETIME
+    LOAD_DATETIME,
+    {{ dbt_run_ts() }} as DBT_RUN_TS
 from unioned
 qualify row_number() over (
     partition by CLAIM_PARTY_HKEY, SOURCE_SYSTEM, PARTY_ROLE_TYPE, ROLE_SEQUENCE

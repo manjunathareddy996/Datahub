@@ -9,6 +9,7 @@ hashed_columns:
   RELATED_PARTY_HKEY: 'RELATED_PARTY_NK'
   PARTY_RELATIONSHIP_HKEY: 'PARTY_RELATIONSHIP_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   RELATED_PARTY_NK: "'HUB_PARTY|' || (party_code)"
   PARTY_RELATIONSHIP_NK: "'LNK_PARTY_RELATIONSHIP|' || (foreign_key) || '||' || (party_code)"

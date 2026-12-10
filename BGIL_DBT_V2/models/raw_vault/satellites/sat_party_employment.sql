@@ -9,6 +9,7 @@ source_model: 'stitch_party_employment'
 src_pk: 'PARTY_SYSTEM_HKEY'
 src_extra_columns:
   - 'PARTY_HKEY'
+  - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'DESIGNATION'

@@ -9,6 +9,7 @@ hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   QUOTE_PARTY_HKEY: 'QUOTE_PARTY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   QUOTE_NK: "'HUB_QUOTE|' || ((quote_no))"
   PARTY_NK: "'HUB_PARTY|' || ((payer_part_id))"
   QUOTE_PARTY_NK: "'LNK_QUOTE_PARTY|' || ((quote_no)) || '|' || ((payer_part_id))"

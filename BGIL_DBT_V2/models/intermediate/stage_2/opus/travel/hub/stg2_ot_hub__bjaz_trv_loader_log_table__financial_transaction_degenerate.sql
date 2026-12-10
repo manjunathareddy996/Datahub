@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_loader_log_table'
 hashed_columns:
   FINANCIAL_TRANSACTION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "policynumber"
   PARENT_NK: "'HUB_FINANCIAL_TRANSACTION|' || (policynumber)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

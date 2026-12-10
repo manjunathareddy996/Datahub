@@ -6,6 +6,7 @@ source_model: 'stg_ot__ba_trv_plan_mst'
 hashed_columns:
   AGREEMENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "cft_mst_contract_id"
   PARENT_NK: "'HUB_AGREEMENT|' || (cft_mst_contract_id)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

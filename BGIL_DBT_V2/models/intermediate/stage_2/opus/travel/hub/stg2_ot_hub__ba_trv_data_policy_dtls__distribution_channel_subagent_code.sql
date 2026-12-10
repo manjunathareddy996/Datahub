@@ -6,6 +6,7 @@ source_model: 'stg_ot__ba_trv_data_policy_dtls'
 hashed_columns:
   DISTRIBUTION_CHANNEL_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "subagent_code"
   PARENT_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (subagent_code)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

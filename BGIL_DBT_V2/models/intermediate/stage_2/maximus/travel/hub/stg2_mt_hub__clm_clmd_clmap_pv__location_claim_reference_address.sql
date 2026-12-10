@@ -6,6 +6,7 @@ source_model: 'resolved_mt__clm_clmd_clmap_pv'
 hashed_columns:
   LOCATION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(address_for_reference),'') is not null then md5(upper(regexp_replace(trim(nullif(trim(address_for_reference), '')), '[[:space:]]+', ' '))) end),'')"
   PARENT_NK: "'HUB_LOCATION|' || (nullif(trim(case when nullif(trim(address_for_reference),'') is not null then md5(upper(regexp_replace(trim(nullif(trim(address_for_reference), '')), '[[:space:]]+', ' '))) end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -6,6 +6,7 @@ source_model: 'resolved_mt__clm_clmd_clmap_pv'
 hashed_columns:
   LOSS_EVENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(intimation_number),''), nullif(trim(claimno),'')) is not null then 'LOSSEVT:' || coalesce(nullif(trim(intimation_number), ''), nullif(trim(claimno), '')) end),'')"
   PARENT_NK: "'HUB_LOSS_EVENT|' || (nullif(trim(case when coalesce(nullif(trim(intimation_number),''), nullif(trim(claimno),'')) is not null then 'LOSSEVT:' || coalesce(nullif(trim(intimation_number), ''), nullif(trim(claimno), '')) end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

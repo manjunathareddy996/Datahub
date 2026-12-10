@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_qpd_polp_rl_pv'
 hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(bagic_rm_ecode),'') is not null then 'EMP:' || nullif(trim(bagic_rm_ecode), '') end),'')"
   PARENT_NK: "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(bagic_rm_ecode),'') is not null then 'EMP:' || nullif(trim(bagic_rm_ecode), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

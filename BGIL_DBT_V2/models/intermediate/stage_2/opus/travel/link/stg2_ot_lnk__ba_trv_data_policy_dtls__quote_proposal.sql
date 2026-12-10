@@ -9,6 +9,7 @@ hashed_columns:
   PROPOSAL_HKEY: 'PROPOSAL_NK'
   QUOTE_PROPOSAL_HKEY: 'QUOTE_PROPOSAL_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   QUOTE_NK: "'HUB_QUOTE|' || ((quote_no))"
   PROPOSAL_NK: "'HUB_PROPOSAL|' || ((travel_req_no))"
   QUOTE_PROPOSAL_NK: "'LNK_QUOTE_PROPOSAL|' || ((quote_no)) || '|' || ((travel_req_no))"

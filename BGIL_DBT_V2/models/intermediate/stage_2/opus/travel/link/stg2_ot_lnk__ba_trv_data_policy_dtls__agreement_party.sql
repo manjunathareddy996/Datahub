@@ -9,6 +9,7 @@ hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   AGREEMENT_PARTY_HKEY: 'AGREEMENT_PARTY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   AGREEMENT_NK: "'HUB_AGREEMENT|' || ((cft_mst_contract_id))"
   PARTY_NK: "'HUB_PARTY|' || ((payer_part_id))"
   AGREEMENT_PARTY_NK: "'LNK_AGREEMENT_PARTY|' || ((cft_mst_contract_id)) || '|' || ((payer_part_id))"

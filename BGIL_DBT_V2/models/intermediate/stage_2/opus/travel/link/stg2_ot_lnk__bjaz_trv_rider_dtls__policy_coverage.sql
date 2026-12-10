@@ -9,6 +9,7 @@ hashed_columns:
   COVERAGE_HKEY: 'COVERAGE_NK'
   POLICY_COVERAGE_HKEY: 'POLICY_COVERAGE_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || ((trv_data_no))"
   COVERAGE_NK: "'HUB_COVERAGE|' || ((rider_no))"
   POLICY_COVERAGE_NK: "'LNK_POLICY_COVERAGE|' || ((trv_data_no)) || '|' || ((rider_no))"

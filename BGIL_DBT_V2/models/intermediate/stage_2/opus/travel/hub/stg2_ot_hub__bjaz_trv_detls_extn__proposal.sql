@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_detls_extn'
 hashed_columns:
   PROPOSAL_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "travel_req_no"
   PARENT_NK: "'HUB_PROPOSAL|' || (travel_req_no)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

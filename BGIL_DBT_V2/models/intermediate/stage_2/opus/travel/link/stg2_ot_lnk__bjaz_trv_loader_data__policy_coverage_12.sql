@@ -9,6 +9,7 @@ hashed_columns:
   COVERAGE_HKEY: 'COVERAGE_NK'
   POLICY_COVERAGE_HKEY: 'POLICY_COVERAGE_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || ((policy_ref))"
   COVERAGE_NK: "'HUB_COVERAGE|' || ((policy_ref || '|' || 'TRV_MISSED_CONNECTION'))"
   POLICY_COVERAGE_NK: "case when missedconnection is not null then 'LNK_POLICY_COVERAGE|' || (policy_ref) || '|' || (policy_ref || '|' || 'TRV_MISSED_CONNECTION') end"

@@ -9,6 +9,7 @@ hashed_columns:
   POLICY_HKEY: 'POLICY_NK'
   CLAIM_POLICY_HKEY: 'CLAIM_POLICY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(claimno),'') is not null then nullif(trim(claimno), '') end),''))"
   POLICY_NK: "'HUB_POLICY|' || (nullif(trim(case when nullif(trim(policyno),'') is not null then nullif(trim(policyno), '') end),''))"
   CLAIM_POLICY_NK: "'LNK_CLAIM_POLICY|' || ((nullif(trim(case when nullif(trim(claimno),'') is not null then nullif(trim(claimno), '') end),''))) || '|' || ((nullif(trim(case when nullif(trim(policyno),'') is not null then nullif(trim(policyno), '') end),'')))"

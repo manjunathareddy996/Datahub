@@ -4,8 +4,8 @@
 --   * Sources are the four LOB sats. Each gives its LATEST row per PARTY_HKEY (read in full every
 --     run, so a full refresh and an incremental run give the same result).
 --   * Coalesce happens ONLY within the same system:
---       OPUS    = sat_party_employment_op, sat_party_employment_ot
---       MAXIMUS = sat_party_employment_mp, sat_party_employment_mt
+--       OPUS    = sat_party_employment_opus_prtnr, sat_party_employment_opus_trv
+--       MAXIMUS = sat_party_employment_maxi_prtnr, sat_party_employment_maxi_trv
 --     Within a system, priority = position in `sources` (first listed = top). Each column takes the
 --     first non-null value in that order; if the top source later gets a value, it takes over.
 --     Opus and Maximus values are NEVER mixed: a party in both systems gets two rows.
@@ -25,10 +25,10 @@
     'PROFESSIONAL_REGISTRATION_NUMBER'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_party_employment_op', 'system': 'OPUS',    'columns': ['EMPLOYMENT_STATUS']},
-    {'model': 'sat_party_employment_ot', 'system': 'OPUS',    'columns': ['DESIGNATION', 'EMPLOYMENT_STATUS']},
-    {'model': 'sat_party_employment_mp', 'system': 'MAXIMUS', 'columns': ['EMPLOYER_NAME', 'EMPLOYMENT_STATUS']},
-    {'model': 'sat_party_employment_mt', 'system': 'MAXIMUS', 'columns': ['EMPLOYER_NAME', 'OCCUPATION_CODE', 'OCCUPATION_DESCRIPTION', 'PROFESSIONAL_REGISTRATION_NUMBER']}
+    {'model': 'sat_party_employment_opus_prtnr', 'system': 'OPUS',    'columns': ['EMPLOYMENT_STATUS']},
+    {'model': 'sat_party_employment_opus_trv', 'system': 'OPUS',    'columns': ['DESIGNATION', 'EMPLOYMENT_STATUS']},
+    {'model': 'sat_party_employment_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['EMPLOYER_NAME', 'EMPLOYMENT_STATUS']},
+    {'model': 'sat_party_employment_maxi_trv', 'system': 'MAXIMUS', 'columns': ['EMPLOYER_NAME', 'OCCUPATION_CODE', 'OCCUPATION_DESCRIPTION', 'PROFESSIONAL_REGISTRATION_NUMBER']}
 ] %}
 
 with
@@ -88,5 +88,6 @@ select
     {{ c }},
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
-    LOAD_DATETIME
+    LOAD_DATETIME,
+    {{ dbt_run_ts() }} as DBT_RUN_TS
 from one_row_per_system

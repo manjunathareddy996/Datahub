@@ -11,6 +11,7 @@ hashed_columns:
       - 'DESIGNATION'
       - 'EMPLOYMENT_STATUS'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || PARENT_BK"
 {%- endset -%}
 {% set metadata_dict = fromyaml(yaml_metadata) %}

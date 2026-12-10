@@ -12,6 +12,7 @@ hashed_columns:
     columns:
       - 'EMPLOYMENT_STATUS'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "part_id"
   PARTY_NK: "'HUB_PARTY|' || (part_id)"
   EMPLOYMENT_STATUS: "employment_status"

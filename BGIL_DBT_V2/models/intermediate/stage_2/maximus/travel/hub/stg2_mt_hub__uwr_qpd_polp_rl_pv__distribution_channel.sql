@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_qpd_polp_rl_pv'
 hashed_columns:
   DISTRIBUTION_CHANNEL_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(imd_code),'') is not null then nullif(trim(imd_code), '') end),'')"
   PARENT_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (nullif(trim(case when nullif(trim(imd_code),'') is not null then nullif(trim(imd_code), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

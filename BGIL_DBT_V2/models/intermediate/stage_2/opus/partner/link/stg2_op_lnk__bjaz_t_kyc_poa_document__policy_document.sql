@@ -9,6 +9,7 @@ hashed_columns:
   DOCUMENT_HKEY: 'DOCUMENT_NK'
   POLICY_DOCUMENT_HKEY: 'POLICY_DOCUMENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))"
   DOCUMENT_NK: "'HUB_DOCUMENT|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))"
   POLICY_DOCUMENT_NK: "'LNK_POLICY_DOCUMENT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))"

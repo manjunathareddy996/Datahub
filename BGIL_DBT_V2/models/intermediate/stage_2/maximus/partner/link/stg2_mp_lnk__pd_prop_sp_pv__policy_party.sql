@@ -9,6 +9,7 @@ hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   POLICY_PARTY_HKEY: 'POLICY_PARTY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || (pa_policy)"
   PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
   POLICY_PARTY_NK: "'LNK_POLICY_PARTY|' || ((pa_policy)) || '|' || ((bagic_employee_code))"

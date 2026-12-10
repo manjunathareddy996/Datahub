@@ -6,6 +6,7 @@ source_model: 'resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv'
 hashed_columns:
   FINANCIAL_TRANSACTION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(payment_id),'') is not null then 'PAY:' || nullif(trim(payment_id), '') end),'')"
   PARENT_NK: "'HUB_FINANCIAL_TRANSACTION|' || (nullif(trim(case when nullif(trim(payment_id),'') is not null then 'PAY:' || nullif(trim(payment_id), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

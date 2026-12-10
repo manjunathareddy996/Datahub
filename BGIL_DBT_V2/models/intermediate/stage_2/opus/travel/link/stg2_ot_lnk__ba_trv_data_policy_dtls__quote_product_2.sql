@@ -9,6 +9,7 @@ hashed_columns:
   PRODUCT_HKEY: 'PRODUCT_NK'
   QUOTE_PRODUCT_HKEY: 'QUOTE_PRODUCT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   QUOTE_NK: "'HUB_QUOTE|' || ((quote_no))"
   PRODUCT_NK: "'HUB_PRODUCT|' || ((travel_plan_no))"
   QUOTE_PRODUCT_NK: "'LNK_QUOTE_PRODUCT|' || ((quote_no)) || '|' || ((travel_plan_no))"

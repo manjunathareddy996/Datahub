@@ -9,6 +9,7 @@ hashed_columns:
   ORG_UNIT_HKEY: 'ORG_UNIT_NK'
   POLICY_ORG_UNIT_HKEY: 'POLICY_ORG_UNIT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || ((trv_data_no))"
   ORG_UNIT_NK: "'HUB_ORG_UNIT|' || ((co_org_unit))"
   POLICY_ORG_UNIT_NK: "'LNK_POLICY_ORG_UNIT|' || ((trv_data_no)) || '|' || ((co_org_unit))"

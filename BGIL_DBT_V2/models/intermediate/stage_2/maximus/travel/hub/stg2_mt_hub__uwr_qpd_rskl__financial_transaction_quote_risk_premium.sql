@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_qpd_rskl'
 hashed_columns:
   FINANCIAL_TRANSACTION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(pol_risk_id),'')) is not null then 'QUOTEPREM:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(pol_risk_id), '') end),'')"
   PARENT_NK: "'HUB_FINANCIAL_TRANSACTION|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(pol_risk_id),'')) is not null then 'QUOTEPREM:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(pol_risk_id), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

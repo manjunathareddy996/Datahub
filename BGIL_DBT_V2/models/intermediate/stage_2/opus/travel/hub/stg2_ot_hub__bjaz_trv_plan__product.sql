@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_plan'
 hashed_columns:
   PRODUCT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "plan_id"
   PARENT_NK: "'HUB_PRODUCT|' || (plan_id)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

@@ -14,6 +14,7 @@ hashed_columns:
       - 'PARTY_ROLE_TYPE'
       - 'ROLE_SEQUENCE'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_PARTY_NK: "'LNK_CLAIM_PARTY|' || claim_id || '|' || part_id"
   PARTY_ROLE_TYPE: 'cast(ip_type as varchar)'
   ROLE_SEQUENCE: 'cast(ip_no as varchar)'

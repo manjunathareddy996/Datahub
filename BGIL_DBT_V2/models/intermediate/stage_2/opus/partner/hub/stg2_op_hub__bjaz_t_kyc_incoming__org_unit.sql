@@ -6,6 +6,7 @@ source_model: 'stg_op__bjaz_t_kyc_incoming'
 hashed_columns:
   ORG_UNIT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "trim(business_unit)"
   PARENT_NK: "'HUB_ORG_UNIT|' || (trim(business_unit))"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

@@ -6,6 +6,7 @@ source_model: 'stg_mt__uwr_pol_doc'
 hashed_columns:
   DOCUMENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(document_id),'') is not null then 'DOC:' || nullif(trim(document_id), '') end),'')"
   PARENT_NK: "'HUB_DOCUMENT|' || (nullif(trim(case when nullif(trim(document_id),'') is not null then 'DOC:' || nullif(trim(document_id), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -13,6 +13,7 @@ hashed_columns:
       - 'EMPLOYER_NAME'
       - 'EMPLOYMENT_STATUS'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "bagic_employee_code"
   PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
   EMPLOYER_NAME: "employer_name"

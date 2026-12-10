@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_loader_data'
 hashed_columns:
   RISK_OBJECT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "policy_ref || '|MEMBER2'"
   PARENT_NK: "'HUB_RISK_OBJECT|' || (policy_ref || '|MEMBER2')"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

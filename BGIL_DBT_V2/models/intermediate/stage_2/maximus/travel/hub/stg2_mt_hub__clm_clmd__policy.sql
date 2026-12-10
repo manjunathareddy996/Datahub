@@ -6,6 +6,7 @@ source_model: 'stg_mt__clm_clmd'
 hashed_columns:
   POLICY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(policyno),'') is not null then nullif(trim(policyno), '') end),'')"
   PARENT_NK: "'HUB_POLICY|' || (nullif(trim(case when nullif(trim(policyno),'') is not null then nullif(trim(policyno), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

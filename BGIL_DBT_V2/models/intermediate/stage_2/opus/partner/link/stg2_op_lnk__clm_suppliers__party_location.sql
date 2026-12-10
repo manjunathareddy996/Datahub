@@ -9,6 +9,7 @@ hashed_columns:
   LOCATION_HKEY: 'LOCATION_NK'
   PARTY_LOCATION_HKEY: 'PARTY_LOCATION_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || part_id"
   LOCATION_NK: "'HUB_LOCATION|' || loc_code"
   PARTY_LOCATION_NK: "'LNK_PARTY_LOCATION|' || part_id || '|' || loc_code"

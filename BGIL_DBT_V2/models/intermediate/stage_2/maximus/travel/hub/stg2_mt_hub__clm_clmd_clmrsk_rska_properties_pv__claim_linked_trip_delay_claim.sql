@@ -6,6 +6,7 @@ source_model: 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv'
 hashed_columns:
   CLAIM_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(linked_trip_delay_claim_number),'') is not null then nullif(trim(linked_trip_delay_claim_number), '') end),'')"
   PARENT_NK: "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(linked_trip_delay_claim_number),'') is not null then nullif(trim(linked_trip_delay_claim_number), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

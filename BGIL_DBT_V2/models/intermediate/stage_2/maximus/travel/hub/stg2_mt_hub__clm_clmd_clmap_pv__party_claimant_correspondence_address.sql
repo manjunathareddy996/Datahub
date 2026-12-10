@@ -6,6 +6,7 @@ source_model: 'resolved_mt__clm_clmd_clmap_pv'
 hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(customerid),'') is not null then nullif(trim(customerid), '') end),'')"
   PARENT_NK: "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(customerid),'') is not null then nullif(trim(customerid), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

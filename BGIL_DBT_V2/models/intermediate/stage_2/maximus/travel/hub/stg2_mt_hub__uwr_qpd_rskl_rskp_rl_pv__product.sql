@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_qpd_rskl_rskp_rl_pv'
 hashed_columns:
   PRODUCT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(w3_product_code),'') is not null then 'PROD:' || nullif(trim(w3_product_code), '') end),'')"
   PARENT_NK: "'HUB_PRODUCT|' || (nullif(trim(case when nullif(trim(w3_product_code),'') is not null then 'PROD:' || nullif(trim(w3_product_code), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

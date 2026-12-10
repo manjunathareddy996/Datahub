@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_qpd_polp_rl_pv'
 hashed_columns:
   ASSESSMENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(bagic_scrutiny_number),'') is not null then 'SCRUTINY:' || nullif(trim(bagic_scrutiny_number), '') end),'')"
   PARENT_NK: "'HUB_ASSESSMENT|' || (nullif(trim(case when nullif(trim(bagic_scrutiny_number),'') is not null then 'SCRUTINY:' || nullif(trim(bagic_scrutiny_number), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -6,6 +6,7 @@ source_model: 'stg_op__bjaz_ctngy_gc_mem_data'
 hashed_columns:
   POLICY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "policy_ref"
   PARENT_NK: "'HUB_POLICY|' || (policy_ref)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

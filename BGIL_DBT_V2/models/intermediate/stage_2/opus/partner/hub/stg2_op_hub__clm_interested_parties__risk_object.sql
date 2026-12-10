@@ -6,6 +6,7 @@ source_model: 'stg_op__clm_interested_parties'
 hashed_columns:
   RISK_OBJECT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "ins_obj_uid"
   PARENT_NK: "'HUB_RISK_OBJECT|' || (ins_obj_uid)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

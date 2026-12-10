@@ -6,6 +6,7 @@ source_model: 'stg_mp__pd_prop_msdp_pv'
 hashed_columns:
   FINANCIAL_ACCOUNT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "account_code"
   PARENT_NK: "'HUB_FINANCIAL_ACCOUNT|' || (account_code)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

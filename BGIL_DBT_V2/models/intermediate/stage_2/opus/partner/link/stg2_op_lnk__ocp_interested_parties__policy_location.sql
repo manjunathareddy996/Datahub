@@ -9,6 +9,7 @@ hashed_columns:
   LOCATION_HKEY: 'LOCATION_NK'
   POLICY_LOCATION_HKEY: 'POLICY_LOCATION_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || (contract_id)"
   LOCATION_NK: "'HUB_LOCATION|' || (mailing_address_id)"
   POLICY_LOCATION_NK: "'LNK_POLICY_LOCATION|' || (contract_id) || '|' || (mailing_address_id)"

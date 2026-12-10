@@ -6,6 +6,7 @@ source_model: 'stg_mp__pd_prop_sp_pv'
 hashed_columns:
   DISTRIBUTION_CHANNEL_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "agent_channel"
   PARENT_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (agent_channel)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

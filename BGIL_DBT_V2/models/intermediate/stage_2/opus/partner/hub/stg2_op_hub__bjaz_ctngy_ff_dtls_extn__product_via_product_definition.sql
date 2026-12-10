@@ -6,6 +6,7 @@ source_model: 'stg_op__bjaz_ctngy_ff_dtls_extn'
 hashed_columns:
   PRODUCT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "scheme_code"
   PARENT_NK: "'HUB_PRODUCT|' || (scheme_code)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

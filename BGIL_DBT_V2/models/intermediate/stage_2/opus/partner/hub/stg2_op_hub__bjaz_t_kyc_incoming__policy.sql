@@ -6,6 +6,7 @@ source_model: 'stg_op__bjaz_t_kyc_incoming'
 hashed_columns:
   POLICY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end"
   PARENT_NK: "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

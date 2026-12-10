@@ -9,6 +9,7 @@ hashed_columns:
   RISK_OBJECT_HKEY: 'RISK_OBJECT_NK'
   CLAIM_RISK_OBJECT_HKEY: 'CLAIM_RISK_OBJECT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || (claim_id)"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || (ins_obj_uid)"
   CLAIM_RISK_OBJECT_NK: "'LNK_CLAIM_RISK_OBJECT|' || (claim_id) || '|' || (ins_obj_uid)"

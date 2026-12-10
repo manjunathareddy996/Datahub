@@ -9,6 +9,7 @@ hashed_columns:
   ORG_UNIT_HKEY: 'ORG_UNIT_NK'
   POLICY_ORG_UNIT_HKEY: 'POLICY_ORG_UNIT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
   ORG_UNIT_NK: "'HUB_ORG_UNIT|' || (trim(business_unit))"
   POLICY_ORG_UNIT_NK: "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))"

@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_pol_prp_pa'
 hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(w0_party_code),'') is not null then nullif(trim(w0_party_code), '') end),'')"
   PARENT_NK: "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(w0_party_code),'') is not null then nullif(trim(w0_party_code), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

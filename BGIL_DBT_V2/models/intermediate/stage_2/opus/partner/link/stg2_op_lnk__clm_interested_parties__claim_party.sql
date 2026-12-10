@@ -9,6 +9,7 @@ hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   CLAIM_PARTY_HKEY: 'CLAIM_PARTY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || claim_id"
   PARTY_NK: "'HUB_PARTY|' || part_id"
   CLAIM_PARTY_NK: "'LNK_CLAIM_PARTY|' || claim_id || '|' || part_id"

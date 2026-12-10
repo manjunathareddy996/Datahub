@@ -9,6 +9,7 @@ hashed_columns:
   PRODUCT_HKEY: 'PRODUCT_NK'
   POLICY_PRODUCT_HKEY: 'POLICY_PRODUCT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || ((policynumber))"
   PRODUCT_NK: "'HUB_PRODUCT|' || ((travelplan))"
   POLICY_PRODUCT_NK: "'LNK_POLICY_PRODUCT|' || ((policynumber)) || '|' || ((travelplan))"

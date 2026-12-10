@@ -9,6 +9,7 @@ hashed_columns:
   DISTRIBUTION_CHANNEL_HKEY: 'DISTRIBUTION_CHANNEL_NK'
   PARTY_CHANNEL_HKEY: 'PARTY_CHANNEL_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (agent_channel)"
   PARTY_CHANNEL_NK: "'LNK_PARTY_CHANNEL|' || ((bagic_employee_code)) || '|' || ((agent_channel))"

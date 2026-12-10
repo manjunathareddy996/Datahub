@@ -6,6 +6,7 @@ source_model: 'stg_op__bjaz_hc_part_extn'
 hashed_columns:
   POLICY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "contract_id"
   PARENT_NK: "'HUB_POLICY|' || (contract_id)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

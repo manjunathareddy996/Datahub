@@ -6,6 +6,7 @@ source_model: 'stg_op__bjaz_clm_supp_extn'
 hashed_columns:
   LOCATION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "billing_loc"
   PARENT_NK: "'HUB_LOCATION|' || (billing_loc)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

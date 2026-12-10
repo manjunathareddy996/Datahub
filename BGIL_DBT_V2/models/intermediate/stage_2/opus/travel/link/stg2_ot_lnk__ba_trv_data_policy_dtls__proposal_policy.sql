@@ -9,6 +9,7 @@ hashed_columns:
   POLICY_HKEY: 'POLICY_NK'
   PROPOSAL_POLICY_HKEY: 'PROPOSAL_POLICY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PROPOSAL_NK: "'HUB_PROPOSAL|' || ((travel_req_no))"
   POLICY_NK: "'HUB_POLICY|' || ((trv_data_no))"
   PROPOSAL_POLICY_NK: "'LNK_PROPOSAL_POLICY|' || ((travel_req_no)) || '|' || ((trv_data_no))"

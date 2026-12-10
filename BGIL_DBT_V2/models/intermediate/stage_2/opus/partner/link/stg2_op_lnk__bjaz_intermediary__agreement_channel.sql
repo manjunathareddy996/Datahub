@@ -9,6 +9,7 @@ hashed_columns:
   DISTRIBUTION_CHANNEL_HKEY: 'DISTRIBUTION_CHANNEL_NK'
   AGREEMENT_CHANNEL_HKEY: 'AGREEMENT_CHANNEL_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   AGREEMENT_NK: "'HUB_AGREEMENT|' || (intermediary_id)"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (intermediary_id)"
   AGREEMENT_CHANNEL_NK: "'LNK_AGREEMENT_CHANNEL|' || (intermediary_id) || '|' || (intermediary_id)"

@@ -6,6 +6,7 @@ source_model: 'stg_mp__pd_relparty'
 hashed_columns:
   STAKE_CODE_HKEY: 'STAKE_CODE_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   STAKE_CODE_BK: "stake_code"
   STAKE_CODE_NK: "'HUB_STAKE_CODE|' || (stake_code)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

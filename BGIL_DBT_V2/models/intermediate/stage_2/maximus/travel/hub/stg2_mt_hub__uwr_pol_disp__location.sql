@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_pol_disp'
 hashed_columns:
   LOCATION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(address),''), nullif(trim(city),''), nullif(trim(district),''), nullif(trim(state),''), nullif(trim(pin_code),'')) is not null then md5(upper(regexp_replace(trim(nullif(trim(coalesce(nullif(trim(address), ''), '') || '#' || coalesce(nullif(trim(city), ''), '') || '#' || coalesce(nullif(trim(district), ''), '') || '#' || coalesce(nullif(trim(state), ''), '') || '#' || coalesce(nullif(trim(pin_code), ''), '')), '####')), '[[:space:]]+', ' '))) end),'')"
   PARENT_NK: "'HUB_LOCATION|' || (nullif(trim(case when coalesce(nullif(trim(address),''), nullif(trim(city),''), nullif(trim(district),''), nullif(trim(state),''), nullif(trim(pin_code),'')) is not null then md5(upper(regexp_replace(trim(nullif(trim(coalesce(nullif(trim(address), ''), '') || '#' || coalesce(nullif(trim(city), ''), '') || '#' || coalesce(nullif(trim(district), ''), '') || '#' || coalesce(nullif(trim(state), ''), '') || '#' || coalesce(nullif(trim(pin_code), ''), '')), '####')), '[[:space:]]+', ' '))) end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

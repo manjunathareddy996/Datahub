@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_pol_ins_rskp_msp_msd_prop_pv'
 hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(nominee_name),'') is not null then 'NOMINEE:' || md5(upper(trim(nullif(trim(nominee_name), '')))) end),'')"
   PARENT_NK: "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(nominee_name),'') is not null then 'NOMINEE:' || md5(upper(trim(nullif(trim(nominee_name), '')))) end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -13,6 +13,7 @@ hashed_columns:
       - 'PARTY_ROLE_TYPE'
       - 'ROLE_SEQUENCE'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_PARTY_NK: "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w1_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w1_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(reservparty),'') is not null then nullif(trim(reservparty), '') end),''),'')"
   PARTY_ROLE_TYPE: "coalesce(nullif(trim(reservestake), ''),'')"
   ROLE_SEQUENCE: "'1'"

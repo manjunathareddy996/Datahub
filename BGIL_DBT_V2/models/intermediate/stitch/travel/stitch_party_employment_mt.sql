@@ -11,7 +11,7 @@
 --   * record_source = source TABLE NAME(S) only (no system/LOB prefix) of the sources that have a row
 --     for the key; load_datetime = max of
 --     their ldts (never current_timestamp). RECORD_SOURCE is not hashed in stg2.
--- Output feeds stg2_mt__party_employment (hash key + hashdiff), the single source_model of sat_party_employment_mt.
+-- Output feeds stg2_mt__party_employment (hash key + hashdiff), the single source_model of sat_party_employment_maxi_trv.
 -- Column mapping from the old stg2_mt__uwr_pol_{ins_mbr,ins_mbr_pp_sp_pv,prp,prp_pp_sp_pv}; priority = old satfeed_mt
 -- union order (member row, member pivot, proposer row, proposer pivot). The old build unioned these
 -- rows into the sat; here they are coalesced into one row per party.

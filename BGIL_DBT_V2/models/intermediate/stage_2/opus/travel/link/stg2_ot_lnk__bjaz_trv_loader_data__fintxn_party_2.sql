@@ -9,6 +9,7 @@ hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   FINTXN_PARTY_HKEY: 'FINTXN_PARTY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   FINANCIAL_TRANSACTION_NK: "'HUB_FINANCIAL_TRANSACTION|' || ((transactionid))"
   PARTY_NK: "'HUB_PARTY|' || ((premiumpayerid))"
   FINTXN_PARTY_NK: "'LNK_FINTXN_PARTY|' || ((transactionid)) || '|' || ((premiumpayerid))"

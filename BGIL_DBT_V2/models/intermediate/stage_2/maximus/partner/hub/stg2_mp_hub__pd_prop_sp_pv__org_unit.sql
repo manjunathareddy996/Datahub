@@ -6,6 +6,7 @@ source_model: 'stg_mp__pd_prop_sp_pv'
 hashed_columns:
   ORG_UNIT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "branch_code"
   PARENT_NK: "'HUB_ORG_UNIT|' || (branch_code)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

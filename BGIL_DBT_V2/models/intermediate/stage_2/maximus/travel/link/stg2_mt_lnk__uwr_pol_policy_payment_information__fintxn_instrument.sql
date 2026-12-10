@@ -9,6 +9,7 @@ hashed_columns:
   PAYMENT_INSTRUMENT_HKEY: 'PAYMENT_INSTRUMENT_NK'
   FINTXN_INSTRUMENT_HKEY: 'FINTXN_INSTRUMENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   FINANCIAL_TRANSACTION_NK: "'HUB_FINANCIAL_TRANSACTION|' || (nullif(trim(case when nullif(trim(transaction_id),'') is not null then nullif(trim(transaction_id), '') end),''))"
   PAYMENT_INSTRUMENT_NK: "'HUB_PAYMENT_INSTRUMENT|' || (nullif(trim(case when nullif(trim(cheque_number),'') is not null then 'CHEQUE:' || nullif(trim(cheque_number), '') end),''))"
   FINTXN_INSTRUMENT_NK: "'LNK_FINTXN_INSTRUMENT|' || ((nullif(trim(case when nullif(trim(transaction_id),'') is not null then nullif(trim(transaction_id), '') end),''))) || '|' || ((nullif(trim(case when nullif(trim(cheque_number),'') is not null then 'CHEQUE:' || nullif(trim(cheque_number), '') end),'')))"

@@ -9,6 +9,7 @@ hashed_columns:
   DOCUMENT_HKEY: 'DOCUMENT_NK'
   PARTY_DOCUMENT_HKEY: 'PARTY_DOCUMENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || part_id"
   DOCUMENT_NK: "'HUB_DOCUMENT|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
   PARTY_DOCUMENT_NK: "'LNK_PARTY_DOCUMENT|' || (part_id) || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"

@@ -9,6 +9,7 @@ hashed_columns:
   ORG_UNIT_HKEY: 'ORG_UNIT_NK'
   CHANNEL_ORG_UNIT_HKEY: 'CHANNEL_ORG_UNIT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (agent_channel)"
   ORG_UNIT_NK: "'HUB_ORG_UNIT|' || (branch_code)"
   CHANNEL_ORG_UNIT_NK: "'LNK_CHANNEL_ORG_UNIT|' || ((agent_channel)) || '|' || ((branch_code))"

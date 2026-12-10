@@ -6,6 +6,7 @@ source_model: 'stg_mp__pd'
 hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "party_code"
   PARENT_NK: "'HUB_PARTY|' || (party_code)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -6,6 +6,7 @@ source_model: 'up_mt__uwr_qpd_polp_msp_imsd_inp_pv__sat_quote_rating_input'
 hashed_columns:
   QUOTE_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "QUOTE_BK"
   PARENT_NK: "'HUB_QUOTE|' || (QUOTE_BK)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

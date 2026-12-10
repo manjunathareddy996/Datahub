@@ -6,6 +6,7 @@ source_model: 'stg_op__cp_partners'
 hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "part_id"
   PARENT_NK: "'HUB_PARTY|' || (part_id)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

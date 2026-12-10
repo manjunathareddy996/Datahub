@@ -9,6 +9,7 @@ hashed_columns:
   COVERAGE_HKEY: 'COVERAGE_NK'
   PRODUCT_COVERAGE_HKEY: 'PRODUCT_COVERAGE_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PRODUCT_NK: "'HUB_PRODUCT|' || (nullif(trim(case when nullif(trim(w3_product_code),'') is not null then 'PROD:' || nullif(trim(w3_product_code), '') end),''))"
   COVERAGE_NK: "'HUB_COVERAGE|' || (nullif(trim(case when nullif(trim(cover_code),'') is not null then 'COV:' || nullif(trim(cover_code), '') end),''))"
   PRODUCT_COVERAGE_NK: "'LNK_PRODUCT_COVERAGE|' || ((nullif(trim(case when nullif(trim(w3_product_code),'') is not null then 'PROD:' || nullif(trim(w3_product_code), '') end),''))) || '|' || ((nullif(trim(case when nullif(trim(cover_code),'') is not null then 'COV:' || nullif(trim(cover_code), '') end),'')))"

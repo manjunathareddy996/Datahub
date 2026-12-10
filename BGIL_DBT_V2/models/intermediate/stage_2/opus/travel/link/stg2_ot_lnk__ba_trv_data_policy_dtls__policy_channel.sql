@@ -9,6 +9,7 @@ hashed_columns:
   DISTRIBUTION_CHANNEL_HKEY: 'DISTRIBUTION_CHANNEL_NK'
   POLICY_CHANNEL_HKEY: 'POLICY_CHANNEL_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || ((trv_data_no))"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || ((intermediary_code))"
   POLICY_CHANNEL_NK: "'LNK_POLICY_CHANNEL|' || ((trv_data_no)) || '|' || ((intermediary_code))"

@@ -9,6 +9,7 @@ hashed_columns:
   ORG_UNIT_HKEY: 'ORG_UNIT_NK'
   CHANNEL_ORG_UNIT_HKEY: 'CHANNEL_ORG_UNIT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (nullif(trim(case when nullif(trim(imd_code),'') is not null then nullif(trim(imd_code), '') end),''))"
   ORG_UNIT_NK: "'HUB_ORG_UNIT|' || (nullif(trim(case when nullif(trim(branch_code),'') is not null then nullif(trim(branch_code), '') end),''))"
   CHANNEL_ORG_UNIT_NK: "'LNK_CHANNEL_ORG_UNIT|' || ((nullif(trim(case when nullif(trim(imd_code),'') is not null then nullif(trim(imd_code), '') end),''))) || '|' || ((nullif(trim(case when nullif(trim(branch_code),'') is not null then nullif(trim(branch_code), '') end),'')))"

@@ -9,6 +9,7 @@ hashed_columns:
   LOCATION_HKEY: 'LOCATION_NK'
   POLICY_LOCATION_HKEY: 'POLICY_LOCATION_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || ((policynumber))"
   LOCATION_NK: "'HUB_LOCATION|' || ((transitto))"
   POLICY_LOCATION_NK: "case when replace(transitto, '|', '') <> '' then 'LNK_POLICY_LOCATION|' || ((policynumber)) || '|' || ((transitto)) end"

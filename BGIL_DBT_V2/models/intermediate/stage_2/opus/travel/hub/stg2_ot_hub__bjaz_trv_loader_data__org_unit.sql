@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_loader_data'
 hashed_columns:
   ORG_UNIT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "location"
   PARENT_NK: "'HUB_ORG_UNIT|' || (location)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

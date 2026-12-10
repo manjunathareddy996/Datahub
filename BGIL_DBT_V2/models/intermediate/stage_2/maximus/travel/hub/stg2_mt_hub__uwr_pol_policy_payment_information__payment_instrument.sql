@@ -6,6 +6,7 @@ source_model: 'stg_mt__uwr_pol_policy_payment_information'
 hashed_columns:
   PAYMENT_INSTRUMENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(cheque_number),'') is not null then 'CHEQUE:' || nullif(trim(cheque_number), '') end),'')"
   PARENT_NK: "'HUB_PAYMENT_INSTRUMENT|' || (nullif(trim(case when nullif(trim(cheque_number),'') is not null then 'CHEQUE:' || nullif(trim(cheque_number), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

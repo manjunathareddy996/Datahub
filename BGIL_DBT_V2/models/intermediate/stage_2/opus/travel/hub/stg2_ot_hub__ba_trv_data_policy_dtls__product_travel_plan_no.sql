@@ -6,6 +6,7 @@ source_model: 'stg_ot__ba_trv_data_policy_dtls'
 hashed_columns:
   PRODUCT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "travel_plan_no"
   PARENT_NK: "'HUB_PRODUCT|' || (travel_plan_no)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

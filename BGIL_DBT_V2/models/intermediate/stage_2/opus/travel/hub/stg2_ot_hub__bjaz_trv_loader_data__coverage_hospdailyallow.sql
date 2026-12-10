@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_loader_data'
 hashed_columns:
   COVERAGE_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "policy_ref || '|' || 'TRV_HOSP_DAILY_ALLOW'"
   PARENT_NK: "'HUB_COVERAGE|' || (policy_ref || '|' || 'TRV_HOSP_DAILY_ALLOW')"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

@@ -6,6 +6,7 @@ source_model: 'up_mt__clm_clmd_clmap_pv__sat_claim_note'
 hashed_columns:
   CLAIM_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "CLAIM_BK"
   PARENT_NK: "'HUB_CLAIM|' || (CLAIM_BK)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

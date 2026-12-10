@@ -6,6 +6,7 @@ source_model: 'stg_mp__pd_doc'
 hashed_columns:
   DOCUMENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "document_id"
   PARENT_NK: "'HUB_DOCUMENT|' || (document_id)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

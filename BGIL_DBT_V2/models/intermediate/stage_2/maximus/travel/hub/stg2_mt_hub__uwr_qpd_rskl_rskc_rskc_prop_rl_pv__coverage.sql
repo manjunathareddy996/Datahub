@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_qpd_rskl_rskc_rskc_prop_rl_pv'
 hashed_columns:
   COVERAGE_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(w2_cover_code),'') is not null then 'COV:' || nullif(trim(w2_cover_code), '') end),'')"
   PARENT_NK: "'HUB_COVERAGE|' || (nullif(trim(case when nullif(trim(w2_cover_code),'') is not null then 'COV:' || nullif(trim(w2_cover_code), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

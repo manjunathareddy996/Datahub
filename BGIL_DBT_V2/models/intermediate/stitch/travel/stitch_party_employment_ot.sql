@@ -11,7 +11,7 @@
 --   * record_source = source TABLE NAME(S) only (no system/LOB prefix) of the sources that have a row
 --     for the key; load_datetime = max of
 --     their ldts (never current_timestamp). RECORD_SOURCE is not hashed in stg2.
--- Output feeds stg2_ot__party_employment (hash key + hashdiff), the single source_model of sat_party_employment_ot.
+-- Output feeds stg2_ot__party_employment (hash key + hashdiff), the single source_model of sat_party_employment_opus_trv.
 -- Old opus_travel had no stitch (sat_multi_source over 2 payer stg2s); priority = that source order.
 {%- set sources = [
     {

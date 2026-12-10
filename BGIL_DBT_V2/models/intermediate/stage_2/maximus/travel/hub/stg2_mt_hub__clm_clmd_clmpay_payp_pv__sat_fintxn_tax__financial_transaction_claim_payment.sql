@@ -6,6 +6,7 @@ source_model: 'up_mt__clm_clmd_clmpay_payp_pv__sat_fintxn_tax'
 hashed_columns:
   FINANCIAL_TRANSACTION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "FINANCIAL_TRANSACTION_BK__CLAIM_PAYMENT"
   PARENT_NK: "'HUB_FINANCIAL_TRANSACTION|' || (FINANCIAL_TRANSACTION_BK__CLAIM_PAYMENT)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

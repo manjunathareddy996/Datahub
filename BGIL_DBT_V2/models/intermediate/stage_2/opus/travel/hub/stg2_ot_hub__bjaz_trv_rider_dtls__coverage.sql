@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_rider_dtls'
 hashed_columns:
   COVERAGE_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "rider_no"
   PARENT_NK: "'HUB_COVERAGE|' || (rider_no)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

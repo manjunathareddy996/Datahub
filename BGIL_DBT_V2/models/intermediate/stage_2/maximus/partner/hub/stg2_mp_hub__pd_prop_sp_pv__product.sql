@@ -6,6 +6,7 @@ source_model: 'stg_mp__pd_prop_sp_pv'
 hashed_columns:
   PRODUCT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "product_code"
   PARENT_NK: "'HUB_PRODUCT|' || (product_code)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

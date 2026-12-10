@@ -6,6 +6,7 @@ source_model: 'stg_op__bjaz_m_kyc_gstn'
 hashed_columns:
   LOCATION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "case when nullif(upper(trim(to_varchar(business_place))), '') is not null then coalesce(nullif(upper(trim(to_varchar(business_place))), ''), '') end"
   PARENT_NK: "'HUB_LOCATION|' || (case when nullif(upper(trim(to_varchar(business_place))), '') is not null then coalesce(nullif(upper(trim(to_varchar(business_place))), ''), '') end)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

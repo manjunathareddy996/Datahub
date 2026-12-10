@@ -10,6 +10,7 @@ hashed_columns:
   RISK_OBJECT_HKEY: 'RISK_OBJECT_NK'
   POLICY_COVERAGE_RISK_HKEY: 'POLICY_COVERAGE_RISK_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || ((policy_ref))"
   COVERAGE_NK: "'HUB_COVERAGE|' || ((policy_ref || '|' || 'TRV_BOUNCED_HOTEL'))"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || ((policy_ref || '|MEMBER1'))"

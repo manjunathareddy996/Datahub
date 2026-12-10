@@ -9,6 +9,7 @@ hashed_columns:
   POLICY_HKEY: 'POLICY_NK'
   FINTXN_POLICY_HKEY: 'FINTXN_POLICY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   FINANCIAL_TRANSACTION_NK: "'HUB_FINANCIAL_TRANSACTION|' || ((policynumber))"
   POLICY_NK: "'HUB_POLICY|' || ((policynumber))"
   FINTXN_POLICY_NK: "'LNK_FINTXN_POLICY|' || (policynumber) || '|' || (policynumber)"

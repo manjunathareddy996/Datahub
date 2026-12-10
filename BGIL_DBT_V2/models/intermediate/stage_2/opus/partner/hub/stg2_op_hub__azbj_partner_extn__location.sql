@@ -6,6 +6,7 @@ source_model: 'stg_op__azbj_partner_extn'
 hashed_columns:
   LOCATION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "mail_add_id"
   PARENT_NK: "'HUB_LOCATION|' || (mail_add_id)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

@@ -6,6 +6,7 @@ source_model: 'stg_mt__uwr_pol_off'
 hashed_columns:
   ORG_UNIT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(office_code),'') is not null then 'ORGUNIT:' || nullif(trim(office_code), '') end),'')"
   PARENT_NK: "'HUB_ORG_UNIT|' || (nullif(trim(case when nullif(trim(office_code),'') is not null then 'ORGUNIT:' || nullif(trim(office_code), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -6,6 +6,7 @@ source_model: 'resolved_mt__clm_clmd_clmrsk'
 hashed_columns:
   RISK_OBJECT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(w0_policyno),''), nullif(trim(riskcode),'')) is not null then 'RISK:' || nullif(trim(w0_policyno), '') || '#' || nullif(trim(riskcode), '') end),'')"
   PARENT_NK: "'HUB_RISK_OBJECT|' || (nullif(trim(case when coalesce(nullif(trim(w0_policyno),''), nullif(trim(riskcode),'')) is not null then 'RISK:' || nullif(trim(w0_policyno), '') || '#' || nullif(trim(riskcode), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -10,6 +10,7 @@ source_model: 'union_claim_party_role'
 src_pk: 'CLAIM_PARTY_SYSTEM_HKEY'
 src_extra_columns:
   - 'CLAIM_PARTY_HKEY'
+  - 'DBT_RUN_TS'
 src_cdk:
   - 'PARTY_ROLE_TYPE'
   - 'ROLE_SEQUENCE'

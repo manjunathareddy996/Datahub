@@ -6,6 +6,7 @@ source_model: 'stg_ot__ba_trv_data_policy_dtls'
 hashed_columns:
   ORG_UNIT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "location_code"
   PARENT_NK: "'HUB_ORG_UNIT|' || (location_code)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

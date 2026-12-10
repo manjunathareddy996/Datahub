@@ -9,6 +9,7 @@ hashed_columns:
   COVERAGE_HKEY: 'COVERAGE_NK'
   PRODUCT_COVERAGE_HKEY: 'PRODUCT_COVERAGE_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PRODUCT_NK: "'HUB_PRODUCT|' || ((plan))"
   COVERAGE_NK: "'HUB_COVERAGE|' || ((policy_ref || '|' || 'TRV_ADVENTURE_SPORT'))"
   PRODUCT_COVERAGE_NK: "case when adventuresportbenefit is not null then 'LNK_PRODUCT_COVERAGE|' || (plan) || '|' || (policy_ref || '|' || 'TRV_ADVENTURE_SPORT') end"

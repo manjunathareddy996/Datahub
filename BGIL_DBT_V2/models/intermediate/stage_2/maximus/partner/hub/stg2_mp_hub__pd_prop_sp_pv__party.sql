@@ -6,6 +6,7 @@ source_model: 'stg_mp__pd_prop_sp_pv'
 hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "bagic_employee_code"
   PARENT_NK: "'HUB_PARTY|' || (bagic_employee_code)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

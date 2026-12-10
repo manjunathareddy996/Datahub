@@ -9,6 +9,7 @@ hashed_columns:
   ASSESSMENT_HKEY: 'ASSESSMENT_NK'
   PROPOSAL_ASSESSMENT_HKEY: 'PROPOSAL_ASSESSMENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PROPOSAL_NK: "'HUB_PROPOSAL|' || ((travel_req_no))"
   ASSESSMENT_NK: "'HUB_ASSESSMENT|' || ((scrutiny_no))"
   PROPOSAL_ASSESSMENT_NK: "'LNK_PROPOSAL_ASSESSMENT|' || ((travel_req_no)) || '|' || ((scrutiny_no))"

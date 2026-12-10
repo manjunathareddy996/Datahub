@@ -6,6 +6,7 @@ source_model: 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv'
 hashed_columns:
   LOCATION_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(hospital_address),''), nullif(trim(hospital_country),''), nullif(trim(hospital_name),'')) is not null then md5(upper(regexp_replace(trim(upper(nullif(trim(coalesce(nullif(trim(hospital_address), ''), '') || '|' || coalesce(nullif(trim(hospital_country), ''), '') || '|' || coalesce(nullif(trim(hospital_name), ''), '')), '||'))), '[[:space:]]+', ' '))) end),'')"
   PARENT_NK: "'HUB_LOCATION|' || (nullif(trim(case when coalesce(nullif(trim(hospital_address),''), nullif(trim(hospital_country),''), nullif(trim(hospital_name),'')) is not null then md5(upper(regexp_replace(trim(upper(nullif(trim(coalesce(nullif(trim(hospital_address), ''), '') || '|' || coalesce(nullif(trim(hospital_country), ''), '') || '|' || coalesce(nullif(trim(hospital_name), ''), '')), '||'))), '[[:space:]]+', ' '))) end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

@@ -9,6 +9,7 @@ hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   PROPOSAL_PARTY_HKEY: 'PROPOSAL_PARTY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PROPOSAL_NK: "'HUB_PROPOSAL|' || ((travel_req_no))"
   PARTY_NK: "'HUB_PARTY|' || ((payer_part_id))"
   PROPOSAL_PARTY_NK: "'LNK_PROPOSAL_PARTY|' || ((travel_req_no)) || '|' || ((payer_part_id))"

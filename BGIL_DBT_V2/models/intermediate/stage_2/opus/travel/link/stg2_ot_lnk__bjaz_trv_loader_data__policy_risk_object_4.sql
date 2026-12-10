@@ -9,6 +9,7 @@ hashed_columns:
   RISK_OBJECT_HKEY: 'RISK_OBJECT_NK'
   POLICY_RISK_OBJECT_HKEY: 'POLICY_RISK_OBJECT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || ((policy_ref))"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || ((policy_ref || '|MEMBER4'))"
   POLICY_RISK_OBJECT_NK: "case when member4name is not null then 'LNK_POLICY_RISK_OBJECT|' || ((policy_ref)) || '|' || ((policy_ref || '|MEMBER4')) end"

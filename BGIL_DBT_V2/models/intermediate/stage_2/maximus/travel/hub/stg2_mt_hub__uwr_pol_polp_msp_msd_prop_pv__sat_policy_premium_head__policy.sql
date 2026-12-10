@@ -6,6 +6,7 @@ source_model: 'up_mt__uwr_pol_polp_msp_msd_prop_pv__sat_policy_premium_head'
 hashed_columns:
   POLICY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "POLICY_BK"
   PARENT_NK: "'HUB_POLICY|' || (POLICY_BK)"
   LOAD_DATETIME: 'REC_REFRESH_AT'

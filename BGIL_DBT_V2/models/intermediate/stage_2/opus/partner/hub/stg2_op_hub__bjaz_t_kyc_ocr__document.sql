@@ -6,6 +6,7 @@ source_model: 'stg_op__bjaz_t_kyc_ocr'
 hashed_columns:
   DOCUMENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type))"
   PARENT_NK: "'HUB_DOCUMENT|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

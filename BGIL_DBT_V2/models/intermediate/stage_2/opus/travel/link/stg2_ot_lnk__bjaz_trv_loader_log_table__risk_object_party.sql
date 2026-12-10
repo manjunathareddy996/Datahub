@@ -9,6 +9,7 @@ hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   RISK_OBJECT_PARTY_HKEY: 'RISK_OBJECT_PARTY_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || ((policynumber))"
   PARTY_NK: "'HUB_PARTY|' || ((premiumpayerid))"
   RISK_OBJECT_PARTY_NK: "'LNK_RISK_OBJECT_PARTY|' || ((policynumber)) || '|' || ((premiumpayerid))"

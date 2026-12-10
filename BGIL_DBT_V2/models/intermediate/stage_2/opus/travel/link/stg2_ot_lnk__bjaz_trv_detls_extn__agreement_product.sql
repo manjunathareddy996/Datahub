@@ -9,6 +9,7 @@ hashed_columns:
   PRODUCT_HKEY: 'PRODUCT_NK'
   AGREEMENT_PRODUCT_HKEY: 'AGREEMENT_PRODUCT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   AGREEMENT_NK: "'HUB_AGREEMENT|' || ((contract_id))"
   PRODUCT_NK: "'HUB_PRODUCT|' || ((trv_plan))"
   AGREEMENT_PRODUCT_NK: "'LNK_AGREEMENT_PRODUCT|' || ((contract_id)) || '|' || ((trv_plan))"

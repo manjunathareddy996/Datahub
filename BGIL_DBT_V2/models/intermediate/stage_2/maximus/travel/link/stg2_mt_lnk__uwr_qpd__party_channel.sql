@@ -9,6 +9,7 @@ hashed_columns:
   DISTRIBUTION_CHANNEL_HKEY: 'DISTRIBUTION_CHANNEL_NK'
   PARTY_CHANNEL_HKEY: 'PARTY_CHANNEL_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(policy_holder_code),'') is not null then nullif(trim(policy_holder_code), '') end),''))"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (nullif(trim(case when nullif(trim(agent_code),'') is not null then nullif(trim(agent_code), '') end),''))"
   PARTY_CHANNEL_NK: "'LNK_PARTY_CHANNEL|' || ((nullif(trim(case when nullif(trim(policy_holder_code),'') is not null then nullif(trim(policy_holder_code), '') end),''))) || '|' || ((nullif(trim(case when nullif(trim(agent_code),'') is not null then nullif(trim(agent_code), '') end),'')))"

@@ -6,6 +6,7 @@ source_model: 'stg_ot__bjaz_trv_detls_extn'
 hashed_columns:
   DISTRIBUTION_CHANNEL_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "marketing_agent"
   PARENT_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (marketing_agent)"
   LOAD_DATETIME: 'INC_JOB_UPDATED_AT'

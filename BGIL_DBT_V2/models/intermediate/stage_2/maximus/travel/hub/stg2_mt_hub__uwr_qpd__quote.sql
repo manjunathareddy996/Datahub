@@ -6,6 +6,7 @@ source_model: 'stg_mt__uwr_qpd'
 hashed_columns:
   QUOTE_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(policy_quote_number),'') is not null then nullif(trim(policy_quote_number), '') end),'')"
   PARENT_NK: "'HUB_QUOTE|' || (nullif(trim(case when nullif(trim(policy_quote_number),'') is not null then nullif(trim(policy_quote_number), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

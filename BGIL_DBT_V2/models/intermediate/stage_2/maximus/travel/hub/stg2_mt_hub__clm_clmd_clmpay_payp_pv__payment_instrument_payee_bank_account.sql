@@ -6,6 +6,7 @@ source_model: 'resolved_mt__clm_clmd_clmpay_payp_pv'
 hashed_columns:
   PAYMENT_INSTRUMENT_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(account_number),'') is not null then 'ACCT:' || nullif(trim(account_number), '') end),'')"
   PARENT_NK: "'HUB_PAYMENT_INSTRUMENT|' || (nullif(trim(case when nullif(trim(account_number),'') is not null then 'ACCT:' || nullif(trim(account_number), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

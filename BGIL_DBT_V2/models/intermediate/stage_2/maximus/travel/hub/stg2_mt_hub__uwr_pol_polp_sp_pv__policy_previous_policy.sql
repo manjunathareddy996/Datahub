@@ -6,6 +6,7 @@ source_model: 'resolved_mt__uwr_pol_polp_sp_pv'
 hashed_columns:
   POLICY_HKEY: 'PARENT_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "nullif(trim(case when nullif(trim(expiring_policy_number),'') is not null then nullif(trim(expiring_policy_number), '') end),'')"
   PARENT_NK: "'HUB_POLICY|' || (nullif(trim(case when nullif(trim(expiring_policy_number),'') is not null then nullif(trim(expiring_policy_number), '') end),''))"
   LOAD_DATETIME: 'REC_REFRESH_AT'

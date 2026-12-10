@@ -9,6 +9,7 @@ hashed_columns:
   COVERAGE_HKEY: 'COVERAGE_NK'
   PRODUCT_COVERAGE_HKEY: 'PRODUCT_COVERAGE_NK'
 derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PRODUCT_NK: "'HUB_PRODUCT|' || ((plan_id))"
   COVERAGE_NK: "'HUB_COVERAGE|' || ((cover_code))"
   PRODUCT_COVERAGE_NK: "'LNK_PRODUCT_COVERAGE|' || ((plan_id)) || '|' || ((cover_code))"
