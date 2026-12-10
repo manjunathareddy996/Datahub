@@ -42,30 +42,98 @@ models:
       - "{% if target.name == 'dev' %}INSERT INTO BAGIC_PREPROD_CURATED_DB.UTILS.DBT_MODEL_RUN_LOG (model_name, status, run_id, run_start_timestamp, materialization, schema_name, target_table, created_at, created_by) SELECT '{{ this.name }}', 'RUNNING', '{{ invocation_id }}', CONVERT_TIMEZONE('UTC', 'Asia/Kolkata', '{{ run_started_at.strftime('%Y-%m-%d %H:%M:%S.%f') }}'::TIMESTAMP_NTZ), '{{ config.get(\"materialized\", \"view\") }}', '{{ this.schema }}', '{{ this.database }}.{{ this.schema }}.{{ this.name }}', CONVERT_TIMEZONE('Asia/Kolkata', CURRENT_TIMESTAMP())::TIMESTAMP_NTZ, CURRENT_USER(){% endif %}"
     +post-hook:
       - "{% if target.name == 'dev' %}UPDATE BAGIC_PREPROD_CURATED_DB.UTILS.DBT_MODEL_RUN_LOG SET status = 'SUCCESS', duration = TIME_FROM_PARTS(0, 0, DATEDIFF('second', created_at, CONVERT_TIMEZONE('Asia/Kolkata', CURRENT_TIMESTAMP())::TIMESTAMP_NTZ)) WHERE model_name = '{{ this.name }}' AND run_id = '{{ invocation_id }}' AND status = 'RUNNING'{% endif %}"
-    # stg1: one cast view per source table
-    staging:
-      +materialized: view
-      +schema: INTERMEDIATE
-      +tags: ["stg1"]
-
+    # ------------------------------------------------------------------------------------------
+    # intermediate/<system>/<lob>/ : everything owned by ONE source LOB (schema INTERMEDIATE). A new LOB / source is added as a new folder
+    # here (plus its block below) and nothing already loaded has to be re-uploaded.
+    # Tags: system (opus | maximus), LOB (opus_prtnr | opus_trv | maxi_prtnr | maxi_trv), layer (stg1 | stg2 |
+    # lob_stitch | lob_sat).   Run one source:  dbt run -s tag:opus  |  dbt run -s tag:maxi_trv  |  dbt run -s intermediate.opus.travel
+    # ------------------------------------------------------------------------------------------
     intermediate:
       +schema: INTERMEDIATE
-      # stg2: per-source normalisation (hash key, typed payload, LOAD_DATETIME, RECORD_SOURCE)
-      stage_2:
-        +materialized: view
-        +tags: ["stg2"]
-      # intermediate stitch: unions/stitches ONE LOB's stg2 sources into a single row per key,
-      # passed as the single source_model of that LOB's sat
-      stitch:
-        +materialized: view
-        +tags: ["lob_stitch"]
-      # per-LOB sats (<sat>_op / _ot / _mp / _mt), loaded by AutomateDV
-      lob_sats:
-        +materialized: incremental
-        +tags: ["lob_sat"]
+      opus:
+        +tags: ["opus"]
+        partner:
+          +tags: ["opus_prtnr"]
+          # stg1: one cast view per source table (+ resolvers, unpivots, kyc stages)
+          staging:
+            +materialized: view
+            +tags: ["stg1"]
+          # stg2: per-source normalisation (hash key, typed payload, LOAD_DATETIME, RECORD_SOURCE)
+          stage_2:
+            +materialized: view
+            +tags: ["stg2"]
+          # LOB stitch: stitches this LOB's stg2 sources into a single row per key (single source_model of the LOB sat)
+          stitch:
+            +materialized: view
+            +tags: ["lob_stitch"]
+          # LOB sats (<sat>_opus_prtnr), loaded by AutomateDV
+          lob_sats:
+            +materialized: incremental
+            +tags: ["lob_sat"]
+        travel:
+          +tags: ["opus_trv"]
+          # stg1: one cast view per source table (+ resolvers, unpivots, kyc stages)
+          staging:
+            +materialized: view
+            +tags: ["stg1"]
+          # stg2: per-source normalisation (hash key, typed payload, LOAD_DATETIME, RECORD_SOURCE)
+          stage_2:
+            +materialized: view
+            +tags: ["stg2"]
+          # LOB stitch: stitches this LOB's stg2 sources into a single row per key (single source_model of the LOB sat)
+          stitch:
+            +materialized: view
+            +tags: ["lob_stitch"]
+          # LOB sats (<sat>_opus_trv), loaded by AutomateDV
+          lob_sats:
+            +materialized: incremental
+            +tags: ["lob_sat"]
+      maximus:
+        +tags: ["maximus"]
+        partner:
+          +tags: ["maxi_prtnr"]
+          # stg1: one cast view per source table (+ resolvers, unpivots, kyc stages)
+          staging:
+            +materialized: view
+            +tags: ["stg1"]
+          # stg2: per-source normalisation (hash key, typed payload, LOAD_DATETIME, RECORD_SOURCE)
+          stage_2:
+            +materialized: view
+            +tags: ["stg2"]
+          # LOB stitch: stitches this LOB's stg2 sources into a single row per key (single source_model of the LOB sat)
+          stitch:
+            +materialized: view
+            +tags: ["lob_stitch"]
+          # LOB sats (<sat>_maxi_prtnr), loaded by AutomateDV
+          lob_sats:
+            +materialized: incremental
+            +tags: ["lob_sat"]
+        travel:
+          +tags: ["maxi_trv"]
+          # stg1: one cast view per source table (+ resolvers, unpivots, kyc stages)
+          staging:
+            +materialized: view
+            +tags: ["stg1"]
+          # stg2: per-source normalisation (hash key, typed payload, LOAD_DATETIME, RECORD_SOURCE)
+          stage_2:
+            +materialized: view
+            +tags: ["stg2"]
+          # LOB stitch: stitches this LOB's stg2 sources into a single row per key (single source_model of the LOB sat)
+          stitch:
+            +materialized: view
+            +tags: ["lob_stitch"]
+          # LOB sats (<sat>_maxi_trv), loaded by AutomateDV
+          lob_sats:
+            +materialized: incremental
+            +tags: ["lob_sat"]
 
+    # ------------------------------------------------------------------------------------------
+    # raw_vault/ : merged layer over all systems (hubs, links, merged sats, augmented sats), schema TRANSACTIONAL
+    # Run it:  dbt run -s tag:raw_vault   |   dbt run -s raw_vault
+    # ------------------------------------------------------------------------------------------
     raw_vault:
       +schema: TRANSACTIONAL
+      +tags: ["raw_vault"]
       hubs:
         +materialized: incremental
         +tags: ["hub"]
@@ -74,7 +142,7 @@ models:
         +materialized: incremental
         +tags: ["lnk"]
         +on_schema_change: append_new_columns
-      # raw_vault stitch: stitches the four LOB sats into the single source_model of the merged sat
+      # merged stitch: stitches the LOB sats of one system into the single source_model of the merged sat
       stitch:
         +schema: INTERMEDIATE
         +materialized: view
