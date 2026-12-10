@@ -9,6 +9,7 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'FREE_LOOK_PERIOD'
+      - 'CHILD_POLICY_MAXIMUM_DURATION'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PRODUCT_NK: "'HUB_PRODUCT|' || PARENT_BK"

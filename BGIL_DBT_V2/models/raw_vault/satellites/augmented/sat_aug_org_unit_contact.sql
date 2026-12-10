@@ -1,0 +1,31 @@
+{{ config(materialized='incremental') }}
+-- Merged SAT_AUG_ORG_UNIT_CONTACT: multi-active satellite, as in the old builds. Multi-active key (src_cdk) = CONTACT_POINT_TYPE.
+-- Keyed on ORG_UNIT_SYSTEM_HKEY = hash(ORG_UNIT_HKEY, SOURCE_SYSTEM): each system has its own active set and history, so a
+-- change in one system never re-inserts the other system's rows. SOURCE_SYSTEM is the record source column
+-- (no RECORD_SOURCE column). ORG_UNIT_HKEY is kept as an extra column for joins to the parent.
+-- Loads union_aug_org_unit_contact (Opus + Maximus). No stitch: stitching would lose the multi-active rows.
+{%- set yaml_metadata -%}
+source_model: 'union_aug_org_unit_contact'
+src_pk: 'ORG_UNIT_SYSTEM_HKEY'
+src_extra_columns:
+  - 'ORG_UNIT_HKEY'
+  - 'DBT_RUN_TS'
+src_cdk:
+  - 'CONTACT_POINT_TYPE'
+src_payload:
+  - 'ALTERNATE_MOBILE_NUMBER'
+  - 'MOBILE_NUMBER'
+  - 'SOCIAL_MEDIA_HANDLE'
+src_hashdiff: 'HASHDIFF'
+src_ldts: 'LOAD_DATETIME'
+src_source: 'SOURCE_SYSTEM'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.ma_sat(src_pk=metadata_dict['src_pk'],
+                       src_cdk=metadata_dict['src_cdk'],
+                       src_payload=metadata_dict['src_payload'],
+                       src_extra_columns=metadata_dict['src_extra_columns'],
+                       src_hashdiff=metadata_dict['src_hashdiff'],
+                       src_ldts=metadata_dict['src_ldts'],
+                       src_source=metadata_dict['src_source'],
+                       source_model=metadata_dict['source_model']) }}

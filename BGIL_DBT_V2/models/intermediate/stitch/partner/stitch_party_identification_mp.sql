@@ -67,10 +67,52 @@ t1 as (
     where parent_bk is not null
     qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
+t2_raw as (
+    select
+        foreign_key as parent_bk,
+        nullif(trim(to_varchar(passport_file_no)), '') as passport_file_number,
+        nullif(trim(to_varchar(passport_issue_country)), '') as passport_issuing_country,
+        REC_REFRESH_AT as ldts,
+        'pd_prop_msdp_pv' as ktag
+    from {{ ref('stg_mp__pd_prop_msdp_pv') }}
+),
+t2 as (
+    select parent_bk, passport_file_number, passport_issuing_country, ldts
+    from t2_raw
+    where parent_bk is not null
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+),
+t3_raw as (
+    select
+        bagic_employee_code as parent_bk,
+        nullif(trim(to_varchar(address_proof)), '') as addressprooftype,
+        nullif(trim(to_varchar(eia_details)), '') as eiaaccountdetails,
+        nullif(trim(to_varchar(eia_available)), '') as eia_available_indicator,
+        nullif(trim(to_varchar(eia_credit_required)), '') as eia_credit_required_indicator,
+        nullif(trim(to_varchar(eia_when_linked)), '') as eia_linked_date,
+        nullif(trim(to_varchar(eia_required)), '') as eia_required_indicator,
+        nullif(trim(to_varchar(coalesce(name_as_per_aadhaar, name_as_per_ckyc, name_as_per_pan))), '') as nameasperidentification,
+        nullif(trim(to_varchar(proof_of_address_submitted_for_current_permanent_overseas_addressothers)), '') as ovdcategoryotherdetail,
+        nullif(trim(to_varchar(passport_file_no)), '') as passport_file_number,
+        nullif(trim(to_varchar(passport_issue_country)), '') as passport_issuing_country,
+        REC_REFRESH_AT as ldts,
+        'pd_prop_sp_pv' as ktag
+    from {{ ref('stg_mp__pd_prop_sp_pv') }}
+),
+t3 as (
+    select parent_bk, addressprooftype, eiaaccountdetails, eia_available_indicator, eia_credit_required_indicator, eia_linked_date, eia_required_indicator, nameasperidentification, ovdcategoryotherdetail, passport_file_number, passport_issuing_country, ldts
+    from t3_raw
+    where parent_bk is not null
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+),
 all_keys as (
     select parent_bk from t0
     union
     select parent_bk from t1
+    union
+    select parent_bk from t2
+    union
+    select parent_bk from t3
 ),
 v_aadhaar_number_rows as (
     select parent_bk, ktag, aadhaar_number__v as v, ldts from t1_raw
@@ -170,6 +212,16 @@ select
     t1.pan_verification_status as pan_verification_status,
     coalesce(t0.passportexpirydate, t1.passportexpirydate) as passportexpirydate,
     t1.tan_number as tan_number,
+    t3.addressprooftype as addressprooftype,
+    t3.eiaaccountdetails as eiaaccountdetails,
+    t3.eia_available_indicator as eia_available_indicator,
+    t3.eia_credit_required_indicator as eia_credit_required_indicator,
+    t3.eia_linked_date as eia_linked_date,
+    t3.eia_required_indicator as eia_required_indicator,
+    t3.nameasperidentification as nameasperidentification,
+    t3.ovdcategoryotherdetail as ovdcategoryotherdetail,
+    coalesce(t2.passport_file_number, t3.passport_file_number) as passport_file_number,
+    coalesce(t2.passport_issuing_country, t3.passport_issuing_country) as passport_issuing_country,
     v_aadhaar_number.aadhaar_number::variant as aadhaar_number,
     v_gstin.gstin::variant as gstin,
     v_pan_number.pan_number::variant as pan_number,
@@ -178,12 +230,16 @@ select
     v_ckycnumber.ckycnumber::variant as ckycnumber,
     array_to_string(array_distinct(array_construct_compact(
         case when t0.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW' end,
-        case when t1.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end
+        case when t1.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end,
+        case when t2.parent_bk is not null then 'pd_prop_msdp_pv' end,
+        case when t3.parent_bk is not null then 'pd_prop_sp_pv' end
     )), ', ') as record_source,
-    greatest_ignore_nulls(t0.ldts, t1.ldts) as load_datetime
+    greatest_ignore_nulls(t0.ldts, t1.ldts, t2.ldts, t3.ldts) as load_datetime
 from all_keys ak
 left join t0 on t0.parent_bk = ak.parent_bk
 left join t1 on t1.parent_bk = ak.parent_bk
+left join t2 on t2.parent_bk = ak.parent_bk
+left join t3 on t3.parent_bk = ak.parent_bk
 left join v_aadhaar_number on v_aadhaar_number.parent_bk = ak.parent_bk
 left join v_gstin on v_gstin.parent_bk = ak.parent_bk
 left join v_pan_number on v_pan_number.parent_bk = ak.parent_bk

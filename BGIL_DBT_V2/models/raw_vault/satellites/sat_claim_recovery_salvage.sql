@@ -13,6 +13,7 @@ src_extra_columns:
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'NET_RECOVERY_AMOUNT'
+  - 'RECOVERY_TYPE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'SOURCE_SYSTEM'
 {%- endset -%}

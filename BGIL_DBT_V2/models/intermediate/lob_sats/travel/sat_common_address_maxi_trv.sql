@@ -20,6 +20,7 @@ src_payload:
   - 'STATE_CODE'
   - 'STATE_NAME'
   - 'ADDRESS'
+  - 'FULL_ADDRESS_TEXT'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

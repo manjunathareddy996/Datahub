@@ -17,12 +17,16 @@
 {%- set payload = [
     'COVERAGE_DESCRIPTION',
     'COVERAGE_NAME',
+    'COVERAGE_PLAN_VARIANT',
+    'COVERAGE_SEQUENCE',
+    'EFFECTIVE_DATE',
     'FREE_COVER_LIMIT',
+    'LEADING_COVER_INDICATOR',
     'PERIL_COVERED'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_coverage_definition_opus_trv', 'system': 'OPUS', 'columns': ['COVERAGE_DESCRIPTION', 'COVERAGE_NAME', 'FREE_COVER_LIMIT', 'PERIL_COVERED']},
-    {'model': 'sat_coverage_definition_maxi_trv', 'system': 'MAXIMUS', 'columns': ['COVERAGE_DESCRIPTION', 'COVERAGE_NAME', 'PERIL_COVERED']}
+    {'model': 'sat_coverage_definition_opus_trv', 'system': 'OPUS', 'columns': ['COVERAGE_DESCRIPTION', 'COVERAGE_NAME', 'FREE_COVER_LIMIT', 'PERIL_COVERED', 'COVERAGE_SEQUENCE', 'EFFECTIVE_DATE']},
+    {'model': 'sat_coverage_definition_maxi_trv', 'system': 'MAXIMUS', 'columns': ['COVERAGE_DESCRIPTION', 'COVERAGE_NAME', 'PERIL_COVERED', 'COVERAGE_PLAN_VARIANT', 'LEADING_COVER_INDICATOR']}
 ] %}
 with
 {%- for s in sources %}

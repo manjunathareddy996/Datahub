@@ -1,0 +1,42 @@
+{{ config(materialized='view') }}
+-- stg2 for AUG_QUOTE_TRAVEL_TRIP_SCHEDULE_MT: single source (NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_POLICY_PROPERTY_MULTI_SET_PROPERTY_INPUT_MULTI_SET_DETAIL_INPUT_PROPERTY_PIVOT_VW), so no stitch. stg1 -> stg2 -> lob sat.
+-- Hashes QUOTE_HKEY and HASHDIFF directly on the stg1 rows. Every row is passed on; automate_dv.sat keeps
+-- only the rows whose HASHDIFF changed (per key, ordered by LOAD_DATETIME).
+-- RECORD_SOURCE = source table name only; it is not in the HASHDIFF.
+{%- set yaml_metadata -%}
+source_model: 'resolved_mt__uwr_qpd_polp_msp_imsd_inp_pv'
+hashed_columns:
+  QUOTE_HKEY: 'QUOTE_NK'
+  HASHDIFF:
+    is_hashdiff: true
+    columns:
+      - 'PASSENGER_NAME_RECORD'
+      - 'TRIP_COVER_PERIOD'
+      - 'TRIP_DURATION_DAYS'
+      - 'TRIP_END_DATE'
+      - 'TRIP_LEG_DIRECTION'
+      - 'TRIP_SEQUENCE_NUMBER'
+      - 'TRIP_START_DATE'
+      - 'TRIP_TYPE_ON_COVER'
+      - 'TRIP_TYPE_ON_TRIP_CALCULATOR'
+derived_columns:
+  DBT_RUN_TS: "{{ dbt_run_ts() }}"
+  PARENT_BK: "nullif(trim(case when nullif(trim(w0_policy_quote_number),'') is not null then nullif(trim(w0_policy_quote_number), '') end),'')"
+  QUOTE_NK: "'HUB_QUOTE|' || (nullif(trim(case when nullif(trim(w0_policy_quote_number),'') is not null then nullif(trim(w0_policy_quote_number), '') end),''))"
+  PASSENGER_NAME_RECORD: "pnr"
+  TRIP_COVER_PERIOD: "period"
+  TRIP_DURATION_DAYS: "trip_duration_in_days"
+  TRIP_END_DATE: "return_date::timestamp_ntz"
+  TRIP_LEG_DIRECTION: "onward_return"
+  TRIP_SEQUENCE_NUMBER: "trip_no"
+  TRIP_START_DATE: "travel_date::timestamp_ntz"
+  TRIP_TYPE_ON_COVER: "trip_type_incov"
+  TRIP_TYPE_ON_TRIP_CALCULATOR: "trip_type_tripcal"
+  LOAD_DATETIME: "REC_REFRESH_AT"
+  RECORD_SOURCE: '!NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_POLICY_PROPERTY_MULTI_SET_PROPERTY_INPUT_MULTI_SET_DETAIL_INPUT_PROPERTY_PIVOT_VW'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.stage(include_source_columns=false,
+                      source_model=metadata_dict['source_model'],
+                      hashed_columns=metadata_dict['hashed_columns'],
+                      derived_columns=metadata_dict['derived_columns']) }}

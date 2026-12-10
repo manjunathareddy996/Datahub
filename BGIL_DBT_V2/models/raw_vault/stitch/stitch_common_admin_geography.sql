@@ -18,11 +18,12 @@
     'CITYCLASSCODE',
     'COUNTRY_CODE',
     'PIN_CODE',
-    'STATE_CODE'
+    'STATE_CODE',
+    'UNIONTERRITORYINDICATOR'
 ] -%}
 {%- set sources = [
     {'model': 'sat_common_admin_geography_opus_prtnr', 'system': 'OPUS', 'columns': ['PIN_CODE']},
-    {'model': 'sat_common_admin_geography_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CITYCLASSCODE']},
+    {'model': 'sat_common_admin_geography_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CITYCLASSCODE', 'UNIONTERRITORYINDICATOR']},
     {'model': 'sat_common_admin_geography_maxi_trv', 'system': 'MAXIMUS', 'columns': ['COUNTRY_CODE', 'STATE_CODE']}
 ] %}
 with

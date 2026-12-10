@@ -10,6 +10,8 @@ hashed_columns:
     columns:
       - 'EXPENSE_SHARE_AMOUNT'
       - 'LEADER_INDICATOR'
+      - 'CO_INSURANCE_APPLICABLE_INDICATOR'
+      - 'CO_INSURANCE_LOSS_RESERVE_AMOUNT'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || PARENT_BK"

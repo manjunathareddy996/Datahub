@@ -12,8 +12,11 @@ src_extra_columns:
   - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
+  - 'CURRENCY_CODE'
   - 'DEDUCTIBLE_AMOUNT'
+  - 'DEDUCTIBLE_DESCRIPTION'
   - 'LIMIT_AMOUNT'
+  - 'LIMIT_DESCRIPTION'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'SOURCE_SYSTEM'
 {%- endset -%}

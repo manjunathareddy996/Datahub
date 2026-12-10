@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for LNK_ROLE_AGENT_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for LNK_ROLE_AGENT_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__lnk_role_agent'
 src_pk: 'PARTY_HKEY'
@@ -11,6 +11,14 @@ src_payload:
   - 'LICENCE_CATEGORY'
   - 'LICENCE_EXPIRY_DATE'
   - 'LICENCE_ISSUE_DATE'
+  - 'AFFINITYPARTNEREMPLOYEEINDICATOR'
+  - 'AUTHORISEDPERSONNUMBER'
+  - 'DSAINDICATOR'
+  - 'INTERMEDIARY_LICENCE_NUMBER'
+  - 'IRDAICATEGORY'
+  - 'IRDAIPRIMARYPROFESSION'
+  - 'IRDAIUNIQUEIDENTIFIER'
+  - 'LICENCEDETAIL'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

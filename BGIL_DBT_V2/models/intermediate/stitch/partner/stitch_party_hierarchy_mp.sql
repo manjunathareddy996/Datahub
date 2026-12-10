@@ -29,12 +29,41 @@
             {'expr': 'parent_party_code', 'tgt': 'reporting_parent_reference', 'cast': None}
         ],
         'source_tag': 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
+    },
+    {
+        'model': 'stg_mp__pd_prop_sp_pv',
+        'alias': 't2',
+        'key_expr': 'bagic_employee_code',
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'bm_username', 'tgt': 'branchmanageruseridentifier', 'cast': None},
+            {'expr': 'distribution', 'tgt': 'distributionclassification', 'cast': None},
+            {'expr': 'dstr', 'tgt': 'distributorcode', 'cast': None},
+            {'expr': 'ra_ecode', 'tgt': 'relationship_associate_employee_code', 'cast': None},
+            {'expr': 'selling_dealer', 'tgt': 'sellingdealerreference', 'cast': None},
+            {'expr': 'servicing_agent', 'tgt': 'servicingagentreference', 'cast': None},
+            {'expr': 'technical_section', 'tgt': 'technicalsectioncode', 'cast': None},
+            {'expr': 'transfer_case', 'tgt': 'transfercaseindicator', 'cast': None},
+            {'expr': 'transfer', 'tgt': 'transfer_indicator', 'cast': None},
+            {'expr': 'zone', 'tgt': 'zonecode', 'cast': None}
+        ],
+        'source_tag': 'pd_prop_sp_pv'
     }
 ] -%}
-{%- set output_columns = ['hierarchy_level', 'reporting_parent_reference'] -%}
+{%- set output_columns = ['hierarchy_level', 'reporting_parent_reference', 'branchmanageruseridentifier', 'distributionclassification', 'distributorcode', 'relationship_associate_employee_code', 'sellingdealerreference', 'servicingagentreference', 'technicalsectioncode', 'transfercaseindicator', 'transfer_indicator', 'zonecode'] -%}
 {%- set coalesce_rules = {
     'hierarchy_level': ['t1'],
-    'reporting_parent_reference': ['t0', 't1']
+    'reporting_parent_reference': ['t0', 't1'],
+    'branchmanageruseridentifier': ['t2'],
+    'distributionclassification': ['t2'],
+    'distributorcode': ['t2'],
+    'relationship_associate_employee_code': ['t2'],
+    'sellingdealerreference': ['t2'],
+    'servicingagentreference': ['t2'],
+    'technicalsectioncode': ['t2'],
+    'transfercaseindicator': ['t2'],
+    'transfer_indicator': ['t2'],
+    'zonecode': ['t2']
 } %}
 with
 {%- for src in sources %}

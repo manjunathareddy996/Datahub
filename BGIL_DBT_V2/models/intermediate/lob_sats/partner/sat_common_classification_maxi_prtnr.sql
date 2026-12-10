@@ -1,14 +1,18 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for COMMON_CLASSIFICATION_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for COMMON_CLASSIFICATION_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__common_classification'
 src_pk: 'PARTY_HKEY'
+src_extra_columns:
+  - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CATEGORY_CODE'
   - 'TIER_CODE'
-src_extra_columns:
-  - 'DBT_RUN_TS'
+  - 'CATEGORYVALUE'
+  - 'HNIFLAG'
+  - 'PRIVEFLAG'
+  - 'PROFILECODE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

@@ -25,7 +25,7 @@
 ] -%}
 {%- set sources = [
     {'model': 'sat_common_geo_opus_prtnr', 'system': 'OPUS', 'columns': ['REGION_CODE', 'REGION_NAME', 'SUB_ZONE_CODE', 'ZONE_CODE']},
-    {'model': 'sat_common_geo_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['LATITUDE', 'LONGITUDE', 'REGION_CODE', 'REGION_NAME']},
+    {'model': 'sat_common_geo_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['LATITUDE', 'LONGITUDE', 'REGION_CODE', 'REGION_NAME', 'ALTITUDE']},
     {'model': 'sat_common_geo_maxi_trv', 'system': 'MAXIMUS', 'columns': ['ALTITUDE', 'LATITUDE', 'LONGITUDE']}
 ] %}
 with

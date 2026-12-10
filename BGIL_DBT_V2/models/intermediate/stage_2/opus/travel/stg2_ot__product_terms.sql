@@ -14,6 +14,10 @@ hashed_columns:
       - 'MAXIMUM_POLICY_TERM'
       - 'MINIMUM_ENTRY_AGE'
       - 'MINIMUM_POLICY_TERM'
+      - 'AGE_ELIGIBILITY_BYPASS_INDICATOR'
+      - 'CFT_ELIGIBLE_INDICATOR'
+      - 'MULTI_YEAR_INDICATOR'
+      - 'PLAN_GEOGRAPHICAL_ZONE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PRODUCT_NK: "'HUB_PRODUCT|' || PARENT_BK"

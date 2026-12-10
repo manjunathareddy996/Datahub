@@ -3,12 +3,12 @@
 {%- set yaml_metadata -%}
 source_model: 'stg2_op__common_communication_preference'
 src_pk: 'PARTY_HKEY'
+src_extra_columns:
+  - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CORRESPONDENCE_LANGUAGE'
   - 'MARKETINGOPTININDICATOR'
-src_extra_columns:
-  - 'DBT_RUN_TS'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

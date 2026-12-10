@@ -9,6 +9,10 @@ src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'IRDAI_SURVEYOR_LICENCE_NUMBER'
   - 'LICENCE_CATEGORY'
+  - 'HAS_IRDA_LICENCE_INDICATOR'
+  - 'IIISLA_MEM_NO'
+  - 'IIISLA_MEM_STATUS'
+  - 'SUR_LICENCE_EXP_DATE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

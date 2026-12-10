@@ -15,17 +15,22 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
+    'AGE_ELIGIBILITY_BYPASS_INDICATOR',
+    'CFT_ELIGIBLE_INDICATOR',
+    'CHILD_POLICY_MAXIMUM_DURATION',
     'FAMILY_DEFINITION',
     'FREE_LOOK_PERIOD',
     'GEOGRAPHY_RESTRICTION',
     'MAXIMUM_ENTRY_AGE',
     'MAXIMUM_POLICY_TERM',
     'MINIMUM_ENTRY_AGE',
-    'MINIMUM_POLICY_TERM'
+    'MINIMUM_POLICY_TERM',
+    'MULTI_YEAR_INDICATOR',
+    'PLAN_GEOGRAPHICAL_ZONE'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_product_terms_opus_trv', 'system': 'OPUS', 'columns': ['FAMILY_DEFINITION', 'GEOGRAPHY_RESTRICTION', 'MAXIMUM_ENTRY_AGE', 'MAXIMUM_POLICY_TERM', 'MINIMUM_ENTRY_AGE', 'MINIMUM_POLICY_TERM']},
-    {'model': 'sat_product_terms_maxi_trv', 'system': 'MAXIMUS', 'columns': ['FREE_LOOK_PERIOD']}
+    {'model': 'sat_product_terms_opus_trv', 'system': 'OPUS', 'columns': ['FAMILY_DEFINITION', 'GEOGRAPHY_RESTRICTION', 'MAXIMUM_ENTRY_AGE', 'MAXIMUM_POLICY_TERM', 'MINIMUM_ENTRY_AGE', 'MINIMUM_POLICY_TERM', 'AGE_ELIGIBILITY_BYPASS_INDICATOR', 'CFT_ELIGIBLE_INDICATOR', 'MULTI_YEAR_INDICATOR', 'PLAN_GEOGRAPHICAL_ZONE']},
+    {'model': 'sat_product_terms_maxi_trv', 'system': 'MAXIMUS', 'columns': ['FREE_LOOK_PERIOD', 'CHILD_POLICY_MAXIMUM_DURATION']}
 ] %}
 with
 {%- for s in sources %}

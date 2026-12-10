@@ -81,7 +81,9 @@
             {'expr': 'business_name', 'tgt': 'party_legal_name', 'cast': None},
             {'expr': 'party_status', 'tgt': 'party_status', 'cast': None},
             {'expr': 'type_of_party', 'tgt': 'party_type_code', 'cast': None},
-            {'expr': 'title', 'tgt': 'salutation', 'cast': None}
+            {'expr': 'title', 'tgt': 'salutation', 'cast': None},
+            {'expr': 'created_by', 'tgt': 'created_by_user_reference', 'cast': None},
+            {'expr': 'party_last_modification_date', 'tgt': 'record_last_modified_date', 'cast': 'timestamp_ntz'}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS'
     },
@@ -97,7 +99,9 @@
             {'expr': 'date_of_birth', 'tgt': 'date_of_birth', 'cast': 'timestamp_ntz'},
             {'expr': 'gender', 'tgt': 'gender_code', 'cast': None},
             {'expr': 'country_of_citizenship', 'tgt': 'nationality', 'cast': None},
-            {'expr': 'coalesce(company, legal_name_of_business)', 'tgt': 'party_legal_name', 'cast': None}
+            {'expr': 'coalesce(company, legal_name_of_business)', 'tgt': 'party_legal_name', 'cast': None},
+            {'expr': 'country', 'tgt': 'party_country', 'cast': None},
+            {'expr': 'reference_code', 'tgt': 'source_reference_code', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -146,7 +150,9 @@
             {'expr': 'business_name', 'tgt': 'party_legal_name', 'cast': None},
             {'expr': 'party_status', 'tgt': 'party_status', 'cast': None},
             {'expr': 'type_of_party', 'tgt': 'party_type_code', 'cast': None},
-            {'expr': 'title', 'tgt': 'salutation', 'cast': None}
+            {'expr': 'title', 'tgt': 'salutation', 'cast': None},
+            {'expr': 'created_by', 'tgt': 'created_by_user_reference', 'cast': None},
+            {'expr': 'party_last_modification_date', 'tgt': 'record_last_modified_date', 'cast': 'timestamp_ntz'}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS'
     },
@@ -165,7 +171,8 @@
             {'expr': 'bagic_employee_name', 'tgt': 'party_full_name', 'cast': None},
             {'expr': 'coalesce(company, legal_name_of_business)', 'tgt': 'party_legal_name', 'cast': None},
             {'expr': 'type_of_insured', 'tgt': 'party_sub_type_code', 'cast': None},
-            {'expr': 'policy_holder_type', 'tgt': 'party_type_code', 'cast': None}
+            {'expr': 'policy_holder_type', 'tgt': 'party_type_code', 'cast': None},
+            {'expr': 'country', 'tgt': 'party_country', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -188,9 +195,19 @@
             {'expr': 'type_of_client', 'tgt': 'party_type_code', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST_RISK_PROPERTY_RULE_LIST_PIVOT_VW'
+    },
+    {
+        'model': 'resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv',
+        'alias': 't14',
+        'key_expr': "nullif(trim(case when nullif(trim(claimant_party_code),'') is not null then nullif(trim(claimant_party_code), '') end),'')",
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'guardian_name', 'tgt': 'guardian_name', 'cast': None}
+        ],
+        'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['age', 'country_of_birth', 'country_of_residence', 'date_of_birth', 'first_name', 'gender_code', 'last_name', 'middle_name', 'nationality', 'party_full_name', 'party_legal_name', 'party_status', 'party_sub_type_code', 'party_type_code', 'salutation'] -%}
+{%- set output_columns = ['age', 'country_of_birth', 'country_of_residence', 'date_of_birth', 'first_name', 'gender_code', 'last_name', 'middle_name', 'nationality', 'party_full_name', 'party_legal_name', 'party_status', 'party_sub_type_code', 'party_type_code', 'salutation', 'created_by_user_reference', 'guardian_name', 'party_country', 'record_last_modified_date', 'source_reference_code'] -%}
 {%- set coalesce_rules = {
     'age': ['t6', 't11'],
     'country_of_birth': ['t6', 't11'],
@@ -206,7 +223,12 @@
     'party_status': ['t5', 't10'],
     'party_sub_type_code': ['t11'],
     'party_type_code': ['t5', 't8', 't10', 't11', 't13'],
-    'salutation': ['t5', 't10']
+    'salutation': ['t5', 't10'],
+    'created_by_user_reference': ['t5', 't10'],
+    'guardian_name': ['t14'],
+    'party_country': ['t6', 't11'],
+    'record_last_modified_date': ['t5', 't10'],
+    'source_reference_code': ['t6']
 } %}
 with
 {%- for src in sources %}

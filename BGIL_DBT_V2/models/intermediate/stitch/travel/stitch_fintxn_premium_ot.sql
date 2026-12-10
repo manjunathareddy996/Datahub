@@ -20,7 +20,9 @@
             {'expr': 'discount_per', 'tgt': 'discount_percentage', 'cast': None},
             {'expr': 'final_premium', 'tgt': 'gross_premium', 'cast': None},
             {'expr': 'loading_amt', 'tgt': 'loading_amount', 'cast': None},
-            {'expr': 'net_premium', 'tgt': 'net_premium', 'cast': None}
+            {'expr': 'net_premium', 'tgt': 'net_premium', 'cast': None},
+            {'expr': 'sp_discount_per', 'tgt': 'special_discount_percentage', 'cast': None},
+            {'expr': 'sp_discount_amt', 'tgt': 'special_discount_amount', 'cast': None}
         ],
         'source_tag': 'BA_TRV_DATA_POLICY_DTLS'
     },
@@ -34,7 +36,8 @@
             {'expr': 'paymentmode', 'tgt': 'collection_mode', 'cast': None},
             {'expr': 'discount', 'tgt': 'discount_amount', 'cast': None},
             {'expr': 'totalpremium', 'tgt': 'gross_premium', 'cast': None},
-            {'expr': 'loading', 'tgt': 'loading_amount', 'cast': None}
+            {'expr': 'loading', 'tgt': 'loading_amount', 'cast': None},
+            {'expr': 'spdiscount', 'tgt': 'special_discount_amount', 'cast': None}
         ],
         'source_tag': 'BJAZ_TRV_LOADER_DATA'
     },
@@ -47,12 +50,13 @@
             {'expr': 'paymentmode', 'tgt': 'collection_mode', 'cast': None},
             {'expr': 'discount', 'tgt': 'discount_amount', 'cast': None},
             {'expr': 'grosspremium', 'tgt': 'gross_premium', 'cast': None},
-            {'expr': 'loading', 'tgt': 'loading_amount', 'cast': None}
+            {'expr': 'loading', 'tgt': 'loading_amount', 'cast': None},
+            {'expr': 'spdiscount', 'tgt': 'special_discount_amount', 'cast': None}
         ],
         'source_tag': 'BJAZ_TRV_LOADER_LOG_TABLE'
     }
 ] -%}
-{%- set output_columns = ['base_premium', 'collection_mode', 'discount_amount', 'discount_percentage', 'gross_premium', 'loading_amount', 'net_premium'] -%}
+{%- set output_columns = ['base_premium', 'collection_mode', 'discount_amount', 'discount_percentage', 'gross_premium', 'loading_amount', 'net_premium', 'special_discount_amount', 'special_discount_percentage'] -%}
 {%- set coalesce_rules = {
     'base_premium': ['t1'],
     'collection_mode': ['t0', 't1', 't2'],
@@ -60,7 +64,9 @@
     'discount_percentage': ['t0'],
     'gross_premium': ['t0', 't1', 't2'],
     'loading_amount': ['t0', 't1', 't2'],
-    'net_premium': ['t0']
+    'net_premium': ['t0'],
+    'special_discount_amount': ['t0', 't1', 't2'],
+    'special_discount_percentage': ['t0']
 } %}
 with
 {%- for src in sources %}

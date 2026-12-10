@@ -1,16 +1,17 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for COMMON_COMMUNICATION_PREFERENCE_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for COMMON_COMMUNICATION_PREFERENCE_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__common_communication_preference'
 src_pk: 'PARTY_HKEY'
+src_extra_columns:
+  - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CORRESPONDENCE_LANGUAGE'
   - 'GO_GREEN_OPT_IN_INDICATOR'
   - 'PREFERRED_CHANNEL_CODE'
   - 'PREFERRED_LANGUAGE_CODE'
-src_extra_columns:
-  - 'DBT_RUN_TS'
+  - 'PREFERREDALERTMODE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

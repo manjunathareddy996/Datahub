@@ -17,12 +17,15 @@
 {%- set payload = [
     'APPOINTEE_NAME',
     'NOMINATION_PERCENTAGE',
+    'NOMINEEDETAIL',
+    'RELATEDPARTYRELATIONSHIPTYPE',
+    'RELATIONSHIPOTHERDETAIL',
     'RELATIONSHIP_TO_INSURED'
 ] -%}
 {%- set sources = [
     {'model': 'sat_lnk_role_nominee_beneficiary_opus_prtnr', 'system': 'OPUS', 'columns': ['APPOINTEE_NAME', 'RELATIONSHIP_TO_INSURED']},
     {'model': 'sat_lnk_role_nominee_beneficiary_opus_trv', 'system': 'OPUS', 'columns': ['RELATIONSHIP_TO_INSURED']},
-    {'model': 'sat_lnk_role_nominee_beneficiary_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['RELATIONSHIP_TO_INSURED']},
+    {'model': 'sat_lnk_role_nominee_beneficiary_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['RELATIONSHIP_TO_INSURED', 'NOMINEEDETAIL', 'RELATEDPARTYRELATIONSHIPTYPE', 'RELATIONSHIPOTHERDETAIL']},
     {'model': 'sat_lnk_role_nominee_beneficiary_maxi_trv', 'system': 'MAXIMUS', 'columns': ['APPOINTEE_NAME', 'NOMINATION_PERCENTAGE', 'RELATIONSHIP_TO_INSURED']}
 ] %}
 with

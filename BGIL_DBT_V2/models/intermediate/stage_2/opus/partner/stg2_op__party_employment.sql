@@ -16,7 +16,7 @@ derived_columns:
   PARENT_BK: "part_id"
   PARTY_NK: "'HUB_PARTY|' || (part_id)"
   EMPLOYMENT_STATUS: "employment_status"
-  LOAD_DATETIME: 'INC_JOB_UPDATED_AT'
+  LOAD_DATETIME: "inc_job_updated_at"
   RECORD_SOURCE: '!CP_PARTNERS'
 {%- endset -%}
 {% set metadata_dict = fromyaml(yaml_metadata) %}

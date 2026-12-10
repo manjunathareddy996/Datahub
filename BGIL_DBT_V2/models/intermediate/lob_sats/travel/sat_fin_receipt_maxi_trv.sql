@@ -13,6 +13,8 @@ src_payload:
   - 'RECEIPT_DATE'
   - 'RECEIPT_NUMBER'
   - 'RECEIPT_TYPE'
+  - 'COLLECTION_DATE'
+  - 'PORTAL_PAYMENT_MODE_CODE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

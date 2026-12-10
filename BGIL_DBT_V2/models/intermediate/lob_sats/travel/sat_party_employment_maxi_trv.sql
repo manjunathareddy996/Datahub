@@ -1,16 +1,19 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for PARTY_EMPLOYMENT_MT (Maximus Travel). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for PARTY_EMPLOYMENT_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mt__party_employment'
 src_pk: 'PARTY_HKEY'
+src_extra_columns:
+  - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'EMPLOYER_NAME'
   - 'OCCUPATION_CODE'
   - 'OCCUPATION_DESCRIPTION'
   - 'PROFESSIONAL_REGISTRATION_NUMBER'
-src_extra_columns:
-  - 'DBT_RUN_TS'
+  - 'EMPLOYER_DETAILS_NARRATIVE'
+  - 'PRIMARY_PROFESSION'
+  - 'USED_CAR_DEALER_OCCUPATION_INDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

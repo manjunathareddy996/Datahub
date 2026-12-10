@@ -30,88 +30,8 @@
         'source_tag': 'BA_TRV_DATA_POLICY_DTLS'
     },
     {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't2',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__ba_trv_data_policy_dtls',
-        'alias': 't3',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BA_TRV_DATA_POLICY_DTLS'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't4',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__ba_trv_data_policy_dtls',
-        'alias': 't5',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BA_TRV_DATA_POLICY_DTLS'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't6',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__ba_trv_data_policy_dtls',
-        'alias': 't7',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BA_TRV_DATA_POLICY_DTLS'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't8',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__ba_trv_data_policy_dtls',
-        'alias': 't9',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BA_TRV_DATA_POLICY_DTLS'
-    },
-    {
         'model': 'stg_ot__bjaz_trv_loader_log_table',
-        'alias': 't10',
+        'alias': 't2',
         'key_expr': 'policynumber',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
@@ -119,12 +39,69 @@
             {'expr': 'pareaplan', 'tgt': 'geographical_zone', 'cast': None}
         ],
         'source_tag': 'BJAZ_TRV_LOADER_LOG_TABLE'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't3',
+        'key_expr': "policy_ref || '|member1'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
+            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't4',
+        'key_expr': "policy_ref || '|member2'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
+            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't5',
+        'key_expr': "policy_ref || '|member3'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
+            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't6',
+        'key_expr': "policy_ref || '|member4'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
+            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't7',
+        'key_expr': "policy_ref || '|member5'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
+            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
     }
 ] -%}
-{%- set output_columns = ['destination_country', 'geographical_zone'] -%}
+{%- set output_columns = ['destination_country', 'geographical_zone', 'altitude_limit', 'mode_of_transport'] -%}
 {%- set coalesce_rules = {
-    'destination_country': ['t10'],
-    'geographical_zone': ['t10']
+    'destination_country': ['t2'],
+    'geographical_zone': ['t2'],
+    'altitude_limit': ['t3', 't4', 't5', 't6', 't7'],
+    'mode_of_transport': ['t3', 't4', 't5', 't6', 't7']
 } %}
 with
 {%- for src in sources %}

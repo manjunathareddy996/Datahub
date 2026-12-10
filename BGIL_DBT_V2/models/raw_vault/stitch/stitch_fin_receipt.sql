@@ -16,8 +16,10 @@
 --     never current_timestamp.
 {%- set payload = [
     'AMOUNT_RECEIVED',
+    'COLLECTION_DATE',
     'INSTRUMENT_DATE',
     'PAYMENT_GATEWAY_REFERENCE',
+    'PORTAL_PAYMENT_MODE_CODE',
     'REALISATION_DATE',
     'RECEIPT_DATE',
     'RECEIPT_NUMBER',
@@ -25,7 +27,7 @@
 ] -%}
 {%- set sources = [
     {'model': 'sat_fin_receipt_opus_trv', 'system': 'OPUS', 'columns': ['AMOUNT_RECEIVED', 'INSTRUMENT_DATE', 'PAYMENT_GATEWAY_REFERENCE', 'RECEIPT_NUMBER']},
-    {'model': 'sat_fin_receipt_maxi_trv', 'system': 'MAXIMUS', 'columns': ['AMOUNT_RECEIVED', 'PAYMENT_GATEWAY_REFERENCE', 'REALISATION_DATE', 'RECEIPT_DATE', 'RECEIPT_NUMBER', 'RECEIPT_TYPE']}
+    {'model': 'sat_fin_receipt_maxi_trv', 'system': 'MAXIMUS', 'columns': ['AMOUNT_RECEIVED', 'PAYMENT_GATEWAY_REFERENCE', 'REALISATION_DATE', 'RECEIPT_DATE', 'RECEIPT_NUMBER', 'RECEIPT_TYPE', 'COLLECTION_DATE', 'PORTAL_PAYMENT_MODE_CODE']}
 ] %}
 with
 {%- for s in sources %}

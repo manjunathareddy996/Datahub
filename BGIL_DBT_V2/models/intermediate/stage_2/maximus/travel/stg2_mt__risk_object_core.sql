@@ -14,6 +14,9 @@ hashed_columns:
       - 'RISK_OBJECT_DESCRIPTION'
       - 'RISK_OBJECT_REFERENCE_NUMBER'
       - 'RISK_OBJECT_TYPE'
+      - 'RISK_ENTRY_DATE'
+      - 'RISK_LEVEL_EXCHANGE_RATE'
+      - 'RISK_LINE_SEQUENCE_NUMBER'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || PARENT_BK"

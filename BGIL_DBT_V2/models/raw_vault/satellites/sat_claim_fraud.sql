@@ -12,8 +12,11 @@ src_extra_columns:
   - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
+  - 'FRAUD_SEVERITY_GRADE'
   - 'INVESTIGATION_REFERENCE'
   - 'INVESTIGATION_STATUS'
+  - 'MATERIAL_NON_DISCLOSURE_INDICATOR'
+  - 'NON_DISCLOSURE_INDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'SOURCE_SYSTEM'
 {%- endset -%}

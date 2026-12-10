@@ -11,6 +11,7 @@ src_payload:
   - 'LONGITUDE'
   - 'REGION_CODE'
   - 'REGION_NAME'
+  - 'ALTITUDE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

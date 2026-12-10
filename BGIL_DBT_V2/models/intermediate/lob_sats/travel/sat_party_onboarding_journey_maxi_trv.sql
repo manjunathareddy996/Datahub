@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for PARTY_ONBOARDING_JOURNEY_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for PARTY_ONBOARDING_JOURNEY_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mt__party_onboarding_journey'
 src_pk: 'PARTY_HKEY'
@@ -11,6 +11,20 @@ src_payload:
   - 'ONBOARDING_START_DATE'
   - 'PREVIOUS_EMPLOYER_NAME'
   - 'PRIOR_WORK_EXPERIENCE_YEARS'
+  - 'APPLICATION_REJECTION_REASON'
+  - 'APPOINTMENT_CATEGORY'
+  - 'APPOINTMENT_ISSUE_DATE'
+  - 'CANDIDATE_BACKGROUND_SUMMARY'
+  - 'IRDA_CODE_EXAMINATION_DETAILS'
+  - 'PARTY_DECLARATION_TEXT'
+  - 'PREVIOUS_EMPLOYER_LOCATION'
+  - 'PREVIOUS_EMPLOYER_PARENT_INTERMEDIARY_CODE'
+  - 'PREVIOUS_EMPLOYER_PARENT_SUB_INTERMEDIARY_CODE'
+  - 'PREVIOUS_NON_GENERAL_INSURER_NAME'
+  - 'PRIOR_FINANCIAL_SECTOR_EXPERIENCE'
+  - 'REASON_FOR_LEAVING_PREVIOUS_EMPLOYER'
+  - 'RESIGNATION_ACCEPTANCE_DATE'
+  - 'RESIGNATION_SUBMISSION_DATE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

@@ -1,36 +1,45 @@
 {{ config(materialized='view') }}
 -- RAW VAULT STITCH for the merged SAT_PARTY_EMPLOYMENT, PARTY grain, one row per PARTY_HKEY PER SYSTEM.
 -- Plain SQL: no custom macro, no watermark.
---   * Sources are the four LOB sats. Each gives its LATEST row per PARTY_HKEY (read in full every
---     run, so a full refresh and an incremental run give the same result).
+--   * Sources are the LOB sats. Each gives its LATEST row per PARTY_HKEY (read in full every run).
 --   * Coalesce happens ONLY within the same system:
 --       OPUS    = sat_party_employment_opus_prtnr, sat_party_employment_opus_trv
 --       MAXIMUS = sat_party_employment_maxi_prtnr, sat_party_employment_maxi_trv
---     Within a system, priority = position in `sources` (first listed = top). Each column takes the
---     first non-null value in that order; if the top source later gets a value, it takes over.
---     Opus and Maximus values are NEVER mixed: a party in both systems gets two rows.
+--     Within a system, priority = position in `sources` (first listed = top; = old union order). Each column takes
+--     the first non-null value in that order; if the top source later gets a value, it takes over.
+--     Opus and Maximus values are NEVER mixed: a party/key in both systems gets two rows.
 --   * SOURCE_SYSTEM ('OPUS' / 'MAXIMUS') is the merged sat's record source column (src_source); there is
 --     no RECORD_SOURCE column. It is not in the HASHDIFF.
 --   * PARTY_SYSTEM_HKEY = hash(PARTY_HKEY, SOURCE_SYSTEM) is the merged sat's key, so each system row
---     is versioned on its own. PARTY_HKEY is carried as a plain column for joins to HUB_PARTY.
+--     is versioned on its own. PARTY_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
---     never current_timestamp. Each system row is versioned on its own, so a change in Opus never
---     re-inserts the Maximus row (and vice versa).
+--     never current_timestamp.
 {%- set payload = [
     'DESIGNATION',
+    'EMPLOYEE_NUMBER',
+    'EMPLOYERDETAILS',
+    'EMPLOYER_DETAILS_NARRATIVE',
     'EMPLOYER_NAME',
     'EMPLOYMENT_STATUS',
+    'INSURANCEINDUSTRYEXPERIENCEINDICATOR',
+    'INSUREDOCCUPATIONDETAIL',
+    'INVESTIGATIONFIELDEXPERIENCEYEARS',
     'OCCUPATION_CODE',
     'OCCUPATION_DESCRIPTION',
-    'PROFESSIONAL_REGISTRATION_NUMBER'
+    'OVERALLEXPERIENCEDESCRIPTION',
+    'PRIMARY_PROFESSION',
+    'PROFESSIONAL_REGISTRATION_NUMBER',
+    'SKILLSETDESCRIPTION',
+    'TOTALWORKEXPERIENCEYEARS',
+    'TOTAL_YEARS_OF_EXPERIENCE',
+    'USED_CAR_DEALER_OCCUPATION_INDICATOR'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_party_employment_opus_prtnr', 'system': 'OPUS',    'columns': ['EMPLOYMENT_STATUS']},
-    {'model': 'sat_party_employment_opus_trv', 'system': 'OPUS',    'columns': ['DESIGNATION', 'EMPLOYMENT_STATUS']},
-    {'model': 'sat_party_employment_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['EMPLOYER_NAME', 'EMPLOYMENT_STATUS']},
-    {'model': 'sat_party_employment_maxi_trv', 'system': 'MAXIMUS', 'columns': ['EMPLOYER_NAME', 'OCCUPATION_CODE', 'OCCUPATION_DESCRIPTION', 'PROFESSIONAL_REGISTRATION_NUMBER']}
+    {'model': 'sat_party_employment_opus_prtnr', 'system': 'OPUS', 'columns': ['EMPLOYMENT_STATUS']},
+    {'model': 'sat_party_employment_opus_trv', 'system': 'OPUS', 'columns': ['DESIGNATION', 'EMPLOYMENT_STATUS', 'EMPLOYEE_NUMBER']},
+    {'model': 'sat_party_employment_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['EMPLOYER_NAME', 'EMPLOYMENT_STATUS', 'EMPLOYERDETAILS', 'INSURANCEINDUSTRYEXPERIENCEINDICATOR', 'INSUREDOCCUPATIONDETAIL', 'INVESTIGATIONFIELDEXPERIENCEYEARS', 'OVERALLEXPERIENCEDESCRIPTION', 'SKILLSETDESCRIPTION', 'TOTALWORKEXPERIENCEYEARS', 'TOTAL_YEARS_OF_EXPERIENCE']},
+    {'model': 'sat_party_employment_maxi_trv', 'system': 'MAXIMUS', 'columns': ['EMPLOYER_NAME', 'OCCUPATION_CODE', 'OCCUPATION_DESCRIPTION', 'PROFESSIONAL_REGISTRATION_NUMBER', 'EMPLOYER_DETAILS_NARRATIVE', 'PRIMARY_PROFESSION', 'USED_CAR_DEALER_OCCUPATION_INDICATOR']}
 ] %}
-
 with
 {%- for s in sources %}
 src_{{ loop.index }} as (
@@ -50,7 +59,6 @@ src_{{ loop.index }} as (
     qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc) = 1
 ),
 {%- endfor %}
-
 unioned as (
     {%- for s in sources %}
     select * from src_{{ loop.index }}
@@ -59,7 +67,6 @@ unioned as (
     {%- endif %}
     {%- endfor %}
 ),
-
 stitched as (
     select
         PARTY_HKEY,
@@ -74,12 +81,10 @@ stitched as (
         SOURCE_RANK
     from unioned
 ),
-
 one_row_per_system as (
     select * from stitched
     qualify row_number() over (partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK) = 1
 )
-
 select
     {{ automate_dv.hash(columns=['PARTY_HKEY', 'SOURCE_SYSTEM'], alias='PARTY_SYSTEM_HKEY') }},
     PARTY_HKEY,

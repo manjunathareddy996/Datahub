@@ -11,6 +11,8 @@ hashed_columns:
       - 'COVERAGE_DESCRIPTION'
       - 'COVERAGE_NAME'
       - 'PERIL_COVERED'
+      - 'COVERAGE_PLAN_VARIANT'
+      - 'LEADING_COVER_INDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   COVERAGE_NK: "'HUB_COVERAGE|' || PARENT_BK"

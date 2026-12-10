@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for LNK_ROLE_SURVEYOR_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for LNK_ROLE_SURVEYOR_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__lnk_role_surveyor'
 src_pk: 'PARTY_HKEY'
@@ -10,6 +10,10 @@ src_payload:
   - 'DEPARTMENTAUTHORISED'
   - 'IRDAI_SURVEYOR_LICENCE_NUMBER'
   - 'LICENCE_CATEGORY'
+  - 'PERFORMANCEEVALUATIONFORMREFERENCE'
+  - 'PERFORMANCEEVALUATIONOUTCOME'
+  - 'REPORTTIMELINESSRATING'
+  - 'SURVEYORTYPE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

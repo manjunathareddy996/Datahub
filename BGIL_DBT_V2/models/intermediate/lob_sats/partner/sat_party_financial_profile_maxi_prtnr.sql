@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for PARTY_FINANCIAL_PROFILE_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for PARTY_FINANCIAL_PROFILE_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__party_financial_profile'
 src_pk: 'PARTY_HKEY'
@@ -8,6 +8,10 @@ src_extra_columns:
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'INCOME_SOURCE'
+  - 'CHEQUE_RECEIPTING_BLOCKED_INDICATOR'
+  - 'CHEQUE_RECEIPTING_BLOCK_REASON'
+  - 'DECLAREDINCOMEAMOUNT'
+  - 'INCOME_TAX_RETURN_FILED_LAST_TWO_YEARS_INDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

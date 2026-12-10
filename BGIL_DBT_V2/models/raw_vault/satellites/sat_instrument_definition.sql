@@ -19,6 +19,7 @@ src_payload:
   - 'CARD_NUMBER_MASKED'
   - 'CARD_TYPE'
   - 'INSTRUMENT_STATUS'
+  - 'PAYMENTGATEWAYNAME'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'SOURCE_SYSTEM'
 {%- endset -%}

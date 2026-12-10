@@ -11,6 +11,7 @@ src_payload:
   - 'INSURED_MEMBER_NAME'
   - 'PRE_EXISTING_DISEASE_DESCRIPTION'
   - 'RELATIONSHIP_TO_PROPOSER'
+  - 'DATE_OF_BIRTH'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

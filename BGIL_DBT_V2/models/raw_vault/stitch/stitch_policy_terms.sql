@@ -15,12 +15,19 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
+    'CUSTOMISED_PRODUCT_INDICATOR',
+    'EXCLUDED_COUNTRIES_DESCRIPTION',
+    'EXCLUDED_COUNTRIES_REMARKS',
+    'EXCLUDED_EVENTS_DESCRIPTION',
+    'EXCLUDED_EVENTS_REMARKS',
     'GEOGRAPHICAL_SCOPE',
-    'SPECIAL_CONDITIONS'
+    'MANDATORY_QUESTIONNAIRE_INDICATOR',
+    'SPECIAL_CONDITIONS',
+    'UNDERWRITING_RULES_BYPASSED_INDICATOR'
 ] -%}
 {%- set sources = [
     {'model': 'sat_policy_terms_opus_trv', 'system': 'OPUS', 'columns': ['SPECIAL_CONDITIONS']},
-    {'model': 'sat_policy_terms_maxi_trv', 'system': 'MAXIMUS', 'columns': ['GEOGRAPHICAL_SCOPE']}
+    {'model': 'sat_policy_terms_maxi_trv', 'system': 'MAXIMUS', 'columns': ['GEOGRAPHICAL_SCOPE', 'CUSTOMISED_PRODUCT_INDICATOR', 'EXCLUDED_COUNTRIES_DESCRIPTION', 'EXCLUDED_COUNTRIES_REMARKS', 'EXCLUDED_EVENTS_DESCRIPTION', 'EXCLUDED_EVENTS_REMARKS', 'MANDATORY_QUESTIONNAIRE_INDICATOR', 'UNDERWRITING_RULES_BYPASSED_INDICATOR']}
 ] %}
 with
 {%- for s in sources %}

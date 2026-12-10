@@ -73,14 +73,65 @@
             {'expr': 'member5relation', 'tgt': 'relationship_to_proposer', 'cast': None}
         ],
         'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't5',
+        'key_expr': "policy_ref || '|member1'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'member1dob', 'tgt': 'date_of_birth', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't6',
+        'key_expr': "policy_ref || '|member2'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'member2dob', 'tgt': 'date_of_birth', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't7',
+        'key_expr': "policy_ref || '|member3'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'member3dob', 'tgt': 'date_of_birth', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't8',
+        'key_expr': "policy_ref || '|member4'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'member4dob', 'tgt': 'date_of_birth', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_loader_data',
+        'alias': 't9',
+        'key_expr': "policy_ref || '|member5'",
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'member5dob', 'tgt': 'date_of_birth', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_LOADER_DATA'
     }
 ] -%}
-{%- set output_columns = ['gender', 'insured_member_name', 'pre_existing_disease_description', 'relationship_to_proposer'] -%}
+{%- set output_columns = ['gender', 'insured_member_name', 'pre_existing_disease_description', 'relationship_to_proposer', 'date_of_birth'] -%}
 {%- set coalesce_rules = {
     'gender': ['t0', 't1', 't2', 't3', 't4'],
     'insured_member_name': ['t0', 't1', 't2', 't3', 't4'],
     'pre_existing_disease_description': ['t0', 't1', 't2', 't3', 't4'],
-    'relationship_to_proposer': ['t0', 't1', 't2', 't3', 't4']
+    'relationship_to_proposer': ['t0', 't1', 't2', 't3', 't4'],
+    'date_of_birth': ['t5', 't6', 't7', 't8', 't9']
 } %}
 with
 {%- for src in sources %}

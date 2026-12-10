@@ -16,12 +16,20 @@
 --     never current_timestamp.
 {%- set payload = [
     'DEPARTMENTAUTHORISED',
+    'HAS_IRDA_LICENCE_INDICATOR',
+    'IIISLA_MEM_NO',
+    'IIISLA_MEM_STATUS',
     'IRDAI_SURVEYOR_LICENCE_NUMBER',
-    'LICENCE_CATEGORY'
+    'LICENCE_CATEGORY',
+    'PERFORMANCEEVALUATIONFORMREFERENCE',
+    'PERFORMANCEEVALUATIONOUTCOME',
+    'REPORTTIMELINESSRATING',
+    'SURVEYORTYPE',
+    'SUR_LICENCE_EXP_DATE'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_lnk_role_surveyor_opus_prtnr', 'system': 'OPUS', 'columns': ['IRDAI_SURVEYOR_LICENCE_NUMBER', 'LICENCE_CATEGORY']},
-    {'model': 'sat_lnk_role_surveyor_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['DEPARTMENTAUTHORISED', 'IRDAI_SURVEYOR_LICENCE_NUMBER', 'LICENCE_CATEGORY']}
+    {'model': 'sat_lnk_role_surveyor_opus_prtnr', 'system': 'OPUS', 'columns': ['IRDAI_SURVEYOR_LICENCE_NUMBER', 'LICENCE_CATEGORY', 'HAS_IRDA_LICENCE_INDICATOR', 'IIISLA_MEM_NO', 'IIISLA_MEM_STATUS', 'SUR_LICENCE_EXP_DATE']},
+    {'model': 'sat_lnk_role_surveyor_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['DEPARTMENTAUTHORISED', 'IRDAI_SURVEYOR_LICENCE_NUMBER', 'LICENCE_CATEGORY', 'PERFORMANCEEVALUATIONFORMREFERENCE', 'PERFORMANCEEVALUATIONOUTCOME', 'REPORTTIMELINESSRATING', 'SURVEYORTYPE']}
 ] %}
 with
 {%- for s in sources %}

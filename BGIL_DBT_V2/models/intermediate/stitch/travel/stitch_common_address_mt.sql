@@ -281,6 +281,34 @@ t14 as (
     where parent_bk is not null
     qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
+t15_raw as (
+    select
+        nullif(trim(case when coalesce(nullif(trim(current_permanent_overseas_address_line_1),''), nullif(trim(current_permanent_overseas_address_line_2),''), nullif(trim(current_permanent_overseas_address_line_3),''), nullif(trim(current_permanent_overseas_address_city_town_village),''), nullif(trim(current_permanent_overseas_address_state_ut),''), nullif(trim(current_permanent_overseas_address_country),''), nullif(trim(current_permanent_overseas_address_pin_code),'')) is not null then md5(upper(regexp_replace(trim(nullif(trim(coalesce(nullif(trim(current_permanent_overseas_address_line_1), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_line_2), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_line_3), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_city_town_village), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_state_ut), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_country), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_pin_code), ''), '')), '||||||')), '[[:space:]]+', ' '))) end),'') as parent_bk,
+        nullif(trim(to_varchar(current_permanent_overseas_address_)), '') as full_address_text,
+        REC_REFRESH_AT as ldts,
+        'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as ktag
+    from {{ ref('resolved_mt__uwr_pol_ins_mbr_pp_sp_pv') }}
+),
+t15 as (
+    select parent_bk, full_address_text, ldts
+    from t15_raw
+    where parent_bk is not null
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+),
+t16_raw as (
+    select
+        nullif(trim(case when coalesce(nullif(trim(current_permanent_overseas_address_line_1),''), nullif(trim(current_permanent_overseas_address_line_2),''), nullif(trim(current_permanent_overseas_address_line_3),''), nullif(trim(current_permanent_overseas_address_city_town_village),''), nullif(trim(current_permanent_overseas_address_state_ut),''), nullif(trim(current_permanent_overseas_address_country),''), nullif(trim(current_permanent_overseas_address_pin_code),'')) is not null then md5(upper(regexp_replace(trim(nullif(trim(coalesce(nullif(trim(current_permanent_overseas_address_line_1), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_line_2), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_line_3), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_city_town_village), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_state_ut), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_country), ''), '') || '|' || coalesce(nullif(trim(current_permanent_overseas_address_pin_code), ''), '')), '||||||')), '[[:space:]]+', ' '))) end),'') as parent_bk,
+        nullif(trim(to_varchar(current_permanent_overseas_address_)), '') as full_address_text,
+        REC_REFRESH_AT as ldts,
+        'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as ktag
+    from {{ ref('resolved_mt__uwr_pol_prp_pp_sp_pv') }}
+),
+t16 as (
+    select parent_bk, full_address_text, ldts
+    from t16_raw
+    where parent_bk is not null
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+),
 all_keys as (
     select parent_bk from t0
     union
@@ -311,6 +339,10 @@ all_keys as (
     select parent_bk from t13
     union
     select parent_bk from t14
+    union
+    select parent_bk from t15
+    union
+    select parent_bk from t16
 ),
 v_address_rows as (
     select parent_bk, ktag, address__v as v, ldts from t1_raw
@@ -365,6 +397,7 @@ select
     coalesce(t7.post_office_name, t10.post_office_name, t12.post_office_name) as post_office_name,
     t14.state_code as state_code,
     coalesce(t0.state_name, t1.state_name, t2.state_name, t5.state_name, t6.state_name, t7.state_name, t8.state_name, t9.state_name, t11.state_name, t12.state_name, t13.state_name) as state_name,
+    coalesce(t15.full_address_text, t16.full_address_text) as full_address_text,
     v_address.address::variant as address,
     array_to_string(array_distinct(array_construct_compact(
         case when t0.parent_bk is not null then 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW' end,
@@ -381,9 +414,11 @@ select
         case when t11.parent_bk is not null then 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_ADDRESS' end,
         case when t12.parent_bk is not null then 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_ADDRESS_ADDRESS_PROPERTY_PIVOT_VW' end,
         case when t13.parent_bk is not null then 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end,
-        case when t14.parent_bk is not null then 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST' end
+        case when t14.parent_bk is not null then 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST' end,
+        case when t15.parent_bk is not null then 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end,
+        case when t16.parent_bk is not null then 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end
     )), ', ') as record_source,
-    greatest_ignore_nulls(t0.ldts, t1.ldts, t2.ldts, t3.ldts, t4.ldts, t5.ldts, t6.ldts, t7.ldts, t8.ldts, t9.ldts, t10.ldts, t11.ldts, t12.ldts, t13.ldts, t14.ldts) as load_datetime
+    greatest_ignore_nulls(t0.ldts, t1.ldts, t2.ldts, t3.ldts, t4.ldts, t5.ldts, t6.ldts, t7.ldts, t8.ldts, t9.ldts, t10.ldts, t11.ldts, t12.ldts, t13.ldts, t14.ldts, t15.ldts, t16.ldts) as load_datetime
 from all_keys ak
 left join t0 on t0.parent_bk = ak.parent_bk
 left join t1 on t1.parent_bk = ak.parent_bk
@@ -400,4 +435,6 @@ left join t11 on t11.parent_bk = ak.parent_bk
 left join t12 on t12.parent_bk = ak.parent_bk
 left join t13 on t13.parent_bk = ak.parent_bk
 left join t14 on t14.parent_bk = ak.parent_bk
+left join t15 on t15.parent_bk = ak.parent_bk
+left join t16 on t16.parent_bk = ak.parent_bk
 left join v_address on v_address.parent_bk = ak.parent_bk

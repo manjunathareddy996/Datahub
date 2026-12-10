@@ -1,26 +1,21 @@
 {{ config(materialized='view') }}
--- stg2 for CLAIM_RECOVERY_SALVAGE_MT: single source (NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW), so no stitch. stg1 -> stg2 -> lob sat.
--- Hashes CLAIM_HKEY and HASHDIFF directly on the stg1 rows. Every row is passed on; automate_dv.sat keeps
--- only the rows whose HASHDIFF changed (per key, ordered by LOAD_DATETIME).
--- RECORD_SOURCE = source table name only; it is not in the HASHDIFF.
+-- stg2 for CLAIM_RECOVERY_SALVAGE_MT: hashes CLAIM_HKEY and HASHDIFF on the stitched row (stitch_claim_recovery_salvage_mt).
+-- RECORD_SOURCE and LOAD_DATETIME come from the stitch; RECORD_SOURCE is not in the HASHDIFF.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv'
+source_model: 'stitch_claim_recovery_salvage_mt'
 hashed_columns:
   CLAIM_HKEY: 'CLAIM_NK'
   HASHDIFF:
     is_hashdiff: true
     columns:
       - 'NET_RECOVERY_AMOUNT'
+      - 'RECOVERY_TYPE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
-  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
-  NET_RECOVERY_AMOUNT: "recovery_amount"
-  LOAD_DATETIME: "REC_REFRESH_AT"
-  RECORD_SOURCE: '!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
+  CLAIM_NK: "'HUB_CLAIM|' || PARENT_BK"
 {%- endset -%}
 {% set metadata_dict = fromyaml(yaml_metadata) %}
-{{ automate_dv.stage(include_source_columns=false,
+{{ automate_dv.stage(include_source_columns=true,
                       source_model=metadata_dict['source_model'],
                       hashed_columns=metadata_dict['hashed_columns'],
                       derived_columns=metadata_dict['derived_columns']) }}

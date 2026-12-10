@@ -16,7 +16,9 @@
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'cover_desc', 'tgt': 'coverage_description', 'cast': None},
-            {'expr': 'type_of_claim', 'tgt': 'peril_covered', 'cast': None}
+            {'expr': 'type_of_claim', 'tgt': 'peril_covered', 'cast': None},
+            {'expr': 'eff_date', 'tgt': 'effective_date', 'cast': None},
+            {'expr': 'sequence_covers', 'tgt': 'coverage_sequence', 'cast': None}
         ],
         'source_tag': 'BJAZ_TRV_PLAN'
     },
@@ -201,12 +203,14 @@
         'source_tag': 'BJAZ_TRV_LOADER_DATA'
     }
 ] -%}
-{%- set output_columns = ['coverage_description', 'coverage_name', 'free_cover_limit', 'peril_covered'] -%}
+{%- set output_columns = ['coverage_description', 'coverage_name', 'free_cover_limit', 'peril_covered', 'coverage_sequence', 'effective_date'] -%}
 {%- set coalesce_rules = {
     'coverage_description': ['t0'],
     'coverage_name': ['t1'],
     'free_cover_limit': ['t2', 't3', 't4', 't5', 't6', 't7', 't8', 't9', 't10', 't11', 't12', 't13', 't14', 't15', 't16', 't17', 't18'],
-    'peril_covered': ['t0']
+    'peril_covered': ['t0'],
+    'coverage_sequence': ['t0'],
+    'effective_date': ['t0']
 } %}
 with
 {%- for src in sources %}

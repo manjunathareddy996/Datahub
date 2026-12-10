@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for CLAIM_SLA_TRACKING_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for CLAIM_SLA_TRACKING_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mt__claim_sla_tracking'
 src_pk: 'CLAIM_HKEY'
@@ -8,6 +8,9 @@ src_extra_columns:
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'LAST_ACTION_DATE'
+  - 'CASE_MANAGEMENT_INDICATOR'
+  - 'LOSS_MANAGEMENT_CASE_STATUS'
+  - 'LOSS_MANAGEMENT_INTERIM_UPDATE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

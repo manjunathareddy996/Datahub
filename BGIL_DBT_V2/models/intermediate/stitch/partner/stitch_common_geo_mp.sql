@@ -32,14 +32,25 @@
             {'expr': 'area', 'tgt': 'region_name', 'cast': None}
         ],
         'source_tag': 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
+    },
+    {
+        'model': 'stg_mp__pd_party_addr_prop_pv',
+        'alias': 't2',
+        'key_expr': "case when coalesce(upper(trim(to_varchar(land_mark))), upper(trim(to_varchar(area))), upper(trim(to_varchar(post_office))), upper(trim(to_varchar(city))), upper(trim(to_varchar(state))), upper(trim(to_varchar(pincode)))) is null then null else md5(concat_ws('|', coalesce(upper(trim(to_varchar(land_mark))), ''), coalesce(upper(trim(to_varchar(area))), ''), coalesce(upper(trim(to_varchar(post_office))), ''), coalesce(upper(trim(to_varchar(city))), ''), coalesce(upper(trim(to_varchar(state))), ''), coalesce(upper(trim(to_varchar(pincode))), ''))) end",
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'geo_coordinate_altitude', 'tgt': 'altitude', 'cast': None}
+        ],
+        'source_tag': 'pd_party_addr_prop_pv'
     }
 ] -%}
-{%- set output_columns = ['latitude', 'longitude', 'region_code', 'region_name'] -%}
+{%- set output_columns = ['latitude', 'longitude', 'region_code', 'region_name', 'altitude'] -%}
 {%- set coalesce_rules = {
     'latitude': ['t0', 't1'],
     'longitude': ['t0', 't1'],
     'region_code': ['t1'],
-    'region_name': ['t1']
+    'region_name': ['t1'],
+    'altitude': ['t2']
 } %}
 with
 {%- for src in sources %}

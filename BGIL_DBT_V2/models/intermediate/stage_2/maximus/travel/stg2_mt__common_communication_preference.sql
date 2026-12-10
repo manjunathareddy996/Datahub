@@ -12,6 +12,7 @@ hashed_columns:
       - 'PREFERRED_CHANNEL_CODE'
       - 'PREFERRED_LANGUAGE_CODE'
       - 'SMS_OPT_IN_INDICATOR'
+      - 'PREFERRED_ALERT_CHANNEL'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || PARENT_BK"

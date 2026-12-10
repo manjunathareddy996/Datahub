@@ -18,14 +18,16 @@
     'CORRESPONDENCE_LANGUAGE',
     'GO_GREEN_OPT_IN_INDICATOR',
     'MARKETINGOPTININDICATOR',
+    'PREFERREDALERTMODE',
+    'PREFERRED_ALERT_CHANNEL',
     'PREFERRED_CHANNEL_CODE',
     'PREFERRED_LANGUAGE_CODE',
     'SMS_OPT_IN_INDICATOR'
 ] -%}
 {%- set sources = [
     {'model': 'sat_common_communication_preference_opus_prtnr', 'system': 'OPUS', 'columns': ['CORRESPONDENCE_LANGUAGE', 'MARKETINGOPTININDICATOR']},
-    {'model': 'sat_common_communication_preference_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CORRESPONDENCE_LANGUAGE', 'GO_GREEN_OPT_IN_INDICATOR', 'PREFERRED_CHANNEL_CODE', 'PREFERRED_LANGUAGE_CODE']},
-    {'model': 'sat_common_communication_preference_maxi_trv', 'system': 'MAXIMUS', 'columns': ['GO_GREEN_OPT_IN_INDICATOR', 'PREFERRED_CHANNEL_CODE', 'PREFERRED_LANGUAGE_CODE', 'SMS_OPT_IN_INDICATOR']}
+    {'model': 'sat_common_communication_preference_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CORRESPONDENCE_LANGUAGE', 'GO_GREEN_OPT_IN_INDICATOR', 'PREFERRED_CHANNEL_CODE', 'PREFERRED_LANGUAGE_CODE', 'PREFERREDALERTMODE']},
+    {'model': 'sat_common_communication_preference_maxi_trv', 'system': 'MAXIMUS', 'columns': ['GO_GREEN_OPT_IN_INDICATOR', 'PREFERRED_CHANNEL_CODE', 'PREFERRED_LANGUAGE_CODE', 'SMS_OPT_IN_INDICATOR', 'PREFERRED_ALERT_CHANNEL']}
 ] %}
 with
 {%- for s in sources %}

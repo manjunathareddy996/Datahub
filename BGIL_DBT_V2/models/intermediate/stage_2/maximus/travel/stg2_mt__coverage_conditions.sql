@@ -9,6 +9,7 @@ hashed_columns:
     is_hashdiff: true
     columns:
       - 'CONDITION_DESCRIPTION'
+      - 'SUB_CONDITION_VALUE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   COVERAGE_NK: "'HUB_COVERAGE|' || PARENT_BK"

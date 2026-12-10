@@ -17,7 +17,8 @@
         'columns': [
             {'expr': 'policy_status', 'tgt': 'policy_status', 'cast': None},
             {'expr': 'policy_expiry_date', 'tgt': 'risk_expiry_date', 'cast': 'timestamp_ntz'},
-            {'expr': 'policy_inception_date', 'tgt': 'risk_inception_date', 'cast': 'timestamp_ntz'}
+            {'expr': 'policy_inception_date', 'tgt': 'risk_inception_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'channel_name', 'tgt': 'distribution_channel_name', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     },
@@ -42,7 +43,10 @@
             {'expr': 'policy_duration', 'tgt': 'policy_term', 'cast': None},
             {'expr': 'payment_frequency', 'tgt': 'premium_frequency', 'cast': None},
             {'expr': 'policy_expiry_date', 'tgt': 'risk_expiry_date', 'cast': 'timestamp_ntz'},
-            {'expr': 'policy_inception_date', 'tgt': 'risk_inception_date', 'cast': 'timestamp_ntz'}
+            {'expr': 'policy_inception_date', 'tgt': 'risk_inception_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'policy_intimation_date', 'tgt': 'policy_intimation_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'policy_durationunit', 'tgt': 'policy_term_unit', 'cast': None},
+            {'expr': 'premium_mode', 'tgt': 'premium_payment_mode', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS'
     },
@@ -59,7 +63,9 @@
             {'expr': 'policy_expiry_time', 'tgt': 'risk_end_time', 'cast': None},
             {'expr': 'policy_expiry_date', 'tgt': 'risk_expiry_date', 'cast': 'timestamp_ntz'},
             {'expr': 'policy_inception_date', 'tgt': 'risk_inception_date', 'cast': 'timestamp_ntz'},
-            {'expr': 'policy_inception_time', 'tgt': 'risk_start_time', 'cast': None}
+            {'expr': 'policy_inception_time', 'tgt': 'risk_start_time', 'cast': None},
+            {'expr': 'premium_options', 'tgt': 'premium_payment_option', 'cast': None},
+            {'expr': 'reins_pending_indicator', 'tgt': 'reinsurance_placement_pending_indicator', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -83,7 +89,24 @@
             {'expr': 'coalesce(expiring_policy_expiry_date, policy_expiry_date)', 'tgt': 'risk_expiry_date', 'cast': 'timestamp_ntz'},
             {'expr': 'policy_inception_date', 'tgt': 'risk_inception_date', 'cast': 'timestamp_ntz'},
             {'expr': 'policy_inception_time', 'tgt': 'risk_start_time', 'cast': None},
-            {'expr': 'sum_insured', 'tgt': 'sum_insured_total', 'cast': None}
+            {'expr': 'sum_insured', 'tgt': 'sum_insured_total', 'cast': None},
+            {'expr': 'cbm_reference_id', 'tgt': 'cbm_reference_number', 'cast': None},
+            {'expr': 'cover_level_transaction_currency_for_sum_insured', 'tgt': 'cover_level_sum_insured_transaction_currency_code', 'cast': None},
+            {'expr': 'crm_reference_number', 'tgt': 'crm_reference_number', 'cast': None},
+            {'expr': 'reference_details', 'tgt': 'external_reference_details', 'cast': None},
+            {'expr': 'reference_id', 'tgt': 'external_reference_identifier', 'cast': None},
+            {'expr': 'unit', 'tgt': 'operating_unit_code', 'cast': None},
+            {'expr': 'policy_level_transaction_currency_for_sum_insured', 'tgt': 'policy_level_sum_insured_transaction_currency_code', 'cast': None},
+            {'expr': 'unique_identification_code_for_policy', 'tgt': 'policy_unique_identification_code', 'cast': None},
+            {'expr': 'reference_no', 'tgt': 'premium_transaction_reference_number', 'cast': None},
+            {'expr': 'policy_id', 'tgt': 'source_policy_identifier', 'cast': None},
+            {'expr': 'policy_rid', 'tgt': 'source_record_identifier', 'cast': None},
+            {'expr': 'sum_insured_currency', 'tgt': 'sum_insured_currency_code', 'cast': None},
+            {'expr': 'sum_insured_currency_exchange_rate', 'tgt': 'sum_insured_currency_exchange_rate', 'cast': None},
+            {'expr': 'policy_sum_insured_in_base_currency', 'tgt': 'sum_insured_total_in_base_currency', 'cast': None},
+            {'expr': 'sum_insured_in_si_currency', 'tgt': 'sum_insured_total_in_sum_insured_currency', 'cast': None},
+            {'expr': 'policy_sum_insured_in_transaction_currency', 'tgt': 'sum_insured_total_in_transaction_currency', 'cast': None},
+            {'expr': 'underwriting_rqrd_flag', 'tgt': 'underwriting_referral_required_indicator', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_POLICY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -112,7 +135,7 @@
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_POLICY_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['co_insurance_indicator', 'currency_code', 'first_year_indicator', 'policyholder_reference', 'policy_channel_type', 'policy_reference_number', 'policy_remarks', 'policy_status', 'policy_sub_status', 'policy_term', 'policy_type', 'premium_frequency', 'premium_payer_reference', 'product_reference', 'risk_end_time', 'risk_expiry_date', 'risk_inception_date', 'risk_start_time', 'sum_insured_total'] -%}
+{%- set output_columns = ['co_insurance_indicator', 'currency_code', 'first_year_indicator', 'policyholder_reference', 'policy_channel_type', 'policy_reference_number', 'policy_remarks', 'policy_status', 'policy_sub_status', 'policy_term', 'policy_type', 'premium_frequency', 'premium_payer_reference', 'product_reference', 'risk_end_time', 'risk_expiry_date', 'risk_inception_date', 'risk_start_time', 'sum_insured_total', 'cbm_reference_number', 'cover_level_sum_insured_transaction_currency_code', 'crm_reference_number', 'distribution_channel_name', 'external_reference_details', 'external_reference_identifier', 'operating_unit_code', 'policy_intimation_date', 'policy_level_sum_insured_transaction_currency_code', 'policy_term_unit', 'policy_unique_identification_code', 'premium_payment_mode', 'premium_payment_option', 'premium_transaction_reference_number', 'reinsurance_placement_pending_indicator', 'source_policy_identifier', 'source_record_identifier', 'sum_insured_currency_code', 'sum_insured_currency_exchange_rate', 'sum_insured_total_in_base_currency', 'sum_insured_total_in_sum_insured_currency', 'sum_insured_total_in_transaction_currency', 'underwriting_referral_required_indicator'] -%}
 {%- set coalesce_rules = {
     'co_insurance_indicator': ['t4'],
     'currency_code': ['t1'],
@@ -132,7 +155,30 @@
     'risk_expiry_date': ['t0', 't2', 't3', 't4', 't5', 't6'],
     'risk_inception_date': ['t0', 't2', 't3', 't4', 't5'],
     'risk_start_time': ['t3', 't4'],
-    'sum_insured_total': ['t1', 't4', 't5']
+    'sum_insured_total': ['t1', 't4', 't5'],
+    'cbm_reference_number': ['t4'],
+    'cover_level_sum_insured_transaction_currency_code': ['t4'],
+    'crm_reference_number': ['t4'],
+    'distribution_channel_name': ['t0'],
+    'external_reference_details': ['t4'],
+    'external_reference_identifier': ['t4'],
+    'operating_unit_code': ['t4'],
+    'policy_intimation_date': ['t2'],
+    'policy_level_sum_insured_transaction_currency_code': ['t4'],
+    'policy_term_unit': ['t2'],
+    'policy_unique_identification_code': ['t4'],
+    'premium_payment_mode': ['t2'],
+    'premium_payment_option': ['t3'],
+    'premium_transaction_reference_number': ['t4'],
+    'reinsurance_placement_pending_indicator': ['t3'],
+    'source_policy_identifier': ['t4'],
+    'source_record_identifier': ['t4'],
+    'sum_insured_currency_code': ['t4'],
+    'sum_insured_currency_exchange_rate': ['t4'],
+    'sum_insured_total_in_base_currency': ['t4'],
+    'sum_insured_total_in_sum_insured_currency': ['t4'],
+    'sum_insured_total_in_transaction_currency': ['t4'],
+    'underwriting_referral_required_indicator': ['t4']
 } %}
 with
 {%- for src in sources %}

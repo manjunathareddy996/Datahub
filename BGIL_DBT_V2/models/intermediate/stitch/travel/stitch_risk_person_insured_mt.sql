@@ -19,7 +19,17 @@
             {'expr': 'member_type', 'tgt': 'member_type', 'cast': None},
             {'expr': 'ped_details', 'tgt': 'pre_existing_disease_description', 'cast': None},
             {'expr': 'ped', 'tgt': 'pre_existing_disease_indicator', 'cast': None},
-            {'expr': 'do_you_smoke_or_consume_tobacco', 'tgt': 'smoker_indicator', 'cast': None}
+            {'expr': 'do_you_smoke_or_consume_tobacco', 'tgt': 'smoker_indicator', 'cast': None},
+            {'expr': 'drink_alcohol', 'tgt': 'alcohol_use_indicator', 'cast': None},
+            {'expr': 'employee_number', 'tgt': 'employee_number', 'cast': None},
+            {'expr': 'good_health_declaration_flag', 'tgt': 'good_health_declaration_indicator', 'cast': None},
+            {'expr': 'is_the_insured_same_as_policy_holder', 'tgt': 'insured_same_as_policyholder_indicator', 'cast': None},
+            {'expr': 'medical_check', 'tgt': 'medical_check_required_indicator', 'cast': None},
+            {'expr': 'nominee_details', 'tgt': 'nominee_details', 'cast': None},
+            {'expr': 'insurance_details_if_any_healthpa_etc', 'tgt': 'other_insurance_held_detail', 'cast': None},
+            {'expr': 'claim_details', 'tgt': 'previous_claim_declaration_detail', 'cast': None},
+            {'expr': 'do_you_do_recreational_drug_use', 'tgt': 'recreational_drug_use_indicator', 'cast': None},
+            {'expr': 'relationship_to_insured', 'tgt': 'relationship_to_primary_insured', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -33,18 +43,38 @@
             {'expr': 'member_type', 'tgt': 'member_type', 'cast': None},
             {'expr': 'ped_details', 'tgt': 'pre_existing_disease_description', 'cast': None},
             {'expr': 'ped', 'tgt': 'pre_existing_disease_indicator', 'cast': None},
-            {'expr': 'do_you_smoke_or_consume_tobacco', 'tgt': 'smoker_indicator', 'cast': None}
+            {'expr': 'do_you_smoke_or_consume_tobacco', 'tgt': 'smoker_indicator', 'cast': None},
+            {'expr': 'drink_alcohol', 'tgt': 'alcohol_use_indicator', 'cast': None},
+            {'expr': 'employee_number', 'tgt': 'employee_number', 'cast': None},
+            {'expr': 'good_health_declaration_flag', 'tgt': 'good_health_declaration_indicator', 'cast': None},
+            {'expr': 'is_the_insured_same_as_policy_holder', 'tgt': 'insured_same_as_policyholder_indicator', 'cast': None},
+            {'expr': 'medical_check', 'tgt': 'medical_check_required_indicator', 'cast': None},
+            {'expr': 'nominee_details', 'tgt': 'nominee_details', 'cast': None},
+            {'expr': 'insurance_details_if_any_healthpa_etc', 'tgt': 'other_insurance_held_detail', 'cast': None},
+            {'expr': 'claim_details', 'tgt': 'previous_claim_declaration_detail', 'cast': None},
+            {'expr': 'do_you_do_recreational_drug_use', 'tgt': 'recreational_drug_use_indicator', 'cast': None},
+            {'expr': 'relationship_to_insured', 'tgt': 'relationship_to_primary_insured', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST_RISK_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['insured_member_name', 'member_type', 'pre_existing_disease_description', 'pre_existing_disease_indicator', 'smoker_indicator'] -%}
+{%- set output_columns = ['insured_member_name', 'member_type', 'pre_existing_disease_description', 'pre_existing_disease_indicator', 'smoker_indicator', 'alcohol_use_indicator', 'employee_number', 'good_health_declaration_indicator', 'insured_same_as_policyholder_indicator', 'medical_check_required_indicator', 'nominee_details', 'other_insurance_held_detail', 'previous_claim_declaration_detail', 'recreational_drug_use_indicator', 'relationship_to_primary_insured'] -%}
 {%- set coalesce_rules = {
     'insured_member_name': ['t0', 't1'],
     'member_type': ['t0', 't1'],
     'pre_existing_disease_description': ['t0', 't1'],
     'pre_existing_disease_indicator': ['t0', 't1'],
-    'smoker_indicator': ['t0', 't1']
+    'smoker_indicator': ['t0', 't1'],
+    'alcohol_use_indicator': ['t0', 't1'],
+    'employee_number': ['t0', 't1'],
+    'good_health_declaration_indicator': ['t0', 't1'],
+    'insured_same_as_policyholder_indicator': ['t0', 't1'],
+    'medical_check_required_indicator': ['t0', 't1'],
+    'nominee_details': ['t0', 't1'],
+    'other_insurance_held_detail': ['t0', 't1'],
+    'previous_claim_declaration_detail': ['t0', 't1'],
+    'recreational_drug_use_indicator': ['t0', 't1'],
+    'relationship_to_primary_insured': ['t0', 't1']
 } %}
 with
 {%- for src in sources %}

@@ -18,13 +18,16 @@
     'EXPOSURE_QUANTITY',
     'EXPOSURE_UNIT',
     'RISK_CLASS_CODE',
+    'RISK_ENTRY_DATE',
+    'RISK_LEVEL_EXCHANGE_RATE',
+    'RISK_LINE_SEQUENCE_NUMBER',
     'RISK_OBJECT_DESCRIPTION',
     'RISK_OBJECT_REFERENCE_NUMBER',
     'RISK_OBJECT_TYPE'
 ] -%}
 {%- set sources = [
     {'model': 'sat_risk_object_core_opus_trv', 'system': 'OPUS', 'columns': ['EXPOSURE_QUANTITY']},
-    {'model': 'sat_risk_object_core_maxi_trv', 'system': 'MAXIMUS', 'columns': ['EXPOSURE_QUANTITY', 'EXPOSURE_UNIT', 'RISK_CLASS_CODE', 'RISK_OBJECT_DESCRIPTION', 'RISK_OBJECT_REFERENCE_NUMBER', 'RISK_OBJECT_TYPE']}
+    {'model': 'sat_risk_object_core_maxi_trv', 'system': 'MAXIMUS', 'columns': ['EXPOSURE_QUANTITY', 'EXPOSURE_UNIT', 'RISK_CLASS_CODE', 'RISK_OBJECT_DESCRIPTION', 'RISK_OBJECT_REFERENCE_NUMBER', 'RISK_OBJECT_TYPE', 'RISK_ENTRY_DATE', 'RISK_LEVEL_EXCHANGE_RATE', 'RISK_LINE_SEQUENCE_NUMBER']}
 ] %}
 with
 {%- for s in sources %}

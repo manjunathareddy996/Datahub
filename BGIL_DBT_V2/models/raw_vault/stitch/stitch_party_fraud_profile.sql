@@ -14,7 +14,11 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
+    'BLACKLISTDATE',
+    'FRAUDSUSPICIONENDDATE',
+    'FRAUDSUSPICIONSTARTDATE',
     'FRAUD_SUSPICION_INDICATOR',
+    'FRAUD_SUSPICION_REASON',
     'NEGATIVE_LIST_DATE',
     'NEGATIVE_LIST_INDICATOR',
     'NEGATIVE_LIST_REASON',
@@ -23,7 +27,7 @@
     'WATCH_START_DATE'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_party_fraud_profile_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['FRAUD_SUSPICION_INDICATOR', 'NEGATIVE_LIST_INDICATOR', 'NEGATIVE_LIST_REASON', 'WATCHENDDATE', 'WATCH_START_DATE']},
+    {'model': 'sat_party_fraud_profile_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['FRAUD_SUSPICION_INDICATOR', 'NEGATIVE_LIST_INDICATOR', 'NEGATIVE_LIST_REASON', 'WATCHENDDATE', 'WATCH_START_DATE', 'BLACKLISTDATE', 'FRAUDSUSPICIONENDDATE', 'FRAUD_SUSPICION_REASON', 'FRAUDSUSPICIONSTARTDATE']},
     {'model': 'sat_party_fraud_profile_maxi_trv', 'system': 'MAXIMUS', 'columns': ['NEGATIVE_LIST_DATE', 'NEGATIVE_LIST_INDICATOR', 'NEGATIVE_LIST_REASON', 'NON_DISCLOSURE_ACTION_INITIATED_INDICATOR']}
 ] %}
 with

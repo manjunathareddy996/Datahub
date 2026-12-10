@@ -15,8 +15,12 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
+    'CATEGORYVALUE',
     'CATEGORY_CODE',
+    'HNIFLAG',
     'PRIORITYCODE',
+    'PRIVEFLAG',
+    'PROFILECODE',
     'SEGMENT_CODE',
     'SEGMENT_NAME',
     'TIER_CODE',
@@ -25,7 +29,7 @@
 {%- set sources = [
     {'model': 'sat_common_classification_opus_prtnr', 'system': 'OPUS', 'columns': ['PRIORITYCODE', 'SEGMENT_CODE']},
     {'model': 'sat_common_classification_opus_trv', 'system': 'OPUS', 'columns': ['CATEGORY_CODE']},
-    {'model': 'sat_common_classification_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CATEGORY_CODE', 'TIER_CODE']},
+    {'model': 'sat_common_classification_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CATEGORY_CODE', 'TIER_CODE', 'CATEGORYVALUE', 'HNIFLAG', 'PRIVEFLAG', 'PROFILECODE']},
     {'model': 'sat_common_classification_maxi_trv', 'system': 'MAXIMUS', 'columns': ['CATEGORY_CODE', 'SEGMENT_NAME', 'TIER_CODE', 'VALUE_BAND']}
 ] %}
 with

@@ -17,6 +17,21 @@ hashed_columns:
       - 'DEDUCTION_REASON'
       - 'HEAD_DESCRIPTION'
       - 'SUB_LIMIT_APPLIED'
+      - 'AMOUNT_IN_EXCESS_OF_SUM_INSURED'
+      - 'BENEFIT_LIMIT_AMOUNT_USD'
+      - 'CLAIMED_AMOUNT_BREAKUP'
+      - 'COVER_SUM_INSURED_AMOUNT'
+      - 'COVER_SUM_INSURED_CURRENCY'
+      - 'DEDUCTIBLE_AMOUNT'
+      - 'DEDUCTIBLE_COMMENT'
+      - 'DEDUCTIBLE_WAIVED_INDICATOR'
+      - 'DEDUCTION_AMOUNT_BREAKUP'
+      - 'EXTENSION_OR_CLAUSE_APPLICABLE_INDICATOR'
+      - 'HEAD_LINE_PARTICULARS'
+      - 'HEAD_SUM_INSURED_AMOUNT'
+      - 'PANDEMIC_COVER_APPLICABLE_INDICATOR'
+      - 'SUM_INSURED_VALIDATION_OVERRIDE_INDICATOR'
+      - 'SUM_INSURED_VALIDATION_OVERRIDE_REMARKS'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
@@ -27,6 +42,21 @@ derived_columns:
   DEDUCTION_REASON: "cast(null as varchar)"
   HEAD_DESCRIPTION: "subcover_name"
   SUB_LIMIT_APPLIED: "sublimit"
+  AMOUNT_IN_EXCESS_OF_SUM_INSURED: "additional_amount_over_si"
+  BENEFIT_LIMIT_AMOUNT_USD: "benefit_limit_usd"
+  CLAIMED_AMOUNT_BREAKUP: "cast(null as varchar)"
+  COVER_SUM_INSURED_AMOUNT: "cover_sum_insured"
+  COVER_SUM_INSURED_CURRENCY: "cover_sum_insured_currency"
+  DEDUCTIBLE_AMOUNT: "deductible"
+  DEDUCTIBLE_COMMENT: "deductible_comment"
+  DEDUCTIBLE_WAIVED_INDICATOR: "deductible_waived"
+  DEDUCTION_AMOUNT_BREAKUP: "cast(null as varchar)"
+  EXTENSION_OR_CLAUSE_APPLICABLE_INDICATOR: "is_extensions_clauses_conditions_and_warranties_applicable"
+  HEAD_LINE_PARTICULARS: "cast(null as varchar)"
+  HEAD_SUM_INSURED_AMOUNT: "subcover_si_amount"
+  PANDEMIC_COVER_APPLICABLE_INDICATOR: "pandemic_cover_flag"
+  SUM_INSURED_VALIDATION_OVERRIDE_INDICATOR: "si_validation_override"
+  SUM_INSURED_VALIDATION_OVERRIDE_REMARKS: "si_validation_override_remarks"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW'
 {%- endset -%}

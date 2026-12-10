@@ -14,6 +14,9 @@ hashed_columns:
       - 'HEIGHT'
       - 'PRE_EXISTING_DISEASE_DESCRIPTION'
       - 'WEIGHT'
+      - 'DISABILITY_BODY_LOCATION'
+      - 'ICD_DIAGNOSIS_CODE'
+      - 'SURGERY_HISTORY_DESCRIPTION'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || PARENT_BK"

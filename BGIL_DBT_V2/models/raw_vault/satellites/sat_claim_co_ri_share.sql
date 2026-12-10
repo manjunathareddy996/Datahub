@@ -12,6 +12,8 @@ src_extra_columns:
   - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
+  - 'CO_INSURANCE_APPLICABLE_INDICATOR'
+  - 'CO_INSURANCE_LOSS_RESERVE_AMOUNT'
   - 'EXPENSE_SHARE_AMOUNT'
   - 'LEADER_INDICATOR'
 src_ldts: 'LOAD_DATETIME'

@@ -11,6 +11,7 @@ hashed_columns:
       - 'CONSENT_FOR_DATA_SHARING_INDICATOR'
       - 'PREFERRED_CUSTOMER_INDICATOR'
       - 'VIP_INDICATOR'
+      - 'MEMBER_TYPE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || PARENT_BK"

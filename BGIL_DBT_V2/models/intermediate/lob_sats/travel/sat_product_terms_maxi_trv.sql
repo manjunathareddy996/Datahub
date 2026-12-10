@@ -8,6 +8,7 @@ src_extra_columns:
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'FREE_LOOK_PERIOD'
+  - 'CHILD_POLICY_MAXIMUM_DURATION'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

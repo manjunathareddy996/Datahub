@@ -38,9 +38,50 @@
             {'expr': 'number_of_years_residing_in_the_city_of_residence', 'tgt': 'years_in_city', 'cast': None}
         ],
         'source_tag': 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
+    },
+    {
+        'model': 'stg_mp__pd_prop_msdp_pv',
+        'alias': 't2',
+        'key_expr': 'foreign_key',
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'from_income', 'tgt': 'incomebandlowerbound', 'cast': None},
+            {'expr': 'to_income', 'tgt': 'incomebandupperbound', 'cast': None}
+        ],
+        'source_tag': 'pd_prop_msdp_pv'
+    },
+    {
+        'model': 'stg_mp__pd_prop_sp_pv',
+        'alias': 't3',
+        'key_expr': 'bagic_employee_code',
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'basic_qualifications_details', 'tgt': 'basicqualificationdetails', 'cast': None},
+            {'expr': 'roll_no_for_basic_qualification', 'tgt': 'basic_qualification_roll_number', 'cast': None},
+            {'expr': 'institute_name', 'tgt': 'educationinstitutename', 'cast': None},
+            {'expr': 'fatherspouse_name', 'tgt': 'fatherorspousename', 'cast': None},
+            {'expr': '(date_of_marriage)::timestamp_ntz', 'tgt': 'marriage_anniversary_date', 'cast': None},
+            {'expr': 'matriculat', 'tgt': 'matriculationqualificationdetail', 'cast': None},
+            {'expr': 'monthly_gross_income', 'tgt': 'monthlygrossincome', 'cast': None},
+            {'expr': 'mothers_maiden_name', 'tgt': 'mothersmaidenname', 'cast': None},
+            {'expr': 'number_of_daughters', 'tgt': 'number_of_daughters', 'cast': None},
+            {'expr': 'number_of_son', 'tgt': 'number_of_sons', 'cast': None},
+            {'expr': 'occupation_list', 'tgt': 'occupationlist', 'cast': None},
+            {'expr': 'other_occupation', 'tgt': 'otheroccupation', 'cast': None},
+            {'expr': 'other_qualification', 'tgt': 'otherqualification', 'cast': None},
+            {'expr': 'personal_details', 'tgt': 'personal_details_description', 'cast': None},
+            {'expr': 'postgrad', 'tgt': 'postgraduate_qualification', 'cast': None},
+            {'expr': 'professional_qualification', 'tgt': 'professional_qualification', 'cast': None},
+            {'expr': 'board_name_for_basic_qualification', 'tgt': 'qualificationboardname', 'cast': None},
+            {'expr': 'qualification_details', 'tgt': 'qualificationdetail', 'cast': None},
+            {'expr': 'month_of_passing', 'tgt': 'qualificationpassingmonth', 'cast': None},
+            {'expr': 'undergrad', 'tgt': 'undergraduate_qualification', 'cast': None},
+            {'expr': 'year_of_passing', 'tgt': 'year_of_passing_qualification', 'cast': None}
+        ],
+        'source_tag': 'pd_prop_sp_pv'
     }
 ] -%}
-{%- set output_columns = ['annual_income', 'designation', 'educational_qualification', 'father_name', 'highest_degree', 'marital_status', 'occupationcode', 'occupation_description', 'spouse_name', 'vehicle_owned_indicator', 'years_in_city'] -%}
+{%- set output_columns = ['annual_income', 'designation', 'educational_qualification', 'father_name', 'highest_degree', 'marital_status', 'occupationcode', 'occupation_description', 'spouse_name', 'vehicle_owned_indicator', 'years_in_city', 'basicqualificationdetails', 'basic_qualification_roll_number', 'educationinstitutename', 'fatherorspousename', 'incomebandlowerbound', 'incomebandupperbound', 'marriage_anniversary_date', 'matriculationqualificationdetail', 'monthlygrossincome', 'mothersmaidenname', 'number_of_daughters', 'number_of_sons', 'occupationlist', 'otheroccupation', 'otherqualification', 'personal_details_description', 'postgraduate_qualification', 'professional_qualification', 'qualificationboardname', 'qualificationdetail', 'qualificationpassingmonth', 'undergraduate_qualification', 'year_of_passing_qualification'] -%}
 {%- set coalesce_rules = {
     'annual_income': ['t1'],
     'designation': ['t1'],
@@ -52,7 +93,30 @@
     'occupation_description': ['t1'],
     'spouse_name': ['t1'],
     'vehicle_owned_indicator': ['t1'],
-    'years_in_city': ['t1']
+    'years_in_city': ['t1'],
+    'basicqualificationdetails': ['t3'],
+    'basic_qualification_roll_number': ['t3'],
+    'educationinstitutename': ['t3'],
+    'fatherorspousename': ['t3'],
+    'incomebandlowerbound': ['t2'],
+    'incomebandupperbound': ['t2'],
+    'marriage_anniversary_date': ['t3'],
+    'matriculationqualificationdetail': ['t3'],
+    'monthlygrossincome': ['t3'],
+    'mothersmaidenname': ['t3'],
+    'number_of_daughters': ['t3'],
+    'number_of_sons': ['t3'],
+    'occupationlist': ['t3'],
+    'otheroccupation': ['t3'],
+    'otherqualification': ['t3'],
+    'personal_details_description': ['t3'],
+    'postgraduate_qualification': ['t3'],
+    'professional_qualification': ['t3'],
+    'qualificationboardname': ['t3'],
+    'qualificationdetail': ['t3'],
+    'qualificationpassingmonth': ['t3'],
+    'undergraduate_qualification': ['t3'],
+    'year_of_passing_qualification': ['t3']
 } %}
 with
 {%- for src in sources %}

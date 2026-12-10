@@ -12,8 +12,12 @@ src_extra_columns:
   - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
+  - 'CATEGORYVALUE'
   - 'CATEGORY_CODE'
+  - 'HNIFLAG'
   - 'PRIORITYCODE'
+  - 'PRIVEFLAG'
+  - 'PROFILECODE'
   - 'SEGMENT_CODE'
   - 'SEGMENT_NAME'
   - 'TIER_CODE'

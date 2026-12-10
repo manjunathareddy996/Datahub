@@ -52,9 +52,39 @@
             {'expr': 'partner_type', 'tgt': 'party_sub_type_code', 'cast': None}
         ],
         'source_tag': 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
+    },
+    {
+        'model': 'stg_mp__pd',
+        'alias': 't2',
+        'key_expr': 'party_code',
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': '(party_end_date)::timestamp_ntz', 'tgt': 'partyenddate', 'cast': None},
+            {'expr': '(party_last_modification_date)::timestamp_ntz', 'tgt': 'sourcelastmodifieddate', 'cast': None}
+        ],
+        'source_tag': 'pd'
+    },
+    {
+        'model': 'stg_mp__pd_prop_sp_pv',
+        'alias': 't3',
+        'key_expr': 'bagic_employee_code',
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'beneficiary_names', 'tgt': 'beneficiarynamelist', 'cast': None},
+            {'expr': 'blockunblock_status', 'tgt': 'blockunblockstatus', 'cast': None},
+            {'expr': '(claim_applicant_dob)::timestamp_ntz', 'tgt': 'claimapplicantdateofbirth', 'cast': None},
+            {'expr': 'claim_applicant_name', 'tgt': 'claimapplicantname', 'cast': None},
+            {'expr': 'claim_applicant_name_prefix', 'tgt': 'claimapplicantsalutation', 'cast': None},
+            {'expr': 'country_of_citizenship', 'tgt': 'countryofcitizenship', 'cast': None},
+            {'expr': 'additional_remarks', 'tgt': 'partyremarks', 'cast': None},
+            {'expr': '(effective_date)::timestamp_ntz', 'tgt': 'recordeffectivedate', 'cast': None},
+            {'expr': '(end_date)::timestamp_ntz', 'tgt': 'recordenddate', 'cast': None},
+            {'expr': 'other_reasons', 'tgt': 'statusreasonotherdetail', 'cast': None}
+        ],
+        'source_tag': 'pd_prop_sp_pv'
     }
 ] -%}
-{%- set output_columns = ['age', 'country_of_birth', 'country_of_residence', 'date_of_birth', 'date_of_death', 'first_name', 'gender_code', 'last_name', 'middle_name', 'nationality', 'party_full_name', 'party_legal_name', 'party_origination_date', 'party_status', 'party_sub_type_code', 'party_type_code', 'salutation'] -%}
+{%- set output_columns = ['age', 'country_of_birth', 'country_of_residence', 'date_of_birth', 'date_of_death', 'first_name', 'gender_code', 'last_name', 'middle_name', 'nationality', 'party_full_name', 'party_legal_name', 'party_origination_date', 'party_status', 'party_sub_type_code', 'party_type_code', 'salutation', 'beneficiarynamelist', 'blockunblockstatus', 'claimapplicantdateofbirth', 'claimapplicantname', 'claimapplicantsalutation', 'countryofcitizenship', 'partyenddate', 'partyremarks', 'recordeffectivedate', 'recordenddate', 'sourcelastmodifieddate', 'statusreasonotherdetail'] -%}
 {%- set coalesce_rules = {
     'age': ['t1'],
     'country_of_birth': ['t1'],
@@ -72,7 +102,19 @@
     'party_status': ['t0', 't1'],
     'party_sub_type_code': ['t1'],
     'party_type_code': ['t0'],
-    'salutation': ['t0']
+    'salutation': ['t0'],
+    'beneficiarynamelist': ['t3'],
+    'blockunblockstatus': ['t3'],
+    'claimapplicantdateofbirth': ['t3'],
+    'claimapplicantname': ['t3'],
+    'claimapplicantsalutation': ['t3'],
+    'countryofcitizenship': ['t3'],
+    'partyenddate': ['t2'],
+    'partyremarks': ['t3'],
+    'recordeffectivedate': ['t3'],
+    'recordenddate': ['t3'],
+    'sourcelastmodifieddate': ['t2'],
+    'statusreasonotherdetail': ['t3']
 } %}
 with
 {%- for src in sources %}

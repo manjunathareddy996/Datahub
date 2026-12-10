@@ -30,14 +30,78 @@
             {'expr': 'hold_payment_info', 'tgt': 'payoutholdreason', 'cast': None}
         ],
         'source_tag': 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
+    },
+    {
+        'model': 'stg_mp__pd_prop_msdp_pv',
+        'alias': 't2',
+        'key_expr': 'foreign_key',
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'acc_code_cr', 'tgt': 'defaultcreditglaccountcode', 'cast': None},
+            {'expr': 'acc_code_dr', 'tgt': 'defaultdebitglaccountcode', 'cast': None},
+            {'expr': 'payee_type', 'tgt': 'payeetype', 'cast': None},
+            {'expr': '(certificate_issue_date)::timestamp_ntz', 'tgt': 'tdscertificateissuedate', 'cast': None},
+            {'expr': 'tds_certificate_no', 'tgt': 'tdscertificatenumber', 'cast': None},
+            {'expr': 'certificate_type', 'tgt': 'tdscertificatetype', 'cast': None},
+            {'expr': 'tds_section_code', 'tgt': 'tdssectioncode', 'cast': None}
+        ],
+        'source_tag': 'pd_prop_msdp_pv'
+    },
+    {
+        'model': 'stg_mp__pd_prop_sp_pv',
+        'alias': 't3',
+        'key_expr': 'bagic_employee_code',
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'agent_float_access', 'tgt': 'float_account_access_indicator', 'cast': None},
+            {'expr': 'nf_balance_will_be_replenished_after_clearance_of_receipts', 'tgt': 'floatreplenishmentcondition', 'cast': None},
+            {'expr': 'interim_payment', 'tgt': 'interimpaymentindicator', 'cast': None},
+            {'expr': 'lower_tds_certificate', 'tgt': 'lower_tds_certificate_reference', 'cast': None},
+            {'expr': 'pay_claims_cancel_monthly', 'tgt': 'payclaimscancelmonthlyindicator', 'cast': None},
+            {'expr': 'pay_code', 'tgt': 'payeecode', 'cast': None},
+            {'expr': 'payee', 'tgt': 'payeename', 'cast': None},
+            {'expr': 'payment_details', 'tgt': 'paymentdetailsdescription', 'cast': None},
+            {'expr': 'payment_mode', 'tgt': 'payment_mode', 'cast': None},
+            {'expr': 'payment_plan', 'tgt': 'paymentplan', 'cast': None},
+            {'expr': 'payment_schedule', 'tgt': 'paymentschedule', 'cast': None},
+            {'expr': 'applicable_for_reward', 'tgt': 'reward_scheme_applicable_indicator', 'cast': None},
+            {'expr': 'service_tax', 'tgt': 'servicetaxapplicableindicator', 'cast': None},
+            {'expr': 'tds_code', 'tgt': 'tds_code', 'cast': None},
+            {'expr': 'tds_code_desc', 'tgt': 'tds_code_description', 'cast': None},
+            {'expr': 'tds_details', 'tgt': 'tdsdetaildescription', 'cast': None}
+        ],
+        'source_tag': 'pd_prop_sp_pv'
     }
 ] -%}
-{%- set output_columns = ['gst_applicable_indicator', 'payoutholdreason', 'tdsapplicableindicator', 'tds_rate'] -%}
+{%- set output_columns = ['gst_applicable_indicator', 'payoutholdreason', 'tdsapplicableindicator', 'tds_rate', 'defaultcreditglaccountcode', 'defaultdebitglaccountcode', 'float_account_access_indicator', 'floatreplenishmentcondition', 'interimpaymentindicator', 'lower_tds_certificate_reference', 'payclaimscancelmonthlyindicator', 'payeecode', 'payeename', 'payeetype', 'paymentdetailsdescription', 'payment_mode', 'paymentplan', 'paymentschedule', 'reward_scheme_applicable_indicator', 'servicetaxapplicableindicator', 'tdscertificateissuedate', 'tdscertificatenumber', 'tdscertificatetype', 'tds_code', 'tds_code_description', 'tdsdetaildescription', 'tdssectioncode'] -%}
 {%- set coalesce_rules = {
     'gst_applicable_indicator': ['t1'],
     'payoutholdreason': ['t1'],
     'tdsapplicableindicator': ['t0'],
-    'tds_rate': ['t0']
+    'tds_rate': ['t0'],
+    'defaultcreditglaccountcode': ['t2'],
+    'defaultdebitglaccountcode': ['t2'],
+    'float_account_access_indicator': ['t3'],
+    'floatreplenishmentcondition': ['t3'],
+    'interimpaymentindicator': ['t3'],
+    'lower_tds_certificate_reference': ['t3'],
+    'payclaimscancelmonthlyindicator': ['t3'],
+    'payeecode': ['t3'],
+    'payeename': ['t3'],
+    'payeetype': ['t2'],
+    'paymentdetailsdescription': ['t3'],
+    'payment_mode': ['t3'],
+    'paymentplan': ['t3'],
+    'paymentschedule': ['t3'],
+    'reward_scheme_applicable_indicator': ['t3'],
+    'servicetaxapplicableindicator': ['t3'],
+    'tdscertificateissuedate': ['t2'],
+    'tdscertificatenumber': ['t2'],
+    'tdscertificatetype': ['t2'],
+    'tds_code': ['t3'],
+    'tds_code_description': ['t3'],
+    'tdsdetaildescription': ['t3'],
+    'tdssectioncode': ['t2']
 } %}
 with
 {%- for src in sources %}

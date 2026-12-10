@@ -21,6 +21,7 @@ hashed_columns:
       - 'STATE_CODE'
       - 'STATE_NAME'
       - 'ADDRESS'
+      - 'FULL_ADDRESS_TEXT'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   LOCATION_NK: "'HUB_LOCATION|' || PARENT_BK"

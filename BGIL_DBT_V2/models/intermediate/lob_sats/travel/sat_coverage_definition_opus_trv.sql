@@ -11,6 +11,8 @@ src_payload:
   - 'COVERAGE_NAME'
   - 'FREE_COVER_LIMIT'
   - 'PERIL_COVERED'
+  - 'COVERAGE_SEQUENCE'
+  - 'EFFECTIVE_DATE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

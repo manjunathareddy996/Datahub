@@ -21,6 +21,7 @@ src_payload:
   - 'COUNTRY_NAME'
   - 'DISTRICT'
   - 'DOOR_NUMBER'
+  - 'FULL_ADDRESS_TEXT'
   - 'LANDMARK'
   - 'LOCALITY'
   - 'POSTAL_CODE'

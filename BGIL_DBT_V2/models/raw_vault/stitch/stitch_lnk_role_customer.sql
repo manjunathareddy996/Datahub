@@ -17,13 +17,17 @@
 {%- set payload = [
     'CONSENT_FOR_DATA_SHARING_INDICATOR',
     'CUSTOMER_CATEGORY',
+    'INSUREDTYPE',
+    'IP_TYPE',
+    'MEMBER_TYPE',
     'PREFERRED_CUSTOMER_INDICATOR',
+    'PREMIUMPAYERTYPE',
     'VIP_INDICATOR'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_lnk_role_customer_opus_prtnr', 'system': 'OPUS', 'columns': ['CUSTOMER_CATEGORY']},
-    {'model': 'sat_lnk_role_customer_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CONSENT_FOR_DATA_SHARING_INDICATOR', 'PREFERRED_CUSTOMER_INDICATOR']},
-    {'model': 'sat_lnk_role_customer_maxi_trv', 'system': 'MAXIMUS', 'columns': ['CONSENT_FOR_DATA_SHARING_INDICATOR', 'PREFERRED_CUSTOMER_INDICATOR', 'VIP_INDICATOR']}
+    {'model': 'sat_lnk_role_customer_opus_prtnr', 'system': 'OPUS', 'columns': ['CUSTOMER_CATEGORY', 'IP_TYPE']},
+    {'model': 'sat_lnk_role_customer_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CONSENT_FOR_DATA_SHARING_INDICATOR', 'PREFERRED_CUSTOMER_INDICATOR', 'INSUREDTYPE', 'MEMBER_TYPE', 'PREMIUMPAYERTYPE']},
+    {'model': 'sat_lnk_role_customer_maxi_trv', 'system': 'MAXIMUS', 'columns': ['CONSENT_FOR_DATA_SHARING_INDICATOR', 'PREFERRED_CUSTOMER_INDICATOR', 'VIP_INDICATOR', 'MEMBER_TYPE']}
 ] %}
 with
 {%- for s in sources %}

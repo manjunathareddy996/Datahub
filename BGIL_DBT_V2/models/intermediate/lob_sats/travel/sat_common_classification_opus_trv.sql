@@ -3,11 +3,11 @@
 {%- set yaml_metadata -%}
 source_model: 'stg2_ot__common_classification'
 src_pk: 'PARTY_HKEY'
+src_extra_columns:
+  - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CATEGORY_CODE'
-src_extra_columns:
-  - 'DBT_RUN_TS'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

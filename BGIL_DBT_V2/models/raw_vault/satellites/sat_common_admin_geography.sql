@@ -16,6 +16,7 @@ src_payload:
   - 'COUNTRY_CODE'
   - 'PIN_CODE'
   - 'STATE_CODE'
+  - 'UNIONTERRITORYINDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'SOURCE_SYSTEM'
 {%- endset -%}

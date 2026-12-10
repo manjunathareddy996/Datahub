@@ -3,14 +3,15 @@
 {%- set yaml_metadata -%}
 source_model: 'stg2_mt__common_communication_preference'
 src_pk: 'PARTY_HKEY'
+src_extra_columns:
+  - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'GO_GREEN_OPT_IN_INDICATOR'
   - 'PREFERRED_CHANNEL_CODE'
   - 'PREFERRED_LANGUAGE_CODE'
   - 'SMS_OPT_IN_INDICATOR'
-src_extra_columns:
-  - 'DBT_RUN_TS'
+  - 'PREFERRED_ALERT_CHANNEL'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

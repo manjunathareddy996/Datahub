@@ -17,6 +17,21 @@ hashed_columns:
       - 'DEDUCTION_REASON'
       - 'HEAD_DESCRIPTION'
       - 'SUB_LIMIT_APPLIED'
+      - 'AMOUNT_IN_EXCESS_OF_SUM_INSURED'
+      - 'BENEFIT_LIMIT_AMOUNT_USD'
+      - 'CLAIMED_AMOUNT_BREAKUP'
+      - 'COVER_SUM_INSURED_AMOUNT'
+      - 'COVER_SUM_INSURED_CURRENCY'
+      - 'DEDUCTIBLE_AMOUNT'
+      - 'DEDUCTIBLE_COMMENT'
+      - 'DEDUCTIBLE_WAIVED_INDICATOR'
+      - 'DEDUCTION_AMOUNT_BREAKUP'
+      - 'EXTENSION_OR_CLAUSE_APPLICABLE_INDICATOR'
+      - 'HEAD_LINE_PARTICULARS'
+      - 'HEAD_SUM_INSURED_AMOUNT'
+      - 'PANDEMIC_COVER_APPLICABLE_INDICATOR'
+      - 'SUM_INSURED_VALIDATION_OVERRIDE_INDICATOR'
+      - 'SUM_INSURED_VALIDATION_OVERRIDE_REMARKS'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
@@ -27,6 +42,21 @@ derived_columns:
   DEDUCTION_REASON: "cast(null as varchar)"
   HEAD_DESCRIPTION: "cover_name"
   SUB_LIMIT_APPLIED: "cast(null as varchar)"
+  AMOUNT_IN_EXCESS_OF_SUM_INSURED: "cast(null as varchar)"
+  BENEFIT_LIMIT_AMOUNT_USD: "cast(null as varchar)"
+  CLAIMED_AMOUNT_BREAKUP: "cast(null as varchar)"
+  COVER_SUM_INSURED_AMOUNT: "cast(null as varchar)"
+  COVER_SUM_INSURED_CURRENCY: "cast(null as varchar)"
+  DEDUCTIBLE_AMOUNT: "cast(null as varchar)"
+  DEDUCTIBLE_COMMENT: "cast(null as varchar)"
+  DEDUCTIBLE_WAIVED_INDICATOR: "cast(null as varchar)"
+  DEDUCTION_AMOUNT_BREAKUP: "cast(null as varchar)"
+  EXTENSION_OR_CLAUSE_APPLICABLE_INDICATOR: "cast(null as varchar)"
+  HEAD_LINE_PARTICULARS: "cast(null as varchar)"
+  HEAD_SUM_INSURED_AMOUNT: "cast(null as varchar)"
+  PANDEMIC_COVER_APPLICABLE_INDICATOR: "cast(null as varchar)"
+  SUM_INSURED_VALIDATION_OVERRIDE_INDICATOR: "cast(null as varchar)"
+  SUM_INSURED_VALIDATION_OVERRIDE_REMARKS: "cast(null as varchar)"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_COVER_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
 {%- endset -%}

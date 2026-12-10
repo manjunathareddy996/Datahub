@@ -10,6 +10,7 @@ src_payload:
   - 'CONSENT_FOR_DATA_SHARING_INDICATOR'
   - 'PREFERRED_CUSTOMER_INDICATOR'
   - 'VIP_INDICATOR'
+  - 'MEMBER_TYPE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

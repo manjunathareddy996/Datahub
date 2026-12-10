@@ -26,6 +26,24 @@ hashed_columns:
       - 'TAX_RATE'
       - 'TDS_AMOUNT'
       - 'TDS_RATE'
+      - 'INVOICE_MODE'
+      - 'SUPPLIER_INVOICE_NUMBER'
+      - 'TDS_CERTIFICATE_NUMBER'
+      - 'TDS_DEMAND_DRAFT_PAYABLE_AT'
+      - 'TDS_DEMAND_DRAFT_STATE'
+      - 'TDS_NON_DEDUCTION_INDICATOR'
+      - 'TDS_NON_DEDUCTION_REASON'
+      - 'TDS_REMITTANCE_MODE'
+      - 'TDS_REMITTANCE_PORTAL_REFERENCE_NUMBER'
+      - 'TDS_SEPARATE_CHEQUE_INDICATOR'
+      - 'TDS_SEPARATE_PAYMENT_INDICATOR'
+      - 'TDS_SOURCE_SYSTEM_REFERENCE_NUMBER'
+      - 'TDS_WAIVED_INDICATOR'
+      - 'TDS_WAIVED_REASON'
+      - 'UGST_AMOUNT'
+      - 'UGST_RATE'
+      - 'UTGST_AMOUNT'
+      - 'VAT_REGISTRATION_NUMBER'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   FINANCIAL_TRANSACTION_NK: "'HUB_FINANCIAL_TRANSACTION|' || (FINANCIAL_TRANSACTION_BK__CLAIM_BILL_INVOICE)"
@@ -45,6 +63,24 @@ derived_columns:
   TAX_RATE: "TAX_RATE"
   TDS_AMOUNT: "TDS_AMOUNT"
   TDS_RATE: "TDS_RATE"
+  INVOICE_MODE: "cast(null as varchar)"
+  SUPPLIER_INVOICE_NUMBER: "cast(null as varchar)"
+  TDS_CERTIFICATE_NUMBER: "cast(null as varchar)"
+  TDS_DEMAND_DRAFT_PAYABLE_AT: "cast(null as varchar)"
+  TDS_DEMAND_DRAFT_STATE: "cast(null as varchar)"
+  TDS_NON_DEDUCTION_INDICATOR: "cast(null as varchar)"
+  TDS_NON_DEDUCTION_REASON: "cast(null as varchar)"
+  TDS_REMITTANCE_MODE: "cast(null as varchar)"
+  TDS_REMITTANCE_PORTAL_REFERENCE_NUMBER: "cast(null as varchar)"
+  TDS_SEPARATE_CHEQUE_INDICATOR: "cast(null as varchar)"
+  TDS_SEPARATE_PAYMENT_INDICATOR: "cast(null as varchar)"
+  TDS_SOURCE_SYSTEM_REFERENCE_NUMBER: "cast(null as varchar)"
+  TDS_WAIVED_INDICATOR: "cast(null as varchar)"
+  TDS_WAIVED_REASON: "cast(null as varchar)"
+  UGST_AMOUNT: "cast(null as varchar)"
+  UGST_RATE: "cast(null as varchar)"
+  UTGST_AMOUNT: "cast(null as varchar)"
+  VAT_REGISTRATION_NUMBER: "cast(null as varchar)"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!record_source'
 {%- endset -%}

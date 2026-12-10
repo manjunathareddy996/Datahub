@@ -12,7 +12,7 @@
 --   * PARTY_SYSTEM_HKEY = hash(PARTY_HKEY, SOURCE_SYSTEM) is the merged sat's key; PARTY_HKEY is kept for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of that system, never current_timestamp.
 --   * The variant columns are part of the HASHDIFF.
-{%- set payload = ['AADHAAR_NUMBER', 'AADHAAR_VERIFICATION_STATUS', 'AGE_PROOF_TYPE', 'CIN_NUMBER', 'CKYCNUMBER', 'DRIVING_LICENCE_EXPIRY_DATE', 'DRIVING_LICENCE_NUMBER', 'EIA_NUMBER', 'FORM60INDICATOR', 'GSTIN', 'GST_REGISTRATION_STATUS', 'GST_TAXPAYER_TYPE', 'IDENTIFICATION_EXPIRY_DATE', 'IDENTIFICATION_ISSUE_DATE', 'IDENTIFICATION_ISSUING_AUTHORITY', 'IDENTIFICATION_NUMBER', 'IDENTIFICATION_TYPE_CODE', 'IDENTIFICATION_VERIFIED_INDICATOR', 'INSURANCEREPOSITORYNAME', 'NREGA_CARD_NUMBER', 'OVD_CATEGORY', 'PAN_NUMBER', 'PAN_VERIFICATION_STATUS', 'PASSPORTEXPIRYDATE', 'PASSPORT_NUMBER', 'TAN_NUMBER', 'VATREGISTRATIONNUMBER', 'VOTER_ID_NUMBER'] %}
+{%- set payload = ['AADHAAR_NUMBER', 'AADHAAR_VERIFICATION_STATUS', 'ADDRESSPROOFTYPE', 'AGE_PROOF_TYPE', 'CIN_NUMBER', 'CKYCNUMBER', 'DRIVING_LICENCE_EXPIRY_DATE', 'DRIVING_LICENCE_NUMBER', 'EIAACCOUNTDETAILS', 'EIA_AVAILABLE_INDICATOR', 'EIA_CREDIT_REQUIRED_INDICATOR', 'EIA_LINKED_DATE', 'EIA_NUMBER', 'EIA_REQUIRED_INDICATOR', 'FORM60INDICATOR', 'GSTIN', 'GST_REGISTRATION_STATUS', 'GST_TAXPAYER_TYPE', 'IDENTIFICATION_EXPIRY_DATE', 'IDENTIFICATION_ISSUE_DATE', 'IDENTIFICATION_ISSUING_AUTHORITY', 'IDENTIFICATION_NUMBER', 'IDENTIFICATION_TYPE_CODE', 'IDENTIFICATION_VERIFIED_INDICATOR', 'INSURANCEREPOSITORYNAME', 'NAMEASPERIDENTIFICATION', 'NREGA_CARD_NUMBER', 'OVDCATEGORYOTHERDETAIL', 'OVD_CATEGORY', 'PAN_NUMBER', 'PAN_VERIFICATION_STATUS', 'PASSPORTEXPIRYDATE', 'PASSPORT_FILE_NUMBER', 'PASSPORT_ISSUING_COUNTRY', 'PASSPORT_NUMBER', 'TAN_NUMBER', 'VATREGISTRATIONNUMBER', 'VOTER_ID_NUMBER'] %}
 with
 src_1 as (
     select
@@ -20,12 +20,18 @@ src_1 as (
         'OPUS' as SOURCE_SYSTEM,
         AADHAAR_NUMBER,
         cast(null as varchar) as AADHAAR_VERIFICATION_STATUS,
+        cast(null as varchar) as ADDRESSPROOFTYPE,
         AGE_PROOF_TYPE,
         cast(null as varchar) as CIN_NUMBER,
         CKYCNUMBER,
         cast(null as varchar) as DRIVING_LICENCE_EXPIRY_DATE,
         cast(null as varchar) as DRIVING_LICENCE_NUMBER,
+        cast(null as varchar) as EIAACCOUNTDETAILS,
+        cast(null as varchar) as EIA_AVAILABLE_INDICATOR,
+        cast(null as varchar) as EIA_CREDIT_REQUIRED_INDICATOR,
+        cast(null as varchar) as EIA_LINKED_DATE,
         EIA_NUMBER,
+        cast(null as varchar) as EIA_REQUIRED_INDICATOR,
         cast(null as varchar) as FORM60INDICATOR,
         GSTIN,
         GST_REGISTRATION_STATUS,
@@ -37,11 +43,15 @@ src_1 as (
         cast(null as varchar) as IDENTIFICATION_TYPE_CODE,
         cast(null as varchar) as IDENTIFICATION_VERIFIED_INDICATOR,
         cast(null as varchar) as INSURANCEREPOSITORYNAME,
+        cast(null as varchar) as NAMEASPERIDENTIFICATION,
         cast(null as varchar) as NREGA_CARD_NUMBER,
+        cast(null as varchar) as OVDCATEGORYOTHERDETAIL,
         cast(null as varchar) as OVD_CATEGORY,
         PAN_NUMBER,
         cast(null as varchar) as PAN_VERIFICATION_STATUS,
         cast(null as varchar) as PASSPORTEXPIRYDATE,
+        cast(null as varchar) as PASSPORT_FILE_NUMBER,
+        cast(null as varchar) as PASSPORT_ISSUING_COUNTRY,
         PASSPORT_NUMBER,
         TAN_NUMBER,
         VATREGISTRATIONNUMBER,
@@ -57,12 +67,18 @@ src_2 as (
         'OPUS' as SOURCE_SYSTEM,
         AADHAAR_NUMBER,
         cast(null as varchar) as AADHAAR_VERIFICATION_STATUS,
+        cast(null as varchar) as ADDRESSPROOFTYPE,
         cast(null as varchar) as AGE_PROOF_TYPE,
         cast(null as varchar) as CIN_NUMBER,
         cast(null as variant) as CKYCNUMBER,
         cast(null as varchar) as DRIVING_LICENCE_EXPIRY_DATE,
         cast(null as varchar) as DRIVING_LICENCE_NUMBER,
+        cast(null as varchar) as EIAACCOUNTDETAILS,
+        cast(null as varchar) as EIA_AVAILABLE_INDICATOR,
+        cast(null as varchar) as EIA_CREDIT_REQUIRED_INDICATOR,
+        cast(null as varchar) as EIA_LINKED_DATE,
         EIA_NUMBER,
+        cast(null as varchar) as EIA_REQUIRED_INDICATOR,
         cast(null as varchar) as FORM60INDICATOR,
         GSTIN,
         cast(null as varchar) as GST_REGISTRATION_STATUS,
@@ -74,11 +90,15 @@ src_2 as (
         cast(null as varchar) as IDENTIFICATION_TYPE_CODE,
         cast(null as varchar) as IDENTIFICATION_VERIFIED_INDICATOR,
         cast(null as varchar) as INSURANCEREPOSITORYNAME,
+        cast(null as varchar) as NAMEASPERIDENTIFICATION,
         cast(null as varchar) as NREGA_CARD_NUMBER,
+        cast(null as varchar) as OVDCATEGORYOTHERDETAIL,
         cast(null as varchar) as OVD_CATEGORY,
         cast(null as variant) as PAN_NUMBER,
         cast(null as varchar) as PAN_VERIFICATION_STATUS,
         cast(null as varchar) as PASSPORTEXPIRYDATE,
+        cast(null as varchar) as PASSPORT_FILE_NUMBER,
+        cast(null as varchar) as PASSPORT_ISSUING_COUNTRY,
         PASSPORT_NUMBER,
         cast(null as varchar) as TAN_NUMBER,
         cast(null as varchar) as VATREGISTRATIONNUMBER,
@@ -94,12 +114,18 @@ src_3 as (
         'MAXIMUS' as SOURCE_SYSTEM,
         AADHAAR_NUMBER,
         AADHAAR_VERIFICATION_STATUS,
+        ADDRESSPROOFTYPE,
         AGE_PROOF_TYPE,
         CIN_NUMBER,
         CKYCNUMBER,
         DRIVING_LICENCE_EXPIRY_DATE,
         DRIVING_LICENCE_NUMBER,
+        EIAACCOUNTDETAILS,
+        EIA_AVAILABLE_INDICATOR,
+        EIA_CREDIT_REQUIRED_INDICATOR,
+        EIA_LINKED_DATE,
         EIA_NUMBER,
+        EIA_REQUIRED_INDICATOR,
         FORM60INDICATOR,
         GSTIN,
         GST_REGISTRATION_STATUS,
@@ -111,11 +137,15 @@ src_3 as (
         IDENTIFICATION_TYPE_CODE,
         IDENTIFICATION_VERIFIED_INDICATOR,
         INSURANCEREPOSITORYNAME,
+        NAMEASPERIDENTIFICATION,
         NREGA_CARD_NUMBER,
+        OVDCATEGORYOTHERDETAIL,
         OVD_CATEGORY,
         PAN_NUMBER,
         PAN_VERIFICATION_STATUS,
         PASSPORTEXPIRYDATE,
+        PASSPORT_FILE_NUMBER,
+        PASSPORT_ISSUING_COUNTRY,
         PASSPORT_NUMBER,
         TAN_NUMBER,
         cast(null as varchar) as VATREGISTRATIONNUMBER,
@@ -131,12 +161,18 @@ src_4 as (
         'MAXIMUS' as SOURCE_SYSTEM,
         AADHAAR_NUMBER,
         AADHAAR_VERIFICATION_STATUS,
+        cast(null as varchar) as ADDRESSPROOFTYPE,
         AGE_PROOF_TYPE,
         CIN_NUMBER,
         CKYCNUMBER,
         DRIVING_LICENCE_EXPIRY_DATE,
         DRIVING_LICENCE_NUMBER,
+        cast(null as varchar) as EIAACCOUNTDETAILS,
+        cast(null as varchar) as EIA_AVAILABLE_INDICATOR,
+        cast(null as varchar) as EIA_CREDIT_REQUIRED_INDICATOR,
+        cast(null as varchar) as EIA_LINKED_DATE,
         EIA_NUMBER,
+        cast(null as varchar) as EIA_REQUIRED_INDICATOR,
         cast(null as varchar) as FORM60INDICATOR,
         GSTIN,
         GST_REGISTRATION_STATUS,
@@ -148,11 +184,15 @@ src_4 as (
         cast(null as varchar) as IDENTIFICATION_TYPE_CODE,
         IDENTIFICATION_VERIFIED_INDICATOR,
         INSURANCEREPOSITORYNAME,
+        cast(null as varchar) as NAMEASPERIDENTIFICATION,
         NREGA_CARD_NUMBER,
+        cast(null as varchar) as OVDCATEGORYOTHERDETAIL,
         OVD_CATEGORY,
         PAN_NUMBER,
         PAN_VERIFICATION_STATUS,
         PASSPORTEXPIRYDATE,
+        cast(null as varchar) as PASSPORT_FILE_NUMBER,
+        cast(null as varchar) as PASSPORT_ISSUING_COUNTRY,
         PASSPORT_NUMBER,
         TAN_NUMBER,
         cast(null as varchar) as VATREGISTRATIONNUMBER,
@@ -179,6 +219,10 @@ stitched as (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as AADHAAR_VERIFICATION_STATUS,
+        first_value(ADDRESSPROOFTYPE) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as ADDRESSPROOFTYPE,
         first_value(AGE_PROOF_TYPE) ignore nulls over (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
@@ -195,10 +239,30 @@ stitched as (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as DRIVING_LICENCE_NUMBER,
+        first_value(EIAACCOUNTDETAILS) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as EIAACCOUNTDETAILS,
+        first_value(EIA_AVAILABLE_INDICATOR) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as EIA_AVAILABLE_INDICATOR,
+        first_value(EIA_CREDIT_REQUIRED_INDICATOR) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as EIA_CREDIT_REQUIRED_INDICATOR,
+        first_value(EIA_LINKED_DATE) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as EIA_LINKED_DATE,
         first_value(EIA_NUMBER) ignore nulls over (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as EIA_NUMBER,
+        first_value(EIA_REQUIRED_INDICATOR) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as EIA_REQUIRED_INDICATOR,
         first_value(FORM60INDICATOR) ignore nulls over (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
@@ -239,10 +303,18 @@ stitched as (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as INSURANCEREPOSITORYNAME,
+        first_value(NAMEASPERIDENTIFICATION) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as NAMEASPERIDENTIFICATION,
         first_value(NREGA_CARD_NUMBER) ignore nulls over (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as NREGA_CARD_NUMBER,
+        first_value(OVDCATEGORYOTHERDETAIL) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as OVDCATEGORYOTHERDETAIL,
         first_value(OVD_CATEGORY) ignore nulls over (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
@@ -255,6 +327,14 @@ stitched as (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as PASSPORTEXPIRYDATE,
+        first_value(PASSPORT_FILE_NUMBER) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as PASSPORT_FILE_NUMBER,
+        first_value(PASSPORT_ISSUING_COUNTRY) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as PASSPORT_ISSUING_COUNTRY,
         first_value(TAN_NUMBER) ignore nulls over (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
@@ -330,11 +410,17 @@ joined as (
         o.PARTY_HKEY,
         o.SOURCE_SYSTEM,
         o.AADHAAR_VERIFICATION_STATUS,
+        o.ADDRESSPROOFTYPE,
         o.AGE_PROOF_TYPE,
         o.CIN_NUMBER,
         o.DRIVING_LICENCE_EXPIRY_DATE,
         o.DRIVING_LICENCE_NUMBER,
+        o.EIAACCOUNTDETAILS,
+        o.EIA_AVAILABLE_INDICATOR,
+        o.EIA_CREDIT_REQUIRED_INDICATOR,
+        o.EIA_LINKED_DATE,
         o.EIA_NUMBER,
+        o.EIA_REQUIRED_INDICATOR,
         o.FORM60INDICATOR,
         o.GST_REGISTRATION_STATUS,
         o.GST_TAXPAYER_TYPE,
@@ -345,10 +431,14 @@ joined as (
         o.IDENTIFICATION_TYPE_CODE,
         o.IDENTIFICATION_VERIFIED_INDICATOR,
         o.INSURANCEREPOSITORYNAME,
+        o.NAMEASPERIDENTIFICATION,
         o.NREGA_CARD_NUMBER,
+        o.OVDCATEGORYOTHERDETAIL,
         o.OVD_CATEGORY,
         o.PAN_VERIFICATION_STATUS,
         o.PASSPORTEXPIRYDATE,
+        o.PASSPORT_FILE_NUMBER,
+        o.PASSPORT_ISSUING_COUNTRY,
         o.TAN_NUMBER,
         o.VATREGISTRATIONNUMBER,
         v_AADHAAR_NUMBER.AADHAAR_NUMBER::variant as AADHAAR_NUMBER,

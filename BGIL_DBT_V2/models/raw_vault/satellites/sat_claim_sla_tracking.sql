@@ -12,7 +12,10 @@ src_extra_columns:
   - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
+  - 'CASE_MANAGEMENT_INDICATOR'
   - 'LAST_ACTION_DATE'
+  - 'LOSS_MANAGEMENT_CASE_STATUS'
+  - 'LOSS_MANAGEMENT_INTERIM_UPDATE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'SOURCE_SYSTEM'
 {%- endset -%}

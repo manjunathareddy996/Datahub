@@ -8,6 +8,7 @@ src_extra_columns:
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CONDITION_DESCRIPTION'
+  - 'SUB_CONDITION_VALUE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

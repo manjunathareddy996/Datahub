@@ -21,10 +21,12 @@
     'DISCOUNT_PERCENTAGE',
     'GROSS_PREMIUM',
     'LOADING_AMOUNT',
-    'NET_PREMIUM'
+    'NET_PREMIUM',
+    'SPECIAL_DISCOUNT_AMOUNT',
+    'SPECIAL_DISCOUNT_PERCENTAGE'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_fintxn_premium_opus_trv', 'system': 'OPUS', 'columns': ['BASE_PREMIUM', 'COLLECTION_MODE', 'DISCOUNT_AMOUNT', 'DISCOUNT_PERCENTAGE', 'GROSS_PREMIUM', 'LOADING_AMOUNT', 'NET_PREMIUM']},
+    {'model': 'sat_fintxn_premium_opus_trv', 'system': 'OPUS', 'columns': ['BASE_PREMIUM', 'COLLECTION_MODE', 'DISCOUNT_AMOUNT', 'DISCOUNT_PERCENTAGE', 'GROSS_PREMIUM', 'LOADING_AMOUNT', 'NET_PREMIUM', 'SPECIAL_DISCOUNT_AMOUNT', 'SPECIAL_DISCOUNT_PERCENTAGE']},
     {'model': 'sat_fintxn_premium_maxi_trv', 'system': 'MAXIMUS', 'columns': ['COLLECTION_MODE']}
 ] %}
 with

@@ -1,10 +1,8 @@
 {{ config(materialized='view') }}
--- stg2 for PARTY_ONBOARDING_JOURNEY_MT: single source (NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW), so no stitch. stg1 -> stg2 -> lob sat.
--- Hashes PARTY_HKEY and HASHDIFF directly on the stg1 rows. Every row is passed on; automate_dv.sat keeps
--- only the rows whose HASHDIFF changed (per key, ordered by LOAD_DATETIME).
--- RECORD_SOURCE = source table name only; it is not in the HASHDIFF.
+-- stg2 for PARTY_ONBOARDING_JOURNEY_MT: hashes PARTY_HKEY and HASHDIFF on the stitched row (stitch_party_onboarding_journey_mt).
+-- RECORD_SOURCE and LOAD_DATETIME come from the stitch; RECORD_SOURCE is not in the HASHDIFF.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__uwr_pol_prp_pp_sp_pv'
+source_model: 'stitch_party_onboarding_journey_mt'
 hashed_columns:
   PARTY_HKEY: 'PARTY_NK'
   HASHDIFF:
@@ -14,19 +12,26 @@ hashed_columns:
       - 'ONBOARDING_START_DATE'
       - 'PREVIOUS_EMPLOYER_NAME'
       - 'PRIOR_WORK_EXPERIENCE_YEARS'
+      - 'APPLICATION_REJECTION_REASON'
+      - 'APPOINTMENT_CATEGORY'
+      - 'APPOINTMENT_ISSUE_DATE'
+      - 'CANDIDATE_BACKGROUND_SUMMARY'
+      - 'IRDA_CODE_EXAMINATION_DETAILS'
+      - 'PARTY_DECLARATION_TEXT'
+      - 'PREVIOUS_EMPLOYER_LOCATION'
+      - 'PREVIOUS_EMPLOYER_PARENT_INTERMEDIARY_CODE'
+      - 'PREVIOUS_EMPLOYER_PARENT_SUB_INTERMEDIARY_CODE'
+      - 'PREVIOUS_NON_GENERAL_INSURER_NAME'
+      - 'PRIOR_FINANCIAL_SECTOR_EXPERIENCE'
+      - 'REASON_FOR_LEAVING_PREVIOUS_EMPLOYER'
+      - 'RESIGNATION_ACCEPTANCE_DATE'
+      - 'RESIGNATION_SUBMISSION_DATE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "nullif(trim(case when nullif(trim(w0_party_code),'') is not null then nullif(trim(w0_party_code), '') end),'')"
-  PARTY_NK: "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(w0_party_code),'') is not null then nullif(trim(w0_party_code), '') end),''))"
-  EXAMINATION_REFERENCE: "exam_details"
-  ONBOARDING_START_DATE: "application_date::timestamp_ntz"
-  PREVIOUS_EMPLOYER_NAME: "previous_company_name"
-  PRIOR_WORK_EXPERIENCE_YEARS: "no_of_years_of_work_experience"
-  LOAD_DATETIME: "REC_REFRESH_AT"
-  RECORD_SOURCE: '!NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
+  PARTY_NK: "'HUB_PARTY|' || PARENT_BK"
 {%- endset -%}
 {% set metadata_dict = fromyaml(yaml_metadata) %}
-{{ automate_dv.stage(include_source_columns=false,
+{{ automate_dv.stage(include_source_columns=true,
                       source_model=metadata_dict['source_model'],
                       hashed_columns=metadata_dict['hashed_columns'],
                       derived_columns=metadata_dict['derived_columns']) }}

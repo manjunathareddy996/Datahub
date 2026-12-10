@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for CLAIM_PA_DETAIL_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for CLAIM_PA_DETAIL_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mt__claim_pa_detail'
 src_pk: 'CLAIM_HKEY'
@@ -9,6 +9,10 @@ src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'DISABILITY_PERCENTAGE'
   - 'DISABILITY_TYPE'
+  - 'DEATH_INDICATOR'
+  - 'DEATH_OR_HOSPITALISATION_INDICATOR'
+  - 'DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR'
+  - 'DECEASED_INSURED_WITH_INSURER_INDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

@@ -42,9 +42,36 @@
             {'expr': 'parent_co', 'tgt': 'parent_entity_name', 'cast': None}
         ],
         'source_tag': 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
+    },
+    {
+        'model': 'stg_mp__pd_prop_sp_pv',
+        'alias': 't2',
+        'key_expr': 'bagic_employee_code',
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'alternate_location_details', 'tgt': 'alternatelocationdetails', 'cast': None},
+            {'expr': 'business_details', 'tgt': 'business_description', 'cast': None},
+            {'expr': 'sector_selection', 'tgt': 'businesssectorcode', 'cast': None},
+            {'expr': 'client_geography', 'tgt': 'clientgeography', 'cast': None},
+            {'expr': 'address_of_the_coordinating_office', 'tgt': 'coordinatingofficeaddress', 'cast': None},
+            {'expr': 'credit_limit_cin_no', 'tgt': 'creditlimitcinnumber', 'cast': None},
+            {'expr': 'staff_strength_for_bagic', 'tgt': 'dedicatedstaffcountforinsurer', 'cast': None},
+            {'expr': 'team_leader_for_bagic', 'tgt': 'dedicatedteamleadercountforinsurer', 'cast': None},
+            {'expr': 'type_of_government', 'tgt': 'governmentbodytype', 'cast': None},
+            {'expr': 'infrastructure_subsector', 'tgt': 'infrastructure_sub_sector', 'cast': None},
+            {'expr': 'other_entities', 'tgt': 'otherrelatedentities', 'cast': None},
+            {'expr': 'ownership', 'tgt': 'ownershiptype', 'cast': None},
+            {'expr': 'is_the_organisation_a_registered_business_trust', 'tgt': 'registered_business_trust_indicator', 'cast': None},
+            {'expr': 'are_you_registered_company', 'tgt': 'registered_company_indicator', 'cast': None},
+            {'expr': 'business_company', 'tgt': 'represented_business_name', 'cast': None},
+            {'expr': 'team_leader_total', 'tgt': 'totalteamleadercount', 'cast': None},
+            {'expr': 'total_team_strength', 'tgt': 'totalteamstrength', 'cast': None},
+            {'expr': 'year_of_establishment_of_contractors_firm', 'tgt': 'yearofestablishment', 'cast': None}
+        ],
+        'source_tag': 'pd_prop_sp_pv'
     }
 ] -%}
-{%- set output_columns = ['annual_turnover', 'business_registration_number', 'date_of_incorporation', 'group_name', 'industry_code', 'industry_description', 'legal_constitution_type', 'msme_category', 'msme_indicator', 'nature_of_business', 'numberofemployees', 'paid_up_capital', 'parent_entity_name'] -%}
+{%- set output_columns = ['annual_turnover', 'business_registration_number', 'date_of_incorporation', 'group_name', 'industry_code', 'industry_description', 'legal_constitution_type', 'msme_category', 'msme_indicator', 'nature_of_business', 'numberofemployees', 'paid_up_capital', 'parent_entity_name', 'alternatelocationdetails', 'business_description', 'businesssectorcode', 'clientgeography', 'coordinatingofficeaddress', 'creditlimitcinnumber', 'dedicatedstaffcountforinsurer', 'dedicatedteamleadercountforinsurer', 'governmentbodytype', 'infrastructure_sub_sector', 'otherrelatedentities', 'ownershiptype', 'registered_business_trust_indicator', 'registered_company_indicator', 'represented_business_name', 'totalteamleadercount', 'totalteamstrength', 'yearofestablishment'] -%}
 {%- set coalesce_rules = {
     'annual_turnover': ['t1'],
     'business_registration_number': ['t0', 't1'],
@@ -58,7 +85,25 @@
     'nature_of_business': ['t1'],
     'numberofemployees': ['t1'],
     'paid_up_capital': ['t1'],
-    'parent_entity_name': ['t1']
+    'parent_entity_name': ['t1'],
+    'alternatelocationdetails': ['t2'],
+    'business_description': ['t2'],
+    'businesssectorcode': ['t2'],
+    'clientgeography': ['t2'],
+    'coordinatingofficeaddress': ['t2'],
+    'creditlimitcinnumber': ['t2'],
+    'dedicatedstaffcountforinsurer': ['t2'],
+    'dedicatedteamleadercountforinsurer': ['t2'],
+    'governmentbodytype': ['t2'],
+    'infrastructure_sub_sector': ['t2'],
+    'otherrelatedentities': ['t2'],
+    'ownershiptype': ['t2'],
+    'registered_business_trust_indicator': ['t2'],
+    'registered_company_indicator': ['t2'],
+    'represented_business_name': ['t2'],
+    'totalteamleadercount': ['t2'],
+    'totalteamstrength': ['t2'],
+    'yearofestablishment': ['t2']
 } %}
 with
 {%- for src in sources %}

@@ -15,6 +15,8 @@ hashed_columns:
       - 'GROSS_PREMIUM'
       - 'LOADING_AMOUNT'
       - 'NET_PREMIUM'
+      - 'SPECIAL_DISCOUNT_AMOUNT'
+      - 'SPECIAL_DISCOUNT_PERCENTAGE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   FINANCIAL_TRANSACTION_NK: "'HUB_FINANCIAL_TRANSACTION|' || PARENT_BK"

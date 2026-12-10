@@ -16,6 +16,8 @@ hashed_columns:
       - 'TRIP_START_DATE'
       - 'TRIP_TYPE'
       - 'VISA_TYPE'
+      - 'ALTITUDE_LIMIT'
+      - 'MODE_OF_TRANSPORT'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || PARENT_BK"

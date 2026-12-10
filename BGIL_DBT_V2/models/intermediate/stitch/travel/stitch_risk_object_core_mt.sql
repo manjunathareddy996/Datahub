@@ -37,7 +37,8 @@
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'risk_code', 'tgt': 'risk_class_code', 'cast': None},
-            {'expr': 'risk_desc', 'tgt': 'risk_object_description', 'cast': None}
+            {'expr': 'risk_desc', 'tgt': 'risk_object_description', 'cast': None},
+            {'expr': 'risk_serial_number', 'tgt': 'risk_line_sequence_number', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS'
     },
@@ -50,7 +51,9 @@
             {'expr': 'number_of_mandays', 'tgt': 'exposure_quantity', 'cast': None},
             {'expr': 'unit', 'tgt': 'exposure_unit', 'cast': None},
             {'expr': 'coalesce(insuredinterest, insured_interest)', 'tgt': 'risk_object_description', 'cast': None},
-            {'expr': 'risk_type', 'tgt': 'risk_object_type', 'cast': None}
+            {'expr': 'risk_type', 'tgt': 'risk_object_type', 'cast': None},
+            {'expr': 'entry_date', 'tgt': 'risk_entry_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'forex_rate_at_risk_level', 'tgt': 'risk_level_exchange_rate', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -75,19 +78,24 @@
             {'expr': 'number_of_mandays', 'tgt': 'exposure_quantity', 'cast': None},
             {'expr': 'unit', 'tgt': 'exposure_unit', 'cast': None},
             {'expr': 'coalesce(insuredinterest, insured_interest)', 'tgt': 'risk_object_description', 'cast': None},
-            {'expr': 'risk_type', 'tgt': 'risk_object_type', 'cast': None}
+            {'expr': 'risk_type', 'tgt': 'risk_object_type', 'cast': None},
+            {'expr': 'entry_date', 'tgt': 'risk_entry_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'forex_rate_at_risk_level', 'tgt': 'risk_level_exchange_rate', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST_RISK_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['exposure_quantity', 'exposure_unit', 'risk_class_code', 'risk_object_description', 'risk_object_reference_number', 'risk_object_type'] -%}
+{%- set output_columns = ['exposure_quantity', 'exposure_unit', 'risk_class_code', 'risk_object_description', 'risk_object_reference_number', 'risk_object_type', 'risk_entry_date', 'risk_level_exchange_rate', 'risk_line_sequence_number'] -%}
 {%- set coalesce_rules = {
     'exposure_quantity': ['t3', 't5'],
     'exposure_unit': ['t3', 't5'],
     'risk_class_code': ['t0', 't2'],
     'risk_object_description': ['t0', 't1', 't2', 't3', 't4', 't5'],
     'risk_object_reference_number': ['t4'],
-    'risk_object_type': ['t3', 't4', 't5']
+    'risk_object_type': ['t3', 't4', 't5'],
+    'risk_entry_date': ['t3', 't5'],
+    'risk_level_exchange_rate': ['t3', 't5'],
+    'risk_line_sequence_number': ['t2']
 } %}
 with
 {%- for src in sources %}

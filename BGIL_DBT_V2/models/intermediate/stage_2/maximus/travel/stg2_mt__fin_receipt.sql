@@ -14,6 +14,8 @@ hashed_columns:
       - 'RECEIPT_DATE'
       - 'RECEIPT_NUMBER'
       - 'RECEIPT_TYPE'
+      - 'COLLECTION_DATE'
+      - 'PORTAL_PAYMENT_MODE_CODE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   FINANCIAL_TRANSACTION_NK: "'HUB_FINANCIAL_TRANSACTION|' || PARENT_BK"

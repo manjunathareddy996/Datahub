@@ -10,6 +10,8 @@ src_payload:
   - 'COVERAGE_DESCRIPTION'
   - 'COVERAGE_NAME'
   - 'PERIL_COVERED'
+  - 'COVERAGE_PLAN_VARIANT'
+  - 'LEADING_COVER_INDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

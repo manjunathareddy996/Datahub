@@ -12,7 +12,7 @@
 --   * LOCATION_SYSTEM_HKEY = hash(LOCATION_HKEY, SOURCE_SYSTEM) is the merged sat's key; LOCATION_HKEY is kept for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of that system, never current_timestamp.
 --   * The variant columns are part of the HASHDIFF.
-{%- set payload = ['ADDRESS', 'ADDRESS_TYPE_CODE', 'BUILDING_NAME', 'CARE_OF_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DISTRICT', 'DOOR_NUMBER', 'LANDMARK', 'LOCALITY', 'POSTAL_CODE', 'POST_OFFICE_NAME', 'STATE_CODE', 'STATE_NAME', 'STREET_NAME'] %}
+{%- set payload = ['ADDRESS', 'ADDRESS_TYPE_CODE', 'BUILDING_NAME', 'CARE_OF_NAME', 'CITY', 'COUNTRY_CODE', 'COUNTRY_NAME', 'DISTRICT', 'DOOR_NUMBER', 'FULL_ADDRESS_TEXT', 'LANDMARK', 'LOCALITY', 'POSTAL_CODE', 'POST_OFFICE_NAME', 'STATE_CODE', 'STATE_NAME', 'STREET_NAME'] %}
 with
 src_1 as (
     select
@@ -27,6 +27,7 @@ src_1 as (
         COUNTRY_NAME,
         cast(null as varchar) as DISTRICT,
         DOOR_NUMBER,
+        cast(null as varchar) as FULL_ADDRESS_TEXT,
         cast(null as varchar) as LANDMARK,
         cast(null as varchar) as LOCALITY,
         POSTAL_CODE,
@@ -52,6 +53,7 @@ src_2 as (
         COUNTRY_NAME,
         cast(null as varchar) as DISTRICT,
         cast(null as varchar) as DOOR_NUMBER,
+        cast(null as varchar) as FULL_ADDRESS_TEXT,
         cast(null as varchar) as LANDMARK,
         cast(null as varchar) as LOCALITY,
         POSTAL_CODE,
@@ -77,6 +79,7 @@ src_3 as (
         COUNTRY_NAME,
         DISTRICT,
         cast(null as varchar) as DOOR_NUMBER,
+        FULL_ADDRESS_TEXT,
         LANDMARK,
         LOCALITY,
         POSTAL_CODE,
@@ -102,6 +105,7 @@ src_4 as (
         COUNTRY_NAME,
         DISTRICT,
         cast(null as varchar) as DOOR_NUMBER,
+        FULL_ADDRESS_TEXT,
         LANDMARK,
         LOCALITY,
         POSTAL_CODE,
@@ -159,6 +163,10 @@ stitched as (
             partition by LOCATION_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as DOOR_NUMBER,
+        first_value(FULL_ADDRESS_TEXT) ignore nulls over (
+            partition by LOCATION_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as FULL_ADDRESS_TEXT,
         first_value(LANDMARK) ignore nulls over (
             partition by LOCATION_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
@@ -216,6 +224,7 @@ joined as (
         o.COUNTRY_NAME,
         o.DISTRICT,
         o.DOOR_NUMBER,
+        o.FULL_ADDRESS_TEXT,
         o.LANDMARK,
         o.LOCALITY,
         o.POSTAL_CODE,

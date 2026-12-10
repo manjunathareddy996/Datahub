@@ -12,6 +12,9 @@ hashed_columns:
       - 'OCCUPATION_CODE'
       - 'OCCUPATION_DESCRIPTION'
       - 'PROFESSIONAL_REGISTRATION_NUMBER'
+      - 'EMPLOYER_DETAILS_NARRATIVE'
+      - 'PRIMARY_PROFESSION'
+      - 'USED_CAR_DEALER_OCCUPATION_INDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || PARENT_BK"

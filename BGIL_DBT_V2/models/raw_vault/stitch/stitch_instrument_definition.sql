@@ -20,10 +20,11 @@
     'BANK_NAME',
     'CARD_NUMBER_MASKED',
     'CARD_TYPE',
-    'INSTRUMENT_STATUS'
+    'INSTRUMENT_STATUS',
+    'PAYMENTGATEWAYNAME'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_instrument_definition_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CARD_NUMBER_MASKED', 'CARD_TYPE']},
+    {'model': 'sat_instrument_definition_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CARD_NUMBER_MASKED', 'CARD_TYPE', 'PAYMENTGATEWAYNAME']},
     {'model': 'sat_instrument_definition_maxi_trv', 'system': 'MAXIMUS', 'columns': ['ACCOUNT_CATEGORY_CODE', 'ACCOUNT_TYPE', 'BANK_BRANCH_CODE', 'BANK_NAME', 'INSTRUMENT_STATUS']}
 ] %}
 with

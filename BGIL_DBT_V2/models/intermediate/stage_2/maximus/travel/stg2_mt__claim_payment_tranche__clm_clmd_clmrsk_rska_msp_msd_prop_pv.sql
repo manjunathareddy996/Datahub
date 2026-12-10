@@ -21,6 +21,22 @@ hashed_columns:
       - 'PAYMENT_MODE'
       - 'PAYMENT_TYPE'
       - 'STATUS'
+      - 'AOL_MODE_CODE'
+      - 'CASHLESS_CLAIM_TYPE'
+      - 'DAMAGE_TYPE_CODE'
+      - 'FIXED_DEPOSIT_RECEIPT_FAVOURING_NAME'
+      - 'FIXED_DEPOSIT_RECEIPT_TENURE'
+      - 'INTEREST_AMOUNT'
+      - 'PAYABLE_INDICATOR'
+      - 'PAYMENT_AUTHORISATION_DATE'
+      - 'PAYMENT_DUE_DATE'
+      - 'PAYMENT_NARRATION'
+      - 'PAYMENT_REFERENCE_NUMBER'
+      - 'PAYMENT_RELEASE_CONFIRMED_INDICATOR'
+      - 'PAYMENT_REMARKS'
+      - 'POLICY_SECTION_CODE'
+      - 'PORTAL_PAYMENT_REFERENCE_NUMBER'
+      - 'RESERVE_HEAD_CODE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
@@ -35,6 +51,22 @@ derived_columns:
   PAYMENT_MODE: "payment_mode"
   PAYMENT_TYPE: "type_of_payment"
   STATUS: "payment_status"
+  AOL_MODE_CODE: "cast(null as varchar)"
+  CASHLESS_CLAIM_TYPE: "cast(null as varchar)"
+  DAMAGE_TYPE_CODE: "cast(null as varchar)"
+  FIXED_DEPOSIT_RECEIPT_FAVOURING_NAME: "fdr_favoring"
+  FIXED_DEPOSIT_RECEIPT_TENURE: "fdr_period"
+  INTEREST_AMOUNT: "cast(null as varchar)"
+  PAYABLE_INDICATOR: "cast(null as varchar)"
+  PAYMENT_AUTHORISATION_DATE: "cast(null as varchar)"
+  PAYMENT_DUE_DATE: "cast(null as varchar)"
+  PAYMENT_NARRATION: "reference_text"
+  PAYMENT_REFERENCE_NUMBER: "payment_reference_no"
+  PAYMENT_RELEASE_CONFIRMED_INDICATOR: "confirm_payment"
+  PAYMENT_REMARKS: "cast(null as varchar)"
+  POLICY_SECTION_CODE: "cast(null as varchar)"
+  PORTAL_PAYMENT_REFERENCE_NUMBER: "portal_payment_reference_number"
+  RESERVE_HEAD_CODE: "cast(null as varchar)"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
 {%- endset -%}

@@ -9,6 +9,8 @@ src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'EXPENSE_SHARE_AMOUNT'
   - 'LEADER_INDICATOR'
+  - 'CO_INSURANCE_APPLICABLE_INDICATOR'
+  - 'CO_INSURANCE_LOSS_RESERVE_AMOUNT'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

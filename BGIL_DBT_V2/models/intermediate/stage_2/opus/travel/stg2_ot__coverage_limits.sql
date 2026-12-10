@@ -10,6 +10,9 @@ hashed_columns:
     columns:
       - 'DEDUCTIBLE_AMOUNT'
       - 'LIMIT_AMOUNT'
+      - 'CURRENCY_CODE'
+      - 'DEDUCTIBLE_DESCRIPTION'
+      - 'LIMIT_DESCRIPTION'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   COVERAGE_NK: "'HUB_COVERAGE|' || PARENT_BK"

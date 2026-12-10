@@ -12,7 +12,7 @@
 --   * PARTY_SYSTEM_HKEY = hash(PARTY_HKEY, SOURCE_SYSTEM) is the merged sat's key; PARTY_HKEY is kept for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of that system, never current_timestamp.
 --   * The variant columns are part of the HASHDIFF.
-{%- set payload = ['ALTERNATE_EMAIL_ADDRESS', 'ALTERNATE_MOBILE_NUMBER', 'CONTACT_POINT_USAGE', 'EMAIL_ADDRESS', 'FAX_NUMBER', 'LANDLINE_NUMBER', 'MOBILE_NUMBER', 'PREFERRED_CONTACT_TIME', 'SOCIALMEDIAHANDLE', 'STD_CODE'] %}
+{%- set payload = ['ALTERNATE_EMAIL_ADDRESS', 'ALTERNATE_MOBILE_NUMBER', 'CONTACTVERIFICATIONREQUIREDINDICATOR', 'CONTACT_PERSON_NAME', 'CONTACT_POINT_USAGE', 'EMAIL_ADDRESS', 'FAX_NUMBER', 'LANDLINE_NUMBER', 'MOBILE_NUMBER', 'PREFERRED_CONTACT_TIME', 'SOCIALMEDIAHANDLE', 'STD_CODE', 'WEBSITEURL'] %}
 with
 src_1 as (
     select
@@ -20,6 +20,8 @@ src_1 as (
         'OPUS' as SOURCE_SYSTEM,
         ALTERNATE_EMAIL_ADDRESS,
         ALTERNATE_MOBILE_NUMBER,
+        cast(null as varchar) as CONTACTVERIFICATIONREQUIREDINDICATOR,
+        cast(null as varchar) as CONTACT_PERSON_NAME,
         cast(null as varchar) as CONTACT_POINT_USAGE,
         EMAIL_ADDRESS,
         FAX_NUMBER,
@@ -28,6 +30,7 @@ src_1 as (
         PREFERRED_CONTACT_TIME,
         cast(null as varchar) as SOCIALMEDIAHANDLE,
         STD_CODE,
+        cast(null as varchar) as WEBSITEURL,
         LOAD_DATETIME,
         1 as SOURCE_RANK
     from {{ ref('sat_common_contact_opus_prtnr') }}
@@ -39,6 +42,8 @@ src_2 as (
         'OPUS' as SOURCE_SYSTEM,
         cast(null as variant) as ALTERNATE_EMAIL_ADDRESS,
         cast(null as varchar) as ALTERNATE_MOBILE_NUMBER,
+        cast(null as varchar) as CONTACTVERIFICATIONREQUIREDINDICATOR,
+        cast(null as varchar) as CONTACT_PERSON_NAME,
         cast(null as varchar) as CONTACT_POINT_USAGE,
         EMAIL_ADDRESS,
         FAX_NUMBER,
@@ -47,6 +52,7 @@ src_2 as (
         cast(null as varchar) as PREFERRED_CONTACT_TIME,
         cast(null as varchar) as SOCIALMEDIAHANDLE,
         cast(null as varchar) as STD_CODE,
+        cast(null as varchar) as WEBSITEURL,
         LOAD_DATETIME,
         2 as SOURCE_RANK
     from {{ ref('sat_common_contact_opus_trv') }}
@@ -58,6 +64,8 @@ src_3 as (
         'MAXIMUS' as SOURCE_SYSTEM,
         ALTERNATE_EMAIL_ADDRESS,
         ALTERNATE_MOBILE_NUMBER,
+        CONTACTVERIFICATIONREQUIREDINDICATOR,
+        CONTACT_PERSON_NAME,
         cast(null as varchar) as CONTACT_POINT_USAGE,
         EMAIL_ADDRESS,
         FAX_NUMBER,
@@ -66,6 +74,7 @@ src_3 as (
         cast(null as varchar) as PREFERRED_CONTACT_TIME,
         SOCIALMEDIAHANDLE,
         STD_CODE,
+        WEBSITEURL,
         LOAD_DATETIME,
         3 as SOURCE_RANK
     from {{ ref('sat_common_contact_maxi_prtnr') }}
@@ -77,6 +86,8 @@ src_4 as (
         'MAXIMUS' as SOURCE_SYSTEM,
         ALTERNATE_EMAIL_ADDRESS,
         ALTERNATE_MOBILE_NUMBER,
+        cast(null as varchar) as CONTACTVERIFICATIONREQUIREDINDICATOR,
+        cast(null as varchar) as CONTACT_PERSON_NAME,
         CONTACT_POINT_USAGE,
         EMAIL_ADDRESS,
         FAX_NUMBER,
@@ -85,6 +96,7 @@ src_4 as (
         cast(null as varchar) as PREFERRED_CONTACT_TIME,
         SOCIALMEDIAHANDLE,
         STD_CODE,
+        cast(null as varchar) as WEBSITEURL,
         LOAD_DATETIME,
         4 as SOURCE_RANK
     from {{ ref('sat_common_contact_maxi_trv') }}
@@ -107,6 +119,14 @@ stitched as (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as ALTERNATE_MOBILE_NUMBER,
+        first_value(CONTACTVERIFICATIONREQUIREDINDICATOR) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as CONTACTVERIFICATIONREQUIREDINDICATOR,
+        first_value(CONTACT_PERSON_NAME) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as CONTACT_PERSON_NAME,
         first_value(CONTACT_POINT_USAGE) ignore nulls over (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
@@ -127,6 +147,10 @@ stitched as (
             partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
             rows between unbounded preceding and unbounded following
         ) as STD_CODE,
+        first_value(WEBSITEURL) ignore nulls over (
+            partition by PARTY_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as WEBSITEURL,
         max(LOAD_DATETIME) over (partition by PARTY_HKEY, SOURCE_SYSTEM) as LOAD_DATETIME,
         SOURCE_RANK
     from unioned
@@ -176,11 +200,14 @@ joined as (
         o.PARTY_HKEY,
         o.SOURCE_SYSTEM,
         o.ALTERNATE_MOBILE_NUMBER,
+        o.CONTACTVERIFICATIONREQUIREDINDICATOR,
+        o.CONTACT_PERSON_NAME,
         o.CONTACT_POINT_USAGE,
         o.FAX_NUMBER,
         o.PREFERRED_CONTACT_TIME,
         o.SOCIALMEDIAHANDLE,
         o.STD_CODE,
+        o.WEBSITEURL,
         v_ALTERNATE_EMAIL_ADDRESS.ALTERNATE_EMAIL_ADDRESS::variant as ALTERNATE_EMAIL_ADDRESS,
         v_EMAIL_ADDRESS.EMAIL_ADDRESS::variant as EMAIL_ADDRESS,
         v_LANDLINE_NUMBER.LANDLINE_NUMBER::variant as LANDLINE_NUMBER,

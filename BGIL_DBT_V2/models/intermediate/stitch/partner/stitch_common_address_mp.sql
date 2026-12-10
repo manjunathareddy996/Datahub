@@ -69,12 +69,28 @@ t2 as (
     where parent_bk is not null
     qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
+t3_raw as (
+    select
+        case when coalesce(upper(trim(to_varchar(our_office_address))), upper(trim(to_varchar(current_permanent_overseas_address_line_2))), upper(trim(to_varchar(current_permanent_overseas_address_line_3))), upper(trim(to_varchar(current_permanent_overseas_address_city_town_village))), upper(trim(to_varchar(correspondence_local_address_district))), upper(trim(to_varchar(current_permanent_overseas_address_state_ut))), upper(trim(to_varchar(local_address_pin_code))), upper(trim(to_varchar(current_permanent_overseas_address_country)))) is null then null else md5(concat_ws('|', coalesce(upper(trim(to_varchar(our_office_address))), ''), coalesce(upper(trim(to_varchar(current_permanent_overseas_address_line_2))), ''), coalesce(upper(trim(to_varchar(current_permanent_overseas_address_line_3))), ''), coalesce(upper(trim(to_varchar(current_permanent_overseas_address_city_town_village))), ''), coalesce(upper(trim(to_varchar(correspondence_local_address_district))), ''), coalesce(upper(trim(to_varchar(current_permanent_overseas_address_state_ut))), ''), coalesce(upper(trim(to_varchar(local_address_pin_code))), ''), coalesce(upper(trim(to_varchar(current_permanent_overseas_address_country))), ''))) end as parent_bk,
+        nullif(trim(to_varchar(current_permanent_overseas_address_)), '') as full_address_text,
+        REC_REFRESH_AT as ldts,
+        'pd_prop_sp_pv' as ktag
+    from {{ ref('stg_mp__pd_prop_sp_pv') }}
+),
+t3 as (
+    select parent_bk, full_address_text, ldts
+    from t3_raw
+    where parent_bk is not null
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+),
 all_keys as (
     select parent_bk from t0
     union
     select parent_bk from t1
     union
     select parent_bk from t2
+    union
+    select parent_bk from t3
 ),
 v_address_rows as (
     select parent_bk, ktag, address__v as v, ldts from t0_raw
@@ -102,15 +118,18 @@ select
     coalesce(t0.postal_code, t1.postal_code, t2.postal_code) as postal_code,
     t1.post_office_name as post_office_name,
     coalesce(t0.state_name, t1.state_name, t2.state_name) as state_name,
+    t3.full_address_text as full_address_text,
     v_address.address::variant as address,
     array_to_string(array_distinct(array_construct_compact(
         case when t0.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS' end,
         case when t1.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS_ADDRESS_PROPERTY_PIVOT_VW' end,
-        case when t2.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end
+        case when t2.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end,
+        case when t3.parent_bk is not null then 'pd_prop_sp_pv' end
     )), ', ') as record_source,
-    greatest_ignore_nulls(t0.ldts, t1.ldts, t2.ldts) as load_datetime
+    greatest_ignore_nulls(t0.ldts, t1.ldts, t2.ldts, t3.ldts) as load_datetime
 from all_keys ak
 left join t0 on t0.parent_bk = ak.parent_bk
 left join t1 on t1.parent_bk = ak.parent_bk
 left join t2 on t2.parent_bk = ak.parent_bk
+left join t3 on t3.parent_bk = ak.parent_bk
 left join v_address on v_address.parent_bk = ak.parent_bk

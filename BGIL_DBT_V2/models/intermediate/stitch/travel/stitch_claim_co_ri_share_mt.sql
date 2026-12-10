@@ -15,7 +15,8 @@
         'key_expr': "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'leaderfollower', 'tgt': 'leader_indicator', 'cast': None}
+            {'expr': 'leaderfollower', 'tgt': 'leader_indicator', 'cast': None},
+            {'expr': 'coalesce(coinsurance_applicable, coinsurance_applicability)', 'tgt': 'co_insurance_applicable_indicator', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     },
@@ -28,12 +29,24 @@
             {'expr': 'coinsurance_expense_amount', 'tgt': 'expense_share_amount', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
+    },
+    {
+        'model': 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv',
+        'alias': 't2',
+        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'coinsurance_loss_reserve_inr', 'tgt': 'co_insurance_loss_reserve_amount', 'cast': None}
+        ],
+        'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['expense_share_amount', 'leader_indicator'] -%}
+{%- set output_columns = ['expense_share_amount', 'leader_indicator', 'co_insurance_applicable_indicator', 'co_insurance_loss_reserve_amount'] -%}
 {%- set coalesce_rules = {
     'expense_share_amount': ['t1'],
-    'leader_indicator': ['t0']
+    'leader_indicator': ['t0'],
+    'co_insurance_applicable_indicator': ['t0'],
+    'co_insurance_loss_reserve_amount': ['t2']
 } %}
 with
 {%- for src in sources %}

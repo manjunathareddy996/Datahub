@@ -17,19 +17,22 @@
 {%- set payload = [
     'BODY_MASS_INDEX',
     'CURRENT_MEDICATION_DETAIL',
+    'DISABILITY_BODY_LOCATION',
     'DISABILITY_INDICATOR',
     'DISABILITY_PERCENTAGE',
     'HEIGHT',
+    'ICD_DIAGNOSIS_CODE',
     'MATERNITYSTATUS',
     'PRE_EXISTING_DISEASE_DESCRIPTION',
     'SMOKERINDICATOR',
+    'SURGERY_HISTORY_DESCRIPTION',
     'WEIGHT'
 ] -%}
 {%- set sources = [
     {'model': 'sat_party_health_profile_opus_prtnr', 'system': 'OPUS', 'columns': ['BODY_MASS_INDEX', 'HEIGHT', 'MATERNITYSTATUS', 'SMOKERINDICATOR', 'WEIGHT']},
     {'model': 'sat_party_health_profile_opus_trv', 'system': 'OPUS', 'columns': ['PRE_EXISTING_DISEASE_DESCRIPTION']},
-    {'model': 'sat_party_health_profile_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['DISABILITY_INDICATOR', 'DISABILITY_PERCENTAGE', 'HEIGHT', 'PRE_EXISTING_DISEASE_DESCRIPTION', 'WEIGHT']},
-    {'model': 'sat_party_health_profile_maxi_trv', 'system': 'MAXIMUS', 'columns': ['CURRENT_MEDICATION_DETAIL', 'DISABILITY_INDICATOR', 'DISABILITY_PERCENTAGE', 'HEIGHT', 'PRE_EXISTING_DISEASE_DESCRIPTION', 'WEIGHT']}
+    {'model': 'sat_party_health_profile_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['DISABILITY_INDICATOR', 'DISABILITY_PERCENTAGE', 'HEIGHT', 'PRE_EXISTING_DISEASE_DESCRIPTION', 'WEIGHT', 'DISABILITY_BODY_LOCATION']},
+    {'model': 'sat_party_health_profile_maxi_trv', 'system': 'MAXIMUS', 'columns': ['CURRENT_MEDICATION_DETAIL', 'DISABILITY_INDICATOR', 'DISABILITY_PERCENTAGE', 'HEIGHT', 'PRE_EXISTING_DISEASE_DESCRIPTION', 'WEIGHT', 'DISABILITY_BODY_LOCATION', 'ICD_DIAGNOSIS_CODE', 'SURGERY_HISTORY_DESCRIPTION']}
 ] %}
 with
 {%- for s in sources %}

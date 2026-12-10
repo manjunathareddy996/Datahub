@@ -12,6 +12,7 @@ src_extra_columns:
   - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
+  - 'DEPOSIT_PREMIUM_BASIS'
   - 'DEPOSIT_PREMIUM_INDICATOR'
   - 'PRICING_EFFECTIVE_DATE'
   - 'RATE_BASIS'

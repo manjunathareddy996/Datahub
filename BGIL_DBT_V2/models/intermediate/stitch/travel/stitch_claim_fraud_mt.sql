@@ -26,7 +26,8 @@
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'investigation_id', 'tgt': 'investigation_reference', 'cast': None},
-            {'expr': 'investigation_status', 'tgt': 'investigation_status', 'cast': None}
+            {'expr': 'investigation_status', 'tgt': 'investigation_status', 'cast': None},
+            {'expr': 'non_disclosure', 'tgt': 'non_disclosure_indicator', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     },
@@ -46,15 +47,20 @@
         'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'investigation_number', 'tgt': 'investigation_reference', 'cast': None}
+            {'expr': 'investigation_number', 'tgt': 'investigation_reference', 'cast': None},
+            {'expr': 'severity_of_fraud', 'tgt': 'fraud_severity_grade', 'cast': None},
+            {'expr': 'non_disclosure', 'tgt': 'material_non_disclosure_indicator', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['investigation_reference', 'investigation_status'] -%}
+{%- set output_columns = ['investigation_reference', 'investigation_status', 'fraud_severity_grade', 'material_non_disclosure_indicator', 'non_disclosure_indicator'] -%}
 {%- set coalesce_rules = {
     'investigation_reference': ['t1', 't3'],
-    'investigation_status': ['t1']
+    'investigation_status': ['t1'],
+    'fraud_severity_grade': ['t3'],
+    'material_non_disclosure_indicator': ['t3'],
+    'non_disclosure_indicator': ['t1']
 } %}
 with
 {%- for src in sources %}

@@ -20,7 +20,10 @@
             {'expr': 'plan_max_age_to', 'tgt': 'maximum_entry_age', 'cast': None},
             {'expr': 'plan_max_days', 'tgt': 'maximum_policy_term', 'cast': None},
             {'expr': 'plan_min_age_from', 'tgt': 'minimum_entry_age', 'cast': None},
-            {'expr': 'plan_min_days', 'tgt': 'minimum_policy_term', 'cast': None}
+            {'expr': 'plan_min_days', 'tgt': 'minimum_policy_term', 'cast': None},
+            {'expr': 'multi_year_yn', 'tgt': 'multi_year_indicator', 'cast': None},
+            {'expr': 'age_bypass_yn', 'tgt': 'age_eligibility_bypass_indicator', 'cast': None},
+            {'expr': 'cft_yn', 'tgt': 'cft_eligible_indicator', 'cast': None}
         ],
         'source_tag': 'BA_TRV_PLAN_MST'
     },
@@ -30,19 +33,35 @@
         'key_expr': 'plan_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
-            {'expr': 'max_days', 'tgt': 'maximum_policy_term', 'cast': None}
+            {'expr': 'max_days', 'tgt': 'maximum_policy_term', 'cast': None},
+            {'expr': 'area', 'tgt': 'plan_geographical_zone', 'cast': None}
         ],
         'source_tag': 'BJAZ_TRV_PLAN'
+    },
+    {
+        'model': 'stg_ot__bjaz_trv_rate_master',
+        'alias': 't2',
+        'key_expr': 'plan',
+        'ldts_column': 'INC_JOB_UPDATED_AT',
+        'columns': [
+            {'expr': 'cft_yn', 'tgt': 'cft_eligible_indicator', 'cast': None},
+            {'expr': 'area', 'tgt': 'plan_geographical_zone', 'cast': None}
+        ],
+        'source_tag': 'BJAZ_TRV_RATE_MASTER'
     }
 ] -%}
-{%- set output_columns = ['family_definition', 'geography_restriction', 'maximum_entry_age', 'maximum_policy_term', 'minimum_entry_age', 'minimum_policy_term'] -%}
+{%- set output_columns = ['family_definition', 'geography_restriction', 'maximum_entry_age', 'maximum_policy_term', 'minimum_entry_age', 'minimum_policy_term', 'age_eligibility_bypass_indicator', 'cft_eligible_indicator', 'multi_year_indicator', 'plan_geographical_zone'] -%}
 {%- set coalesce_rules = {
     'family_definition': ['t0'],
     'geography_restriction': ['t0'],
     'maximum_entry_age': ['t0'],
     'maximum_policy_term': ['t0', 't1'],
     'minimum_entry_age': ['t0'],
-    'minimum_policy_term': ['t0']
+    'minimum_policy_term': ['t0'],
+    'age_eligibility_bypass_indicator': ['t0'],
+    'cft_eligible_indicator': ['t0', 't2'],
+    'multi_year_indicator': ['t0'],
+    'plan_geographical_zone': ['t1', 't2']
 } %}
 with
 {%- for src in sources %}

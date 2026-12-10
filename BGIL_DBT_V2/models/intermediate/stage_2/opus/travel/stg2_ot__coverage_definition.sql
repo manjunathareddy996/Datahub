@@ -12,6 +12,8 @@ hashed_columns:
       - 'COVERAGE_NAME'
       - 'FREE_COVER_LIMIT'
       - 'PERIL_COVERED'
+      - 'COVERAGE_SEQUENCE'
+      - 'EFFECTIVE_DATE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   COVERAGE_NK: "'HUB_COVERAGE|' || PARENT_BK"

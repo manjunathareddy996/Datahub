@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for PROVIDER_TARIFF_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for PROVIDER_TARIFF_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__provider_tariff'
 src_pk: 'PARTY_HKEY'
@@ -16,6 +16,23 @@ src_payload:
   - 'SERVICE_DESCRIPTION'
   - 'TARIFF_RATE'
   - 'TARIFFTIER'
+  - 'DELAYEDSUBMISSIONDISCOUNTAPPLICABLEINDICATOR'
+  - 'DISCOUNTANDLOADINGTERMS'
+  - 'DISCOUNTTYPE'
+  - 'FLATRATEBASISINDICATOR'
+  - 'HOSPITALSPECIFICBILLITEMCODE'
+  - 'NEGOTIATIONENDDATE'
+  - 'NEGOTIATIONREMARKS'
+  - 'NEGOTIATIONSTARTDATE'
+  - 'PACKAGEACCEPTANCEDATE'
+  - 'PACKAGETYPE'
+  - 'STEPDOWNAPPLICABLEINDICATOR'
+  - 'SURCHARGEPERCENTAGE'
+  - 'TARIFFDOCUMENTREFERENCE'
+  - 'TARIFFDOCUMENTSAVAILABLEINDICATOR'
+  - 'TARIFFLINEREMARKS'
+  - 'TARIFFMASTERUPLOADEDINDICATOR'
+  - 'TARIFFSTANDARDISEDINDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

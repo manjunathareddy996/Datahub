@@ -12,12 +12,20 @@ hashed_columns:
     columns:
       - 'IRDAI_SURVEYOR_LICENCE_NUMBER'
       - 'LICENCE_CATEGORY'
+      - 'HAS_IRDA_LICENCE_INDICATOR'
+      - 'IIISLA_MEM_NO'
+      - 'IIISLA_MEM_STATUS'
+      - 'SUR_LICENCE_EXP_DATE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARENT_BK: "partner_id"
   PARTY_NK: "'HUB_PARTY|' || (partner_id)"
   IRDAI_SURVEYOR_LICENCE_NUMBER: "surveyor_license_no"
   LICENCE_CATEGORY: "surveyor_category"
+  HAS_IRDA_LICENCE_INDICATOR: "irda_license"
+  IIISLA_MEM_NO: "iiisla_mem_no"
+  IIISLA_MEM_STATUS: "iiisla_mem_status"
+  SUR_LICENCE_EXP_DATE: "sur_license_exp_date"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!BJAZ_CLM_SUPP_EXTN'
 {%- endset -%}

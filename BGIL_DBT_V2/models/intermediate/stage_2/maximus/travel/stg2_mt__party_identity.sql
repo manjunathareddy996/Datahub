@@ -23,6 +23,11 @@ hashed_columns:
       - 'PARTY_SUB_TYPE_CODE'
       - 'PARTY_TYPE_CODE'
       - 'SALUTATION'
+      - 'CREATED_BY_USER_REFERENCE'
+      - 'GUARDIAN_NAME'
+      - 'PARTY_COUNTRY'
+      - 'RECORD_LAST_MODIFIED_DATE'
+      - 'SOURCE_REFERENCE_CODE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || PARENT_BK"

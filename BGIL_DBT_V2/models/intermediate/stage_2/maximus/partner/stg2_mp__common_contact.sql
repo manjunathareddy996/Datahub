@@ -16,6 +16,9 @@ hashed_columns:
       - 'MOBILE_NUMBER'
       - 'SOCIALMEDIAHANDLE'
       - 'STD_CODE'
+      - 'CONTACT_PERSON_NAME'
+      - 'CONTACTVERIFICATIONREQUIREDINDICATOR'
+      - 'WEBSITEURL'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PARTY_NK: "'HUB_PARTY|' || PARENT_BK"

@@ -16,6 +16,27 @@ hashed_columns:
       - 'BILL_STATUS_TYPE'
       - 'DISALLOWANCE_REASON'
       - 'DISALLOWED_AMOUNT'
+      - 'ADMISSIBLE_AMOUNT_IN_INR'
+      - 'APPLICABLE_TERM_END_DATE'
+      - 'APPLICABLE_TERM_START_DATE'
+      - 'ASSISTANCE_COMPANY_REPRICING_DISCOUNT_AMOUNT'
+      - 'BALANCE_SUM_INSURED_AMOUNT'
+      - 'BILLED_AMOUNT_IN_BILL_CURRENCY'
+      - 'BILL_AMOUNT_BREAKUP'
+      - 'BILL_CURRENCY_CODE'
+      - 'BILL_DISCOUNT_AMOUNT'
+      - 'BILL_LINE_PARTICULARS'
+      - 'BILL_PAYABLE_REASON'
+      - 'DEDUCTION_AMOUNT_IN_SUM_INSURED_CURRENCY'
+      - 'DISALLOWANCE_BREAKUP'
+      - 'EXCHANGE_RATE_APPLICABLE_DATE'
+      - 'EXCHANGE_RATE_TO_INR'
+      - 'EXCHANGE_RATE_TO_POLICY_SUM_INSURED_CURRENCY'
+      - 'FINAL_ADMISSIBLE_AMOUNT_IN_BILL_CURRENCY'
+      - 'FINAL_ADMISSIBLE_AMOUNT_IN_POLICY_SUM_INSURED_CURRENCY'
+      - 'NON_ADMISSIBLE_AMOUNT'
+      - 'NON_ADMISSIBLE_REMARKS'
+      - 'PROVIDER_FACILITY_NAME'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
@@ -25,6 +46,27 @@ derived_columns:
   BILL_STATUS_TYPE: "cast(null as varchar)"
   DISALLOWANCE_REASON: "cast(null as varchar)"
   DISALLOWED_AMOUNT: "cast(null as varchar)"
+  ADMISSIBLE_AMOUNT_IN_INR: "cast(null as varchar)"
+  APPLICABLE_TERM_END_DATE: "cast(null as varchar)"
+  APPLICABLE_TERM_START_DATE: "cast(null as varchar)"
+  ASSISTANCE_COMPANY_REPRICING_DISCOUNT_AMOUNT: "cast(null as varchar)"
+  BALANCE_SUM_INSURED_AMOUNT: "cast(null as varchar)"
+  BILLED_AMOUNT_IN_BILL_CURRENCY: "cast(null as varchar)"
+  BILL_AMOUNT_BREAKUP: "cast(null as varchar)"
+  BILL_CURRENCY_CODE: "cast(null as varchar)"
+  BILL_DISCOUNT_AMOUNT: "cast(null as varchar)"
+  BILL_LINE_PARTICULARS: "cast(null as varchar)"
+  BILL_PAYABLE_REASON: "cast(null as varchar)"
+  DEDUCTION_AMOUNT_IN_SUM_INSURED_CURRENCY: "cast(null as varchar)"
+  DISALLOWANCE_BREAKUP: "cast(null as varchar)"
+  EXCHANGE_RATE_APPLICABLE_DATE: "cast(null as varchar)"
+  EXCHANGE_RATE_TO_INR: "cast(null as varchar)"
+  EXCHANGE_RATE_TO_POLICY_SUM_INSURED_CURRENCY: "cast(null as varchar)"
+  FINAL_ADMISSIBLE_AMOUNT_IN_BILL_CURRENCY: "cast(null as varchar)"
+  FINAL_ADMISSIBLE_AMOUNT_IN_POLICY_SUM_INSURED_CURRENCY: "cast(null as varchar)"
+  NON_ADMISSIBLE_AMOUNT: "cast(null as varchar)"
+  NON_ADMISSIBLE_REMARKS: "cast(null as varchar)"
+  PROVIDER_FACILITY_NAME: "cast(null as varchar)"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_PAYMENT_PAYMENTPROPERTY_PIVOT_VW'
 {%- endset -%}

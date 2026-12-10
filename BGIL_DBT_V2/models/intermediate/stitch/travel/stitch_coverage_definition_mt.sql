@@ -25,7 +25,8 @@
         'key_expr': "nullif(trim(case when nullif(trim(w2_cover_code),'') is not null then 'COV:' || nullif(trim(w2_cover_code), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'cover_description', 'tgt': 'coverage_description', 'cast': None}
+            {'expr': 'cover_description', 'tgt': 'coverage_description', 'cast': None},
+            {'expr': 'cover_plan', 'tgt': 'coverage_plan_variant', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS_COVER_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -36,7 +37,9 @@
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'cover_name', 'tgt': 'coverage_name', 'cast': None},
-            {'expr': 'nature_of_loss', 'tgt': 'peril_covered', 'cast': None}
+            {'expr': 'nature_of_loss', 'tgt': 'peril_covered', 'cast': None},
+            {'expr': 'cover_plan', 'tgt': 'coverage_plan_variant', 'cast': None},
+            {'expr': 'leading_cover', 'tgt': 'leading_cover_indicator', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -46,7 +49,8 @@
         'key_expr': "nullif(trim(case when nullif(trim(w2_cover_code),'') is not null then 'COV:' || nullif(trim(w2_cover_code), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'cover_description', 'tgt': 'coverage_description', 'cast': None}
+            {'expr': 'cover_description', 'tgt': 'coverage_description', 'cast': None},
+            {'expr': 'cover_plan', 'tgt': 'coverage_plan_variant', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST_RISK_COVER_RISK_COVER_PROPERTY_RULE_LIST_PIVOT_VW'
     },
@@ -57,16 +61,20 @@
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'cover_name', 'tgt': 'coverage_name', 'cast': None},
-            {'expr': 'nature_of_loss', 'tgt': 'peril_covered', 'cast': None}
+            {'expr': 'nature_of_loss', 'tgt': 'peril_covered', 'cast': None},
+            {'expr': 'cover_plan', 'tgt': 'coverage_plan_variant', 'cast': None},
+            {'expr': 'leading_cover', 'tgt': 'leading_cover_indicator', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST_RISK_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['coverage_description', 'coverage_name', 'peril_covered'] -%}
+{%- set output_columns = ['coverage_description', 'coverage_name', 'peril_covered', 'coverage_plan_variant', 'leading_cover_indicator'] -%}
 {%- set coalesce_rules = {
     'coverage_description': ['t1', 't3'],
     'coverage_name': ['t0', 't2', 't4'],
-    'peril_covered': ['t2', 't4']
+    'peril_covered': ['t2', 't4'],
+    'coverage_plan_variant': ['t1', 't2', 't3', 't4'],
+    'leading_cover_indicator': ['t2', 't4']
 } %}
 with
 {%- for src in sources %}

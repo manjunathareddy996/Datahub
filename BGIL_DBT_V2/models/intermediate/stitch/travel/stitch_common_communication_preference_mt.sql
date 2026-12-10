@@ -17,7 +17,8 @@
         'columns': [
             {'expr': 'issue_all_policies_in_electronic_format', 'tgt': 'go_green_opt_in_indicator', 'cast': None},
             {'expr': 'preferred_mode_of_communication', 'tgt': 'preferred_channel_code', 'cast': None},
-            {'expr': 'coalesce(communication_and_preferred_language, languages_preferred)', 'tgt': 'preferred_language_code', 'cast': None}
+            {'expr': 'coalesce(communication_and_preferred_language, languages_preferred)', 'tgt': 'preferred_language_code', 'cast': None},
+            {'expr': 'preferred_mode_of_alert', 'tgt': 'preferred_alert_channel', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -39,7 +40,8 @@
         'columns': [
             {'expr': 'issue_all_policies_in_electronic_format', 'tgt': 'go_green_opt_in_indicator', 'cast': None},
             {'expr': 'preferred_mode_of_communication', 'tgt': 'preferred_channel_code', 'cast': None},
-            {'expr': 'coalesce(communication_and_preferred_language, languages_preferred)', 'tgt': 'preferred_language_code', 'cast': None}
+            {'expr': 'coalesce(communication_and_preferred_language, languages_preferred)', 'tgt': 'preferred_language_code', 'cast': None},
+            {'expr': 'preferred_mode_of_alert', 'tgt': 'preferred_alert_channel', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -54,12 +56,13 @@
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_POLICY_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['go_green_opt_in_indicator', 'preferred_channel_code', 'preferred_language_code', 'sms_opt_in_indicator'] -%}
+{%- set output_columns = ['go_green_opt_in_indicator', 'preferred_channel_code', 'preferred_language_code', 'sms_opt_in_indicator', 'preferred_alert_channel'] -%}
 {%- set coalesce_rules = {
     'go_green_opt_in_indicator': ['t0', 't2'],
     'preferred_channel_code': ['t0', 't2'],
     'preferred_language_code': ['t0', 't2'],
-    'sms_opt_in_indicator': ['t1', 't3']
+    'sms_opt_in_indicator': ['t1', 't3'],
+    'preferred_alert_channel': ['t0', 't2']
 } %}
 with
 {%- for src in sources %}

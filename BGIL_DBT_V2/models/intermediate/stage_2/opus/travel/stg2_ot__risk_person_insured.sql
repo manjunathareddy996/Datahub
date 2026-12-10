@@ -12,6 +12,7 @@ hashed_columns:
       - 'INSURED_MEMBER_NAME'
       - 'PRE_EXISTING_DISEASE_DESCRIPTION'
       - 'RELATIONSHIP_TO_PROPOSER'
+      - 'DATE_OF_BIRTH'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || PARENT_BK"

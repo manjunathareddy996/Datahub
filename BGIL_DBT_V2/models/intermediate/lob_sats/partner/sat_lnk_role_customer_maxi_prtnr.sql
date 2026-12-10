@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for LNK_ROLE_CUSTOMER_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for LNK_ROLE_CUSTOMER_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__lnk_role_customer'
 src_pk: 'PARTY_HKEY'
@@ -9,6 +9,9 @@ src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CONSENT_FOR_DATA_SHARING_INDICATOR'
   - 'PREFERRED_CUSTOMER_INDICATOR'
+  - 'INSUREDTYPE'
+  - 'MEMBER_TYPE'
+  - 'PREMIUMPAYERTYPE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

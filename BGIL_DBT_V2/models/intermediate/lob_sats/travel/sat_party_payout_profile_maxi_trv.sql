@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for PARTY_PAYOUT_PROFILE_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for PARTY_PAYOUT_PROFILE_MAXI_TRV (Maximus Travel). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mt__party_payout_profile'
 src_pk: 'PARTY_HKEY'
@@ -8,6 +8,12 @@ src_extra_columns:
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'GST_APPLICABLE_INDICATOR'
+  - 'FLOAT_ACCOUNT_ACCESS_INDICATOR'
+  - 'LOWER_TDS_CERTIFICATE_REFERENCE'
+  - 'REWARD_ELIGIBLE_INDICATOR'
+  - 'TDS_CODE'
+  - 'TDS_CODE_DESCRIPTION'
+  - 'TDS_DETAILS_DESCRIPTION'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

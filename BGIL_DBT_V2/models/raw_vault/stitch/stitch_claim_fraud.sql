@@ -14,11 +14,14 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
+    'FRAUD_SEVERITY_GRADE',
     'INVESTIGATION_REFERENCE',
-    'INVESTIGATION_STATUS'
+    'INVESTIGATION_STATUS',
+    'MATERIAL_NON_DISCLOSURE_INDICATOR',
+    'NON_DISCLOSURE_INDICATOR'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_claim_fraud_maxi_trv', 'system': 'MAXIMUS', 'columns': ['INVESTIGATION_REFERENCE', 'INVESTIGATION_STATUS']}
+    {'model': 'sat_claim_fraud_maxi_trv', 'system': 'MAXIMUS', 'columns': ['INVESTIGATION_REFERENCE', 'INVESTIGATION_STATUS', 'FRAUD_SEVERITY_GRADE', 'MATERIAL_NON_DISCLOSURE_INDICATOR', 'NON_DISCLOSURE_INDICATOR']}
 ] %}
 with
 {%- for s in sources %}

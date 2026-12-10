@@ -1,13 +1,14 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for COMMON_ADMIN_GEOGRAPHY_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for COMMON_ADMIN_GEOGRAPHY_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__common_admin_geography'
 src_pk: 'LOCATION_HKEY'
+src_extra_columns:
+  - 'DBT_RUN_TS'
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CITYCLASSCODE'
-src_extra_columns:
-  - 'DBT_RUN_TS'
+  - 'UNIONTERRITORYINDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

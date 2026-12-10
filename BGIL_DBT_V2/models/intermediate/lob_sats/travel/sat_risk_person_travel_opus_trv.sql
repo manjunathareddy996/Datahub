@@ -15,6 +15,8 @@ src_payload:
   - 'TRIP_START_DATE'
   - 'TRIP_TYPE'
   - 'VISA_TYPE'
+  - 'ALTITUDE_LIMIT'
+  - 'MODE_OF_TRANSPORT'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

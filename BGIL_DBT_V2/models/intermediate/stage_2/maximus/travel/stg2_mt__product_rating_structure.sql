@@ -10,6 +10,7 @@ hashed_columns:
     columns:
       - 'DEPOSIT_PREMIUM_INDICATOR'
       - 'RATE_BASIS'
+      - 'DEPOSIT_PREMIUM_BASIS'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   PRODUCT_NK: "'HUB_PRODUCT|' || PARENT_BK"

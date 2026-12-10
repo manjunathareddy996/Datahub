@@ -12,6 +12,7 @@ hashed_columns:
       - 'LONGITUDE'
       - 'REGION_CODE'
       - 'REGION_NAME'
+      - 'ALTITUDE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   LOCATION_NK: "'HUB_LOCATION|' || PARENT_BK"

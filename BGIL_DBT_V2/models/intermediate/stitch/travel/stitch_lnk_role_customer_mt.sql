@@ -26,7 +26,8 @@
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'customer_consent_for_data_sharing', 'tgt': 'consent_for_data_sharing_indicator', 'cast': None},
-            {'expr': 'prive_flag', 'tgt': 'vip_indicator', 'cast': None}
+            {'expr': 'prive_flag', 'tgt': 'vip_indicator', 'cast': None},
+            {'expr': 'member_type', 'tgt': 'member_type', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -41,11 +42,12 @@
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_POLICY_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['consent_for_data_sharing_indicator', 'preferred_customer_indicator', 'vip_indicator'] -%}
+{%- set output_columns = ['consent_for_data_sharing_indicator', 'preferred_customer_indicator', 'vip_indicator', 'member_type'] -%}
 {%- set coalesce_rules = {
     'consent_for_data_sharing_indicator': ['t1'],
     'preferred_customer_indicator': ['t0', 't2'],
-    'vip_indicator': ['t1']
+    'vip_indicator': ['t1'],
+    'member_type': ['t1']
 } %}
 with
 {%- for src in sources %}

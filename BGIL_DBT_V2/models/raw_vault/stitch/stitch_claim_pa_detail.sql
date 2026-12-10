@@ -14,11 +14,15 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
+    'DEATH_INDICATOR',
+    'DEATH_OR_HOSPITALISATION_INDICATOR',
+    'DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR',
+    'DECEASED_INSURED_WITH_INSURER_INDICATOR',
     'DISABILITY_PERCENTAGE',
     'DISABILITY_TYPE'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_claim_pa_detail_maxi_trv', 'system': 'MAXIMUS', 'columns': ['DISABILITY_PERCENTAGE', 'DISABILITY_TYPE']}
+    {'model': 'sat_claim_pa_detail_maxi_trv', 'system': 'MAXIMUS', 'columns': ['DISABILITY_PERCENTAGE', 'DISABILITY_TYPE', 'DEATH_INDICATOR', 'DEATH_OR_HOSPITALISATION_INDICATOR', 'DEATH_OR_PERMANENT_TOTAL_DISABLEMENT_INDICATOR', 'DECEASED_INSURED_WITH_INSURER_INDICATOR']}
 ] %}
 with
 {%- for s in sources %}

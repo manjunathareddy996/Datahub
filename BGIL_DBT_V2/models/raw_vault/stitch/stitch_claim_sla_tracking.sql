@@ -14,10 +14,13 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
-    'LAST_ACTION_DATE'
+    'CASE_MANAGEMENT_INDICATOR',
+    'LAST_ACTION_DATE',
+    'LOSS_MANAGEMENT_CASE_STATUS',
+    'LOSS_MANAGEMENT_INTERIM_UPDATE'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_claim_sla_tracking_maxi_trv', 'system': 'MAXIMUS', 'columns': ['LAST_ACTION_DATE']}
+    {'model': 'sat_claim_sla_tracking_maxi_trv', 'system': 'MAXIMUS', 'columns': ['LAST_ACTION_DATE', 'CASE_MANAGEMENT_INDICATOR', 'LOSS_MANAGEMENT_CASE_STATUS', 'LOSS_MANAGEMENT_INTERIM_UPDATE']}
 ] %}
 with
 {%- for s in sources %}

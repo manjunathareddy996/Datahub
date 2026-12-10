@@ -9,6 +9,9 @@ src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'DEDUCTIBLE_AMOUNT'
   - 'LIMIT_AMOUNT'
+  - 'CURRENCY_CODE'
+  - 'DEDUCTIBLE_DESCRIPTION'
+  - 'LIMIT_DESCRIPTION'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

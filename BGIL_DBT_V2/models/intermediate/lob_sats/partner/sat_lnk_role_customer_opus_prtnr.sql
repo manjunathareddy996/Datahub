@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for LNK_ROLE_CUSTOMER_OPUS_PRTNR (Opus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for LNK_ROLE_CUSTOMER_OPUS_PRTNR (Opus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_op__lnk_role_customer'
 src_pk: 'PARTY_HKEY'
@@ -8,6 +8,7 @@ src_extra_columns:
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CUSTOMER_CATEGORY'
+  - 'IP_TYPE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

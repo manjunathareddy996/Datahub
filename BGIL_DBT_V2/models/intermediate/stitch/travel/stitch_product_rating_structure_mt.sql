@@ -16,7 +16,8 @@
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'minimum_deposit_premium_applicable', 'tgt': 'deposit_premium_indicator', 'cast': None},
-            {'expr': 'mode_of_premium_calculation', 'tgt': 'rate_basis', 'cast': None}
+            {'expr': 'mode_of_premium_calculation', 'tgt': 'rate_basis', 'cast': None},
+            {'expr': 'minimum_deposit_premium_type', 'tgt': 'deposit_premium_basis', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -27,15 +28,17 @@
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'minimum_deposit_premium_applicable', 'tgt': 'deposit_premium_indicator', 'cast': None},
-            {'expr': 'mode_of_premium_calculation', 'tgt': 'rate_basis', 'cast': None}
+            {'expr': 'mode_of_premium_calculation', 'tgt': 'rate_basis', 'cast': None},
+            {'expr': 'minimum_deposit_premium_type', 'tgt': 'deposit_premium_basis', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST_RISK_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['deposit_premium_indicator', 'rate_basis'] -%}
+{%- set output_columns = ['deposit_premium_indicator', 'rate_basis', 'deposit_premium_basis'] -%}
 {%- set coalesce_rules = {
     'deposit_premium_indicator': ['t0', 't1'],
-    'rate_basis': ['t0', 't1']
+    'rate_basis': ['t0', 't1'],
+    'deposit_premium_basis': ['t0', 't1']
 } %}
 with
 {%- for src in sources %}

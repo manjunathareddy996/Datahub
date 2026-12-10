@@ -15,7 +15,8 @@
         'key_expr': "nullif(trim(case when nullif(trim(w3_product_code),'') is not null then 'PROD:' || nullif(trim(w3_product_code), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'free_cancellation_period', 'tgt': 'free_look_period', 'cast': None}
+            {'expr': 'free_cancellation_period', 'tgt': 'free_look_period', 'cast': None},
+            {'expr': 'child_policy_max_duration', 'tgt': 'child_policy_maximum_duration', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -25,14 +26,16 @@
         'key_expr': "nullif(trim(case when nullif(trim(w3_product_code),'') is not null then 'PROD:' || nullif(trim(w3_product_code), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'free_cancellation_period', 'tgt': 'free_look_period', 'cast': None}
+            {'expr': 'free_cancellation_period', 'tgt': 'free_look_period', 'cast': None},
+            {'expr': 'child_policy_max_duration', 'tgt': 'child_policy_maximum_duration', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST_RISK_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['free_look_period'] -%}
+{%- set output_columns = ['free_look_period', 'child_policy_maximum_duration'] -%}
 {%- set coalesce_rules = {
-    'free_look_period': ['t0', 't1']
+    'free_look_period': ['t0', 't1'],
+    'child_policy_maximum_duration': ['t0', 't1']
 } %}
 with
 {%- for src in sources %}

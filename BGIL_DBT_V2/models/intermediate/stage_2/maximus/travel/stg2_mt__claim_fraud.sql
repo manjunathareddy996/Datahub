@@ -10,6 +10,9 @@ hashed_columns:
     columns:
       - 'INVESTIGATION_REFERENCE'
       - 'INVESTIGATION_STATUS'
+      - 'FRAUD_SEVERITY_GRADE'
+      - 'MATERIAL_NON_DISCLOSURE_INDICATOR'
+      - 'NON_DISCLOSURE_INDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || PARENT_BK"

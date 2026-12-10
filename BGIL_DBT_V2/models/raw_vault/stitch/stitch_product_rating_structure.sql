@@ -15,13 +15,14 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
+    'DEPOSIT_PREMIUM_BASIS',
     'DEPOSIT_PREMIUM_INDICATOR',
     'PRICING_EFFECTIVE_DATE',
     'RATE_BASIS'
 ] -%}
 {%- set sources = [
     {'model': 'sat_product_rating_structure_opus_trv', 'system': 'OPUS', 'columns': ['PRICING_EFFECTIVE_DATE']},
-    {'model': 'sat_product_rating_structure_maxi_trv', 'system': 'MAXIMUS', 'columns': ['DEPOSIT_PREMIUM_INDICATOR', 'RATE_BASIS']}
+    {'model': 'sat_product_rating_structure_maxi_trv', 'system': 'MAXIMUS', 'columns': ['DEPOSIT_PREMIUM_INDICATOR', 'RATE_BASIS', 'DEPOSIT_PREMIUM_BASIS']}
 ] %}
 with
 {%- for s in sources %}

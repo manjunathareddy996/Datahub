@@ -19,7 +19,8 @@
             {'expr': 'cheque_realisation_date', 'tgt': 'realisation_date', 'cast': 'timestamp_ntz'},
             {'expr': 'receipt_generation_date', 'tgt': 'receipt_date', 'cast': 'timestamp_ntz'},
             {'expr': 'receipt_number', 'tgt': 'receipt_number', 'cast': None},
-            {'expr': 'collection_type', 'tgt': 'receipt_type', 'cast': None}
+            {'expr': 'collection_type', 'tgt': 'receipt_type', 'cast': None},
+            {'expr': 'collection_date', 'tgt': 'collection_date', 'cast': 'timestamp_ntz'}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_POLICY_PAYMENT_INFORMATION'
     },
@@ -29,7 +30,8 @@
         'key_expr': "nullif(trim(case when coalesce(nullif(trim(w1_policy_number),''), nullif(trim(foreign_key),'')) is not null then 'POLPREM:' || coalesce(nullif(trim(w1_policy_number), ''), nullif(trim(foreign_key), '')) end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'pgtransaction_id', 'tgt': 'payment_gateway_reference', 'cast': None}
+            {'expr': 'pgtransaction_id', 'tgt': 'payment_gateway_reference', 'cast': None},
+            {'expr': 'portal_payment_mode', 'tgt': 'portal_payment_mode_code', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_POLICY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -39,19 +41,22 @@
         'key_expr': "nullif(trim(case when nullif(trim(w0_policy_quote_number),'') is not null then 'QUOTEPREM:' || nullif(trim(w0_policy_quote_number), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'pgtransaction_id', 'tgt': 'payment_gateway_reference', 'cast': None}
+            {'expr': 'pgtransaction_id', 'tgt': 'payment_gateway_reference', 'cast': None},
+            {'expr': 'portal_payment_mode', 'tgt': 'portal_payment_mode_code', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_POLICY_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['amount_received', 'payment_gateway_reference', 'realisation_date', 'receipt_date', 'receipt_number', 'receipt_type'] -%}
+{%- set output_columns = ['amount_received', 'payment_gateway_reference', 'realisation_date', 'receipt_date', 'receipt_number', 'receipt_type', 'collection_date', 'portal_payment_mode_code'] -%}
 {%- set coalesce_rules = {
     'amount_received': ['t0'],
     'payment_gateway_reference': ['t1', 't2'],
     'realisation_date': ['t0'],
     'receipt_date': ['t0'],
     'receipt_number': ['t0'],
-    'receipt_type': ['t0']
+    'receipt_type': ['t0'],
+    'collection_date': ['t0'],
+    'portal_payment_mode_code': ['t1', 't2']
 } %}
 with
 {%- for src in sources %}

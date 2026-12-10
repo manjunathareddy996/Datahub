@@ -20,7 +20,10 @@
             {'expr': 'disability_percentage', 'tgt': 'disability_percentage', 'cast': None},
             {'expr': 'height', 'tgt': 'height', 'cast': None},
             {'expr': 'disease_name', 'tgt': 'pre_existing_disease_description', 'cast': None},
-            {'expr': 'weight', 'tgt': 'weight', 'cast': None}
+            {'expr': 'weight', 'tgt': 'weight', 'cast': None},
+            {'expr': 'location_of_disability', 'tgt': 'disability_body_location', 'cast': None},
+            {'expr': 'icd', 'tgt': 'icd_diagnosis_code', 'cast': None},
+            {'expr': 'surgery_details', 'tgt': 'surgery_history_description', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -35,19 +38,25 @@
             {'expr': 'disability_percentage', 'tgt': 'disability_percentage', 'cast': None},
             {'expr': 'height', 'tgt': 'height', 'cast': None},
             {'expr': 'disease_name', 'tgt': 'pre_existing_disease_description', 'cast': None},
-            {'expr': 'weight', 'tgt': 'weight', 'cast': None}
+            {'expr': 'weight', 'tgt': 'weight', 'cast': None},
+            {'expr': 'location_of_disability', 'tgt': 'disability_body_location', 'cast': None},
+            {'expr': 'icd', 'tgt': 'icd_diagnosis_code', 'cast': None},
+            {'expr': 'surgery_details', 'tgt': 'surgery_history_description', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['current_medication_detail', 'disability_indicator', 'disability_percentage', 'height', 'pre_existing_disease_description', 'weight'] -%}
+{%- set output_columns = ['current_medication_detail', 'disability_indicator', 'disability_percentage', 'height', 'pre_existing_disease_description', 'weight', 'disability_body_location', 'icd_diagnosis_code', 'surgery_history_description'] -%}
 {%- set coalesce_rules = {
     'current_medication_detail': ['t0', 't1'],
     'disability_indicator': ['t0', 't1'],
     'disability_percentage': ['t0', 't1'],
     'height': ['t0', 't1'],
     'pre_existing_disease_description': ['t0', 't1'],
-    'weight': ['t0', 't1']
+    'weight': ['t0', 't1'],
+    'disability_body_location': ['t0', 't1'],
+    'icd_diagnosis_code': ['t0', 't1'],
+    'surgery_history_description': ['t0', 't1']
 } %}
 with
 {%- for src in sources %}

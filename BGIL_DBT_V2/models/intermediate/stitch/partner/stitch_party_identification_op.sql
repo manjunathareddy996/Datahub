@@ -417,11 +417,13 @@ select
     coalesce(t0.identification_number, t3.identification_number, t7.identification_number, t10.identification_number, t16.identification_number, t17.identification_number, t18.identification_number) as identification_number,
     t1.tan_number as tan_number,
     t10.vatregistrationnumber as vatregistrationnumber,
+    cast(null as varchar) as ckycnumber,
     v_aadhaar_number.aadhaar_number::variant as aadhaar_number,
     v_gstin.gstin::variant as gstin,
     v_pan_number.pan_number::variant as pan_number,
     v_passport_number.passport_number::variant as passport_number,
     v_voter_id_number.voter_id_number::variant as voter_id_number,
+    cast(null as variant) as ckycnumber,
     array_to_string(array_distinct(array_construct_compact(
         case when t0.parent_bk is not null then 'AZBJ_PARTNER_EXTN' end,
         case when t1.parent_bk is not null then 'BJAZ_CLM_SUPP_EXTN' end,

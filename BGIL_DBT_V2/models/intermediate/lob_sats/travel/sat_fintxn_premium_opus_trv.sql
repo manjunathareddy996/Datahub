@@ -14,6 +14,8 @@ src_payload:
   - 'GROSS_PREMIUM'
   - 'LOADING_AMOUNT'
   - 'NET_PREMIUM'
+  - 'SPECIAL_DISCOUNT_AMOUNT'
+  - 'SPECIAL_DISCOUNT_PERCENTAGE'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

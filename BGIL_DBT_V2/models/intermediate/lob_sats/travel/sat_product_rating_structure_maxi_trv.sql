@@ -9,6 +9,7 @@ src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'DEPOSIT_PREMIUM_INDICATOR'
   - 'RATE_BASIS'
+  - 'DEPOSIT_PREMIUM_BASIS'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

@@ -3,7 +3,7 @@
 -- Standard AutomateDV sat keyed on PARTY_SYSTEM_HKEY = hash(PARTY_HKEY, SOURCE_SYSTEM): each system row
 -- has its own history, so a change in one system never re-inserts the other system's row.
 -- SOURCE_SYSTEM is the record source column (no RECORD_SOURCE column). PARTY_HKEY is kept as an extra
--- column for joins to HUB_PARTY. Loads stitch_party_employment, which coalesces within each system.
+-- column for joins to the parent. Loads stitch_party_employment, which coalesces within each system.
 {%- set yaml_metadata -%}
 source_model: 'stitch_party_employment'
 src_pk: 'PARTY_SYSTEM_HKEY'
@@ -13,11 +13,23 @@ src_extra_columns:
 src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'DESIGNATION'
+  - 'EMPLOYEE_NUMBER'
+  - 'EMPLOYERDETAILS'
+  - 'EMPLOYER_DETAILS_NARRATIVE'
   - 'EMPLOYER_NAME'
   - 'EMPLOYMENT_STATUS'
+  - 'INSURANCEINDUSTRYEXPERIENCEINDICATOR'
+  - 'INSUREDOCCUPATIONDETAIL'
+  - 'INVESTIGATIONFIELDEXPERIENCEYEARS'
   - 'OCCUPATION_CODE'
   - 'OCCUPATION_DESCRIPTION'
+  - 'OVERALLEXPERIENCEDESCRIPTION'
+  - 'PRIMARY_PROFESSION'
   - 'PROFESSIONAL_REGISTRATION_NUMBER'
+  - 'SKILLSETDESCRIPTION'
+  - 'TOTALWORKEXPERIENCEYEARS'
+  - 'TOTAL_YEARS_OF_EXPERIENCE'
+  - 'USED_CAR_DEALER_OCCUPATION_INDICATOR'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'SOURCE_SYSTEM'
 {%- endset -%}

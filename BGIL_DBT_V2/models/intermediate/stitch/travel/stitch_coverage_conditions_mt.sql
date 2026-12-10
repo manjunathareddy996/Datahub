@@ -25,7 +25,8 @@
         'key_expr': "nullif(trim(case when nullif(trim(cover_code),'') is not null then 'COV:' || nullif(trim(cover_code), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'sub_condition1', 'tgt': 'condition_description', 'cast': None}
+            {'expr': 'sub_condition1', 'tgt': 'condition_description', 'cast': None},
+            {'expr': 'sub1', 'tgt': 'sub_condition_value', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'
     },
@@ -45,14 +46,16 @@
         'key_expr': "nullif(trim(case when nullif(trim(cover_code),'') is not null then 'COV:' || nullif(trim(cover_code), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
-            {'expr': 'sub_condition1', 'tgt': 'condition_description', 'cast': None}
+            {'expr': 'sub_condition1', 'tgt': 'condition_description', 'cast': None},
+            {'expr': 'sub1', 'tgt': 'sub_condition_value', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST_RISK_PROPERTY_RULE_LIST_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['condition_description'] -%}
+{%- set output_columns = ['condition_description', 'sub_condition_value'] -%}
 {%- set coalesce_rules = {
-    'condition_description': ['t0', 't1', 't2', 't3']
+    'condition_description': ['t0', 't1', 't2', 't3'],
+    'sub_condition_value': ['t1', 't3']
 } %}
 with
 {%- for src in sources %}

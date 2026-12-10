@@ -14,11 +14,14 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 {%- set payload = [
+    'CURRENCY_CODE',
     'DEDUCTIBLE_AMOUNT',
-    'LIMIT_AMOUNT'
+    'DEDUCTIBLE_DESCRIPTION',
+    'LIMIT_AMOUNT',
+    'LIMIT_DESCRIPTION'
 ] -%}
 {%- set sources = [
-    {'model': 'sat_coverage_limits_opus_trv', 'system': 'OPUS', 'columns': ['DEDUCTIBLE_AMOUNT', 'LIMIT_AMOUNT']}
+    {'model': 'sat_coverage_limits_opus_trv', 'system': 'OPUS', 'columns': ['DEDUCTIBLE_AMOUNT', 'LIMIT_AMOUNT', 'CURRENCY_CODE', 'DEDUCTIBLE_DESCRIPTION', 'LIMIT_DESCRIPTION']}
 ] %}
 with
 {%- for s in sources %}

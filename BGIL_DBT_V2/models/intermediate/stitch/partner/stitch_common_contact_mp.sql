@@ -79,6 +79,22 @@ t3 as (
     where parent_bk is not null
     qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
+t4_raw as (
+    select
+        bagic_employee_code as parent_bk,
+        nullif(trim(to_varchar(contact_person_name)), '') as contact_person_name,
+        nullif(trim(to_varchar(number_validation_required)), '') as contactverificationrequiredindicator,
+        nullif(trim(to_varchar(webaddress)), '') as websiteurl,
+        REC_REFRESH_AT as ldts,
+        'pd_prop_sp_pv' as ktag
+    from {{ ref('stg_mp__pd_prop_sp_pv') }}
+),
+t4 as (
+    select parent_bk, contact_person_name, contactverificationrequiredindicator, websiteurl, ldts
+    from t4_raw
+    where parent_bk is not null
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+),
 all_keys as (
     select parent_bk from t0
     union
@@ -87,6 +103,8 @@ all_keys as (
     select parent_bk from t2
     union
     select parent_bk from t3
+    union
+    select parent_bk from t4
 ),
 v_alternate_email_address_rows as (
     select parent_bk, ktag, alternate_email_address__v as v, ldts from t0_raw
@@ -160,6 +178,9 @@ select
     t0.fax_number as fax_number,
     t1.socialmediahandle as socialmediahandle,
     coalesce(t0.std_code, t3.std_code) as std_code,
+    t4.contact_person_name as contact_person_name,
+    t4.contactverificationrequiredindicator as contactverificationrequiredindicator,
+    t4.websiteurl as websiteurl,
     v_alternate_email_address.alternate_email_address::variant as alternate_email_address,
     v_email_address.email_address::variant as email_address,
     v_landline_number.landline_number::variant as landline_number,
@@ -168,14 +189,16 @@ select
         case when t0.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS' end,
         case when t1.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS_ADDRESS_PROPERTY_PIVOT_VW' end,
         case when t2.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW' end,
-        case when t3.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end
+        case when t3.parent_bk is not null then 'BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' end,
+        case when t4.parent_bk is not null then 'pd_prop_sp_pv' end
     )), ', ') as record_source,
-    greatest_ignore_nulls(t0.ldts, t1.ldts, t2.ldts, t3.ldts) as load_datetime
+    greatest_ignore_nulls(t0.ldts, t1.ldts, t2.ldts, t3.ldts, t4.ldts) as load_datetime
 from all_keys ak
 left join t0 on t0.parent_bk = ak.parent_bk
 left join t1 on t1.parent_bk = ak.parent_bk
 left join t2 on t2.parent_bk = ak.parent_bk
 left join t3 on t3.parent_bk = ak.parent_bk
+left join t4 on t4.parent_bk = ak.parent_bk
 left join v_alternate_email_address on v_alternate_email_address.parent_bk = ak.parent_bk
 left join v_email_address on v_email_address.parent_bk = ak.parent_bk
 left join v_landline_number on v_landline_number.parent_bk = ak.parent_bk

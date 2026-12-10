@@ -16,7 +16,10 @@
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'deductable_amt', 'tgt': 'deductible_amount', 'cast': None},
-            {'expr': 'limit', 'tgt': 'limit_amount', 'cast': None}
+            {'expr': 'limit', 'tgt': 'limit_amount', 'cast': None},
+            {'expr': 'currency', 'tgt': 'currency_code', 'cast': None},
+            {'expr': 'deductible_desc', 'tgt': 'deductible_description', 'cast': None},
+            {'expr': 'limit_desc', 'tgt': 'limit_description', 'cast': None}
         ],
         'source_tag': 'BJAZ_TRV_PLAN'
     },
@@ -41,10 +44,13 @@
         'source_tag': 'BJAZ_TRV_RIDER_RATE_MAST'
     }
 ] -%}
-{%- set output_columns = ['deductible_amount', 'limit_amount'] -%}
+{%- set output_columns = ['deductible_amount', 'limit_amount', 'currency_code', 'deductible_description', 'limit_description'] -%}
 {%- set coalesce_rules = {
     'deductible_amount': ['t0'],
-    'limit_amount': ['t0', 't1', 't2']
+    'limit_amount': ['t0', 't1', 't2'],
+    'currency_code': ['t0'],
+    'deductible_description': ['t0'],
+    'limit_description': ['t0']
 } %}
 with
 {%- for src in sources %}

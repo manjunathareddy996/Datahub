@@ -20,7 +20,11 @@
             {'expr': 'claimstatus', 'tgt': 'claim_status', 'cast': None},
             {'expr': 'claimbranch', 'tgt': 'handling_org_unit_code', 'cast': None},
             {'expr': 'lossdate', 'tgt': 'loss_date', 'cast': 'timestamp_ntz'},
-            {'expr': 'intimationdate', 'tgt': 'notification_date', 'cast': 'timestamp_ntz'}
+            {'expr': 'intimationdate', 'tgt': 'notification_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'primarycausecode', 'tgt': 'primary_cause_of_loss_code', 'cast': None},
+            {'expr': 'primarycausedesc', 'tgt': 'primary_cause_of_loss_description', 'cast': None},
+            {'expr': 'secondarycausecode', 'tgt': 'secondary_cause_of_loss_code', 'cast': None},
+            {'expr': 'secondarycausedesc', 'tgt': 'secondary_cause_of_loss_description', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS'
     },
@@ -50,7 +54,18 @@
             {'expr': 'claim_intimation_type', 'tgt': 'intimation_channel', 'cast': None},
             {'expr': 'date_of_accident', 'tgt': 'loss_date', 'cast': 'timestamp_ntz'},
             {'expr': 'priority', 'tgt': 'priority_code', 'cast': None},
-            {'expr': 'claim_registration_date', 'tgt': 'registration_date', 'cast': 'timestamp_ntz'}
+            {'expr': 'claim_registration_date', 'tgt': 'registration_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'add_on_covers', 'tgt': 'add_on_covers_claimed', 'cast': None},
+            {'expr': 'coi_status', 'tgt': 'certificate_of_insurance_status', 'cast': None},
+            {'expr': 'claim_close_reason', 'tgt': 'claim_close_reason', 'cast': None},
+            {'expr': 'claim_location', 'tgt': 'claim_location_code', 'cast': None},
+            {'expr': 'stateclaim', 'tgt': 'claim_state', 'cast': None},
+            {'expr': 'clone_type', 'tgt': 'clone_type', 'cast': None},
+            {'expr': 'ho_id', 'tgt': 'head_office_org_unit_code', 'cast': None},
+            {'expr': 'claim_registration_location_', 'tgt': 'registration_org_unit_code', 'cast': None},
+            {'expr': 'claim_registration_time', 'tgt': 'registration_time', 'cast': None},
+            {'expr': 'claim_reopening_type', 'tgt': 'reopening_type', 'cast': None},
+            {'expr': 'required_road_side_assistance', 'tgt': 'roadside_assistance_required_indicator', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     },
@@ -73,9 +88,19 @@
             {'expr': 'event_date', 'tgt': 'loss_date', 'cast': 'timestamp_ntz'}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW'
+    },
+    {
+        'model': 'resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv',
+        'alias': 't5',
+        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'loss_reason', 'tgt': 'loss_cause_description', 'cast': None}
+        ],
+        'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
     }
 ] -%}
-{%- set output_columns = ['catastrophe_code', 'claim_category', 'claim_handler_reference', 'claim_reference_number', 'claim_status', 'claim_sub_status', 'claim_type', 'handling_org_unit_code', 'intimated_by_role', 'intimation_channel', 'loss_date', 'notification_date', 'priority_code', 'registration_date'] -%}
+{%- set output_columns = ['catastrophe_code', 'claim_category', 'claim_handler_reference', 'claim_reference_number', 'claim_status', 'claim_sub_status', 'claim_type', 'handling_org_unit_code', 'intimated_by_role', 'intimation_channel', 'loss_date', 'notification_date', 'priority_code', 'registration_date', 'add_on_covers_claimed', 'certificate_of_insurance_status', 'claim_close_reason', 'claim_location_code', 'claim_state', 'clone_type', 'head_office_org_unit_code', 'loss_cause_description', 'primary_cause_of_loss_code', 'primary_cause_of_loss_description', 'registration_org_unit_code', 'registration_time', 'reopening_type', 'roadside_assistance_required_indicator', 'secondary_cause_of_loss_code', 'secondary_cause_of_loss_description'] -%}
 {%- set coalesce_rules = {
     'catastrophe_code': ['t2'],
     'claim_category': ['t0', 't2'],
@@ -90,7 +115,23 @@
     'loss_date': ['t0', 't2', 't4'],
     'notification_date': ['t0', 't1', 't3'],
     'priority_code': ['t2'],
-    'registration_date': ['t2']
+    'registration_date': ['t2'],
+    'add_on_covers_claimed': ['t2'],
+    'certificate_of_insurance_status': ['t2'],
+    'claim_close_reason': ['t2'],
+    'claim_location_code': ['t2'],
+    'claim_state': ['t2'],
+    'clone_type': ['t2'],
+    'head_office_org_unit_code': ['t2'],
+    'loss_cause_description': ['t5'],
+    'primary_cause_of_loss_code': ['t0'],
+    'primary_cause_of_loss_description': ['t0'],
+    'registration_org_unit_code': ['t2'],
+    'registration_time': ['t2'],
+    'reopening_type': ['t2'],
+    'roadside_assistance_required_indicator': ['t2'],
+    'secondary_cause_of_loss_code': ['t0'],
+    'secondary_cause_of_loss_description': ['t0']
 } %}
 with
 {%- for src in sources %}

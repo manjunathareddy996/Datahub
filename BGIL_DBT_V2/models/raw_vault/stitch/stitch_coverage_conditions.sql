@@ -16,11 +16,12 @@
 --     never current_timestamp.
 {%- set payload = [
     'CONDITION_DESCRIPTION',
+    'SUB_CONDITION_VALUE',
     'WAITING_PERIOD_CONDITION'
 ] -%}
 {%- set sources = [
     {'model': 'sat_coverage_conditions_opus_trv', 'system': 'OPUS', 'columns': ['CONDITION_DESCRIPTION', 'WAITING_PERIOD_CONDITION']},
-    {'model': 'sat_coverage_conditions_maxi_trv', 'system': 'MAXIMUS', 'columns': ['CONDITION_DESCRIPTION']}
+    {'model': 'sat_coverage_conditions_maxi_trv', 'system': 'MAXIMUS', 'columns': ['CONDITION_DESCRIPTION', 'SUB_CONDITION_VALUE']}
 ] %}
 with
 {%- for s in sources %}

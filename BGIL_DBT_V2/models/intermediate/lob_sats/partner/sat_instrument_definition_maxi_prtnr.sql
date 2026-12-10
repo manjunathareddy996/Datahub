@@ -1,5 +1,5 @@
 {{ config(materialized='incremental') }}
--- AutomateDV sat for INSTRUMENT_DEFINITION_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (directly on stg1, single source) only; nothing is merged with other LOBs here.
+-- AutomateDV sat for INSTRUMENT_DEFINITION_MAXI_PRTNR (Maximus Partner). Loads this LOB's stg2 (on its intermediate stitch) only; nothing is merged with other LOBs here.
 {%- set yaml_metadata -%}
 source_model: 'stg2_mp__instrument_definition'
 src_pk: 'PAYMENT_INSTRUMENT_HKEY'
@@ -9,6 +9,7 @@ src_hashdiff: 'HASHDIFF'
 src_payload:
   - 'CARD_NUMBER_MASKED'
   - 'CARD_TYPE'
+  - 'PAYMENTGATEWAYNAME'
 src_ldts: 'LOAD_DATETIME'
 src_source: 'RECORD_SOURCE'
 {%- endset -%}

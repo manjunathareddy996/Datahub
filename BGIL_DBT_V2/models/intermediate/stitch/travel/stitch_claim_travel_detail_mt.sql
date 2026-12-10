@@ -41,19 +41,58 @@
             {'expr': 'loss_amount_currency', 'tgt': 'currency_of_loss', 'cast': None},
             {'expr': 'date_of_incident', 'tgt': 'incident_date', 'cast': 'timestamp_ntz'},
             {'expr': 'loss_amount', 'tgt': 'loss_amount_foreign', 'cast': None},
-            {'expr': 'loss_amount_in_inr', 'tgt': 'loss_amount_inr', 'cast': None}
+            {'expr': 'loss_amount_in_inr', 'tgt': 'loss_amount_inr', 'cast': None},
+            {'expr': 'accidental', 'tgt': 'accidental_indicator', 'cast': None},
+            {'expr': 'pcs_descreption', 'tgt': 'affected_items_description', 'cast': None},
+            {'expr': 'baggage_delivery_date', 'tgt': 'baggage_delivery_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'baggage_delivery_time', 'tgt': 'baggage_delivery_time', 'cast': None},
+            {'expr': 'total_duration', 'tgt': 'claimed_event_duration', 'cast': None},
+            {'expr': 'pertinent_person_insuredspousechildren', 'tgt': 'claim_line_insured_person_relationship', 'cast': None},
+            {'expr': 'description_of_incident', 'tgt': 'incident_description', 'cast': None},
+            {'expr': 'time_of_incident', 'tgt': 'incident_time', 'cast': None},
+            {'expr': 'number_of_bags', 'tgt': 'number_of_bags_affected', 'cast': None},
+            {'expr': 'purpose_of_visit', 'tgt': 'purpose_of_visit', 'cast': None},
+            {'expr': 'date_of_release', 'tgt': 'release_date', 'cast': 'timestamp_ntz'},
+            {'expr': 'time_of_release', 'tgt': 'release_time', 'cast': None},
+            {'expr': 'trip_end_country', 'tgt': 'trip_destination_country', 'cast': None},
+            {'expr': 'weather_condition', 'tgt': 'weather_condition_at_incident', 'cast': None}
         ],
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW'
+    },
+    {
+        'model': 'stg_mt__clm_clmd',
+        'alias': 't3',
+        'key_expr': "nullif(trim(case when nullif(trim(claimno),'') is not null then nullif(trim(claimno), '') end),'')",
+        'ldts_column': 'REC_REFRESH_AT',
+        'columns': [
+            {'expr': 'no_of_days_availed_conv', 'tgt': 'benefit_days_availed', 'cast': None}
+        ],
+        'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS'
     }
 ] -%}
-{%- set output_columns = ['claim_sub_type', 'country_of_incident', 'currency_of_loss', 'incident_date', 'loss_amount_foreign', 'loss_amount_inr'] -%}
+{%- set output_columns = ['claim_sub_type', 'country_of_incident', 'currency_of_loss', 'incident_date', 'loss_amount_foreign', 'loss_amount_inr', 'accidental_indicator', 'affected_items_description', 'baggage_delivery_date', 'baggage_delivery_time', 'benefit_days_availed', 'claimed_event_duration', 'claim_line_insured_person_relationship', 'incident_description', 'incident_time', 'number_of_bags_affected', 'purpose_of_visit', 'release_date', 'release_time', 'trip_destination_country', 'weather_condition_at_incident'] -%}
 {%- set coalesce_rules = {
     'claim_sub_type': ['t1', 't2'],
     'country_of_incident': ['t0', 't1', 't2'],
     'currency_of_loss': ['t2'],
     'incident_date': ['t2'],
     'loss_amount_foreign': ['t2'],
-    'loss_amount_inr': ['t2']
+    'loss_amount_inr': ['t2'],
+    'accidental_indicator': ['t2'],
+    'affected_items_description': ['t2'],
+    'baggage_delivery_date': ['t2'],
+    'baggage_delivery_time': ['t2'],
+    'benefit_days_availed': ['t3'],
+    'claimed_event_duration': ['t2'],
+    'claim_line_insured_person_relationship': ['t2'],
+    'incident_description': ['t2'],
+    'incident_time': ['t2'],
+    'number_of_bags_affected': ['t2'],
+    'purpose_of_visit': ['t2'],
+    'release_date': ['t2'],
+    'release_time': ['t2'],
+    'trip_destination_country': ['t2'],
+    'weather_condition_at_incident': ['t2']
 } %}
 with
 {%- for src in sources %}
