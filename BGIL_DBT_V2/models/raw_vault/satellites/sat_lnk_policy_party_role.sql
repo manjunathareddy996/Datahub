@@ -1,0 +1,33 @@
+{{ config(materialized='incremental') }}
+-- Merged SAT_LNK_POLICY_PARTY_ROLE: multi-active satellite, as in the old builds. Multi-active key (src_cdk) = ROLE_SEQUENCE, PARTY_ROLE_TYPE.
+-- Keyed on POLICY_PARTY_SYSTEM_HKEY = hash(POLICY_PARTY_HKEY, SOURCE_SYSTEM): each system has its own active set and history, so a
+-- change in one system never re-inserts the other system's rows. SOURCE_SYSTEM is the record source column
+-- (no RECORD_SOURCE column). POLICY_PARTY_HKEY is kept as an extra column for joins to the parent.
+-- Loads union_lnk_policy_party_role (Opus + Maximus). No stitch: stitching would lose the multi-active rows.
+{%- set yaml_metadata -%}
+source_model: 'union_lnk_policy_party_role'
+src_pk: 'POLICY_PARTY_SYSTEM_HKEY'
+src_extra_columns:
+  - 'POLICY_PARTY_HKEY'
+  - 'DBT_RUN_TS'
+src_cdk:
+  - 'ROLE_SEQUENCE'
+  - 'PARTY_ROLE_TYPE'
+src_payload:
+  - 'PRIMARY_INDICATOR'
+  - 'ATTRIBUTION_PERCENTAGE'
+  - 'ROLE_EFFECTIVE_DATE'
+  - 'ROLE_END_DATE'
+src_hashdiff: 'HASHDIFF'
+src_ldts: 'LOAD_DATETIME'
+src_source: 'SOURCE_SYSTEM'
+{%- endset -%}
+{% set metadata_dict = fromyaml(yaml_metadata) %}
+{{ automate_dv.ma_sat(src_pk=metadata_dict['src_pk'],
+                       src_cdk=metadata_dict['src_cdk'],
+                       src_payload=metadata_dict['src_payload'],
+                       src_extra_columns=metadata_dict['src_extra_columns'],
+                       src_hashdiff=metadata_dict['src_hashdiff'],
+                       src_ldts=metadata_dict['src_ldts'],
+                       src_source=metadata_dict['src_source'],
+                       source_model=metadata_dict['source_model']) }}

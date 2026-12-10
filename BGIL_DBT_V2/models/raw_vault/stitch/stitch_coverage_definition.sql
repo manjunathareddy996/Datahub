@@ -1,0 +1,82 @@
+{{ config(materialized='view') }}
+-- RAW VAULT STITCH for the merged SAT_COVERAGE_DEFINITION, COVERAGE grain, one row per COVERAGE_HKEY PER SYSTEM.
+-- Plain SQL: no custom macro, no watermark.
+--   * Sources are the LOB sats. Each gives its LATEST row per COVERAGE_HKEY (read in full every run).
+--   * Coalesce happens ONLY within the same system:
+--       OPUS    = sat_coverage_definition_opus_trv
+--       MAXIMUS = sat_coverage_definition_maxi_trv
+--     Within a system, priority = position in `sources` (first listed = top; = old union order). Each column takes
+--     the first non-null value in that order; if the top source later gets a value, it takes over.
+--     Opus and Maximus values are NEVER mixed: a party/key in both systems gets two rows.
+--   * SOURCE_SYSTEM ('OPUS' / 'MAXIMUS') is the merged sat's record source column (src_source); there is
+--     no RECORD_SOURCE column. It is not in the HASHDIFF.
+--   * COVERAGE_SYSTEM_HKEY = hash(COVERAGE_HKEY, SOURCE_SYSTEM) is the merged sat's key, so each system row
+--     is versioned on its own. COVERAGE_HKEY is carried as a plain column for joins to the parent.
+--   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
+--     never current_timestamp.
+{%- set payload = [
+    'COVERAGE_DESCRIPTION',
+    'COVERAGE_NAME',
+    'FREE_COVER_LIMIT',
+    'PERIL_COVERED'
+] -%}
+{%- set sources = [
+    {'model': 'sat_coverage_definition_opus_trv', 'system': 'OPUS', 'columns': ['COVERAGE_DESCRIPTION', 'COVERAGE_NAME', 'FREE_COVER_LIMIT', 'PERIL_COVERED']},
+    {'model': 'sat_coverage_definition_maxi_trv', 'system': 'MAXIMUS', 'columns': ['COVERAGE_DESCRIPTION', 'COVERAGE_NAME', 'PERIL_COVERED']}
+] %}
+with
+{%- for s in sources %}
+src_{{ loop.index }} as (
+    select
+        COVERAGE_HKEY,
+        '{{ s.system }}' as SOURCE_SYSTEM,
+        {%- for c in payload %}
+        {%- if c in s.columns %}
+        {{ c }},
+        {%- else %}
+        cast(null as varchar) as {{ c }},
+        {%- endif %}
+        {%- endfor %}
+        LOAD_DATETIME,
+        {{ loop.index }} as SOURCE_RANK
+    from {{ ref(s.model) }}
+    qualify row_number() over (partition by COVERAGE_HKEY order by LOAD_DATETIME desc) = 1
+),
+{%- endfor %}
+unioned as (
+    {%- for s in sources %}
+    select * from src_{{ loop.index }}
+    {%- if not loop.last %}
+    union all
+    {%- endif %}
+    {%- endfor %}
+),
+stitched as (
+    select
+        COVERAGE_HKEY,
+        SOURCE_SYSTEM,
+        {%- for c in payload %}
+        first_value({{ c }}) ignore nulls over (
+            partition by COVERAGE_HKEY, SOURCE_SYSTEM order by SOURCE_RANK
+            rows between unbounded preceding and unbounded following
+        ) as {{ c }},
+        {%- endfor %}
+        max(LOAD_DATETIME) over (partition by COVERAGE_HKEY, SOURCE_SYSTEM) as LOAD_DATETIME,
+        SOURCE_RANK
+    from unioned
+),
+one_row_per_system as (
+    select * from stitched
+    qualify row_number() over (partition by COVERAGE_HKEY, SOURCE_SYSTEM order by SOURCE_RANK) = 1
+)
+select
+    {{ automate_dv.hash(columns=['COVERAGE_HKEY', 'SOURCE_SYSTEM'], alias='COVERAGE_SYSTEM_HKEY') }},
+    COVERAGE_HKEY,
+    SOURCE_SYSTEM,
+    {%- for c in payload %}
+    {{ c }},
+    {%- endfor %}
+    {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
+    LOAD_DATETIME,
+    {{ dbt_run_ts() }} as DBT_RUN_TS
+from one_row_per_system
