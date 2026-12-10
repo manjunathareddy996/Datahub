@@ -4,23 +4,42 @@
     "sat_agreement_commercial_terms": "automate_dv.sat -> sat_multi_source (source_model list, DBT_RUN_TS)",
     "sat_agreement_definition": "automate_dv.sat -> sat_multi_source (source_model list, DBT_RUN_TS)",
     "sat_common_address": "KYC branches merged into stitch_common_address; sat reads ONE stg2 (stg2_common_address). Dropped stitch_kyc_common_address + stg2_kyc_common_address; hub_location repointed.",
-    "sat_document_definition": "3 per-table stg2s (KYC OCR/POA/POI) replaced by new stitch_document_definition (stitch_incremental over the stg_ tables, key_column = the old PARENT_BK expressions so DOCUMENT_HKEY is unchanged, priority OCR->POA->POI) -> new stg2_document_definition_partner -> sat (sat_multi_source + DBT_RUN_TS). Old stg2s deleted."
+    "sat_document_definition": "3 per-table stg2s (KYC OCR/POA/POI) replaced by new stitch_document_definition (stitch_incremental over the stg_ tables, key_column = the old PARENT_BK expressions so DOCUMENT_HKEY is unchanged, priority OCR->POA->POI) -> new stg2_document_definition_partner -> sat (sat_multi_source + DBT_RUN_TS). Old stg2s deleted.",
+    "sat_lnk_claim_party_role": "V2: ma_sat (CDK PARTY_ROLE_TYPE+ROLE_SEQUENCE), per-source stg2 -> raw_vault/stitch/union_claim_party_role (union all, no coalesce) -> raw_vault/satellites/sat_lnk_claim_party_role; link key order claim|party",
+    "sat_party_employment": "V2: single source, no stitch -> stg2 -> sat_party_employment_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_admin_geography": "V2: stitch -> stg2 -> sat_common_admin_geography_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on LOCATION_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_classification": "V2: stitch -> stg2 -> sat_common_classification_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_communication_preference": "V2: single source, no stitch -> stg2 -> sat_common_communication_preference_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_consent": "V2: single source, no stitch -> stg2 -> sat_common_consent_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_geo": "V2: stitch -> stg2 -> sat_common_geo_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on LOCATION_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added"
   },
   "MAXIMUS PARTNER": {
     "sat_common_address": "3 stg2s stitched in new satfeed_mp_sat__common_address using the stitch_incremental macro (source_tag = stg2 RECORD_SOURCE, coalesce t0 pd_addr > t1 addr_prop_pv > t2 prop_sp_pv, HASHDIFF computed in satfeed); sat reads the satfeed via sat_multi_source + DBT_RUN_TS. Old stg2s kept (used by hubfeeds/links).",
-    "sat_common_geo": "2 stg2s stitched in new satfeed_mp_sat__common_geo using stitch_incremental (t0 pd_party_addr_prop_pv lat/long, t1 pd_prop_sp_pv lat/long/region; HASHDIFF in satfeed); sat reads the satfeed via sat_multi_source + DBT_RUN_TS. stg2s kept."
+    "sat_common_geo": "V2: stitch -> stg2 -> sat_common_geo_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on LOCATION_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_party_employment": "V2: single source, no stitch -> stg2 -> sat_party_employment_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_admin_geography": "V2: single source, no stitch -> stg2 -> sat_common_admin_geography_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on LOCATION_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_classification": "V2: single source, no stitch -> stg2 -> sat_common_classification_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_communication_preference": "V2: single source, no stitch -> stg2 -> sat_common_communication_preference_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_consent": "V2: single source, no stitch -> stg2 -> sat_common_consent_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added"
   },
   "OPUS TRAVEL": {
     "sat_common_address": "New stitch_common_address_trv (stitch_incremental over stg_travel__bjaz_trv_loader_data + _log_table, same content-hash keys) -> new stg2_common_address_trv -> sat via sat_multi_source + DBT_RUN_TS. Dropped stg2_common_address_bjaz_trv_loader_data / _log_table.",
-    "sat_common_classification": "New stitch_common_classification_trv (stitch_incremental: BA_TRV_DATA_POLICY_DTLS payer_part_id + BJAZ_TRV_LOADER_DATA premiumpayerid) -> new stg2_common_classification_trv -> sat via sat_multi_source + DBT_RUN_TS. Dropped the 2 per-table stg2s."
+    "sat_common_classification": "V2: stitch -> stg2 -> sat_common_classification_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_party_employment": "V2: stitch -> stg2 -> sat_party_employment_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added"
   },
   "MAXIMUS TRAVEL": {
     "sat_common_address": "satfeed_mt_sat_common_address rewritten: 15-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns mapped, source_tag = stg2 RECORD_SOURCE, priority t0..t14, HASHDIFF computed in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
-    "sat_common_admin_geography": "automate_dv.sat -> sat_multi_source (source_model list, DBT_RUN_TS); single-feeder satfeed, no stitch needed",
-    "sat_common_classification": "satfeed_mt_sat_common_classification: 3-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, source_tag = stg2 RECORD_SOURCE, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS.",
-    "sat_common_communication_preference": "satfeed_mt_sat_common_communication_preference: 4-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, source_tag = stg2 RECORD_SOURCE, priority t0..t3, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
-    "sat_common_consent": "satfeed_mt_sat_common_consent: UNION ALL -> stitch_incremental over the 2 live feeders (insured member t0, proposer t1; claim feeder dropped, its only column CUSTOMER_DIGITAL_CLAIM_FORM_CONSENT_RECEIVED was removed from source), HASHDIFF in satfeed; sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
-    "sat_common_geo": "satfeed_mt_sat_common_geo: 3-feeder UNION ALL -> stitch_incremental (shared LOCATION_HKEY, all 3 geo columns, priority t0..t2, HASHDIFF in satfeed); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
-    "sat_document_definition": "satfeed_mt_sat_document_definition: 10-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, priority t0..t9, HASHDIFF in satfeed); RECORD_VALID_INDICATOR dropped (its only source ISVALID removed from source); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept."
+    "sat_common_admin_geography": "V2: single source, no stitch -> stg2 -> sat_common_admin_geography_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on LOCATION_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_classification": "V2: stitch -> stg2 -> sat_common_classification_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_communication_preference": "V2: stitch -> stg2 -> sat_common_communication_preference_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_consent": "V2: stitch -> stg2 -> sat_common_consent_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_geo": "V2: stitch -> stg2 -> sat_common_geo_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on LOCATION_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_document_definition": "satfeed_mt_sat_document_definition: 10-feeder UNION ALL -> stitch_incremental (role key per feeder, only real columns, priority t0..t9, HASHDIFF in satfeed); RECORD_VALID_INDICATOR dropped (its only source ISVALID removed from source); sat automate_dv.sat -> sat_multi_source + DBT_RUN_TS. stg2s kept.",
+    "sat_lnk_claim_party_role": "V2: ma_sat (CDK PARTY_ROLE_TYPE+ROLE_SEQUENCE), per-source stg2 -> raw_vault/stitch/union_claim_party_role (union all, no coalesce) -> raw_vault/satellites/sat_lnk_claim_party_role; link key order claim|party",
+    "sat_party_employment": "V2: stitch -> stg2 -> sat_party_employment_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on PARTY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_business_audit": "V2: stitch -> stg2 -> sat_common_business_audit_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on POLICY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_lifecycle": "V2: single source, no stitch -> stg2 -> sat_common_lifecycle_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on POLICY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_monetary_context": "V2: stitch -> stg2 -> sat_common_monetary_context_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on FINANCIAL_TRANSACTION_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added",
+    "sat_common_status": "V2: single source, no stitch -> stg2 -> sat_common_status_<lob> (automate_dv.sat) -> raw_vault/stitch + merged sat on POLICY_SYSTEM_HKEY; priority = old union order; DBT_RUN_TS added"
   }
 }

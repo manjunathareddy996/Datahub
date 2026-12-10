@@ -8462,19 +8462,11 @@
   "total": 4
  },
  "MAXIMUS TRAVEL|standard|sat_policy_premium_summary": {
-  "common": 7,
-  "common_cols": [
-   "BASE_PREMIUM",
-   "GROSS_PREMIUM",
-   "LOADING_AMOUNT",
-   "NET_PREMIUM",
-   "PREMIUM_OUTSTANDING",
-   "REFUND_AMOUNT",
-   "TOTAL_PREMIUM_COLLECTED"
-  ],
-  "has_issue": true,
-  "issue": "1) need to change into custom macro : sat_multi_source; 2) Need to use stitch, currently using satfeed as union all of 5 feeders into sat because of common columns",
-  "macro": "automatedv.sat",
+  "common": 0,
+  "common_cols": [],
+  "has_issue": false,
+  "issue": "no issue",
+  "macro": "custom: sat_multi_source",
   "rel": "maximus_travel_dv_dbt/models/raw_vault/standard/satellites/sat_policy_premium_summary.sql",
   "sources": [
    "satfeed_mt_sat_policy_premium_summary"
@@ -15785,17 +15777,14 @@
   "total": 1
  },
  "OPUS PARTNER|standard|sat_policy_premium_summary": {
-  "common": 1,
-  "common_cols": [
-   "GROSS_PREMIUM"
-  ],
-  "has_issue": true,
-  "issue": "1) Need to use stitch, currently passing 2 source models as union into sat because of common columns",
+  "common": 0,
+  "common_cols": [],
+  "has_issue": false,
+  "issue": "no issue",
   "macro": "custom: sat_multi_source",
   "rel": "opus_partner_dv_dbt/models/raw_vault/standard/satellites/sat_policy_premium_summary.sql",
   "sources": [
-   "stg2_sat_bjaz_t_kyc_incoming__policy_premium_summary",
-   "stg2_sat_bjaz_t_kyc_ocr__policy_premium_summary"
+   "stg2_policy_premium_summary_ptr"
   ],
   "stitched": false,
   "total": 1
