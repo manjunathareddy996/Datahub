@@ -59,7 +59,7 @@ with source as (
     nullif(trim(to_varchar("SAVING_AMOUNT")), '') as saving_amount,
     nullif(trim(to_varchar("SECONDARYCAUSECODE")), '') as secondarycausecode,
     nullif(trim(to_varchar("SECONDARYCAUSEDESC")), '') as secondarycausedesc,
-    nullif(trim(to_varchar("STATUSCHANGEDATE")), '') as statuschangedate,
+    to_timestamp(nullif(trim(to_varchar("STATUSCHANGEDATE")), ''), 'DD/MM/YYYY HH24:MI:SS') as statuschangedate,
     nullif(trim(to_varchar("SUBCLAIMNO")), '') as subclaimno,
     nullif(trim(to_varchar("VAHAN_REGISTRATION_VERIFIED")), '') as vahan_registration_verified,
     nullif(trim(to_varchar("CLAIM_DETAILS")), '') as claim_details,
