@@ -125,45 +125,55 @@ def rows_for(sat, lobs, aug_by_lob):
 
 std_sats = sorted(os.path.basename(p)[:-4] for p in glob.glob(f'{M}/raw_vault/satellites/*.sql'))
 aug_sats = sorted(os.path.basename(p)[:-4] for p in glob.glob(f'{M}/raw_vault/satellites/augmented/*.sql'))
-allrows = []
-for std in std_sats:
-    abl = {lob: aug for (s, lob), aug in merge.items() if s == std}
-    allrows += rows_for(std, ['op', 'ot', 'mp', 'mt'], abl)
-for aug in aug_sats:
-    left = [l for l in ['op', 'ot', 'mp', 'mt'] if l in (yes[aug] - merged_lobs.get(aug, set()))]
-    allrows += rows_for(aug, left, None)
-
-# de-duplicate (a column read twice from one model with the same expression)
-seen, rows = set(), []
-for r in allrows:
-    k = (r['sat'], r['lob'], r['col'], r['model'], r['expr'])
-    if k not in seen:
-        seen.add(k)
-        rows.append(r)
 
 
-D = '\u00a4'   # field delimiter inside the embedded text (checked: never occurs in the data)
-LOBCODE = {'OPUS_PARTNER': 'op', 'OPUS_TRAVEL': 'ot', 'MAXIMUS_PARTNER': 'mp', 'MAXIMUS_TRAVEL': 'mt'}
-models = {}
-for r in rows:
-    models.setdefault(r['model'], '.'.join(x for x in (r['raw_db'], r['raw_schema'], r['raw_table']) if x))
-mid = {m: f'm{i}' for i, m in enumerate(models)}
-lines = []
-for r in rows:
-    if r['kind'] in ('plain', 'vscalar'):
-        m = re.fullmatch(r"NULLIF\(TRIM\(TO_VARCHAR\((.*)\)\), ''\)", r['expr'], re.S)
-        e = m.group(1) if m else r['expr']   # the procedure re-applies NULLIF(TRIM(TO_VARCHAR(..)),'') for plain / vscalar
-        assert m, r['expr']
-    else:
-        e = r['expr']                          # vobj / vraw: full check expression
-    f = [r['sat'], LOBCODE[r['lob']], mid[r['model']], r['col'], e, r['kind'], r['raw_col'] or '']
-    assert not any(D in x or '\n' in x or '\\' in x for x in f), f
-    lines.append(D.join(f))
-mlines = [D.join([mid[m], m, fq]) for m, fq in models.items()]
-esc = lambda s: s.replace("'", "''")
-text = open(TEMPLATE).read()
-text = (text.replace('__MAP_ROWS__', esc('\n'.join(lines))).replace('__MODEL_ROWS__', esc('\n'.join(mlines)))
-        .replace('__ROWS__', str(len(rows))).replace('__SATS__', str(len({r['sat'] for r in rows}))).replace('__MODELS__', str(len(models))))
-open(OUT, 'w').write(text)
-print('rows', len(rows), '| sats', len({r['sat'] for r in rows}), '| models', len(models), '| with raw column', sum(1 for r in rows if r['raw_col']),
-      '| file KB', round(len(text.encode()) / 1024), '| written', OUT)
+def build_rows():
+    allrows = []
+    for std in std_sats:
+        abl = {lob: aug for (s, lob), aug in merge.items() if s == std}
+        allrows += rows_for(std, ['op', 'ot', 'mp', 'mt'], abl)
+    for aug in aug_sats:
+        left = [l for l in ['op', 'ot', 'mp', 'mt'] if l in (yes[aug] - merged_lobs.get(aug, set()))]
+        allrows += rows_for(aug, left, None)
+
+    # de-duplicate (a column read twice from one model with the same expression)
+    seen, rows = set(), []
+    for r in allrows:
+        k = (r['sat'], r['lob'], r['col'], r['model'], r['expr'])
+        if k not in seen:
+            seen.add(k)
+            rows.append(r)
+    return rows
+
+
+def main():
+    rows = build_rows()
+    D = '\u00a4'   # field delimiter inside the embedded text (checked: never occurs in the data)
+    LOBCODE = {'OPUS_PARTNER': 'op', 'OPUS_TRAVEL': 'ot', 'MAXIMUS_PARTNER': 'mp', 'MAXIMUS_TRAVEL': 'mt'}
+    models = {}
+    for r in rows:
+        models.setdefault(r['model'], '.'.join(x for x in (r['raw_db'], r['raw_schema'], r['raw_table']) if x))
+    mid = {m: f'm{i}' for i, m in enumerate(models)}
+    lines = []
+    for r in rows:
+        if r['kind'] in ('plain', 'vscalar'):
+            m = re.fullmatch(r"NULLIF\(TRIM\(TO_VARCHAR\((.*)\)\), ''\)", r['expr'], re.S)
+            e = m.group(1) if m else r['expr']   # the procedure re-applies NULLIF(TRIM(TO_VARCHAR(..)),'') for plain / vscalar
+            assert m, r['expr']
+        else:
+            e = r['expr']                          # vobj / vraw: full check expression
+        f = [r['sat'], LOBCODE[r['lob']], mid[r['model']], r['col'], e, r['kind'], r['raw_col'] or '']
+        assert not any(D in x or '\n' in x or '\\' in x for x in f), f
+        lines.append(D.join(f))
+    mlines = [D.join([mid[m], m, fq]) for m, fq in models.items()]
+    esc = lambda s: s.replace("'", "''")
+    text = open(TEMPLATE).read()
+    text = (text.replace('__MAP_ROWS__', esc('\n'.join(lines))).replace('__MODEL_ROWS__', esc('\n'.join(mlines)))
+            .replace('__ROWS__', str(len(rows))).replace('__SATS__', str(len({r['sat'] for r in rows}))).replace('__MODELS__', str(len(models))))
+    open(OUT, 'w').write(text)
+    print('rows', len(rows), '| sats', len({r['sat'] for r in rows}), '| models', len(models), '| with raw column', sum(1 for r in rows if r['raw_col']),
+          '| file KB', round(len(text.encode()) / 1024), '| written', OUT)
+
+
+if __name__ == '__main__':
+    main()
