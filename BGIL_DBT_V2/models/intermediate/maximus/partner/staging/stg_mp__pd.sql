@@ -19,7 +19,7 @@ with source as (
     nullif(trim(to_varchar("PARTY_LAST_MODIFICATION_DATE")), '') as party_last_modification_date,
     nullif(trim(to_varchar("PARTY_START_DATE")), '') as party_start_date,
     nullif(trim(to_varchar("PARTY_STATUS")), '') as party_status,
-    to_timestamp(nullif(trim(to_varchar("REGISTRATION_DATE")), ''), 'DD/MM/YYYY') as registration_date,
+    nullif(trim(to_varchar("REGISTRATION_DATE")), '') as registration_date,
     nullif(trim(to_varchar("REGISTRATION_NO")), '') as registration_no,
     nullif(trim(to_varchar("TITLE")), '') as title,
     nullif(trim(to_varchar("TYPE_OF_ORGANIZATION")), '') as type_of_organization,

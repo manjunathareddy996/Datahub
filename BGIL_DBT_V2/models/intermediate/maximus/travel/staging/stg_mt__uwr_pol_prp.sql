@@ -50,7 +50,7 @@ with source as (
     nullif(trim(to_varchar("PARTY_RELATION")), '') as party_relation,
     nullif(trim(to_varchar("PARTY_START_DATE")), '') as party_start_date,
     nullif(trim(to_varchar("PARTY_STATUS")), '') as party_status,
-    to_timestamp(nullif(trim(to_varchar("REGISTRATION_DATE")), ''), 'DD/MM/YYYY') as registration_date,
+    nullif(trim(to_varchar("REGISTRATION_DATE")), '') as registration_date,
     nullif(trim(to_varchar("REGISTRATION_NO")), '') as registration_no,
     nullif(trim(to_varchar("RELATED_PARTY")), '') as related_party,
     nullif(trim(to_varchar("TITLE")), '') as title,

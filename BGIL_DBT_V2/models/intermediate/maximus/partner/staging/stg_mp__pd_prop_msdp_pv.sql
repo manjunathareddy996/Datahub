@@ -20,7 +20,7 @@ with source as (
     nullif(trim(to_varchar("BANK_ACCOUNT_NUMBER")), '') as bank_account_number,
     nullif(trim(to_varchar("BANK_BRANCH_NAME")), '') as bank_branch_name,
     nullif(trim(to_varchar("BANK_NAME")), '') as bank_name,
-    to_timestamp(nullif(trim(to_varchar("CERTIFICATE_ISSUE_DATE")), ''), 'DD/MM/YYYY') as certificate_issue_date,
+    nullif(trim(to_varchar("CERTIFICATE_ISSUE_DATE")), '') as certificate_issue_date,
     nullif(trim(to_varchar("CERTIFICATE_TYPE")), '') as certificate_type,
     nullif(trim(to_varchar("COMPANY")), '') as company,
     nullif(trim(to_varchar("CONFIRM_BANK_ACCOUNT_NUMBER")), '') as confirm_bank_account_number,

@@ -265,7 +265,7 @@ with source as (
     nullif(trim(to_varchar("DATE_OF_MARRIAGE")), '') as date_of_marriage,
     nullif(trim(to_varchar("DATE_OF_MOU_REVISION")), '') as date_of_mou_revision,
     nullif(trim(to_varchar("DATE_OF_REGISTRATION")), '') as date_of_registration,
-    to_timestamp(nullif(trim(to_varchar("DATE_OF_REGISTRATION_OR_INCORPORATION")), ''), 'DD/MM/YYYY') as date_of_registration_or_incorporation,
+    nullif(trim(to_varchar("DATE_OF_REGISTRATION_OR_INCORPORATION")), '') as date_of_registration_or_incorporation,
     nullif(trim(to_varchar("DATE_OF_START")), '') as date_of_start,
     nullif(trim(to_varchar("DATE_OF_SUBMITTING_RESIGNATION")), '') as date_of_submitting_resignation,
     nullif(trim(to_varchar("DAY_CARE")), '') as day_care,
