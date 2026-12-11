@@ -35,7 +35,7 @@ with source as (
     nullif(trim(to_varchar("CLAIMPAYMENTID")), '') as claimpaymentid,
     nullif(trim(to_varchar("NETPAYMENTAMOUNT")), '') as netpaymentamount,
     nullif(trim(to_varchar("PAYINDICATOR")), '') as payindicator,
-    nullif(trim(to_varchar("PAYMENTDUEDATE")), '') as paymentduedate,
+    COALESCE(TRY_TO_TIMESTAMP(nullif(trim(to_varchar("PAYMENTDUEDATE")), ''), 'DD/MM/YYYY'), TRY_TO_TIMESTAMP(nullif(trim(to_varchar("PAYMENTDUEDATE")), ''), 'DD-MON-YY'), TRY_TO_TIMESTAMP(nullif(trim(to_varchar("PAYMENTDUEDATE")), ''))) as paymentduedate,
     nullif(trim(to_varchar("PAYMENTMETHOD")), '') as paymentmethod,
     nullif(trim(to_varchar("PAYMENTPARTYCODE")), '') as paymentpartycode,
     nullif(trim(to_varchar("PAYMENTPARTYSTAKECODE")), '') as paymentpartystakecode,

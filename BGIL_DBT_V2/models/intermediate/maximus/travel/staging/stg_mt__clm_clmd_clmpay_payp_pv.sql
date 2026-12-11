@@ -48,7 +48,7 @@ with source as (
     nullif(trim(to_varchar("INVOICE_NO")), '') as invoice_no,
     nullif(trim(to_varchar("NEFT_APPROVAL")), '') as neft_approval,
     nullif(trim(to_varchar("PAYABLE_AT")), '') as payable_at,
-    nullif(trim(to_varchar("PAYMENT_AUTHORIZATION_DATE")), '') as payment_authorization_date,
+    COALESCE(TRY_TO_TIMESTAMP(nullif(trim(to_varchar("PAYMENT_AUTHORIZATION_DATE")), ''), 'DD/MM/YYYY'), TRY_TO_TIMESTAMP(nullif(trim(to_varchar("PAYMENT_AUTHORIZATION_DATE")), ''), 'DD-MON-YY'), TRY_TO_TIMESTAMP(nullif(trim(to_varchar("PAYMENT_AUTHORIZATION_DATE")), ''))) as payment_authorization_date,
     nullif(trim(to_varchar("PAYMENT_MODE")), '') as payment_mode,
     nullif(trim(to_varchar("PAYMENT_STATE")), '') as payment_state,
     nullif(trim(to_varchar("PAYMENT_TRANSACTION_TYPE")), '') as payment_transaction_type,
