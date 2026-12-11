@@ -974,7 +974,7 @@ with source as (
     nullif(trim(to_varchar("STORAGE_IS_SERVICE_PROVIDER_READY_TO_STORE_THE_COPY_OF_INVESTIGATION_REPORTS_EVIDENCE_FOR_3_YEARS")), '') as storage_is_service_provider_ready_to_store_the_copy_of_investigation_reports_evidence_for_3_years,
     nullif(trim(to_varchar("SUBMISSION_OF_REQUIRED_DOCUMENTS")), '') as submission_of_required_documents,
     nullif(trim(to_varchar("SUB_CHANNEL")), '') as sub_channel,
-    nullif(trim(to_varchar("SUB_CHANNEL_EFFECTIVE_DATE")), '') as sub_channel_effective_date,
+    COALESCE(TRY_TO_TIMESTAMP(SUB_CHANNEL_EFFECTIVE_DATE, 'DD/MM/YYYY'), TRY_TO_TIMESTAMP(SUB_CHANNEL_EFFECTIVE_DATE, 'DD-MON-YY')) as sub_channel_effective_date,
     nullif(trim(to_varchar("SUB_DEPARTMENT")), '') as sub_department,
     nullif(trim(to_varchar("SUITE")), '') as suite,
     nullif(trim(to_varchar("SUPPLIER_DETAILS")), '') as supplier_details,
