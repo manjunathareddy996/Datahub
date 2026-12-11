@@ -90,7 +90,7 @@ with source as (
     nullif(trim(to_varchar("DATE_OF_BIRTH")), '') as date_of_birth,
     nullif(trim(to_varchar("DATE_OF_BLACKLISTING")), '') as date_of_blacklisting,
     nullif(trim(to_varchar("DATE_OF_MARRIAGE")), '') as date_of_marriage,
-    nullif(trim(to_varchar("DATE_OF_REGISTRATION")), '') as date_of_registration,
+    to_timestamp(nullif(trim(to_varchar("DATE_OF_REGISTRATION")), ''), 'DD/MM/YYYY') as date_of_registration,
     nullif(trim(to_varchar("DECLARATION")), '') as declaration,
     nullif(trim(to_varchar("DISABILITY_PERCENTAGE")), '') as disability_percentage,
     nullif(trim(to_varchar("DISEASE_NAME")), '') as disease_name,

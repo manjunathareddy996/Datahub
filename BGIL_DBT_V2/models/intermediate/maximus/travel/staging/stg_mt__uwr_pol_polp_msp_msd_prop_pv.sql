@@ -93,7 +93,7 @@ with source as (
     nullif(trim(to_varchar("RELATION_WITH_INSURED")), '') as relation_with_insured,
     nullif(trim(to_varchar("REPLIED_BY_ROLE")), '') as replied_by_role,
     nullif(trim(to_varchar("REPLIED_BY_USER")), '') as replied_by_user,
-    nullif(trim(to_varchar("REPLY_DATE_AND_TIME")), '') as reply_date_and_time,
+    to_timestamp(nullif(trim(to_varchar("REPLY_DATE_AND_TIME")), ''), 'DD/MM/YYYY HH24:MI:SS') as reply_date_and_time,
     nullif(trim(to_varchar("RETURN_DATE")), '') as return_date,
     nullif(trim(to_varchar("ROUND_TRIP_PREMIUM")), '') as round_trip_premium,
     nullif(trim(to_varchar("SERIAL_NO")), '') as serial_no,

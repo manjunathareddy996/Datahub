@@ -125,7 +125,7 @@ with source as (
     nullif(trim(to_varchar("POLICY_EXPIRY_TIME")), '') as policy_expiry_time,
     nullif(trim(to_varchar("POLICY_HOLDER")), '') as policy_holder,
     nullif(trim(to_varchar("POLICY_ID")), '') as policy_id,
-    nullif(trim(to_varchar("POLICY_INCEPTION_DATE")), '') as policy_inception_date,
+    to_timestamp(nullif(trim(to_varchar("POLICY_INCEPTION_DATE")), ''), 'DD/MM/YYYY HH24:MI:SS') as policy_inception_date,
     nullif(trim(to_varchar("POLICY_INCEPTION_TIME")), '') as policy_inception_time,
     nullif(trim(to_varchar("POLICY_LEVEL_BASE_CURRENCY")), '') as policy_level_base_currency,
     nullif(trim(to_varchar("POLICY_LEVEL_TRANSACTION_CURRENCY")), '') as policy_level_transaction_currency,

@@ -53,7 +53,7 @@ with source as (
     nullif(trim(to_varchar("POLICY_DETAILS_CHANGE_INDICATOR")), '') as policy_details_change_indicator,
     nullif(trim(to_varchar("POLICY_EXPIRY_DATE")), '') as policy_expiry_date,
     nullif(trim(to_varchar("POLICY_HOLDER_CODE")), '') as policy_holder_code,
-    nullif(trim(to_varchar("POLICY_INCEPTION_DATE")), '') as policy_inception_date,
+    to_timestamp(nullif(trim(to_varchar("POLICY_INCEPTION_DATE")), ''), 'DD/MM/YYYY HH24:MI:SS') as policy_inception_date,
     nullif(trim(to_varchar("POLICY_QUOTE_NUMBER")), '') as policy_quote_number,
     nullif(trim(to_varchar("POLICY_STATUS_CODE")), '') as policy_status_code,
     nullif(trim(to_varchar("POLICY_TERM")), '') as policy_term,
