@@ -38,7 +38,7 @@ with source as (
     nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), '')::timestamp_ntz::date as document_received_date,
     nullif(trim(to_varchar("DOCUMENT_TYPE_INWARD")), '') as document_type_inward,
     nullif(trim(to_varchar("INTIMATION_DATE")), '') as intimation_date,
-    nullif(trim(to_varchar("INWARD_DATE")), '') as inward_date,
+    to_timestamp(nullif(trim(to_varchar("INWARD_DATE")), ''), 'DD/MM/YYYY') as inward_date,
     nullif(trim(to_varchar("INWARD_NUMBER")), '') as inward_number,
     nullif(trim(to_varchar("LAST_UPDATED_BY")), '') as last_updated_by,
     nullif(trim(to_varchar("MODE_OF_INWARD")), '') as mode_of_inward,

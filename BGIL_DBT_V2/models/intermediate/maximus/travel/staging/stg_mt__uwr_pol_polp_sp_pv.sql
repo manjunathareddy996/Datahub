@@ -69,7 +69,7 @@ with source as (
     nullif(trim(to_varchar("CUSTOMIZED")), '') as customized,
     nullif(trim(to_varchar("DATE_FOR_COMMISSION_CHANGE")), '') as date_for_commission_change,
     nullif(trim(to_varchar("DESTINATION_DETAILS")), '') as destination_details,
-    nullif(trim(to_varchar("EFFECTIVE_DATE")), '') as effective_date,
+    to_timestamp(nullif(trim(to_varchar("EFFECTIVE_DATE")), ''), 'DD/MM/YYYY') as effective_date,
     nullif(trim(to_varchar("EMAIL_COMMUNICATION")), '') as email_communication,
     nullif(trim(to_varchar("EMPLOYEE_CODE")), '') as employee_code,
     nullif(trim(to_varchar("EMPLOYEE_COMPANY")), '') as employee_company,
