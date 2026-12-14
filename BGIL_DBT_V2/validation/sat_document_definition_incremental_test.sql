@@ -17,15 +17,24 @@ select count(*) as rows_before, max(load_datetime) as last_ldts, max(dbt_run_ts)
 from BAGIC_PREPROD_CURATED_DB.TRANSACTIONAL.sat_document_definition;
 
 -- 1. INSERT one changed copy of the latest existing row (newer timestamp, new OCR_STATUS, new OCR_ID)
-insert into BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR
-select * replace (
-    (select max(ocr_id) + 1 from BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR) as ocr_id,
-    'INCR_TEST_UPDATED'                                                        as ocr_status,
-    current_timestamp()::timestamp_ntz                                         as inc_job_updated_at
-)
-from BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR
+-- Done in small steps (a scalar subquery inside "select * replace" on the same table gave an internal error).
+-- 1a. copy the latest row into a temp table
+create or replace temporary table tmp_ocr_incr_test as
+select * from BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR
 where upper(trim(field_type)) = 'PROPOSAL_NUMBER' and trim(field_value) = 'ABJL-BAG-802150' and upper(trim(image_type)) = 'SINGLE'
 qualify row_number() over (order by inc_job_updated_at desc) = 1;
+
+-- 1b. change the copy. If OCR_ID is a string column, drop the "+ 1" cast issue by setting a literal instead.
+update tmp_ocr_incr_test
+set ocr_id = (select max(ocr_id) + 1 from BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR),
+    ocr_status = 'INCR_TEST_UPDATED',
+    inc_job_updated_at = current_timestamp()::timestamp_ntz;
+
+select * from tmp_ocr_incr_test;   -- check: 1 row
+
+-- 1c. insert the copy (same column order, because the temp table was built from the source)
+insert into BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR
+select * from tmp_ocr_incr_test;
 
 -- >>> now run:  dbt run --select stitch_document_definition_op+ sat_document_definition   (or your usual sat build)
 
