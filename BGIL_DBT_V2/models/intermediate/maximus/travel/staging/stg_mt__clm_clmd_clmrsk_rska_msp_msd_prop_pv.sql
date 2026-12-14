@@ -24,7 +24,7 @@ with source as (
     "PARENT_RECORD_HASH" as parent_record_hash,
     "PARENT_KEY_HASH" as parent_key_hash,
     "KEY_HASH" as key_hash,
-    nullif(trim(to_varchar("INC_JOB_CREATED_AT")), '')::timestamp_ntz as inc_job_created_at,
+    {{ parse_ts('"INC_JOB_CREATED_AT"') }} as inc_job_created_at,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("ACTUAL_ADMISSIBLE_AMOUNT_IN_INR")), '') as actual_admissible_amount_in_inr,
     nullif(trim(to_varchar("ACTUAL_BILL_AMOUNT")), '') as actual_bill_amount,
@@ -32,7 +32,7 @@ with source as (
     cast(null as varchar) as address, -- DROPPED FROM SOURCE (ADDRESS): still referenced downstream, see impact report
     nullif(trim(to_varchar("AGA_DISCOUNT_REPRICING")), '') as aga_discount_repricing,
     nullif(trim(to_varchar("AMOUNT_OF_EXPENSE")), '') as amount_of_expense,
-    to_timestamp(nullif(trim(to_varchar("APPLICABLE_DATE_OF_CONVERSION")), ''), 'DD/MM/YYYY') as applicable_date_of_conversion,
+    {{ parse_ts('"APPLICABLE_DATE_OF_CONVERSION"') }} as applicable_date_of_conversion,
     nullif(trim(to_varchar("APPROVED_AMOUNT")), '') as approved_amount,
     cast(null as varchar) as approved_by, -- DROPPED FROM SOURCE (APPROVED_BY): still referenced downstream, see impact report
     cast(null as varchar) as approver, -- DROPPED FROM SOURCE (APPROVER): still referenced downstream, see impact report
@@ -145,8 +145,8 @@ with source as (
     cast(null as varchar) as tds_separate_payment_flag, -- DROPPED FROM SOURCE (TDS_SEPARATE_PAYMENT_FLAG): still referenced downstream, see impact report
     cast(null as varchar) as tds_waived_flag, -- DROPPED FROM SOURCE (TDS_WAIVED_FLAG): still referenced downstream, see impact report
     cast(null as varchar) as tds_waived_reason, -- DROPPED FROM SOURCE (TDS_WAIVED_REASON): still referenced downstream, see impact report
-    to_timestamp(nullif(trim(to_varchar("TERM_END_DATE")), ''), 'DD/MM/YYYY') as term_end_date,
-    to_timestamp(nullif(trim(to_varchar("TERM_START_DATE")), ''), 'DD/MM/YYYY') as term_start_date,
+    {{ parse_ts('"TERM_END_DATE"') }} as term_end_date,
+    {{ parse_ts('"TERM_START_DATE"') }} as term_start_date,
     cast(null as varchar) as total_gst_percentage, -- DROPPED FROM SOURCE (TOTAL_GST_PERCENTAGE): still referenced downstream, see impact report
     nullif(trim(to_varchar("TOTAL_SI_AMOUNT_IN_POLICY_SI_CURRENCY")), '') as total_si_amount_in_policy_si_currency,
     nullif(trim(to_varchar("TOTAL_SI_POLICY_CURRENCY")), '') as total_si_policy_currency,

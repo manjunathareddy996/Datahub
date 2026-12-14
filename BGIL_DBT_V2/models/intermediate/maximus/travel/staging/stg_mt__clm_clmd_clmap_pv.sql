@@ -24,7 +24,7 @@ with source as (
     "PARENT_RECORD_HASH" as parent_record_hash,
     "PARENT_KEY_HASH" as parent_key_hash,
     "KEY_HASH" as key_hash,
-    nullif(trim(to_varchar("INC_JOB_CREATED_AT")), '')::timestamp_ntz as inc_job_created_at,
+    {{ parse_ts('"INC_JOB_CREATED_AT"') }} as inc_job_created_at,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     cast(null as varchar) as col_64_vb_status, -- DROPPED FROM SOURCE (64_VB_STATUS): still referenced downstream, see impact report
     cast(null as varchar) as acceptance_of_risk_priority, -- DROPPED FROM SOURCE (ACCEPTANCE_OF_RISK_PRIORITY): still referenced downstream, see impact report
@@ -113,7 +113,7 @@ with source as (
     cast(null as varchar) as description_of_loss, -- DROPPED FROM SOURCE (DESCRIPTION_OF_LOSS): still referenced downstream, see impact report
     nullif(trim(to_varchar("DISEASE_CATEGORY")), '') as disease_category,
     nullif(trim(to_varchar("DOCUMENT_DETAILS")), '') as document_details,
-    nullif(trim(to_varchar("DOCUMENT_RECEIVED_DATE")), '')::timestamp_ntz::date as document_received_date,
+    {{ parse_ts('"DOCUMENT_RECEIVED_DATE"') }}::date as document_received_date,
     nullif(trim(to_varchar("DOCUMENT_TYPE_INWARD")), '') as document_type_inward,
     cast(null as varchar) as do_you_want_third_party_involvemnt, -- DROPPED FROM SOURCE (DO_YOU_WANT_THIRD_PARTY_INVOLVEMNT): still referenced downstream, see impact report
     cast(null as varchar) as do_you_want_to_retain_salvage, -- DROPPED FROM SOURCE (DO_YOU_WANT_TO_RETAIN_SALVAGE): still referenced downstream, see impact report
@@ -155,7 +155,7 @@ with source as (
     cast(null as varchar) as investigationflag, -- DROPPED FROM SOURCE (INVESTIGATIONFLAG): still referenced downstream, see impact report
     nullif(trim(to_varchar("INVESTIGATION_ID")), '') as investigation_id,
     nullif(trim(to_varchar("INVESTIGATION_STATUS")), '') as investigation_status,
-    nullif(trim(to_varchar("INWARD_DATE")), '')::timestamp_ntz::date as inward_date,
+    {{ parse_ts('"INWARD_DATE"') }}::date as inward_date,
     nullif(trim(to_varchar("INWARD_NUMBER")), '') as inward_number,
     nullif(trim(to_varchar("INWARD_PROPERTY_ID")), '') as inward_property_id,
     cast(null as varchar) as isvalid, -- DROPPED FROM SOURCE (ISVALID): still referenced downstream, see impact report
@@ -205,7 +205,7 @@ with source as (
     nullif(trim(to_varchar("PINCODE_WHERE_LOSS_HAPPENED")), '') as pincode_where_loss_happened,
     nullif(trim(to_varchar("PIN_CODE")), '') as pin_code,
     nullif(trim(to_varchar("POD_NUMBER")), '') as pod_number,
-    nullif(trim(to_varchar("POLICE_REPORTED_DATE")), '') as police_reported_date,
+    {{ parse_ts('"POLICE_REPORTED_DATE"') }} as police_reported_date,
     cast(null as varchar) as police_report_date, -- DROPPED FROM SOURCE (POLICE_REPORT_DATE): still referenced downstream, see impact report
     cast(null as varchar) as police_report_time, -- DROPPED FROM SOURCE (POLICE_REPORT_TIME): still referenced downstream, see impact report
     nullif(trim(to_varchar("POLICY_BRANCH")), '') as policy_branch,
