@@ -37,7 +37,7 @@ with source as (
     nullif(trim(to_varchar("DOCUMENT_DETAILS")), '') as document_details,
     {{ parse_ts('"DOCUMENT_RECEIVED_DATE"') }}::date as document_received_date,
     nullif(trim(to_varchar("DOCUMENT_TYPE_INWARD")), '') as document_type_inward,
-    nullif(trim(to_varchar("INTIMATION_DATE")), '') as intimation_date,
+    {{ parse_ts('"INTIMATION_DATE"') }} as intimation_date,
     {{ parse_ts('"INWARD_DATE"') }} as inward_date,
     nullif(trim(to_varchar("INWARD_NUMBER")), '') as inward_number,
     nullif(trim(to_varchar("LAST_UPDATED_BY")), '') as last_updated_by,

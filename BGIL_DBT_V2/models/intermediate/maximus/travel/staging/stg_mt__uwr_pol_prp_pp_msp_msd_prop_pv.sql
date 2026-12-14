@@ -28,7 +28,7 @@ with source as (
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
     nullif(trim(to_varchar("ACCOUNT_TYPE")), '') as account_type,
     nullif(trim(to_varchar("APPROVEDREJECTED_BY")), '') as approvedrejected_by,
-    nullif(trim(to_varchar("APPROVEDREJECTED_DATE")), '') as approvedrejected_date,
+    {{ parse_ts('"APPROVEDREJECTED_DATE"') }} as approvedrejected_date,
     nullif(trim(to_varchar("BANK_ACCOUNT_NUMBER")), '') as bank_account_number,
     nullif(trim(to_varchar("BANK_BRANCH_NAME")), '') as bank_branch_name,
     nullif(trim(to_varchar("CONFIRM_BANK_ACCOUNT_NUMBER")), '') as confirm_bank_account_number,

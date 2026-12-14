@@ -120,7 +120,7 @@ with source as (
     nullif(trim(to_varchar("BIOMEDICAL_WASTE_FACILITY")), '') as biomedical_waste_facility,
     nullif(trim(to_varchar("BIO_CHEMISTRY")), '') as bio_chemistry,
     nullif(trim(to_varchar("BLACKLISTED")), '') as blacklisted,
-    nullif(trim(to_varchar("BLACKLISTED_EFFECTIVE_DATE")), '') as blacklisted_effective_date,
+    {{ parse_ts('"BLACKLISTED_EFFECTIVE_DATE"') }} as blacklisted_effective_date,
     nullif(trim(to_varchar("BLACKLISTED_EXPIRY_DATE")), '') as blacklisted_expiry_date,
     nullif(trim(to_varchar("BLACKLIST_DETAILS")), '') as blacklist_details,
     nullif(trim(to_varchar("BLACKLIST_PARTY")), '') as blacklist_party,

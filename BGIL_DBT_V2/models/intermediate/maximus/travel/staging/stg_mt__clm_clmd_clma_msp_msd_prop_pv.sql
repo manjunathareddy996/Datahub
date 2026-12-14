@@ -36,7 +36,7 @@ with source as (
     nullif(trim(to_varchar("BILL_AMOUNT")), '') as bill_amount,
     nullif(trim(to_varchar("BILL_BREAKUP")), '') as bill_breakup,
     nullif(trim(to_varchar("CITY")), '') as city,
-    nullif(trim(to_varchar("CLOSURE_DATE")), '') as closure_date,
+    {{ parse_ts('"CLOSURE_DATE"') }} as closure_date,
     nullif(trim(to_varchar("COURIER_NAME")), '') as courier_name,
     nullif(trim(to_varchar("COVER_NAME")), '') as cover_name,
     cast(null as varchar) as cover_taken, -- DROPPED FROM SOURCE (COVER_TAKEN): still referenced downstream, see impact report
@@ -59,7 +59,7 @@ with source as (
     cast(null as varchar) as fraud_type, -- DROPPED FROM SOURCE (FRAUD_TYPE): still referenced downstream, see impact report
     nullif(trim(to_varchar("ICD_CODE")), '') as icd_code,
     nullif(trim(to_varchar("ICD_DESCRIPTION")), '') as icd_description,
-    nullif(trim(to_varchar("INTIMATION_DATE")), '') as intimation_date,
+    {{ parse_ts('"INTIMATION_DATE"') }} as intimation_date,
     {{ parse_ts('"INWARD_DATE"') }}::date as inward_date,
     nullif(trim(to_varchar("INWARD_NUMBER")), '') as inward_number,
     nullif(trim(to_varchar("LAST_UPDATED_BY")), '') as last_updated_by,
