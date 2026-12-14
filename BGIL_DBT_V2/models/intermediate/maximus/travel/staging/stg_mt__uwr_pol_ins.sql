@@ -35,7 +35,7 @@ with source as (
     nullif(trim(to_varchar("DOCUMENT_DETAILS")), '') as document_details,
     nullif(trim(to_varchar("MEMBER_DETAILS")), '') as member_details,
     nullif(trim(to_varchar("NET_PREMIUM")), '') as net_premium,
-    nullif(trim(to_varchar("POL_RISK_ID")), '') as pol_risk_id,
+    try_to_number(nullif(trim(to_varchar("POL_RISK_ID")), '')) as pol_risk_id,
     nullif(trim(to_varchar("RISK_CODE")), '') as risk_code,
     nullif(trim(to_varchar("RISK_DESC")), '') as risk_desc,
     nullif(trim(to_varchar("RISK_PROPERTY")), '') as risk_property,
