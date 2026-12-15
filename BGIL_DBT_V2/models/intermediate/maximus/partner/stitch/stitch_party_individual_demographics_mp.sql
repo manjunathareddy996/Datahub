@@ -60,7 +60,7 @@
             {'expr': 'roll_no_for_basic_qualification', 'tgt': 'basic_qualification_roll_number', 'cast': None},
             {'expr': 'institute_name', 'tgt': 'educationinstitutename', 'cast': None},
             {'expr': 'fatherspouse_name', 'tgt': 'fatherorspousename', 'cast': None},
-            {'expr': '(date_of_marriage)::timestamp_ntz', 'tgt': 'marriage_anniversary_date', 'cast': None},
+            {'expr': 'date_of_marriage', 'tgt': 'marriage_anniversary_date', 'cast': None},
             {'expr': 'matriculat', 'tgt': 'matriculationqualificationdetail', 'cast': None},
             {'expr': 'monthly_gross_income', 'tgt': 'monthlygrossincome', 'cast': None},
             {'expr': 'mothers_maiden_name', 'tgt': 'mothersmaidenname', 'cast': None},
