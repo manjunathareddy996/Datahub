@@ -25,7 +25,7 @@ t0 as (
     select parent_bk, city, postal_code, state_name, ldts
     from t0_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t1_raw as (
     select
@@ -44,7 +44,7 @@ t1 as (
     select parent_bk, city, landmark, locality, postal_code, state_name, ldts
     from t1_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, landmark, locality, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t2_raw as (
     select
@@ -60,7 +60,7 @@ t2 as (
     select parent_bk, city, postal_code, state_name, ldts
     from t2_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t3_raw as (
     select
@@ -90,7 +90,7 @@ t4 as (
     select parent_bk, city, country_name, ldts
     from t4_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, country_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t5_raw as (
     select
@@ -108,7 +108,7 @@ t5 as (
     select parent_bk, city, district, postal_code, state_name, ldts
     from t5_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, district, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t6_raw as (
     select
@@ -127,7 +127,7 @@ t6 as (
     select parent_bk, city, country_name, district, postal_code, state_name, ldts
     from t6_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, country_name, district, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t7_raw as (
     select
@@ -146,7 +146,7 @@ t7 as (
     select parent_bk, city, landmark, locality, postal_code, post_office_name, state_name, ldts
     from t7_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, landmark, locality, postal_code, post_office_name, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t8_raw as (
     select
@@ -166,7 +166,7 @@ t8 as (
     select parent_bk, care_of_name, city, country_name, district, postal_code, state_name, ldts
     from t8_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(care_of_name, city, country_name, district, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t9_raw as (
     select
@@ -186,7 +186,7 @@ t9 as (
     select parent_bk, address_type_code, city, country_name, district, postal_code, state_name, ldts
     from t9_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(address_type_code, city, country_name, district, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t10_raw as (
     select
@@ -203,7 +203,7 @@ t10 as (
     select parent_bk, address_type_code, landmark, locality, post_office_name, ldts
     from t10_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(address_type_code, landmark, locality, post_office_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t11_raw as (
     select
@@ -222,7 +222,7 @@ t11 as (
     select parent_bk, city, country_name, district, postal_code, state_name, ldts
     from t11_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, country_name, district, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t12_raw as (
     select
@@ -241,7 +241,7 @@ t12 as (
     select parent_bk, city, landmark, locality, postal_code, post_office_name, state_name, ldts
     from t12_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, landmark, locality, postal_code, post_office_name, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t13_raw as (
     select
@@ -261,7 +261,7 @@ t13 as (
     select parent_bk, care_of_name, city, country_name, district, postal_code, state_name, ldts
     from t13_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(care_of_name, city, country_name, district, postal_code, state_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t14_raw as (
     select
@@ -279,7 +279,7 @@ t14 as (
     select parent_bk, city, country_code, postal_code, state_code, ldts
     from t14_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(city, country_code, postal_code, state_code) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t15_raw as (
     select
@@ -293,7 +293,7 @@ t15 as (
     select parent_bk, full_address_text, ldts
     from t15_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(full_address_text) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t16_raw as (
     select
@@ -307,7 +307,7 @@ t16 as (
     select parent_bk, full_address_text, ldts
     from t16_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(full_address_text) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 all_keys as (
     select parent_bk from t0
@@ -379,7 +379,7 @@ v_address as (
     select parent_bk, object_agg(ktag, v) as address
     from (
         select * from v_address_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
     )
     group by parent_bk
 )

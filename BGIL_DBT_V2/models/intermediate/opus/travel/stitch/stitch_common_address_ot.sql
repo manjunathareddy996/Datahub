@@ -27,7 +27,7 @@ t0 as (
     select parent_bk, building_name, city, postal_code, state_name, street_name, ldts
     from t0_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(building_name, city, postal_code, state_name, street_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t1_raw as (
     select
@@ -46,7 +46,7 @@ t1 as (
     select parent_bk, building_name, city, country_name, postal_code, state_name, street_name, ldts
     from t1_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(building_name, city, country_name, postal_code, state_name, street_name) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 all_keys as (
     select parent_bk from t0

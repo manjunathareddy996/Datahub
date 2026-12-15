@@ -59,7 +59,7 @@ src_1 as (
         LOAD_DATETIME,
         1 as SOURCE_RANK
     from {{ ref('sat_party_identification_opus_prtnr') }}
-    qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc, HASHDIFF desc) = 1
+    qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc) = 1
 ),
 src_2 as (
     select
@@ -106,7 +106,7 @@ src_2 as (
         LOAD_DATETIME,
         2 as SOURCE_RANK
     from {{ ref('sat_party_identification_opus_trv') }}
-    qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc, HASHDIFF desc) = 1
+    qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc) = 1
 ),
 src_3 as (
     select
@@ -153,7 +153,7 @@ src_3 as (
         LOAD_DATETIME,
         3 as SOURCE_RANK
     from {{ ref('sat_party_identification_maxi_prtnr') }}
-    qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc, HASHDIFF desc) = 1
+    qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc) = 1
 ),
 src_4 as (
     select
@@ -200,7 +200,7 @@ src_4 as (
         LOAD_DATETIME,
         4 as SOURCE_RANK
     from {{ ref('sat_party_identification_maxi_trv') }}
-    qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc, HASHDIFF desc) = 1
+    qualify row_number() over (partition by PARTY_HKEY order by LOAD_DATETIME desc) = 1
 ),
 unioned as (
     select * from src_1

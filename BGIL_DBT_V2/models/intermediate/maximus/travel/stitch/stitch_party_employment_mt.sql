@@ -87,7 +87,7 @@ with
 {{ src.alias }} as (
     select * from {{ src.alias }}_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc{% if src.columns %}, hash({% for col in src.columns %}{{ col.tgt }}{% if not loop.last %}, {% endif %}{% endfor %}) desc{% endif %}) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 {%- endfor %}
 all_keys as (

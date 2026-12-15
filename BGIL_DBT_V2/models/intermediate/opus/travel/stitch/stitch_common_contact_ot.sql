@@ -40,7 +40,7 @@ t1 as (
     select parent_bk, fax_number, ldts
     from t1_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(fax_number) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 t2_raw as (
     select
@@ -57,7 +57,7 @@ t2 as (
     select parent_bk, fax_number, ldts
     from t2_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc, hash(fax_number) desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
 all_keys as (
     select parent_bk from t0
@@ -80,7 +80,7 @@ v_email_address as (
     select parent_bk, object_agg(ktag, v) as email_address
     from (
         select * from v_email_address_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
     )
     group by parent_bk
 ),
@@ -95,7 +95,7 @@ v_landline_number as (
     select parent_bk, object_agg(ktag, v) as landline_number
     from (
         select * from v_landline_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
     )
     group by parent_bk
 ),
@@ -110,7 +110,7 @@ v_mobile_number as (
     select parent_bk, object_agg(ktag, v) as mobile_number
     from (
         select * from v_mobile_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
     )
     group by parent_bk
 )
