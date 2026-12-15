@@ -24,7 +24,7 @@ derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || (nullif(trim(case when nullif(trim(w1_policyno),'') is not null then nullif(trim(w1_policyno), '') end),''))"
   COVERAGE_REFERENCE: "'PA'"
-  COVERAGE_SEQUENCE: "'1'"
+  COVERAGE_SEQUENCE: "1::number"
   COVERAGE_END_DATE: "pa_cover_expiry_date::timestamp_ntz"
   COVERAGE_OPTED_INDICATOR: "cast(null as varchar)"
   COVERAGE_START_DATE: "pa_cover_inception_date::timestamp_ntz"

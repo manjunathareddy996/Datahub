@@ -24,7 +24,7 @@ derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),''))"
   COVERAGE_REFERENCE: "coalesce(nullif(trim(cover_code), ''),'')"
-  COVERAGE_SEQUENCE: "coalesce(nullif(trim(w1_pol_risk_id), ''),'')"
+  COVERAGE_SEQUENCE: "cast(null as number)"
   COVERAGE_END_DATE: "cover_expiry_date::timestamp_ntz"
   COVERAGE_OPTED_INDICATOR: "cast(null as varchar)"
   COVERAGE_START_DATE: "cover_inception_date::timestamp_ntz"
