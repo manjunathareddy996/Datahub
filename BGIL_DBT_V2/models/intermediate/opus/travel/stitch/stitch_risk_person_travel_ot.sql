@@ -1,159 +1,81 @@
 {{ config(materialized='view') }}
--- INTERMEDIATE STITCH for RISK_PERSON_TRAVEL_OT (Opus Travel), RISK_OBJECT grain.
--- Plain SQL (sources / output_columns / coalesce_rules as in the old stitch views): no custom macro, no watermark.
---   * each source contributes its LATEST row per key (by ldts_column), read from the whole source every run;
---   * every key seen in any source is kept (all_keys), each source is LEFT JOINed on it;
---   * each output column = COALESCE over the aliases in coalesce_rules, in that order (first listed = top
---     priority = the old union / satfeed order);
---   * record_source = source TABLE NAME(S) only of the sources that have a row for the key;
---     load_datetime = max of their ldts (never current_timestamp). RECORD_SOURCE is not hashed in stg2.
--- Output feeds stg2_ot__risk_person_travel, the single source_model of sat_risk_person_travel_ot.
-{%- set sources = [
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't0',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__ba_trv_data_policy_dtls',
-        'alias': 't1',
-        'key_expr': 'policy_ref',
-        'ldts_column': 'inc_job_updated_at',
-        'columns': [
-
-        ],
-        'source_tag': 'BA_TRV_DATA_POLICY_DTLS'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_log_table',
-        'alias': 't2',
-        'key_expr': 'policynumber',
-        'ldts_column': 'INC_JOB_UPDATED_AT',
-        'columns': [
-            {'expr': 'destination', 'tgt': 'destination_country', 'cast': None},
-            {'expr': 'pareaplan', 'tgt': 'geographical_zone', 'cast': None}
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_LOG_TABLE'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't3',
-        'key_expr': "policy_ref || '|member1'",
-        'ldts_column': 'INC_JOB_UPDATED_AT',
-        'columns': [
-            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
-            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't4',
-        'key_expr': "policy_ref || '|member2'",
-        'ldts_column': 'INC_JOB_UPDATED_AT',
-        'columns': [
-            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
-            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't5',
-        'key_expr': "policy_ref || '|member3'",
-        'ldts_column': 'INC_JOB_UPDATED_AT',
-        'columns': [
-            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
-            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't6',
-        'key_expr': "policy_ref || '|member4'",
-        'ldts_column': 'INC_JOB_UPDATED_AT',
-        'columns': [
-            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
-            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    },
-    {
-        'model': 'stg_ot__bjaz_trv_loader_data',
-        'alias': 't7',
-        'key_expr': "policy_ref || '|member5'",
-        'ldts_column': 'INC_JOB_UPDATED_AT',
-        'columns': [
-            {'expr': 'altitude', 'tgt': 'altitude_limit', 'cast': None},
-            {'expr': 'modeoftransport', 'tgt': 'mode_of_transport', 'cast': None}
-        ],
-        'source_tag': 'BJAZ_TRV_LOADER_DATA'
-    }
-] -%}
-{%- set output_columns = ['destination_country', 'geographical_zone', 'altitude_limit', 'mode_of_transport'] -%}
-{%- set coalesce_rules = {
-    'destination_country': ['t2'],
-    'geographical_zone': ['t2'],
-    'altitude_limit': ['t3', 't4', 't5', 't6', 't7'],
-    'mode_of_transport': ['t3', 't4', 't5', 't6', 't7']
-} %}
+-- INTERMEDIATE STITCH for RISK_PERSON_TRAVEL_OT (Opus Travel), RISK_OBJECT grain (one row per traveller).
+-- Plain SQL: no custom macro, no watermark. Same logic as the old opus_travel_dv_dbt build:
+--   * old stitch_risk_person_travel_trip_attrs: BJAZ_TRV_LOADER_DATA and BA_TRV_DATA_POLICY_DTLS joined on POLICY_REF
+--     (policy grain, latest row per policy_ref);
+--   * old stg2_risk_person_travel_bjaz_trv_loader_data_member1..5: each policy fanned out to its 5 travellers,
+--     key = policy_ref || '|MEMBERn' (the HUB_RISK_OBJECT legs stg2_ot_hub__bjaz_trv_loader_data__risk_object_member1..5);
+--     policy-level trip values go to every traveller; GEOGRAPHICAL_ZONE / TRIP_DURATION coalesce the loader value first,
+--     then the BA_TRV_DATA_POLICY_DTLS value;
+--   * old stg2_aug_risk_person_travel_bjaz_trv_loader_data_member1..5 (merged augmented sat): ALTITUDE_LIMIT and
+--     MODE_OF_TRANSPORT on every traveller;
+--   * old stg2_risk_person_travel_bjaz_trv_loader_log_table: own row keyed on POLICYNUMBER
+--     (HUB_RISK_OBJECT leg stg2_ot_hub__bjaz_trv_loader_log_table__risk_object).
+-- Traveller rows are driven by BJAZ_TRV_LOADER_DATA only (the table the member hub legs read), so every traveller key
+-- has a hub row. A POLICY_REF found only in BA_TRV_DATA_POLICY_DTLS has no traveller in the hub and is not emitted.
+-- No row is keyed on the bare POLICY_REF: the hub has no such key (those rows were the orphans).
+-- Trip dates are parsed to timestamp_ntz (parse_ts) to match the Maximus feed of the merged sat.
+-- record_source = source TABLE NAME(S) of the sources that have a row; load_datetime = max of their ldts.
+-- Output feeds stg2_ot__risk_person_travel, the single source_model of sat_risk_person_travel_opus_trv.
 with
-{%- for src in sources %}
-{{ src.alias }}_raw as (
+loader as (
+    select *
+    from {{ ref('stg_ot__bjaz_trv_loader_data') }}
+    where policy_ref is not null
+    qualify row_number() over (partition by policy_ref order by inc_job_updated_at desc) = 1
+),
+dtls as (
+    select *
+    from {{ ref('stg_ot__ba_trv_data_policy_dtls') }}
+    where policy_ref is not null
+    qualify row_number() over (partition by policy_ref order by inc_job_updated_at desc) = 1
+),
+log_tbl as (
+    select *
+    from {{ ref('stg_ot__bjaz_trv_loader_log_table') }}
+    where policynumber is not null
+    qualify row_number() over (partition by policynumber order by INC_JOB_UPDATED_AT desc) = 1
+),
+travellers as (
+    {%- for n in range(1, 6) %}
     select
-        {{ src.key_expr }} as parent_bk,
-        {%- for col in src.columns %}
-        {%- if col.cast %}
-        nullif(trim(to_varchar({{ col.expr }})), '')::{{ col.cast }} as {{ col.tgt }},
-        {%- else %}
-        nullif(trim(to_varchar({{ col.expr }})), '') as {{ col.tgt }},
-        {%- endif %}
-        {%- endfor %}
-        {{ src.ldts_column }} as ldts
-    from {{ ref(src.model) }}
-),
-{{ src.alias }} as (
-    select * from {{ src.alias }}_raw
-    where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
-),
-{%- endfor %}
-all_keys as (
-    {%- for src in sources %}
-    select parent_bk from {{ src.alias }}
+        l.policy_ref || '|MEMBER{{ n }}' as parent_bk,
+        nullif(trim(to_varchar(l.member{{ n }}passportno)), '') as passport_number,
+        coalesce(nullif(trim(to_varchar(l.noofjourneydays)), ''), nullif(trim(to_varchar(d.no_of_days)), '')) as trip_duration,
+        {{ parse_ts('l.returndate') }} as trip_end_date,
+        {{ parse_ts('l.departuredate') }} as trip_start_date,
+        nullif(trim(to_varchar(l.prjourney)), '') as trip_type,
+        nullif(trim(to_varchar(d.type_of_visa)), '') as visa_type,
+        nullif(trim(to_varchar(d.destination)), '') as destination_country,
+        coalesce(nullif(trim(to_varchar(l.areaplan)), ''), nullif(trim(to_varchar(d.travel_area_plan_no)), ''), nullif(trim(to_varchar(d.travel_area_plan_nm)), '')) as geographical_zone,
+        nullif(trim(to_varchar(l.altitude)), '') as altitude_limit,
+        nullif(trim(to_varchar(l.modeoftransport)), '') as mode_of_transport,
+        iff(d.policy_ref is not null, 'BJAZ_TRV_LOADER_DATA, BA_TRV_DATA_POLICY_DTLS', 'BJAZ_TRV_LOADER_DATA') as record_source,
+        greatest_ignore_nulls(l.inc_job_updated_at, d.inc_job_updated_at) as load_datetime
+    from loader l
+    left join dtls d on d.policy_ref = l.policy_ref
     {%- if not loop.last %}
-    union
+    union all
     {%- endif %}
     {%- endfor %}
+),
+log_rows as (
+    select
+        policynumber as parent_bk,
+        cast(null as varchar) as passport_number,
+        cast(null as varchar) as trip_duration,
+        cast(null as timestamp_ntz) as trip_end_date,
+        cast(null as timestamp_ntz) as trip_start_date,
+        cast(null as varchar) as trip_type,
+        cast(null as varchar) as visa_type,
+        nullif(trim(to_varchar(destination)), '') as destination_country,
+        nullif(trim(to_varchar(pareaplan)), '') as geographical_zone,
+        cast(null as varchar) as altitude_limit,
+        cast(null as varchar) as mode_of_transport,
+        'BJAZ_TRV_LOADER_LOG_TABLE' as record_source,
+        INC_JOB_UPDATED_AT as load_datetime
+    from log_tbl
 )
-select
-    ak.parent_bk,
-    cast(null as varchar) as passport_number,
-    cast(null as varchar) as trip_duration,
-    cast(null as varchar) as trip_end_date,
-    cast(null as varchar) as trip_start_date,
-    cast(null as varchar) as trip_type,
-    cast(null as varchar) as visa_type,
-    {%- for col in output_columns %}
-    {%- if coalesce_rules[col] | length == 1 %}
-    {{ coalesce_rules[col][0] }}.{{ col }} as {{ col }},
-    {%- else %}
-    coalesce({% for a in coalesce_rules[col] %}{{ a }}.{{ col }}{% if not loop.last %}, {% endif %}{% endfor %}) as {{ col }},
-    {%- endif %}
-    {%- endfor %}
-    array_to_string(array_construct_compact(
-        {%- for src in sources %}
-        case when {{ src.alias }}.parent_bk is not null then '{{ src.source_tag }}' end{% if not loop.last %},{% endif %}
-        {%- endfor %}
-    ), ', ') as record_source,
-    greatest_ignore_nulls({% for src in sources %}{{ src.alias }}.ldts{% if not loop.last %}, {% endif %}{% endfor %}) as load_datetime
-from all_keys ak
-{%- for src in sources %}
-left join {{ src.alias }} on {{ src.alias }}.parent_bk = ak.parent_bk
-{%- endfor %}
+select * from travellers
+union all
+select * from log_rows

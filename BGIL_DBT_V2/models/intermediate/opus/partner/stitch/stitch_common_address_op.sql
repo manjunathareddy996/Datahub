@@ -256,28 +256,28 @@ all_keys as (
     select parent_bk from t12
 ),
 v_address_rows as (
-    select parent_bk, ktag, address__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(address__v) as v, ldts from t0_raw
     where parent_bk is not null and address__v is not null
     union all
-    select parent_bk, ktag, address__v as v, ldts from t1_raw
+    select parent_bk, ktag, to_variant(address__v) as v, ldts from t1_raw
     where parent_bk is not null and address__v is not null
     union all
-    select parent_bk, ktag, address__v as v, ldts from t4_raw
+    select parent_bk, ktag, to_variant(address__v) as v, ldts from t4_raw
     where parent_bk is not null and address__v is not null
     union all
-    select parent_bk, ktag, address__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(address__v) as v, ldts from t5_raw
     where parent_bk is not null and address__v is not null
     union all
-    select parent_bk, ktag, address__v as v, ldts from t6_raw
+    select parent_bk, ktag, to_variant(address__v) as v, ldts from t6_raw
     where parent_bk is not null and address__v is not null
     union all
-    select parent_bk, ktag, address__v as v, ldts from t8_raw
+    select parent_bk, ktag, to_variant(address__v) as v, ldts from t8_raw
     where parent_bk is not null and address__v is not null
     union all
-    select parent_bk, ktag, address__v as v, ldts from t9_raw
+    select parent_bk, ktag, to_variant(address__v) as v, ldts from t9_raw
     where parent_bk is not null and address__v is not null
     union all
-    select parent_bk, ktag, address__v as v, ldts from t10_raw
+    select parent_bk, ktag, to_variant(address__v) as v, ldts from t10_raw
     where parent_bk is not null and address__v is not null
 ),
 v_address as (

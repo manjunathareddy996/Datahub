@@ -248,25 +248,25 @@ all_keys as (
     select parent_bk from t7
 ),
 v_alternate_email_address_rows as (
-    select parent_bk, ktag, alternate_email_address__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(alternate_email_address__v) as v, ldts from t0_raw
     where parent_bk is not null and alternate_email_address__v is not null
     union all
-    select parent_bk, ktag, alternate_email_address__v as v, ldts from t2_raw
+    select parent_bk, ktag, to_variant(alternate_email_address__v) as v, ldts from t2_raw
     where parent_bk is not null and alternate_email_address__v is not null
     union all
-    select parent_bk, ktag, alternate_email_address__v as v, ldts from t3_raw
+    select parent_bk, ktag, to_variant(alternate_email_address__v) as v, ldts from t3_raw
     where parent_bk is not null and alternate_email_address__v is not null
     union all
-    select parent_bk, ktag, alternate_email_address__v as v, ldts from t4_raw
+    select parent_bk, ktag, to_variant(alternate_email_address__v) as v, ldts from t4_raw
     where parent_bk is not null and alternate_email_address__v is not null
     union all
-    select parent_bk, ktag, alternate_email_address__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(alternate_email_address__v) as v, ldts from t5_raw
     where parent_bk is not null and alternate_email_address__v is not null
     union all
-    select parent_bk, ktag, alternate_email_address__v as v, ldts from t6_raw
+    select parent_bk, ktag, to_variant(alternate_email_address__v) as v, ldts from t6_raw
     where parent_bk is not null and alternate_email_address__v is not null
     union all
-    select parent_bk, ktag, alternate_email_address__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(alternate_email_address__v) as v, ldts from t7_raw
     where parent_bk is not null and alternate_email_address__v is not null
 ),
 v_alternate_email_address as (
@@ -278,25 +278,25 @@ v_alternate_email_address as (
     group by parent_bk
 ),
 v_email_address_rows as (
-    select parent_bk, ktag, email_address__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(email_address__v) as v, ldts from t0_raw
     where parent_bk is not null and email_address__v is not null
     union all
-    select parent_bk, ktag, email_address__v as v, ldts from t2_raw
+    select parent_bk, ktag, to_variant(email_address__v) as v, ldts from t2_raw
     where parent_bk is not null and email_address__v is not null
     union all
-    select parent_bk, ktag, email_address__v as v, ldts from t3_raw
+    select parent_bk, ktag, to_variant(email_address__v) as v, ldts from t3_raw
     where parent_bk is not null and email_address__v is not null
     union all
-    select parent_bk, ktag, email_address__v as v, ldts from t4_raw
+    select parent_bk, ktag, to_variant(email_address__v) as v, ldts from t4_raw
     where parent_bk is not null and email_address__v is not null
     union all
-    select parent_bk, ktag, email_address__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(email_address__v) as v, ldts from t5_raw
     where parent_bk is not null and email_address__v is not null
     union all
-    select parent_bk, ktag, email_address__v as v, ldts from t6_raw
+    select parent_bk, ktag, to_variant(email_address__v) as v, ldts from t6_raw
     where parent_bk is not null and email_address__v is not null
     union all
-    select parent_bk, ktag, email_address__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(email_address__v) as v, ldts from t7_raw
     where parent_bk is not null and email_address__v is not null
 ),
 v_email_address as (
@@ -308,28 +308,28 @@ v_email_address as (
     group by parent_bk
 ),
 v_landline_number_rows as (
-    select parent_bk, ktag, landline_number__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(landline_number__v) as v, ldts from t0_raw
     where parent_bk is not null and landline_number__v is not null
     union all
-    select parent_bk, ktag, landline_number__v as v, ldts from t1_raw
+    select parent_bk, ktag, to_variant(landline_number__v) as v, ldts from t1_raw
     where parent_bk is not null and landline_number__v is not null
     union all
-    select parent_bk, ktag, landline_number__v as v, ldts from t2_raw
+    select parent_bk, ktag, to_variant(landline_number__v) as v, ldts from t2_raw
     where parent_bk is not null and landline_number__v is not null
     union all
-    select parent_bk, ktag, landline_number__v as v, ldts from t3_raw
+    select parent_bk, ktag, to_variant(landline_number__v) as v, ldts from t3_raw
     where parent_bk is not null and landline_number__v is not null
     union all
-    select parent_bk, ktag, landline_number__v as v, ldts from t4_raw
+    select parent_bk, ktag, to_variant(landline_number__v) as v, ldts from t4_raw
     where parent_bk is not null and landline_number__v is not null
     union all
-    select parent_bk, ktag, landline_number__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(landline_number__v) as v, ldts from t5_raw
     where parent_bk is not null and landline_number__v is not null
     union all
-    select parent_bk, ktag, landline_number__v as v, ldts from t6_raw
+    select parent_bk, ktag, to_variant(landline_number__v) as v, ldts from t6_raw
     where parent_bk is not null and landline_number__v is not null
     union all
-    select parent_bk, ktag, landline_number__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(landline_number__v) as v, ldts from t7_raw
     where parent_bk is not null and landline_number__v is not null
 ),
 v_landline_number as (
@@ -341,25 +341,25 @@ v_landline_number as (
     group by parent_bk
 ),
 v_mobile_number_rows as (
-    select parent_bk, ktag, mobile_number__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(mobile_number__v) as v, ldts from t0_raw
     where parent_bk is not null and mobile_number__v is not null
     union all
-    select parent_bk, ktag, mobile_number__v as v, ldts from t2_raw
+    select parent_bk, ktag, to_variant(mobile_number__v) as v, ldts from t2_raw
     where parent_bk is not null and mobile_number__v is not null
     union all
-    select parent_bk, ktag, mobile_number__v as v, ldts from t3_raw
+    select parent_bk, ktag, to_variant(mobile_number__v) as v, ldts from t3_raw
     where parent_bk is not null and mobile_number__v is not null
     union all
-    select parent_bk, ktag, mobile_number__v as v, ldts from t4_raw
+    select parent_bk, ktag, to_variant(mobile_number__v) as v, ldts from t4_raw
     where parent_bk is not null and mobile_number__v is not null
     union all
-    select parent_bk, ktag, mobile_number__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(mobile_number__v) as v, ldts from t5_raw
     where parent_bk is not null and mobile_number__v is not null
     union all
-    select parent_bk, ktag, mobile_number__v as v, ldts from t6_raw
+    select parent_bk, ktag, to_variant(mobile_number__v) as v, ldts from t6_raw
     where parent_bk is not null and mobile_number__v is not null
     union all
-    select parent_bk, ktag, mobile_number__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(mobile_number__v) as v, ldts from t7_raw
     where parent_bk is not null and mobile_number__v is not null
 ),
 v_mobile_number as (

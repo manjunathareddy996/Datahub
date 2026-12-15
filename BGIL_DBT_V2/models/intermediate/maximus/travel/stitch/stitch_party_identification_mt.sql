@@ -296,13 +296,13 @@ all_keys as (
     select parent_bk from t7
 ),
 v_aadhaar_number_rows as (
-    select parent_bk, ktag, aadhaar_number__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(aadhaar_number__v) as v, ldts from t0_raw
     where parent_bk is not null and aadhaar_number__v is not null
     union all
-    select parent_bk, ktag, aadhaar_number__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(aadhaar_number__v) as v, ldts from t5_raw
     where parent_bk is not null and aadhaar_number__v is not null
     union all
-    select parent_bk, ktag, aadhaar_number__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(aadhaar_number__v) as v, ldts from t7_raw
     where parent_bk is not null and aadhaar_number__v is not null
 ),
 v_aadhaar_number as (
@@ -314,13 +314,13 @@ v_aadhaar_number as (
     group by parent_bk
 ),
 v_ckycnumber_rows as (
-    select parent_bk, ktag, ckycnumber__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(ckycnumber__v) as v, ldts from t0_raw
     where parent_bk is not null and ckycnumber__v is not null
     union all
-    select parent_bk, ktag, ckycnumber__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(ckycnumber__v) as v, ldts from t5_raw
     where parent_bk is not null and ckycnumber__v is not null
     union all
-    select parent_bk, ktag, ckycnumber__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(ckycnumber__v) as v, ldts from t7_raw
     where parent_bk is not null and ckycnumber__v is not null
 ),
 v_ckycnumber as (
@@ -332,13 +332,13 @@ v_ckycnumber as (
     group by parent_bk
 ),
 v_gstin_rows as (
-    select parent_bk, ktag, gstin__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(gstin__v) as v, ldts from t0_raw
     where parent_bk is not null and gstin__v is not null
     union all
-    select parent_bk, ktag, gstin__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(gstin__v) as v, ldts from t5_raw
     where parent_bk is not null and gstin__v is not null
     union all
-    select parent_bk, ktag, gstin__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(gstin__v) as v, ldts from t7_raw
     where parent_bk is not null and gstin__v is not null
 ),
 v_gstin as (
@@ -350,16 +350,16 @@ v_gstin as (
     group by parent_bk
 ),
 v_pan_number_rows as (
-    select parent_bk, ktag, pan_number__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(pan_number__v) as v, ldts from t0_raw
     where parent_bk is not null and pan_number__v is not null
     union all
-    select parent_bk, ktag, pan_number__v as v, ldts from t3_raw
+    select parent_bk, ktag, to_variant(pan_number__v) as v, ldts from t3_raw
     where parent_bk is not null and pan_number__v is not null
     union all
-    select parent_bk, ktag, pan_number__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(pan_number__v) as v, ldts from t5_raw
     where parent_bk is not null and pan_number__v is not null
     union all
-    select parent_bk, ktag, pan_number__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(pan_number__v) as v, ldts from t7_raw
     where parent_bk is not null and pan_number__v is not null
 ),
 v_pan_number as (
@@ -371,19 +371,19 @@ v_pan_number as (
     group by parent_bk
 ),
 v_passport_number_rows as (
-    select parent_bk, ktag, passport_number__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(passport_number__v) as v, ldts from t0_raw
     where parent_bk is not null and passport_number__v is not null
     union all
-    select parent_bk, ktag, passport_number__v as v, ldts from t4_raw
+    select parent_bk, ktag, to_variant(passport_number__v) as v, ldts from t4_raw
     where parent_bk is not null and passport_number__v is not null
     union all
-    select parent_bk, ktag, passport_number__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(passport_number__v) as v, ldts from t5_raw
     where parent_bk is not null and passport_number__v is not null
     union all
-    select parent_bk, ktag, passport_number__v as v, ldts from t6_raw
+    select parent_bk, ktag, to_variant(passport_number__v) as v, ldts from t6_raw
     where parent_bk is not null and passport_number__v is not null
     union all
-    select parent_bk, ktag, passport_number__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(passport_number__v) as v, ldts from t7_raw
     where parent_bk is not null and passport_number__v is not null
 ),
 v_passport_number as (
@@ -395,13 +395,13 @@ v_passport_number as (
     group by parent_bk
 ),
 v_voter_id_number_rows as (
-    select parent_bk, ktag, voter_id_number__v as v, ldts from t0_raw
+    select parent_bk, ktag, to_variant(voter_id_number__v) as v, ldts from t0_raw
     where parent_bk is not null and voter_id_number__v is not null
     union all
-    select parent_bk, ktag, voter_id_number__v as v, ldts from t5_raw
+    select parent_bk, ktag, to_variant(voter_id_number__v) as v, ldts from t5_raw
     where parent_bk is not null and voter_id_number__v is not null
     union all
-    select parent_bk, ktag, voter_id_number__v as v, ldts from t7_raw
+    select parent_bk, ktag, to_variant(voter_id_number__v) as v, ldts from t7_raw
     where parent_bk is not null and voter_id_number__v is not null
 ),
 v_voter_id_number as (

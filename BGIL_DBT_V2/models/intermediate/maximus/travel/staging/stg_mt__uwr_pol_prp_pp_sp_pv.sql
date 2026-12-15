@@ -130,7 +130,7 @@ with source as (
     nullif(trim(to_varchar("EIA_DETAILS")), '') as eia_details,
     nullif(trim(to_varchar("EIA_NUMBER")), '') as eia_number,
     nullif(trim(to_varchar("EIA_REQUIRED")), '') as eia_required,
-    nullif(trim(to_varchar("EIA_WHEN_LINKED")), '') as eia_when_linked,
+    {{ parse_ts('"EIA_WHEN_LINKED"') }} as eia_when_linked,
     nullif(trim(to_varchar("EMANDATE_DETAILS")), '') as emandate_details,
     nullif(trim(to_varchar("EMPLOYEE_NUMBER")), '') as employee_number,
     nullif(trim(to_varchar("EMPLOYERS_DETAILS")), '') as employers_details,

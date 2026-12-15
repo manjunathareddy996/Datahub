@@ -26,8 +26,8 @@ with source as (
     "KEY_HASH" as key_hash,
     {{ parse_ts('"INC_JOB_CREATED_AT"') }} as inc_job_created_at,
     "REC_REFRESH_AT"::timestamp_ntz as rec_refresh_at,
-    nullif(trim(to_varchar("1ST_REMINDER_DATE")), '') as col_1st_reminder_date,
-    nullif(trim(to_varchar("2ND_REMINDER_DATE")), '') as col_2nd_reminder_date,
+    {{ parse_ts('"1ST_REMINDER_DATE"') }} as col_1st_reminder_date,
+    {{ parse_ts('"2ND_REMINDER_DATE"') }} as col_2nd_reminder_date,
     cast(null as varchar) as col_3rd_reminder_date, -- DROPPED FROM SOURCE (3RD_REMINDER_DATE): still referenced downstream, see impact report
     nullif(trim(to_varchar("APPROVED_AMOUNT")), '') as approved_amount,
     cast(null as varchar) as approver, -- DROPPED FROM SOURCE (APPROVER): still referenced downstream, see impact report
