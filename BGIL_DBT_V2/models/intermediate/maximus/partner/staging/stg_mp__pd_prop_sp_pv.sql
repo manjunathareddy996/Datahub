@@ -262,7 +262,7 @@ with source as (
     nullif(trim(to_varchar("DATE_OF_JOININGTPEXPRT")), '') as date_of_joiningtpexprt,
     nullif(trim(to_varchar("DATE_OF_JOININGTRADVOCATE")), '') as date_of_joiningtradvocate,
     nullif(trim(to_varchar("DATE_OF_LAST_ASSESSMENT")), '') as date_of_last_assessment,
-    to_timestamp(nullif(trim(to_varchar("DATE_OF_MARRIAGE")), ''), 'DD/MM/YYYY HH24:MI:SS') as date_of_marriage,
+    to_timestamp(nullif(trim(to_varchar("DATE_OF_MARRIAGE")), ''), 'DD/MM/YYYY') as date_of_marriage,
     nullif(trim(to_varchar("DATE_OF_MOU_REVISION")), '') as date_of_mou_revision,
     nullif(trim(to_varchar("DATE_OF_REGISTRATION")), '') as date_of_registration,
     {{ parse_ts('"DATE_OF_REGISTRATION_OR_INCORPORATION"') }} as date_of_registration_or_incorporation,
