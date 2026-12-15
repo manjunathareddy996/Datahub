@@ -4,11 +4,14 @@
 -- change in one system never re-inserts the other system's rows. SOURCE_SYSTEM is the record source column
 -- (no RECORD_SOURCE column). COVERAGE_HKEY is kept as an extra column for joins to the parent.
 -- Loads union_aug_coverage_sub_cover_element (Opus + Maximus). No stitch: stitching would lose the multi-active rows.
+-- LOAD_DATETIME is the active-set time (same for every row of a key, see union_aug_coverage_sub_cover_element);
+-- SOURCE_LOAD_DATETIME is each row's own source time (extra column, not in the HASHDIFF).
 {%- set yaml_metadata -%}
 source_model: 'union_aug_coverage_sub_cover_element'
 src_pk: 'COVERAGE_SYSTEM_HKEY'
 src_extra_columns:
   - 'COVERAGE_HKEY'
+  - 'SOURCE_LOAD_DATETIME'
   - 'DBT_RUN_TS'
 src_cdk:
   - 'SUB_COVER_CODE'

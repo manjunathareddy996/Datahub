@@ -24,7 +24,7 @@ t0 as (
     select parent_bk, eia_number, identification_number, ldts
     from t0_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(eia_number, identification_number) desc) = 1
 ),
 t1_raw as (
     select
@@ -40,7 +40,7 @@ t1 as (
     select parent_bk, gst_taxpayer_type, tan_number, ldts
     from t1_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(gst_taxpayer_type, tan_number) desc) = 1
 ),
 t2_raw as (
     select
@@ -72,7 +72,7 @@ t3 as (
     select parent_bk, eia_number, identification_number, ldts
     from t3_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(eia_number, identification_number) desc) = 1
 ),
 t4_raw as (
     select
@@ -86,7 +86,7 @@ t4 as (
     select parent_bk, age_proof_type, ldts
     from t4_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(age_proof_type) desc) = 1
 ),
 t5_raw as (
     select
@@ -100,7 +100,7 @@ t5 as (
     select parent_bk, age_proof_type, ldts
     from t5_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(age_proof_type) desc) = 1
 ),
 t6_raw as (
     select
@@ -114,7 +114,7 @@ t6 as (
     select parent_bk, age_proof_type, ldts
     from t6_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(age_proof_type) desc) = 1
 ),
 t7_raw as (
     select
@@ -128,7 +128,7 @@ t7 as (
     select parent_bk, identification_number, ldts
     from t7_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(identification_number) desc) = 1
 ),
 t8_raw as (
     select
@@ -144,7 +144,7 @@ t8 as (
     select parent_bk, gst_registration_status, ldts
     from t8_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(gst_registration_status) desc) = 1
 ),
 t9_raw as (
     select
@@ -173,7 +173,7 @@ t10 as (
     select parent_bk, identification_number, vatregistrationnumber, ldts
     from t10_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(identification_number, vatregistrationnumber) desc) = 1
 ),
 t11_raw as (
     select
@@ -202,7 +202,7 @@ t12 as (
     select parent_bk, gst_registration_status, gst_taxpayer_type, ldts
     from t12_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(gst_registration_status, gst_taxpayer_type) desc) = 1
 ),
 t13_raw as (
     select
@@ -258,7 +258,7 @@ t16 as (
     select parent_bk, identification_number, ldts
     from t16_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(identification_number) desc) = 1
 ),
 t17_raw as (
     select
@@ -272,7 +272,7 @@ t17 as (
     select parent_bk, identification_number, ldts
     from t17_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(identification_number) desc) = 1
 ),
 t18_raw as (
     select
@@ -286,7 +286,7 @@ t18 as (
     select parent_bk, identification_number, ldts
     from t18_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(identification_number) desc) = 1
 ),
 all_keys as (
     select parent_bk from t0
@@ -335,7 +335,7 @@ v_aadhaar_number as (
     select parent_bk, object_agg(ktag, v) as aadhaar_number
     from (
         select * from v_aadhaar_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -350,7 +350,7 @@ v_gstin as (
     select parent_bk, object_agg(ktag, v) as gstin
     from (
         select * from v_gstin_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -371,7 +371,7 @@ v_pan_number as (
     select parent_bk, object_agg(ktag, v) as pan_number
     from (
         select * from v_pan_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -392,7 +392,7 @@ v_passport_number as (
     select parent_bk, object_agg(ktag, v) as passport_number
     from (
         select * from v_passport_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -404,7 +404,7 @@ v_voter_id_number as (
     select parent_bk, object_agg(ktag, v) as voter_id_number
     from (
         select * from v_voter_id_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 )

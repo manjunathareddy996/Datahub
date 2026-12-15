@@ -36,7 +36,7 @@ src_{{ loop.index }} as (
         LOAD_DATETIME,
         {{ loop.index }} as SOURCE_RANK
     from {{ ref(s.model) }}
-    qualify row_number() over (partition by LOSS_EVENT_HKEY order by LOAD_DATETIME desc) = 1
+    qualify row_number() over (partition by LOSS_EVENT_HKEY order by LOAD_DATETIME desc, HASHDIFF desc) = 1
 ),
 {%- endfor %}
 unioned as (

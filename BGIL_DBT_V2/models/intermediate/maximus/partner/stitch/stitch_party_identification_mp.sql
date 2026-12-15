@@ -25,7 +25,7 @@ t0 as (
     select parent_bk, identification_issue_date, passportexpirydate, ldts
     from t0_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(identification_issue_date, passportexpirydate) desc) = 1
 ),
 t1_raw as (
     select
@@ -65,7 +65,7 @@ t1 as (
     select parent_bk, aadhaar_verification_status, age_proof_type, cin_number, driving_licence_expiry_date, driving_licence_number, eia_number, form60indicator, gst_registration_status, gst_taxpayer_type, identification_expiry_date, identification_issue_date, identification_issuing_authority, identification_number, identification_type_code, identification_verified_indicator, insurancerepositoryname, nrega_card_number, ovd_category, pan_verification_status, passportexpirydate, tan_number, ldts
     from t1_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(aadhaar_verification_status, age_proof_type, cin_number, driving_licence_expiry_date, driving_licence_number, eia_number, form60indicator, gst_registration_status, gst_taxpayer_type, identification_expiry_date, identification_issue_date, identification_issuing_authority, identification_number, identification_type_code, identification_verified_indicator, insurancerepositoryname, nrega_card_number, ovd_category, pan_verification_status, passportexpirydate, tan_number) desc) = 1
 ),
 t2_raw as (
     select
@@ -80,7 +80,7 @@ t2 as (
     select parent_bk, passport_file_number, passport_issuing_country, ldts
     from t2_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(passport_file_number, passport_issuing_country) desc) = 1
 ),
 t3_raw as (
     select
@@ -103,7 +103,7 @@ t3 as (
     select parent_bk, addressprooftype, eiaaccountdetails, eia_available_indicator, eia_credit_required_indicator, eia_linked_date, eia_required_indicator, nameasperidentification, ovdcategoryotherdetail, passport_file_number, passport_issuing_country, ldts
     from t3_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(addressprooftype, eiaaccountdetails, eia_available_indicator, eia_credit_required_indicator, eia_linked_date, eia_required_indicator, nameasperidentification, ovdcategoryotherdetail, passport_file_number, passport_issuing_country) desc) = 1
 ),
 all_keys as (
     select parent_bk from t0
@@ -122,7 +122,7 @@ v_aadhaar_number as (
     select parent_bk, object_agg(ktag, v) as aadhaar_number
     from (
         select * from v_aadhaar_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -134,7 +134,7 @@ v_gstin as (
     select parent_bk, object_agg(ktag, v) as gstin
     from (
         select * from v_gstin_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -146,7 +146,7 @@ v_pan_number as (
     select parent_bk, object_agg(ktag, v) as pan_number
     from (
         select * from v_pan_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -161,7 +161,7 @@ v_passport_number as (
     select parent_bk, object_agg(ktag, v) as passport_number
     from (
         select * from v_passport_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -173,7 +173,7 @@ v_voter_id_number as (
     select parent_bk, object_agg(ktag, v) as voter_id_number
     from (
         select * from v_voter_id_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -185,7 +185,7 @@ v_ckycnumber as (
     select parent_bk, object_agg(ktag, v) as ckycnumber
     from (
         select * from v_ckycnumber_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 )

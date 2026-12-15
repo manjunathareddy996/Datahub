@@ -22,19 +22,23 @@ loader as (
     select *
     from {{ ref('stg_ot__bjaz_trv_loader_data') }}
     where policy_ref is not null
-    qualify row_number() over (partition by policy_ref order by inc_job_updated_at desc) = 1
+    qualify row_number() over (partition by policy_ref order by inc_job_updated_at desc,
+        hash(member1passportno, member2passportno, member3passportno, member4passportno, member5passportno,
+             noofjourneydays, returndate, departuredate, prjourney, areaplan, altitude, modeoftransport) desc) = 1
 ),
 dtls as (
     select *
     from {{ ref('stg_ot__ba_trv_data_policy_dtls') }}
     where policy_ref is not null
-    qualify row_number() over (partition by policy_ref order by inc_job_updated_at desc) = 1
+    qualify row_number() over (partition by policy_ref order by inc_job_updated_at desc,
+        hash(no_of_days, type_of_visa, destination, travel_area_plan_no, travel_area_plan_nm) desc) = 1
 ),
 log_tbl as (
     select *
     from {{ ref('stg_ot__bjaz_trv_loader_log_table') }}
     where policynumber is not null
-    qualify row_number() over (partition by policynumber order by INC_JOB_UPDATED_AT desc) = 1
+    qualify row_number() over (partition by policynumber order by INC_JOB_UPDATED_AT desc,
+        hash(destination, pareaplan) desc) = 1
 ),
 travellers as (
     {%- for n in range(1, 6) %}

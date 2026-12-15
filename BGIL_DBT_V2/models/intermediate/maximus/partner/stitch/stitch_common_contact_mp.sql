@@ -28,7 +28,7 @@ t0 as (
     select parent_bk, fax_number, std_code, ldts
     from t0_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(fax_number, std_code) desc) = 1
 ),
 t1_raw as (
     select
@@ -44,7 +44,7 @@ t1 as (
     select parent_bk, alternate_mobile_number, socialmediahandle, ldts
     from t1_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(alternate_mobile_number, socialmediahandle) desc) = 1
 ),
 t2_raw as (
     select
@@ -77,7 +77,7 @@ t3 as (
     select parent_bk, alternate_mobile_number, std_code, ldts
     from t3_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(alternate_mobile_number, std_code) desc) = 1
 ),
 t4_raw as (
     select
@@ -93,7 +93,7 @@ t4 as (
     select parent_bk, contact_person_name, contactverificationrequiredindicator, websiteurl, ldts
     from t4_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(contact_person_name, contactverificationrequiredindicator, websiteurl) desc) = 1
 ),
 all_keys as (
     select parent_bk from t0
@@ -114,7 +114,7 @@ v_alternate_email_address as (
     select parent_bk, object_agg(ktag, v) as alternate_email_address
     from (
         select * from v_alternate_email_address_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -132,7 +132,7 @@ v_email_address as (
     select parent_bk, object_agg(ktag, v) as email_address
     from (
         select * from v_email_address_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -147,7 +147,7 @@ v_landline_number as (
     select parent_bk, object_agg(ktag, v) as landline_number
     from (
         select * from v_landline_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -168,7 +168,7 @@ v_mobile_number as (
     select parent_bk, object_agg(ktag, v) as mobile_number
     from (
         select * from v_mobile_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 )

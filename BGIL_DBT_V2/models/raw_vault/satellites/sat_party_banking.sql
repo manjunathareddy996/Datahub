@@ -4,11 +4,14 @@
 -- change in one system never re-inserts the other system's rows. SOURCE_SYSTEM is the record source column
 -- (no RECORD_SOURCE column). PARTY_HKEY is kept as an extra column for joins to the parent.
 -- Loads union_party_banking (Opus + Maximus). No stitch: stitching would lose the multi-active rows.
+-- LOAD_DATETIME is the active-set time (same for every row of a key, see union_party_banking);
+-- SOURCE_LOAD_DATETIME is each row's own source time (extra column, not in the HASHDIFF).
 {%- set yaml_metadata -%}
 source_model: 'union_party_banking'
 src_pk: 'PARTY_SYSTEM_HKEY'
 src_extra_columns:
   - 'PARTY_HKEY'
+  - 'SOURCE_LOAD_DATETIME'
   - 'DBT_RUN_TS'
 src_cdk:
   - 'ACCOUNT_NUMBER_MASKED'

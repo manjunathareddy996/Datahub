@@ -43,7 +43,7 @@ with unioned as (
     where CLAIM_HKEY is not null
 ),
 latest_per_cdk as (
-    select *
+    select *, LOAD_DATETIME as SOURCE_LOAD_DATETIME
     from unioned
     qualify row_number() over (
         partition by CLAIM_HKEY, SOURCE_SYSTEM, RESERVE_HEAD
@@ -61,7 +61,7 @@ select
     PAID_TO_DATE_AMOUNT,
     RESERVE_TYPE,
     HASHDIFF,
-    max(LOAD_DATETIME) over (partition by CLAIM_HKEY, SOURCE_SYSTEM) as LOAD_DATETIME,
-    LOAD_DATETIME as SOURCE_LOAD_DATETIME,
+    max(SOURCE_LOAD_DATETIME) over (partition by CLAIM_HKEY, SOURCE_SYSTEM) as LOAD_DATETIME,
+    SOURCE_LOAD_DATETIME,
     {{ dbt_run_ts() }} as DBT_RUN_TS
 from latest_per_cdk

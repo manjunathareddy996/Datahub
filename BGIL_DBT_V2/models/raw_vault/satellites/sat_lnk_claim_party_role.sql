@@ -5,11 +5,14 @@
 -- history, so a change in one system never re-inserts the other system's rows. SOURCE_SYSTEM is the record
 -- source column (no RECORD_SOURCE column). CLAIM_PARTY_HKEY is kept as an extra column for joins to LNK_CLAIM_PARTY.
 -- Loads union_claim_party_role (Opus + Maximus). No stitch: stitching would lose the multi-active rows.
+-- LOAD_DATETIME is the active-set time (same for every row of a key, see union_claim_party_role);
+-- SOURCE_LOAD_DATETIME is each row's own source time (extra column, not in the HASHDIFF).
 {%- set yaml_metadata -%}
 source_model: 'union_claim_party_role'
 src_pk: 'CLAIM_PARTY_SYSTEM_HKEY'
 src_extra_columns:
   - 'CLAIM_PARTY_HKEY'
+  - 'SOURCE_LOAD_DATETIME'
   - 'DBT_RUN_TS'
 src_cdk:
   - 'PARTY_ROLE_TYPE'

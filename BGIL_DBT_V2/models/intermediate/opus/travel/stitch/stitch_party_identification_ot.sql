@@ -40,7 +40,7 @@ t1 as (
     select parent_bk, eia_number, ldts
     from t1_raw
     where parent_bk is not null
-    qualify row_number() over (partition by parent_bk order by ldts desc) = 1
+    qualify row_number() over (partition by parent_bk order by ldts desc, hash(eia_number) desc) = 1
 ),
 t2_raw as (
     select
@@ -71,7 +71,7 @@ v_aadhaar_number as (
     select parent_bk, object_agg(ktag, v) as aadhaar_number
     from (
         select * from v_aadhaar_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -83,7 +83,7 @@ v_gstin as (
     select parent_bk, object_agg(ktag, v) as gstin
     from (
         select * from v_gstin_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 ),
@@ -101,7 +101,7 @@ v_passport_number as (
     select parent_bk, object_agg(ktag, v) as passport_number
     from (
         select * from v_passport_number_rows
-        qualify row_number() over (partition by parent_bk, ktag order by ldts desc) = 1
+        qualify row_number() over (partition by parent_bk, ktag order by ldts desc, hash(v) desc) = 1
     )
     group by parent_bk
 )
