@@ -17,8 +17,10 @@ select
     b.*,
     w0_cover_code_p4.cover_code as w0_cover_code
 from {{ ref('stg_mt__uwr_pol_ins_cov_covp_msp_msd_prop_pv') }} b
+left join {{ ref('stg_mt__uwr_pol_ins_cov_covp_msp_msd_prop') }} w0_cover_code_p0
+    on w0_cover_code_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_cov_covp_msp_msd') }} w0_cover_code_p1
-    on w0_cover_code_p1.key_hash = b.parent_key_hash
+    on w0_cover_code_p1.key_hash = w0_cover_code_p0.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_cov_covp_msp') }} w0_cover_code_p2
     on w0_cover_code_p2.key_hash = w0_cover_code_p1.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_cov_covp') }} w0_cover_code_p3
