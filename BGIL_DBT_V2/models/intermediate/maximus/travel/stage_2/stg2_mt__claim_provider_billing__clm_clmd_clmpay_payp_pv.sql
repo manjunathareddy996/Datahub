@@ -40,7 +40,7 @@ hashed_columns:
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
-  BILL_NUMBER: "coalesce(nullif(trim(reference_bill_no), ''),'')"
+  BILL_NUMBER: "nullif(trim(reference_bill_no), '')"
   APPROVED_AMOUNT: "cast(null as varchar)"
   BILLED_AMOUNT: "cast(null as varchar)"
   BILL_STATUS_TYPE: "cast(null as varchar)"

@@ -87,6 +87,7 @@ with unioned as (
 latest_per_cdk as (
     select *, LOAD_DATETIME as SOURCE_LOAD_DATETIME
     from unioned
+    where BILL_NUMBER is not null   -- multi-active key (CDK) must be present: blank bill numbers are not loaded
     qualify row_number() over (
         partition by CLAIM_HKEY, SOURCE_SYSTEM, BILL_NUMBER
         order by LOAD_DATETIME desc, HASHDIFF desc
