@@ -147,7 +147,8 @@ def add(sat, pk, sys_, lob, stg2, ev, expr, note=None):
     rows.append((sat, pk, sys_, lob, stg2, ev, expr, raw_table(ev) if ev else None, note))
 
 
-for satf in sorted(glob.glob(os.path.join(MODELS, 'raw_vault', 'satellites', '*.sql'))):
+# standard sats (raw_vault/satellites) and augmented sats (raw_vault/satellites/augmented)
+for satf in sorted(glob.glob(os.path.join(MODELS, 'raw_vault', 'satellites', '**', '*.sql'), recursive=True)):
     sat = os.path.splitext(os.path.basename(satf))[0]
     meta = yaml_meta(sat) or {}
     src_pk = meta.get('src_pk') or ''
