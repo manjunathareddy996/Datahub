@@ -17,10 +17,8 @@ select
     b.*,
     w0_policy_quote_number_p4.policy_quote_number as w0_policy_quote_number
 from {{ ref('stg_mt__uwr_qpd_polp_msp_imsd_inp_pv') }} b
-left join {{ ref('stg_mt__uwr_qpd_polp_msp_imsd_inp') }} w0_policy_quote_number_p0
-    on w0_policy_quote_number_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_qpd_polp_msp_imsd_input') }} w0_policy_quote_number_p1
-    on w0_policy_quote_number_p1.key_hash = w0_policy_quote_number_p0.parent_key_hash
+    on w0_policy_quote_number_p1.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_qpd_polp_msp_input') }} w0_policy_quote_number_p2
     on w0_policy_quote_number_p2.key_hash = w0_policy_quote_number_p1.parent_key_hash
 left join {{ ref('stg_mt__uwr_qpd_polp') }} w0_policy_quote_number_p3
