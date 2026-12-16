@@ -16,10 +16,12 @@
 --
 -- STEPS
 --   1. Models changed?  python3 BGIL_DBT_V2/dbt_json_config/gen_dbt_project_config.py
---   2. Upload dbt_project_config.json to the stage DBT_JSON_CONFIG (overwrite the old file):
+--   2. Upload dbt_project_config.json to the INTERNAL stage DBT_JSON_CONFIG (overwrite the old file):
 --        Snowsight: Data > Databases > BAGIC_PREPROD_CURATED_DB > UTILS > Stages > DBT_JSON_CONFIG > + Files
+--                   (leave the "path" box empty, so the file lands in the stage root)
 --        SnowSQL  : PUT file:///home/shaikh-ashraf/Documents/LUMIQ_GIT/Datahub/BGIL_DBT_V2/dbt_json_config/dbt_project_config.json
 --                       @BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_CONFIG AUTO_COMPRESS=FALSE OVERWRITE=TRUE;
+--      Check it is there:  LIST @BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_CONFIG;
 --   3. CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_PK_NULL_SUMMARY();
 --      Config somewhere else:  CALL ...TEST_SP_SAT_PK_NULL_SUMMARY('@<db>.<schema>.<stage>/<path>/dbt_project_config.json');
 -- The objects below only need to be created once (re-run this file only when the proc itself changes).
@@ -27,16 +29,11 @@
 -- ============================================================================================================
 -- Shared config objects (usable by any proc / query that needs the project config)
 -- ============================================================================================================
--- Stage for the dbt json configs. Internal stage by default (no S3 setup needed):
+-- Internal stage for the dbt json configs (files are uploaded straight into Snowflake, no S3 involved):
 CREATE STAGE IF NOT EXISTS BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_CONFIG
     FILE_FORMAT = (TYPE = JSON)
     COMMENT = 'JSON configs of the BGIL_DBT_V2 project (dbt_project_config.json)';
--- S3 instead, same pattern as S3_MASTER_JSON_STG. Take URL and STORAGE_INTEGRATION from
--- DESCRIBE STAGE BAGIC_PREPROD_CURATED_DB.UTILS.S3_MASTER_JSON_STG; / SHOW STORAGE INTEGRATIONS; (the procs do not change):
--- CREATE OR REPLACE STAGE BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_CONFIG
---     URL = 's3://<bucket>/<path>/dbt_json_config/'
---     STORAGE_INTEGRATION = <integration used by S3_MASTER_JSON_STG>
---     FILE_FORMAT = (TYPE = JSON);
+-- Explicit JSON file format, used when reading the config:
 CREATE FILE FORMAT IF NOT EXISTS BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_FF TYPE = JSON;
 
 -- Last loaded project config (whole json in one row)
