@@ -19,16 +19,12 @@ select
     w0_party_code_p2.party_code as w0_party_code,
     w1_quotation_number_p4.quotation_number as w1_quotation_number
 from {{ ref('stg_mt__uwr_pol_ins_mbr_pp_sp_pv') }} b
-left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp_sp') }} w0_party_code_p0
-    on w0_party_code_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp') }} w0_party_code_p1
-    on w0_party_code_p1.key_hash = w0_party_code_p0.parent_key_hash
+    on w0_party_code_p1.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr') }} w0_party_code_p2
     on w0_party_code_p2.key_hash = w0_party_code_p1.parent_key_hash
-left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp_sp') }} w1_quotation_number_p0
-    on w1_quotation_number_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp') }} w1_quotation_number_p1
-    on w1_quotation_number_p1.key_hash = w1_quotation_number_p0.parent_key_hash
+    on w1_quotation_number_p1.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr') }} w1_quotation_number_p2
     on w1_quotation_number_p2.key_hash = w1_quotation_number_p1.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins') }} w1_quotation_number_p3
