@@ -17,9 +17,7 @@ select
     b.*,
     w0_party_code_p2.party_code as w0_party_code
 from {{ ref('stg_mt__uwr_pol_prp_pp_sp_pv') }} b
-left join {{ ref('stg_mt__uwr_pol_prp_pp_sp') }} w0_party_code_p0
-    on w0_party_code_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_prp_pp') }} w0_party_code_p1
-    on w0_party_code_p1.key_hash = w0_party_code_p0.parent_key_hash
+    on w0_party_code_p1.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_prp') }} w0_party_code_p2
     on w0_party_code_p2.key_hash = w0_party_code_p1.parent_key_hash
