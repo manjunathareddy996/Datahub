@@ -17,7 +17,7 @@ Contents
       key_sources     lob stitch only: [{eval_model, key_expr}] per source of the stitch
       parent_hkey     merged / augmented sat only: src_pk without _SYSTEM (e.g. PARTY_HKEY)
 
-Used by the validation procs (e.g. UTILS.TEST_SP_SAT_PK_NULL_SUMMARY) after upload to @UTILS.DBT_JSON_CONFIG.
+Used by the validation procs (e.g. UTILS.TEST_SP_SAT_PK_NULL_SUMMARY) after upload to the internal stage @UTILS.DBT_JSON_CONFIG.
 Re-run after any model change:   python3 BGIL_DBT_V2/dbt_json_config/gen_dbt_project_config.py
 """
 import glob
