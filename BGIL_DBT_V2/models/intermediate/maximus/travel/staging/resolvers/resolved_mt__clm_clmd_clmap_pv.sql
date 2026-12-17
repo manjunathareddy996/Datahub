@@ -39,7 +39,9 @@ left join {{ ref('stg_mt__clm_clmd_clma') }} w2_claimno_p1
     on w2_claimno_p1.key_hash = w2_claimno_p0.parent_key_hash
 left join {{ ref('stg_mt__clm_clmd') }} w2_claimno_p2
     on w2_claimno_p2.key_hash = w2_claimno_p1.parent_key_hash
+left join {{ ref('stg_mt__clm_clmd_clmap') }} w3_policyno_p0
+    on w3_policyno_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__clm_clmd_clma') }} w3_policyno_p1
-    on w3_policyno_p1.key_hash = b.parent_key_hash
+    on w3_policyno_p1.key_hash = w3_policyno_p0.parent_key_hash
 left join {{ ref('stg_mt__clm_clmd') }} w3_policyno_p2
     on w3_policyno_p2.key_hash = w3_policyno_p1.parent_key_hash
