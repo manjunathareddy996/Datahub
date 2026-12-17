@@ -37,6 +37,7 @@ sources:
       - name: CP_ADDRESSES
       - name: CP_PARTNERS
       - name: OCP_INTERESTED_PARTIES
+      - name: OCP_POLICY_BASES
       # KYC source tables (17 BJAZ_*KYC* tables)
       - name: BJAZ_M_KYC_DRIVING_LICENCE
       - name: BJAZ_M_KYC_GSTN
@@ -89,6 +90,7 @@ sources:
       - name: CP_ADDRESSES
       - name: CP_PARTNERS
       - name: OCP_INTERESTED_PARTIES
+      - name: OCP_POLICY_BASES
       # KYC source tables (17 BJAZ_*KYC* tables)
       - name: BJAZ_M_KYC_DRIVING_LICENCE
       - name: BJAZ_M_KYC_GSTN

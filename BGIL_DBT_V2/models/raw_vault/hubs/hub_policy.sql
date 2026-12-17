@@ -1,38 +1,13 @@
 {{ config(materialized='incremental') }}
 -- HUB_POLICY: one merged hub for Opus + Maximus (partner + travel). No per-LOB hubs.
 -- automate_dv.hub takes a list of source_models, so every stg2 hub stage feeds it directly.
--- Legs (from the old builds' hub_policy feeds): opus_partner (27), opus_travel (4), maximus_partner (1), maximus_travel (31).
+-- Legs: opus_partner (1: OCP_POLICY_BASES, TOP_INDICATOR = 'Y' only), opus_travel (4), maximus_partner (1), maximus_travel (31).
+-- The 27 old opus_partner legs were replaced by OCP_POLICY_BASES; their stg2 models are kept for the links / sats that use them.
 -- Old legs that read a stitch_incremental view are expanded to one leg per stitch source.
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
 source_model:
-  - 'stg2_op_hub__azbj_partner_extn__policy_via_policy_header'
-  - 'stg2_op_hub__ba_hcp_dt_mem__policy'
-  - 'stg2_op_hub__bjaz_ctngy_ff_dtls_extn__policy'
-  - 'stg2_op_hub__bjaz_ctngy_gc_mem_data__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_ctngy_pa_mem_dtls__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_ec_mem_dtls_extn__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_hc_part_extn__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_hcf_member_dtls__policy'
-  - 'stg2_op_hub__bjaz_hcf_member_dtls__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_hlt_ensure_mem_dtls__policy_via_policy_bonus_tracking'
-  - 'stg2_op_hub__bjaz_hm_member_dtls__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_pa_detl_extn__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_sh_mem_dtls_extn__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_spp_member_dtls__policy'
-  - 'stg2_op_hub__bjaz_spp_member_dtls__policy_via_policy_header'
-  - 'stg2_op_hub__bjaz_starpkg_ff_dtls__policy'
-  - 'stg2_op_hub__bjaz_t_ckyc_otp__policy'
-  - 'stg2_op_hub__bjaz_t_ckyc_search__policy'
-  - 'stg2_op_hub__bjaz_t_ekyc__policy'
-  - 'stg2_op_hub__bjaz_t_kyc_auth__policy'
-  - 'stg2_op_hub__bjaz_t_kyc_details__policy'
-  - 'stg2_op_hub__bjaz_t_kyc_incoming__policy'
-  - 'stg2_op_hub__bjaz_t_kyc_name_match__policy'
-  - 'stg2_op_hub__bjaz_t_kyc_ocr__policy'
-  - 'stg2_op_hub__bjaz_t_kyc_poa_document__policy'
-  - 'stg2_op_hub__bjaz_t_kyc_poi_document__policy'
-  - 'stg2_op_hub__ocp_interested_parties__policy'
+  - 'stg2_op_hub__ocp_policy_bases__policy'
   - 'stg2_ot_hub__ba_trv_data_policy_dtls__policy'
   - 'stg2_ot_hub__bjaz_trv_loader_data__policy'
   - 'stg2_ot_hub__bjaz_trv_loader_log_table__policy'
