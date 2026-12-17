@@ -53,7 +53,9 @@ left join {{ ref('stg_mt__uwr_pol_off_oa_address_prop') }} w5_pincode_p0
     on w5_pincode_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_off_oa') }} w5_pincode_p1
     on w5_pincode_p1.key_hash = w5_pincode_p0.parent_key_hash
+left join {{ ref('stg_mt__uwr_pol_off_oa_address_prop') }} w6_office_code_p0
+    on w6_office_code_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_off_oa') }} w6_office_code_p1
-    on w6_office_code_p1.key_hash = b.parent_key_hash
+    on w6_office_code_p1.key_hash = w6_office_code_p0.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_off') }} w6_office_code_p2
     on w6_office_code_p2.key_hash = w6_office_code_p1.parent_key_hash
