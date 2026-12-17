@@ -2,10 +2,12 @@
 -- HUB_FINANCIAL_TRANSACTION: one merged hub for Opus + Maximus (partner + travel). No per-LOB hubs.
 -- automate_dv.hub takes a list of source_models, so every stg2 hub stage feeds it directly.
 -- Legs (from the old builds' hub_financial_transaction feeds): opus_travel (3), maximus_travel (10).
+-- Added on request (missed by the mapping): opus_partner OCP_POLICY_VERSIONS (key movement_batch_id).
 -- Old legs that read a stitch_incremental view are expanded to one leg per stitch source.
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
 source_model:
+  - 'stg2_op_hub__ocp_policy_versions__financial_transaction'
   - 'stg2_ot_hub__ba_trv_data_policy_dtls__financial_transaction'
   - 'stg2_ot_hub__bjaz_trv_loader_data__financial_transaction'
   - 'stg2_ot_hub__bjaz_trv_loader_log_table__financial_transaction_degenerate'

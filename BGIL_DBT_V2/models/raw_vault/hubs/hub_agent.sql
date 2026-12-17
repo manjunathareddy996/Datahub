@@ -2,11 +2,13 @@
 -- HUB_AGENT: one merged hub for Opus + Maximus (partner + travel). No per-LOB hubs.
 -- automate_dv.hub takes a list of source_models, so every stg2 hub stage feeds it directly.
 -- Legs (from the old builds' hub_agent feeds): opus_partner (1).
+-- Added on request (missed by the mapping): opus_partner AGENTS (key loginname).
 -- Old legs that read a stitch_incremental view are expanded to one leg per stitch source.
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
 source_model:
   - 'stg2_op_hub__bjaz_intermediary__agent'
+  - 'stg2_op_hub__agents__agent'
 src_pk: 'AGENT_HKEY'
 src_nk: 'PARENT_BK'
 src_extra_columns:

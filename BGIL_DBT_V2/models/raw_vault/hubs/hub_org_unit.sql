@@ -2,6 +2,7 @@
 -- HUB_ORG_UNIT: one merged hub for Opus + Maximus (partner + travel). No per-LOB hubs.
 -- automate_dv.hub takes a list of source_models, so every stg2 hub stage feeds it directly.
 -- Legs (from the old builds' hub_org_unit feeds): opus_partner (10), opus_travel (5), maximus_partner (2), maximus_travel (10).
+-- Added on request (missed by the mapping): opus_partner BJAZ_BRANCH_MASTER (key branch_code).
 -- Old legs that read a stitch_incremental view are expanded to one leg per stitch source.
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
@@ -16,6 +17,7 @@ source_model:
   - 'stg2_op_hub__bjaz_t_kyc_ocr__org_unit'
   - 'stg2_op_hub__bjaz_t_kyc_poa_document__org_unit'
   - 'stg2_op_hub__bjaz_t_kyc_poi_document__org_unit'
+  - 'stg2_op_hub__bjaz_branch_master__org_unit'
   - 'stg2_ot_hub__ba_trv_data_policy_dtls__org_unit_co_org_unit'
   - 'stg2_ot_hub__ba_trv_data_policy_dtls__org_unit_location_code'
   - 'stg2_ot_hub__bjaz_trv_loader_data__org_unit'
