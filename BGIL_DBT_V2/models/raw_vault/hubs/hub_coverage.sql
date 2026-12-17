@@ -1,7 +1,8 @@
 {{ config(materialized='incremental') }}
--- HUB_COVERAGE: one merged hub for Opus + Maximus (partner + travel). No per-LOB hubs.
+-- HUB_COVERAGE: one merged hub for Opus + Maximus (partner + travel, and Opus motor). No per-LOB hubs.
 -- automate_dv.hub takes a list of source_models, so every stg2 hub stage feeds it directly.
--- Legs (from the old builds' hub_coverage feeds): opus_travel (20), maximus_travel (8).
+-- Legs: opus_travel (20) and maximus_travel (8) from the old builds' hub_coverage feeds, plus
+-- opus_motor (1: BJAZ_MOT_COVER_EXTN, TOP_INDICATOR = 'Y' only; missed by the mapping, added on request).
 -- Old legs that read a stitch_incremental view are expanded to one leg per stitch source.
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
@@ -26,6 +27,7 @@ source_model:
   - 'stg2_ot_hub__bjaz_trv_plan__coverage'
   - 'stg2_ot_hub__bjaz_trv_rider_dtls__coverage'
   - 'stg2_ot_hub__bjaz_trv_rider_rate_mast__coverage'
+  - 'stg2_om_hub__bjaz_mot_cover_extn__coverage'
   - 'stg2_mt_hub__clm_clmd_clmrsk_rska_properties_pv__coverage'
   - 'stg2_mt_hub__uwr_pol_ins_cov__coverage'
   - 'stg2_mt_hub__uwr_pol_ins_cov_covp_msp_msd_prop_pv__coverage'

@@ -13,7 +13,7 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
-# Common Partner project: Opus + Maximus, Partner + Travel LOBs (health / motor not in scope yet).
+# Common Partner project: Opus + Maximus, Partner + Travel LOBs, plus Opus Motor (hub feeds only so far; health not in scope yet).
 # Loading logic is AutomateDV only. There are no custom incremental macros in this project.
 vars:
   # Same var names as the old BGIL_DBT projects, so the copied source YAMLs work unchanged.
@@ -27,6 +27,11 @@ vars:
   travel_raw_schema: OPUS_GG_DWHSTAGE
   travel_test_raw_database: BAGIC_PREPROD_CURATED_DB
   travel_test_raw_schema: UTILS
+  # opus_motor_dv_dbt
+  motor_raw_database: BAGIC_PROD_MIRROR_DB
+  motor_raw_schema: OPUS_GG_DWHSTAGE
+  motor_test_raw_database: BAGIC_PREPROD_CURATED_DB
+  motor_test_raw_schema: UTILS
   # maximus_partner_dv_dbt
   maximus_partner_raw_database: BAGIC_PROD_MIRROR_DB
   maximus_partner_raw_schema: MAXI_RAW
@@ -45,7 +50,7 @@ models:
     # ------------------------------------------------------------------------------------------
     # intermediate/<system>/<lob>/ : everything owned by ONE source LOB (schema INTERMEDIATE). A new LOB / source is added as a new folder
     # here (plus its block below) and nothing already loaded has to be re-uploaded.
-    # Tags: system (opus | maximus), LOB (opus_prtnr | opus_trv | maxi_prtnr | maxi_trv), layer (stg1 | stg2 |
+    # Tags: system (opus | maximus), LOB (opus_prtnr | opus_trv | opus_mtr | maxi_prtnr | maxi_trv), layer (stg1 | stg2 |
     # lob_stitch | lob_sat).   Run one source:  dbt run -s tag:opus  |  dbt run -s tag:maxi_trv  |  dbt run -s intermediate.opus.travel
     # ------------------------------------------------------------------------------------------
     intermediate:
@@ -85,6 +90,24 @@ models:
             +materialized: view
             +tags: ["lob_stitch"]
           # LOB sats (<sat>_opus_trv), loaded by AutomateDV
+          lob_sats:
+            +materialized: incremental
+            +tags: ["lob_sat"]
+        motor:
+          +tags: ["opus_mtr"]
+          # stg1: one cast view per source table (+ resolvers, unpivots, kyc stages)
+          staging:
+            +materialized: view
+            +tags: ["stg1"]
+          # stg2: per-source normalisation (hash key, typed payload, LOAD_DATETIME, RECORD_SOURCE)
+          stage_2:
+            +materialized: view
+            +tags: ["stg2"]
+          # LOB stitch: stitches this LOB's stg2 sources into a single row per key (single source_model of the LOB sat)
+          stitch:
+            +materialized: view
+            +tags: ["lob_stitch"]
+          # LOB sats (<sat>_opus_mtr), loaded by AutomateDV
           lob_sats:
             +materialized: incremental
             +tags: ["lob_sat"]
