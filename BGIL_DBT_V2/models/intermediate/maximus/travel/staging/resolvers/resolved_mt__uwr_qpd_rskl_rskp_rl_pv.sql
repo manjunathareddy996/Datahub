@@ -23,8 +23,10 @@ select
     w2_policy_holder_code_p3.policy_holder_code as w2_policy_holder_code,
     w3_product_code_p3.product_code as w3_product_code
 from {{ ref('stg_mt__uwr_qpd_rskl_rskp_rl_pv') }} b
+left join {{ ref('stg_mt__uwr_qpd_rskl_rskp_rl') }} w0_policy_quote_number_p0
+    on w0_policy_quote_number_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_qpd_rskl_rskp') }} w0_policy_quote_number_p1
-    on w0_policy_quote_number_p1.key_hash = b.parent_key_hash
+    on w0_policy_quote_number_p1.key_hash = w0_policy_quote_number_p0.parent_key_hash
 left join {{ ref('stg_mt__uwr_qpd_rskl') }} w0_policy_quote_number_p2
     on w0_policy_quote_number_p2.key_hash = w0_policy_quote_number_p1.parent_key_hash
 left join {{ ref('stg_mt__uwr_qpd') }} w0_policy_quote_number_p3
