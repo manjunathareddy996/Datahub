@@ -43,4 +43,4 @@ left join {{ ref('stg_mt__uwr_qpd_polp_msp_input') }} w0_policy_quote_number_p2
 left join {{ ref('stg_mt__uwr_qpd_polp') }} w0_policy_quote_number_p3
     on w0_policy_quote_number_p3.record_hash = w0_policy_quote_number_p2.parent_record_hash
 left join {{ ref('stg_mt__uwr_qpd') }} w0_policy_quote_number_p4
-    on w0_policy_quote_number_p4.record_hash = w0_policy_quote_number_p3.parent_record_hash; 
+    on w0_policy_quote_number_p4.record_hash = w0_policy_quote_number_p3.parent_record_hash
