@@ -45,8 +45,10 @@ left join {{ ref('stg_mt__uwr_pol_ins') }} w2_policy_holder_code_p2
     on w2_policy_holder_code_p2.key_hash = w2_policy_holder_code_p1.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol') }} w2_policy_holder_code_p3
     on w2_policy_holder_code_p3.key_hash = w2_policy_holder_code_p2.parent_key_hash
+left join {{ ref('stg_mt__uwr_pol_ins_rskp_sp') }} w3_product_code_p0
+    on w3_product_code_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_rskp') }} w3_product_code_p1
-    on w3_product_code_p1.key_hash = b.parent_key_hash
+    on w3_product_code_p1.key_hash = w3_product_code_p0.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins') }} w3_product_code_p2
     on w3_product_code_p2.key_hash = w3_product_code_p1.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol') }} w3_product_code_p3
