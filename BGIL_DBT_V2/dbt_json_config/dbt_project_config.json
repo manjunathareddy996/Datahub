@@ -602,7 +602,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stitch_aug_claim_approval_action_mt > stg2_mt__aug_claim_approval_action > sat_aug_claim_approval_action_maxi_trv > stitch_aug_claim_approval_action > sat_aug_claim_approval_action",
      "levels": [
       {
@@ -621,7 +621,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -997,7 +997,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stg2_mt__aug_claim_expense_line > sat_aug_claim_expense_line_maxi_trv > stitch_aug_claim_expense_line > sat_aug_claim_expense_line",
      "levels": [
       {
@@ -1016,7 +1016,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -1027,7 +1027,7 @@
        "name": "stg2_mt__aug_claim_expense_line",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MT__AUG_CLAIM_EXPENSE_LINE",
        "hkey": "CLAIM_HKEY",
-       "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+       "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
       },
       {
        "level": 5,
@@ -1320,7 +1320,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stitch_aug_claim_settlement_mt > stg2_mt__aug_claim_settlement > sat_aug_claim_settlement_maxi_trv > stitch_aug_claim_settlement > sat_aug_claim_settlement",
      "levels": [
       {
@@ -1339,7 +1339,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -1451,7 +1451,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stg2_mt__aug_claim_tpa_interaction > sat_aug_claim_tpa_interaction_maxi_trv > stitch_aug_claim_tpa_interaction > sat_aug_claim_tpa_interaction",
      "levels": [
       {
@@ -1470,7 +1470,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -1481,7 +1481,7 @@
        "name": "stg2_mt__aug_claim_tpa_interaction",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MT__AUG_CLAIM_TPA_INTERACTION",
        "hkey": "CLAIM_HKEY",
-       "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+       "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
       },
       {
        "level": 5,
@@ -11464,7 +11464,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stitch_claim_co_ri_share_mt > stg2_mt__claim_co_ri_share > sat_claim_co_ri_share_maxi_trv > stitch_claim_co_ri_share > sat_claim_co_ri_share",
      "levels": [
       {
@@ -11483,7 +11483,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -11847,7 +11847,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stitch_claim_fraud_mt > stg2_mt__claim_fraud > sat_claim_fraud_maxi_trv > stitch_claim_fraud > sat_claim_fraud",
      "levels": [
       {
@@ -11866,7 +11866,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -12267,7 +12267,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stitch_claim_header_mt > stg2_mt__claim_header > sat_claim_header_maxi_trv > stitch_claim_header > sat_claim_header",
      "levels": [
       {
@@ -12286,7 +12286,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -12463,7 +12463,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stitch_claim_health_detail_mt > stg2_mt__claim_health_detail > sat_claim_health_detail_maxi_trv > stitch_claim_health_detail > sat_claim_health_detail",
      "levels": [
       {
@@ -12482,7 +12482,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -12985,7 +12985,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stg2_mt__claim_payment_tranche__clm_clmd_clmrsk_rska_msp_msd_prop_pv > union_claim_payment_tranche > sat_claim_payment_tranche",
      "levels": [
       {
@@ -13004,7 +13004,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -13015,7 +13015,7 @@
        "name": "stg2_mt__claim_payment_tranche__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MT__CLAIM_PAYMENT_TRANCHE__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
        "hkey": "CLAIM_HKEY",
-       "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+       "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
       },
       {
        "level": 5,
@@ -13097,7 +13097,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stg2_mt__claim_provider_billing__clm_clmd_clmrsk_rska_msp_msd_prop_pv > union_claim_provider_billing > sat_claim_provider_billing",
      "levels": [
       {
@@ -13116,7 +13116,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -13127,7 +13127,7 @@
        "name": "stg2_mt__claim_provider_billing__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MT__CLAIM_PROVIDER_BILLING__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
        "hkey": "CLAIM_HKEY",
-       "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+       "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
       },
       {
        "level": 5,
@@ -13158,7 +13158,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stitch_claim_recovery_salvage_mt > stg2_mt__claim_recovery_salvage > sat_claim_recovery_salvage_maxi_trv > stitch_claim_recovery_salvage > sat_claim_recovery_salvage",
      "levels": [
       {
@@ -13177,7 +13177,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -13895,7 +13895,7 @@
      "source_system": "MAXIMUS",
      "lob": "TRAVEL",
      "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
      "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW > stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv > stitch_claim_travel_detail_mt > stg2_mt__claim_travel_detail > sat_claim_travel_detail_maxi_trv > stitch_claim_travel_detail > sat_claim_travel_detail",
      "levels": [
       {
@@ -13914,7 +13914,7 @@
        "layer": "resolver",
        "name": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
        "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__CLM_CLMD_CLMRSK_RSKA_MSP_MSD_PROP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
        "joins": [
         "stg_mt__clm_clmd"
        ]
@@ -83636,7 +83636,7 @@
       },
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     }
@@ -83932,8 +83932,8 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "PARENT_BK": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "EXPENSE_AMOUNT": "coalesce(amount_of_expense, expense_amount)",
      "EXPENSE_TYPE": "type_of_expenses",
      "LOAD_DATETIME": "REC_REFRESH_AT",
@@ -83944,11 +83944,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     }
@@ -84120,7 +84120,7 @@
       },
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       },
       {
        "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -84159,8 +84159,8 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "PARENT_BK": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "TPA_FEE_AMOUNT": "tpa_fee",
      "TPA_FEE_CURRENCY_CODE": "tpa_fee_currency",
      "LOAD_DATETIME": "REC_REFRESH_AT",
@@ -84171,11 +84171,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     }
@@ -88572,7 +88572,7 @@
       },
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       },
       {
        "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -88695,7 +88695,7 @@
       },
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       },
       {
        "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -88793,7 +88793,7 @@
       },
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     }
@@ -88861,7 +88861,7 @@
       },
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       },
       {
        "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -89483,7 +89483,7 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "TRANCHE_NUMBER": "coalesce(nullif(trim(payment_id), ''),'')",
      "APPROVAL_REFERENCE": "cast(null as varchar)",
      "FINAL_INDICATOR": "payment_type_interimfinal",
@@ -89519,11 +89519,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     }
@@ -89683,7 +89683,7 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "BILL_NUMBER": "nullif(trim(bill_no), '')",
      "APPROVED_AMOUNT": "approved_amount",
      "BILLED_AMOUNT": "bill_amount",
@@ -89719,11 +89719,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     }
@@ -89769,7 +89769,7 @@
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       },
       {
        "eval_model": "resolved_mt__clm_clmd_clmap_pv",
@@ -90169,7 +90169,7 @@
       },
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       },
       {
        "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -99772,8 +99772,8 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
-     "PARENT_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "PARENT_BK": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
+     "PARENT_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!MAXIMUS"
     }
@@ -99782,11 +99782,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     }
@@ -108247,9 +108247,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "PARTY_NK": "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(claimant_party_code),'') is not null then nullif(trim(claimant_party_code), '') end),''))",
-     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(claimant_party_code),'') is not null then nullif(trim(claimant_party_code), '') end),''),'')",
+     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(claimant_party_code),'') is not null then nullif(trim(claimant_party_code), '') end),''),'')",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!MAXIMUS"
     }
@@ -108258,11 +108258,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     },
@@ -108280,11 +108280,11 @@
     {
      "hkey": "CLAIM_PARTY_HKEY",
      "nk_column": "CLAIM_PARTY_NK",
-     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(claimant_party_code),'') is not null then nullif(trim(claimant_party_code), '') end),''),'')",
+     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(claimant_party_code),'') is not null then nullif(trim(claimant_party_code), '') end),''),'')",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(claimant_party_code),'') is not null then nullif(trim(claimant_party_code), '') end),''),'')"
+       "key_expr": "coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(claimant_party_code),'') is not null then nullif(trim(claimant_party_code), '') end),''),'')"
       }
      ]
     }
@@ -108314,9 +108314,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "PARTY_NK": "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(party_name_code),'') is not null then nullif(trim(party_name_code), '') end),''))",
-     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(party_name_code),'') is not null then nullif(trim(party_name_code), '') end),''),'')",
+     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(party_name_code),'') is not null then nullif(trim(party_name_code), '') end),''),'')",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!MAXIMUS"
     }
@@ -108325,11 +108325,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     },
@@ -108347,11 +108347,11 @@
     {
      "hkey": "CLAIM_PARTY_HKEY",
      "nk_column": "CLAIM_PARTY_NK",
-     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(party_name_code),'') is not null then nullif(trim(party_name_code), '') end),''),'')",
+     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(party_name_code),'') is not null then nullif(trim(party_name_code), '') end),''),'')",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(party_name_code),'') is not null then nullif(trim(party_name_code), '') end),''),'')"
+       "key_expr": "coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(party_name_code),'') is not null then nullif(trim(party_name_code), '') end),''),'')"
       }
      ]
     }
@@ -108381,9 +108381,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "PARTY_NK": "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(payee_code),'') is not null then nullif(trim(payee_code), '') end),''))",
-     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(payee_code),'') is not null then nullif(trim(payee_code), '') end),''),'')",
+     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(payee_code),'') is not null then nullif(trim(payee_code), '') end),''),'')",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!MAXIMUS"
     }
@@ -108392,11 +108392,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     },
@@ -108414,11 +108414,11 @@
     {
      "hkey": "CLAIM_PARTY_HKEY",
      "nk_column": "CLAIM_PARTY_NK",
-     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(payee_code),'') is not null then nullif(trim(payee_code), '') end),''),'')",
+     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(payee_code),'') is not null then nullif(trim(payee_code), '') end),''),'')",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(payee_code),'') is not null then nullif(trim(payee_code), '') end),''),'')"
+       "key_expr": "coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(payee_code),'') is not null then nullif(trim(payee_code), '') end),''),'')"
       }
      ]
     }
@@ -108448,9 +108448,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "PARTY_NK": "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(expense_payee_party_code),'') is not null then nullif(trim(expense_payee_party_code), '') end),''))",
-     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(expense_payee_party_code),'') is not null then nullif(trim(expense_payee_party_code), '') end),''),'')",
+     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(expense_payee_party_code),'') is not null then nullif(trim(expense_payee_party_code), '') end),''),'')",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!MAXIMUS"
     }
@@ -108459,11 +108459,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     },
@@ -108481,11 +108481,11 @@
     {
      "hkey": "CLAIM_PARTY_HKEY",
      "nk_column": "CLAIM_PARTY_NK",
-     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(expense_payee_party_code),'') is not null then nullif(trim(expense_payee_party_code), '') end),''),'')",
+     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(expense_payee_party_code),'') is not null then nullif(trim(expense_payee_party_code), '') end),''),'')",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(expense_payee_party_code),'') is not null then nullif(trim(expense_payee_party_code), '') end),''),'')"
+       "key_expr": "coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(expense_payee_party_code),'') is not null then nullif(trim(expense_payee_party_code), '') end),''),'')"
       }
      ]
     }
@@ -108515,9 +108515,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "CLAIM_NK": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "PARTY_NK": "'HUB_PARTY|' || (nullif(trim(case when nullif(trim(tds_claimant_party_code),'') is not null then nullif(trim(tds_claimant_party_code), '') end),''))",
-     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(tds_claimant_party_code),'') is not null then nullif(trim(tds_claimant_party_code), '') end),''),'')",
+     "CLAIM_PARTY_NK": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(tds_claimant_party_code),'') is not null then nullif(trim(tds_claimant_party_code), '') end),''),'')",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!MAXIMUS"
     }
@@ -108526,11 +108526,11 @@
     {
      "hkey": "CLAIM_HKEY",
      "nk_column": "CLAIM_NK",
-     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))",
+     "nk_expr": "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+       "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
       }
      ]
     },
@@ -108548,11 +108548,11 @@
     {
      "hkey": "CLAIM_PARTY_HKEY",
      "nk_column": "CLAIM_PARTY_NK",
-     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(tds_claimant_party_code),'') is not null then nullif(trim(tds_claimant_party_code), '') end),''),'')",
+     "nk_expr": "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(tds_claimant_party_code),'') is not null then nullif(trim(tds_claimant_party_code), '') end),''),'')",
      "key_sources": [
       {
        "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-       "key_expr": "coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(tds_claimant_party_code),'') is not null then nullif(trim(tds_claimant_party_code), '') end),''),'')"
+       "key_expr": "coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(tds_claimant_party_code),'') is not null then nullif(trim(tds_claimant_party_code), '') end),''),'')"
       }
      ]
     }
@@ -148150,7 +148150,7 @@
     },
     {
      "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
     }
    ]
   },
@@ -148317,7 +148317,7 @@
     },
     {
      "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
     },
     {
      "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -150110,7 +150110,7 @@
     },
     {
      "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
     },
     {
      "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -150206,7 +150206,7 @@
     },
     {
      "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
     },
     {
      "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -150273,7 +150273,7 @@
     },
     {
      "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
     }
    ]
   },
@@ -150322,7 +150322,7 @@
     },
     {
      "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
     },
     {
      "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",
@@ -150408,7 +150408,7 @@
    "key_sources": [
     {
      "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
     },
     {
      "eval_model": "resolved_mt__clm_clmd_clmap_pv",
@@ -150564,7 +150564,7 @@
     },
     {
      "eval_model": "resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+     "key_expr": "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
     },
     {
      "eval_model": "stg_mt__clm_clmd_clmrsk_rska_properties_pv",

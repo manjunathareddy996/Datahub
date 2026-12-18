@@ -2,23 +2,22 @@
 
 -- RESOLVER for NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW
 --
--- Carries 2 walk column(s) onto each row of stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv.
--- Every hop below is expanded from the SOURCE INDEX's parent pointer, not from the
--- destination's name: a named destination skips levels.
+-- Carries 1 walk column onto each row of stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv:
 --
---   w0_claimno               fk_join (document handle) => clm_clmd.CLAIMNO
 --   w1_policyno              fk_join (document handle) => clm_clmd.POLICYNO
 --
--- Left joins throughout. A row whose ancestor is missing keeps its own columns and
--- resolves the walk to NULL; render_key()'s guard then drops it from the hub feed and
--- audit_mt_key_rejections counts the drop. A WRONG hop would also produce all-NULL,
--- which is why the drop is counted per hub per feeder rather than assumed to be zero.
---
--- 2 hop(s) here join on FOREIGN_KEY, the document handle (BD1). The round-trip to
--- the root business number is UNPROVEN -- 00_tables_index.json carries
--- sample_data_available=false -- so audit_mt_fk_roundtrip counts distinct root
--- business numbers per FOREIGN_KEY value; any count above 1 falsifies it before any
--- load (open item P6-FK-ROUNDTRIP).
+-- Fix (Dec 2026). The old resolver (old code below) joined stg_mt__clm_clmd twice on the same condition, once per
+-- walk column:
+--   * w0_claimno dropped: FOREIGN_KEY is the claim number itself, consumers key the claim on foreign_key.
+--   * the FOREIGN_KEY join is written once, for the policy number only. CLAIM_DETAILS has one row and one POLICYNO
+--     per FOREIGN_KEY (user data check, Dec 2026), so the join does not copy rows.
+-- Left join: a pivot row whose claim row is missing keeps its own columns and resolves the walk to NULL.
+
+{# ---------------------------------------------------------------------------------------------------------------
+   OLD CODE (generator walks, replaced Dec 2026), kept for reference only. It is a Jinja comment, so dbt does not
+   compile it and its refs are not dependencies of this model.
+     w0_claimno               fk_join (document handle) => clm_clmd.CLAIMNO
+     w1_policyno              fk_join (document handle) => clm_clmd.POLICYNO
 
 select
     b.*,
@@ -29,3 +28,12 @@ left join {{ ref('stg_mt__clm_clmd') }} w0_claimno_d
     on w0_claimno_d.foreign_key = b.foreign_key
 left join {{ ref('stg_mt__clm_clmd') }} w1_policyno_d
     on w1_policyno_d.foreign_key = b.foreign_key
+--------------------------------------------------------------------------------------------------------------- #}
+
+-- NEW CODE: one FOREIGN_KEY join to CLAIM_DETAILS (one row per claim) for the policy number.
+select
+    b.*,
+    clmd.policyno as w1_policyno
+from {{ ref('stg_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv') }} b
+left join {{ ref('stg_mt__clm_clmd') }} clmd
+    on clmd.foreign_key = b.foreign_key

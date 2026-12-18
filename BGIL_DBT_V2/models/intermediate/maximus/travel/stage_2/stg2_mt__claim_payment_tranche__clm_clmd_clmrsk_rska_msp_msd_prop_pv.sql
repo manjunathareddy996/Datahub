@@ -39,7 +39,7 @@ hashed_columns:
       - 'RESERVE_HEAD_CODE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
   TRANCHE_NUMBER: "coalesce(nullif(trim(payment_id), ''),'')"
   APPROVAL_REFERENCE: "cast(null as varchar)"
   FINAL_INDICATOR: "payment_type_interimfinal"

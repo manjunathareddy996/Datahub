@@ -24,7 +24,7 @@
     {
         'model': 'resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv',
         'alias': 't1',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'remarks', 'tgt': 'action_remarks', 'cast': None}
