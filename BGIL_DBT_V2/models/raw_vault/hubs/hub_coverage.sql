@@ -1,32 +1,12 @@
 {{ config(materialized='incremental') }}
 -- HUB_COVERAGE: one merged hub for Opus + Maximus (partner + travel, and Opus motor). No per-LOB hubs.
 -- automate_dv.hub takes a list of source_models, so every stg2 hub stage feeds it directly.
--- Legs: opus_travel (20) and maximus_travel (8) from the old builds' hub_coverage feeds, plus
--- opus_motor (1: BJAZ_MOT_COVER_EXTN, TOP_INDICATOR = 'Y' only; missed by the mapping, added on request).
+-- Legs: opus (1: BJAZ_MOT_COVER_EXTN, TOP_INDICATOR = 'Y' only; the only Opus coverage source) and maximus_travel (8).
+-- The 20 old opus_travel legs were removed on request; their stg2 models are kept for the links that use them.
 -- Old legs that read a stitch_incremental view are expanded to one leg per stitch source.
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
 source_model:
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_acchospexp'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_adventuresportbenefit'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_bouncedhotel'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_compvisitfamilymember'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_delayofcheckedbaggage'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_emergencyhotelextension'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_emermedicalevac'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_homeburglaryinsurance'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_hospdailyallow'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_lossofbaggage'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_lossofcheckedbaggage'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_missedconnection'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_personalliability'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_repatonofremains'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_tripcancellation'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_tripcurtailment'
-  - 'stg2_ot_hub__bjaz_trv_loader_data__coverage_tripdelaybyscheduledaircraft'
-  - 'stg2_ot_hub__bjaz_trv_plan__coverage'
-  - 'stg2_ot_hub__bjaz_trv_rider_dtls__coverage'
-  - 'stg2_ot_hub__bjaz_trv_rider_rate_mast__coverage'
   - 'stg2_om_hub__bjaz_mot_cover_extn__coverage'
   - 'stg2_mt_hub__clm_clmd_clmrsk_rska_properties_pv__coverage'
   - 'stg2_mt_hub__uwr_pol_ins_cov__coverage'
