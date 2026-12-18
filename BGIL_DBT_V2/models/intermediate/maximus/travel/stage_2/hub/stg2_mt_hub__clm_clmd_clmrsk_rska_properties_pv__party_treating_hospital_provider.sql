@@ -2,7 +2,7 @@
 -- stg2 for HUB_PARTY: old leg stg2_mt__clm_clmd_clmrsk_rska_properties_pv.PARTY_BK__TREATING_HOSPITAL_PROVIDER
 -- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv'
+source_model: 'stg_mt__clm_clmd_clmrsk_rska_properties_pv'
 hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:

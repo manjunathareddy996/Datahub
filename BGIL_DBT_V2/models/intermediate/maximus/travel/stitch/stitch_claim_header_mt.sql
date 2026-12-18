@@ -29,9 +29,9 @@
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS'
     },
     {
-        'model': 'resolved_mt__clm_clmd_clma_msp_msd_prop_pv',
+        'model': 'stg_mt__clm_clmd_clma_msp_msd_prop_pv',
         'alias': 't1',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'intimation_date', 'tgt': 'notification_date', 'cast': 'timestamp_ntz'}
@@ -41,7 +41,7 @@
     {
         'model': 'resolved_mt__clm_clmd_clmap_pv',
         'alias': 't2',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'catastrophic_event_code', 'tgt': 'catastrophe_code', 'cast': None},
@@ -70,9 +70,9 @@
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     },
     {
-        'model': 'resolved_mt__clm_clmd_clmcov_msd_prop_pv',
+        'model': 'stg_mt__clm_clmd_clmcov_msd_prop_pv',
         'alias': 't3',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'intimation_date', 'tgt': 'notification_date', 'cast': 'timestamp_ntz'}
@@ -80,9 +80,9 @@
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_COVER_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
     },
     {
-        'model': 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv',
+        'model': 'stg_mt__clm_clmd_clmrsk_rska_properties_pv',
         'alias': 't4',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'event_date', 'tgt': 'loss_date', 'cast': 'timestamp_ntz'}

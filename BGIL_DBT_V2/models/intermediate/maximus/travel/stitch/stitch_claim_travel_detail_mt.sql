@@ -12,7 +12,7 @@
     {
         'model': 'resolved_mt__clm_clmd_clmap_pv',
         'alias': 't0',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'country_of_loss', 'tgt': 'country_of_incident', 'cast': None}
@@ -31,9 +31,9 @@
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
     },
     {
-        'model': 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv',
+        'model': 'stg_mt__clm_clmd_clmrsk_rska_properties_pv',
         'alias': 't2',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'type', 'tgt': 'claim_sub_type', 'cast': None},

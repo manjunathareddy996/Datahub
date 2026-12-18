@@ -25,11 +25,11 @@
 
 with src as (
     select *
-    from {{ ref('resolved_mt__clm_clmd_clmrsk_rska_properties_pv') }}
+    from {{ ref('stg_mt__clm_clmd_clmrsk_rska_properties_pv') }}
 )
 
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'') as CLAIM_BK,
         'GENERAL_COMMENTS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         comments as NOTE_TEXT,
@@ -39,7 +39,7 @@ with src as (
     where comments is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'') as CLAIM_BK,
         'REASON' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         reason as NOTE_TEXT,
@@ -49,7 +49,7 @@ union all
     where reason is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'') as CLAIM_BK,
         'TEAM_TRACKING_COMMENTS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         general_team_comments_tracking_comments as NOTE_TEXT,

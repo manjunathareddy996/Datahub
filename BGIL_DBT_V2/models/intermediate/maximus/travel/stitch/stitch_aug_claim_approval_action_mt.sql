@@ -10,9 +10,9 @@
 -- Output feeds stg2_mt__aug_claim_approval_action, the single source_model of sat_aug_claim_approval_action_mt.
 {%- set sources = [
     {
-        'model': 'resolved_mt__clm_clmd_clma_msp_msd_prop_pv',
+        'model': 'stg_mt__clm_clmd_clma_msp_msd_prop_pv',
         'alias': 't0',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'closure_date', 'tgt': 'action_closure_date', 'cast': 'timestamp_ntz'},

@@ -4,7 +4,7 @@
 -- Columns the source does not carry are null-padded so every stg2 of the sat is union-compatible.
 -- RECORD_SOURCE = source table name only; it is not in the HASHDIFF.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_clmpay'
+source_model: 'stg_mt__clm_clmd_clmpay'
 hashed_columns:
   CLAIM_HKEY: 'CLAIM_NK'
   HASHDIFF:
@@ -39,7 +39,7 @@ hashed_columns:
       - 'RESERVE_HEAD_CODE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
   TRANCHE_NUMBER: "coalesce(nullif(trim(claimpaymentid), ''),'')"
   APPROVAL_REFERENCE: "approvedby"
   FINAL_INDICATOR: "cast(null as varchar)"

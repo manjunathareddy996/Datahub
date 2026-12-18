@@ -14,8 +14,8 @@ hashed_columns:
       - 'POSTAL_CODE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w2_claimno),'')) is not null then 'LOSSEVT:' || coalesce(nullif(trim(claimno), ''), nullif(trim(w2_claimno), '')) end),'')"
-  LOSS_EVENT_NK: "'HUB_LOSS_EVENT|' || (nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w2_claimno),'')) is not null then 'LOSSEVT:' || coalesce(nullif(trim(claimno), ''), nullif(trim(w2_claimno), '')) end),''))"
+  PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then 'LOSSEVT:' || coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'')"
+  LOSS_EVENT_NK: "'HUB_LOSS_EVENT|' || (nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then 'LOSSEVT:' || coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),''))"
   ADDRESS_LINE_1: "loss_address"
   POSTAL_CODE: "pincode_where_loss_happened"
   LOAD_DATETIME: "REC_REFRESH_AT"

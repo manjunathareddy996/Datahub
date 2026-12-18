@@ -4,7 +4,7 @@
 -- Key expression = the V2 link stage (stg2_mt_lnk__clm_clmd_clmpty__claim_party).
 -- PARTY_ROLE_TYPE = stakecode, ROLE_SEQUENCE = constant '1', as in the old build.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_clmpty'
+source_model: 'stg_mt__clm_clmd_clmpty'
 hashed_columns:
   CLAIM_PARTY_HKEY: 'CLAIM_PARTY_NK'
   HASHDIFF:
@@ -14,7 +14,7 @@ hashed_columns:
       - 'ROLE_SEQUENCE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  CLAIM_PARTY_NK: "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(partycode),'') is not null then nullif(trim(partycode), '') end),''),'')"
+  CLAIM_PARTY_NK: "'LNK_CLAIM_PARTY|' || coalesce(nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''),'') || '|' || coalesce(nullif(trim(case when nullif(trim(partycode),'') is not null then nullif(trim(partycode), '') end),''),'')"
   PARTY_ROLE_TYPE: "coalesce(nullif(trim(stakecode), ''),'')"
   ROLE_SEQUENCE: "'1'"
   LOAD_DATETIME: 'REC_REFRESH_AT'

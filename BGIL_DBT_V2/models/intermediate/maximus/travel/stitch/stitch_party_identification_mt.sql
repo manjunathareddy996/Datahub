@@ -76,7 +76,7 @@ t1_raw as (
         nullif(trim(to_varchar(nif)), '') as identification_number,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_PARTY_' || ('NIF') as ktag
-    from {{ ref('resolved_mt__clm_clmd_clmpty') }}
+    from {{ ref('stg_mt__clm_clmd_clmpty') }}
 ),
 t1 as (
     select
@@ -93,7 +93,7 @@ t2_raw as (
         nullif(trim(to_varchar(nif)), '') as identification_number,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_PARTY_' || ('NIF') as ktag
-    from {{ ref('resolved_mt__clm_clmd_clmrsk_party') }}
+    from {{ ref('stg_mt__clm_clmd_clmrsk_party') }}
 ),
 t2 as (
     select

@@ -10,9 +10,9 @@ hashed_columns:
   CLAIM_PAYMENT_INSTRUMENT_HKEY: 'CLAIM_PAYMENT_INSTRUMENT_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
   PAYMENT_INSTRUMENT_NK: "'HUB_PAYMENT_INSTRUMENT|' || (nullif(trim(case when nullif(trim(account_number),'') is not null then 'ACCT:' || nullif(trim(account_number), '') end),''))"
-  CLAIM_PAYMENT_INSTRUMENT_NK: "'LNK_CLAIM_PAYMENT_INSTRUMENT|' || ((nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))) || '|' || ((nullif(trim(case when nullif(trim(account_number),'') is not null then 'ACCT:' || nullif(trim(account_number), '') end),'')))"
+  CLAIM_PAYMENT_INSTRUMENT_NK: "'LNK_CLAIM_PAYMENT_INSTRUMENT|' || ((nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))) || '|' || ((nullif(trim(case when nullif(trim(account_number),'') is not null then 'ACCT:' || nullif(trim(account_number), '') end),'')))"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!MAXIMUS'
 {%- endset -%}

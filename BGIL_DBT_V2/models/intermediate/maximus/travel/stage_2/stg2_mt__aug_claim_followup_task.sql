@@ -3,8 +3,10 @@
 -- Hashes CLAIM_HKEY and HASHDIFF directly on the stg1 rows. Every row is passed on; automate_dv.sat keeps
 -- only the rows whose HASHDIFF changed (per key, ordered by LOAD_DATETIME).
 -- RECORD_SOURCE = source table name only; it is not in the HASHDIFF.
+-- CLAIM key = FOREIGN_KEY, which is the claim number itself (= CLM_CLMD.CLAIMNO), so the old resolver
+-- (left join to stg_mt__clm_clmd on foreign_key for w0_claimno, key = coalesce(w0_claimno, foreign_key)) is dropped.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_claim_event_followup'
+source_model: 'stg_mt__clm_clmd_claim_event_followup'
 hashed_columns:
   CLAIM_HKEY: 'CLAIM_NK'
   HASHDIFF:
@@ -25,8 +27,8 @@ hashed_columns:
       - 'PRIORITY_INDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')"
-  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+  PARENT_BK: "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')"
+  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
   ASSIGNED_TO_REFERENCE: "assigned_personal"
   CREATED_BY_REFERENCE: "created_by"
   CREATED_DATE: "created_date::timestamp_ntz"

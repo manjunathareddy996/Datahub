@@ -4,7 +4,7 @@
 -- only the rows whose HASHDIFF changed (per key, ordered by LOAD_DATETIME).
 -- RECORD_SOURCE = source table name only; it is not in the HASHDIFF.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_clmcov_msd_prop_pv'
+source_model: 'stg_mt__clm_clmd_clmcov_msd_prop_pv'
 hashed_columns:
   DOCUMENT_HKEY: 'DOCUMENT_NK'
   HASHDIFF:

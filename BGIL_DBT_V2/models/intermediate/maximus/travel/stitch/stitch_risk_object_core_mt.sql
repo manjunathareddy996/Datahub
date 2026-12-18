@@ -12,7 +12,7 @@
     {
         'model': 'resolved_mt__clm_clmd_clmap_pv',
         'alias': 't0',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w3_policyno),''), nullif(trim(risk_code),'')) is not null then 'RISK:' || nullif(trim(w3_policyno), '') || '#' || nullif(trim(risk_code), '') end),'')",
+        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w1_policyno),''), nullif(trim(risk_code),'')) is not null then 'RISK:' || nullif(trim(w1_policyno), '') || '#' || nullif(trim(risk_code), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'risk_code', 'tgt': 'risk_class_code', 'cast': None},

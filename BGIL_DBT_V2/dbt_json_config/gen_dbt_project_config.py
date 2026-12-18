@@ -46,8 +46,9 @@ _text = {}
 
 
 def text(model):
+    """Model file text without Jinja comments ({# ... #}): dbt does not compile them, so commented-out code adds no refs."""
     if model not in _text:
-        _text[model] = open(paths[model]).read() if model in paths else None
+        _text[model] = re.sub(r'\{#.*?#\}', '', open(paths[model]).read(), flags=re.S) if model in paths else None
     return _text[model]
 
 

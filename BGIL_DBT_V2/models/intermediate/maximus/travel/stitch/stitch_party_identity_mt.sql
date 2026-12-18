@@ -21,7 +21,7 @@
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     },
     {
-        'model': 'resolved_mt__clm_clmd_clmpty',
+        'model': 'stg_mt__clm_clmd_clmpty',
         'alias': 't1',
         'key_expr': "nullif(trim(case when nullif(trim(partycode),'') is not null then nullif(trim(partycode), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
@@ -34,7 +34,7 @@
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_PARTY'
     },
     {
-        'model': 'resolved_mt__clm_clmd_clmrsk_party',
+        'model': 'stg_mt__clm_clmd_clmrsk_party',
         'alias': 't2',
         'key_expr': "nullif(trim(case when nullif(trim(partycode),'') is not null then nullif(trim(partycode), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
@@ -57,7 +57,7 @@
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW'
     },
     {
-        'model': 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv',
+        'model': 'stg_mt__clm_clmd_clmrsk_rska_properties_pv',
         'alias': 't4',
         'key_expr': "nullif(trim(case when nullif(trim(hospital_id),'') is not null then 'PROVIDER:' || nullif(trim(hospital_id), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',

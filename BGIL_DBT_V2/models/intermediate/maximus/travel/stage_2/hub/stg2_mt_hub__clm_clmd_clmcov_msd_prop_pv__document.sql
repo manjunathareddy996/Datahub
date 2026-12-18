@@ -2,7 +2,7 @@
 -- stg2 for HUB_DOCUMENT: old leg stg2_mt__clm_clmd_clmcov_msd_prop_pv.DOCUMENT_HKEY
 -- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_clmcov_msd_prop_pv'
+source_model: 'stg_mt__clm_clmd_clmcov_msd_prop_pv'
 hashed_columns:
   DOCUMENT_HKEY: 'PARENT_NK'
 derived_columns:

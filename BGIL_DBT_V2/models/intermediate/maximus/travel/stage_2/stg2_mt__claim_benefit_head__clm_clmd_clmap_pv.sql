@@ -34,7 +34,7 @@ hashed_columns:
       - 'SUM_INSURED_VALIDATION_OVERRIDE_REMARKS'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),''))"
   BENEFIT_HEAD_CODE: "coalesce(nullif(trim(cover_name), ''),'')"
   APPROVED_AMOUNT: "cast(null as varchar)"
   CLAIMED_AMOUNT: "cast(null as varchar)"

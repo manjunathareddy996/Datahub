@@ -10,9 +10,9 @@
 -- Output feeds stg2_mt__claim_pa_detail, the single source_model of sat_claim_pa_detail_mt.
 {%- set sources = [
     {
-        'model': 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv',
+        'model': 'stg_mt__clm_clmd_clmrsk_rska_properties_pv',
         'alias': 't0',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'percentage_of_disability', 'tgt': 'disability_percentage', 'cast': None},
@@ -27,7 +27,7 @@
     {
         'model': 'resolved_mt__clm_clmd_clmap_pv',
         'alias': 't1',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'')",
+        'key_expr': "nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
 

@@ -46,7 +46,7 @@ t1_raw as (
         to_variant(nullif(trim(to_varchar(hospital_contact_no)), '')) as landline_number__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW_' || ('LANDLINE_HOSPITAL') as ktag
-    from {{ ref('resolved_mt__clm_clmd_clmrsk_rska_properties_pv') }}
+    from {{ ref('stg_mt__clm_clmd_clmrsk_rska_properties_pv') }}
 ),
 t1 as (
     select

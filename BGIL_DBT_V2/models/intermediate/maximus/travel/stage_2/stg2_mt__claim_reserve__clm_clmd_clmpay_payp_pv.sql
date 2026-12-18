@@ -18,7 +18,7 @@ hashed_columns:
       - 'RESERVE_TYPE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
   RESERVE_HEAD: "coalesce(nullif(trim(w2_payreservetypre), ''),'')"
   CURRENT_RESERVE_AMOUNT: "final_reserve"
   INITIAL_RESERVE_AMOUNT: "initial_reserve"

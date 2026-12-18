@@ -2,7 +2,7 @@
 -- stg2 for HUB_LOCATION: old leg stg2_mt__clm_clmd_clma_msp_msd_prop_pv.LOCATION_HKEY__DOCUMENT_INWARD_ORIGIN_ADDRESS
 -- Key expression copied from the old build. A NULL business key hashes to NULL and automate_dv.hub drops it.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_clma_msp_msd_prop_pv'
+source_model: 'stg_mt__clm_clmd_clma_msp_msd_prop_pv'
 hashed_columns:
   LOCATION_HKEY: 'PARENT_NK'
 derived_columns:

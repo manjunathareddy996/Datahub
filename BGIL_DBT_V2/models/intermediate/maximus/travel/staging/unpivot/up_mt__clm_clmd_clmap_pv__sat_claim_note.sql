@@ -18,7 +18,7 @@ with src as (
 )
 
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'ACTION_TAKEN' as NOTE_SEQUENCE,
         action as ACTION_TAKEN,
         cast(null as varchar) as NOTE_TEXT,
@@ -28,7 +28,7 @@ with src as (
     where action is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'CLAIM_CLOSURE_REMARKS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         claim_close_remarks as NOTE_TEXT,
@@ -38,7 +38,7 @@ union all
     where claim_close_remarks is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'CLAIM_STATUS_REMARK' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         claim_status_remark as NOTE_TEXT,
@@ -48,7 +48,7 @@ union all
     where claim_status_remark is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'GENERAL_COMMENTS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         comments as NOTE_TEXT,
@@ -58,7 +58,7 @@ union all
     where comments is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'INTERNAL_CLAIM_COMMENTS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         internal_claim_comments as NOTE_TEXT,
@@ -68,7 +68,7 @@ union all
     where internal_claim_comments is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'OTHER_REMARKS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         other_remarks as NOTE_TEXT,
@@ -78,7 +78,7 @@ union all
     where other_remarks is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'REMARKS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         remarks as NOTE_TEXT,
@@ -88,7 +88,7 @@ union all
     where remarks is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'SPECIAL_REMARKS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         any_special_remarks as NOTE_TEXT,
@@ -98,7 +98,7 @@ union all
     where any_special_remarks is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
+        nullif(trim(case when coalesce(nullif(trim(claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(claimno), ''), nullif(trim(foreign_key), '')) end),'') as CLAIM_BK,
         'TEAM_TRACKING_COMMENTS' as NOTE_SEQUENCE,
         cast(null as varchar) as ACTION_TAKEN,
         general_team_comments_tracking_comments as NOTE_TEXT,

@@ -19,7 +19,7 @@ t0_raw as (
         nullif(trim(to_varchar(state)), '') as state_name,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW' as ktag
-    from {{ ref('resolved_mt__clm_clmd_clma_msp_msd_prop_pv') }}
+    from {{ ref('stg_mt__clm_clmd_clma_msp_msd_prop_pv') }}
 ),
 t0 as (
     select parent_bk, city, postal_code, state_name, ldts
@@ -54,7 +54,7 @@ t2_raw as (
         nullif(trim(to_varchar(state)), '') as state_name,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_COVER_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW' as ktag
-    from {{ ref('resolved_mt__clm_clmd_clmcov_msd_prop_pv') }}
+    from {{ ref('stg_mt__clm_clmd_clmcov_msd_prop_pv') }}
 ),
 t2 as (
     select parent_bk, city, postal_code, state_name, ldts
@@ -84,7 +84,7 @@ t4_raw as (
         to_variant(iff(coalesce(nullif(trim(to_varchar(coalesce(hospital_address, location))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(hospital_address, location))), '')), ', '))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW' as ktag
-    from {{ ref('resolved_mt__clm_clmd_clmrsk_rska_properties_pv') }}
+    from {{ ref('stg_mt__clm_clmd_clmrsk_rska_properties_pv') }}
 ),
 t4 as (
     select parent_bk, city, country_name, ldts

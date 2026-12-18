@@ -10,7 +10,7 @@
 -- Output feeds stg2_mt__document_definition, the single source_model of sat_document_definition_mt.
 {%- set sources = [
     {
-        'model': 'resolved_mt__clm_clmd_clma_msp_msd_prop_pv',
+        'model': 'stg_mt__clm_clmd_clma_msp_msd_prop_pv',
         'alias': 't0',
         'key_expr': "nullif(trim(case when nullif(trim(inward_number),'') is not null then 'INWARD:' || nullif(trim(inward_number), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
@@ -42,7 +42,7 @@
         'source_tag': 'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW'
     },
     {
-        'model': 'resolved_mt__clm_clmd_clmcov_msd_prop_pv',
+        'model': 'stg_mt__clm_clmd_clmcov_msd_prop_pv',
         'alias': 't2',
         'key_expr': "nullif(trim(case when nullif(trim(inward_number),'') is not null then 'INWARD:' || nullif(trim(inward_number), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',

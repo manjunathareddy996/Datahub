@@ -4,7 +4,7 @@
 -- Columns the source does not carry are null-padded so every stg2 of the sat is union-compatible.
 -- RECORD_SOURCE = source table name only; it is not in the HASHDIFF.
 {%- set yaml_metadata -%}
-source_model: 'resolved_mt__clm_clmd_clmrsk_rska_properties_pv'
+source_model: 'stg_mt__clm_clmd_clmrsk_rska_properties_pv'
 hashed_columns:
   CLAIM_HKEY: 'CLAIM_NK'
   HASHDIFF:
@@ -34,7 +34,7 @@ hashed_columns:
       - 'SUM_INSURED_VALIDATION_OVERRIDE_REMARKS'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when coalesce(nullif(trim(w0_claimno),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_claimno), ''), nullif(trim(foreign_key), '')) end),''))"
+  CLAIM_NK: "'HUB_CLAIM|' || (nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),''))"
   BENEFIT_HEAD_CODE: "nullif(trim(coalesce(nullif(trim(cover_code), ''), '') || '#' || coalesce(nullif(trim(subcover_code), ''), '')), '#')"
   APPROVED_AMOUNT: "cast(null as varchar)"
   CLAIMED_AMOUNT: "cast(null as varchar)"

@@ -2,24 +2,27 @@
 
 -- RESOLVER for NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_PAYMENT_PAYMENTPROPERTY_PIVOT_VW
 --
--- Carries 3 walk column(s) onto each row of stg_mt__clm_clmd_clmpay_payp_pv.
--- Every hop below is expanded from the SOURCE INDEX's parent pointer, not from the
--- destination's name: a named destination skips levels.
+-- Carries 2 walk column(s) onto each row of stg_mt__clm_clmd_clmpay_payp_pv.
 --
---   w0_claimno               fk_join (document handle) => clm_clmd.CLAIMNO
---   w1_claimpaymentid        climb hop, 2 real level(s): clm_clmd_clmpay_payp -> clm_clmd_clmpay . CLAIMPAYMENTID
---   w2_payreservetypre       climb hop, 2 real level(s): clm_clmd_clmpay_payp -> clm_clmd_clmpay . PAYRESERVETYPRE
+--   w1_claimpaymentid        parent hop, 1 level: clm_clmd_clmpay . CLAIMPAYMENTID
+--   w2_payreservetypre       parent hop, 1 level: clm_clmd_clmpay . PAYRESERVETYPRE
 --
--- Left joins throughout. A row whose ancestor is missing keeps its own columns and
--- resolves the walk to NULL; render_key()'s guard then drops it from the hub feed and
--- audit_mt_key_rejections counts the drop. A WRONG hop would also produce all-NULL,
--- which is why the drop is counted per hub per feeder rather than assumed to be zero.
---
--- 1 hop(s) here join on FOREIGN_KEY, the document handle (BD1). The round-trip to
--- the root business number is UNPROVEN -- 00_tables_index.json carries
--- sample_data_available=false -- so audit_mt_fk_roundtrip counts distinct root
--- business numbers per FOREIGN_KEY value; any count above 1 falsifies it before any
--- load (open item P6-FK-ROUNDTRIP).
+-- RCA (Dec 2026), same fault as uwr_pol_ins_cov_covp_msp_msd_prop_pv:
+--   * the pivot row's parent is the CLAIM_PAYMENT row (clm_clmd_clmpay), not the PAYMENTPROPERTY row it is pivoted
+--     from. The old walk went b.parent_key_hash -> payp.key_hash -> payp.parent_key_hash -> clmpay.key_hash; its first
+--     hop never matched, so w1_claimpaymentid was NULL on every row (16-Dec PK null summary: 325 of 325 rows).
+--   * KEY_HASH is the node position, not the record (not unique across documents), so the hop joins on the
+--     record-level link PARENT_RECORD_HASH -> RECORD_HASH. Both walk columns come from that one CLAIM_PAYMENT row.
+--   * no claim number walk (was w0_claimno from stg_mt__clm_clmd on foreign_key): FOREIGN_KEY is the claim number
+--     itself, so the consumers key the claim on foreign_key.
+-- Left join: a pivot row whose payment row is missing keeps its own columns and resolves the walk to NULL.
+
+{# ---------------------------------------------------------------------------------------------------------------
+   OLD CODE (generator walk, replaced Dec 2026), kept for reference only. It is a Jinja comment, so dbt does not
+   compile it and its refs are not dependencies of this model.
+     w0_claimno               fk_join (document handle) => clm_clmd.CLAIMNO
+     w1_claimpaymentid        climb hop, 2 real level(s): clm_clmd_clmpay_payp -> clm_clmd_clmpay . CLAIMPAYMENTID
+     w2_payreservetypre       climb hop, 2 real level(s): clm_clmd_clmpay_payp -> clm_clmd_clmpay . PAYRESERVETYPRE
 
 select
     b.*,
@@ -37,3 +40,13 @@ left join {{ ref('stg_mt__clm_clmd_clmpay_payp') }} w2_payreservetypre_p0
     on w2_payreservetypre_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__clm_clmd_clmpay') }} w2_payreservetypre_p1
     on w2_payreservetypre_p1.key_hash = w2_payreservetypre_p0.parent_key_hash
+--------------------------------------------------------------------------------------------------------------- #}
+
+-- NEW CODE: one hop from the pivot row to its CLAIM_PAYMENT parent on PARENT_RECORD_HASH -> RECORD_HASH.
+select
+    b.*,
+    clmpay.claimpaymentid as w1_claimpaymentid,
+    clmpay.payreservetypre as w2_payreservetypre
+from {{ ref('stg_mt__clm_clmd_clmpay_payp_pv') }} b
+left join {{ ref('stg_mt__clm_clmd_clmpay') }} clmpay
+    on clmpay.record_hash = b.parent_record_hash
