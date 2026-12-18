@@ -119,7 +119,7 @@
     {
         'model': 'resolved_mt__uwr_pol_ins_mbr_pp_sp_pv',
         'alias': 't3',
-        'key_expr': "nullif(trim(case when nullif(trim(w1_quotation_number),'') is not null then nullif(trim(w1_quotation_number), '') end),'')",
+        'key_expr': "nullif(trim(case when nullif(trim(foreign_key),'') is not null then nullif(trim(foreign_key), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'calculator_urn_number', 'tgt': 'premium_calculator_urn', 'cast': None}

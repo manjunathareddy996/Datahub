@@ -20,6 +20,20 @@
 -- business numbers per FOREIGN_KEY value; any count above 1 falsifies it before any
 -- load (open item P6-FK-ROUNDTRIP).
 
+-- old code
+
+-- select
+--     b.*,
+--     w0_policy_number_d.policy_number as w0_policy_number,
+--     w1_pol_risk_id_p0.pol_risk_id as w1_pol_risk_id
+-- from {{ ref('stg_mt__uwr_pol_ins_cov') }} b
+-- left join {{ ref('stg_mt__uwr_pol') }} w0_policy_number_d
+--     on w0_policy_number_d.foreign_key = b.foreign_key
+-- left join {{ ref('stg_mt__uwr_pol_ins') }} w1_pol_risk_id_p0
+--     on w1_pol_risk_id_p0.key_hash = b.parent_key_hash
+
+-- new code
+
 select
     b.*,
     w0_policy_number_d.policy_number as w0_policy_number,
@@ -28,4 +42,4 @@ from {{ ref('stg_mt__uwr_pol_ins_cov') }} b
 left join {{ ref('stg_mt__uwr_pol') }} w0_policy_number_d
     on w0_policy_number_d.foreign_key = b.foreign_key
 left join {{ ref('stg_mt__uwr_pol_ins') }} w1_pol_risk_id_p0
-    on w1_pol_risk_id_p0.key_hash = b.parent_key_hash
+    on w1_pol_risk_id_p0.record_hash = b.parent_record_hash

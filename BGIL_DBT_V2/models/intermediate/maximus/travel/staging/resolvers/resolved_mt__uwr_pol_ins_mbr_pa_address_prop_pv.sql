@@ -13,13 +13,27 @@
 -- audit_mt_key_rejections counts the drop. A WRONG hop would also produce all-NULL,
 -- which is why the drop is counted per hub per feeder rather than assumed to be zero.
 
+-- old code
+
+-- select
+--     b.*,
+--     w0_party_code_p2.party_code as w0_party_code
+-- from {{ ref('stg_mt__uwr_pol_ins_mbr_pa_address_prop_pv') }} b
+-- left join {{ ref('stg_mt__uwr_pol_ins_mbr_pa_address_prop') }} w0_party_code_p0
+--     on w0_party_code_p0.key_hash = b.parent_key_hash
+-- left join {{ ref('stg_mt__uwr_pol_ins_mbr_pa') }} w0_party_code_p1
+--     on w0_party_code_p1.key_hash = w0_party_code_p0.parent_key_hash
+-- left join {{ ref('stg_mt__uwr_pol_ins_mbr') }} w0_party_code_p2
+--     on w0_party_code_p2.key_hash = w0_party_code_p1.parent_key_hash
+
+-- new code
+
 select
     b.*,
     w0_party_code_p2.party_code as w0_party_code
 from {{ ref('stg_mt__uwr_pol_ins_mbr_pa_address_prop_pv') }} b
-left join {{ ref('stg_mt__uwr_pol_ins_mbr_pa_address_prop') }} w0_party_code_p0
-    on w0_party_code_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr_pa') }} w0_party_code_p1
-    on w0_party_code_p1.key_hash = w0_party_code_p0.parent_key_hash
+    on w0_party_code_p1.record_hash = b.parent_record_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr') }} w0_party_code_p2
-    on w0_party_code_p2.key_hash = w0_party_code_p1.parent_key_hash
+    on w0_party_code_p2.record_hash = w0_party_code_p1.parent_record_hash
+

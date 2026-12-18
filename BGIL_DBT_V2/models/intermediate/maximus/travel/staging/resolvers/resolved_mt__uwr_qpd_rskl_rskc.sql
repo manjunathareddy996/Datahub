@@ -14,14 +14,29 @@
 -- audit_mt_key_rejections counts the drop. A WRONG hop would also produce all-NULL,
 -- which is why the drop is counted per hub per feeder rather than assumed to be zero.
 
+-- old code
+
+-- select
+--     b.*,
+--     w0_policy_quote_number_p1.policy_quote_number as w0_policy_quote_number,
+--     w1_pol_risk_id_p0.pol_risk_id as w1_pol_risk_id
+-- from {{ ref('stg_mt__uwr_qpd_rskl_rskc') }} b
+-- left join {{ ref('stg_mt__uwr_qpd_rskl') }} w0_policy_quote_number_p0
+--     on w0_policy_quote_number_p0.key_hash = b.parent_key_hash
+-- left join {{ ref('stg_mt__uwr_qpd') }} w0_policy_quote_number_p1
+--     on w0_policy_quote_number_p1.key_hash = w0_policy_quote_number_p0.parent_key_hash
+-- left join {{ ref('stg_mt__uwr_qpd_rskl') }} w1_pol_risk_id_p0
+--     on w1_pol_risk_id_p0.key_hash = b.parent_key_hash
+
+-- new code
+
 select
     b.*,
-    w0_policy_quote_number_p1.policy_quote_number as w0_policy_quote_number,
-    w1_pol_risk_id_p0.pol_risk_id as w1_pol_risk_id
+    uwr_qpd.policy_quote_number as w0_policy_quote_number,
+    uwr_qpd_rskl.pol_risk_id as w1_pol_risk_id
 from {{ ref('stg_mt__uwr_qpd_rskl_rskc') }} b
-left join {{ ref('stg_mt__uwr_qpd_rskl') }} w0_policy_quote_number_p0
-    on w0_policy_quote_number_p0.key_hash = b.parent_key_hash
-left join {{ ref('stg_mt__uwr_qpd') }} w0_policy_quote_number_p1
-    on w0_policy_quote_number_p1.key_hash = w0_policy_quote_number_p0.parent_key_hash
-left join {{ ref('stg_mt__uwr_qpd_rskl') }} w1_pol_risk_id_p0
-    on w1_pol_risk_id_p0.key_hash = b.parent_key_hash
+left join {{ ref('stg_mt__uwr_qpd_rskl') }} uwr_qpd_rskl
+    on uwr_qpd_rskl.record_hash = b.parent_record_hash
+left join {{ ref('stg_mt__uwr_qpd') }} uwr_qpd
+    on uwr_qpd.record_hash = uwr_qpd_rskl.parent_record_hash
+

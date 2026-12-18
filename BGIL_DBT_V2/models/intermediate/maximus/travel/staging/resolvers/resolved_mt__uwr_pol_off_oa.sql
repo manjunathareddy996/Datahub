@@ -13,9 +13,21 @@
 -- audit_mt_key_rejections counts the drop. A WRONG hop would also produce all-NULL,
 -- which is why the drop is counted per hub per feeder rather than assumed to be zero.
 
+-- old code
+
+-- select
+--     b.*,
+--     w0_office_code_p0.office_code as w0_office_code
+-- from {{ ref('stg_mt__uwr_pol_off_oa') }} b
+-- left join {{ ref('stg_mt__uwr_pol_off') }} w0_office_code_p0
+--     on w0_office_code_p0.key_hash = b.parent_key_hash
+
+-- new code
+
 select
     b.*,
     w0_office_code_p0.office_code as w0_office_code
 from {{ ref('stg_mt__uwr_pol_off_oa') }} b
 left join {{ ref('stg_mt__uwr_pol_off') }} w0_office_code_p0
-    on w0_office_code_p0.key_hash = b.parent_key_hash
+    on w0_office_code_p0.record_hash = b.parent_record_hash
+

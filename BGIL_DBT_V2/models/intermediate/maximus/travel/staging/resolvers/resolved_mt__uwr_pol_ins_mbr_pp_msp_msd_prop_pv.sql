@@ -13,17 +13,35 @@
 -- audit_mt_key_rejections counts the drop. A WRONG hop would also produce all-NULL,
 -- which is why the drop is counted per hub per feeder rather than assumed to be zero.
 
+-- old code
+
+-- select
+--     b.*,
+--     w0_party_code_p4.party_code as w0_party_code
+-- from {{ ref('stg_mt__uwr_pol_ins_mbr_pp_msp_msd_prop_pv') }} b
+-- left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp_msp_msd_prop') }} w0_party_code_p0
+--     on w0_party_code_p0.key_hash = b.parent_key_hash
+-- left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp_msp_msd') }} w0_party_code_p1
+--     on w0_party_code_p1.key_hash = w0_party_code_p0.parent_key_hash
+-- left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp_msp') }} w0_party_code_p2
+--     on w0_party_code_p2.key_hash = w0_party_code_p1.parent_key_hash
+-- left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp') }} w0_party_code_p3
+--     on w0_party_code_p3.key_hash = w0_party_code_p2.parent_key_hash
+-- left join {{ ref('stg_mt__uwr_pol_ins_mbr') }} w0_party_code_p4
+--     on w0_party_code_p4.key_hash = w0_party_code_p3.parent_key_hash
+
+-- new code
+
 select
     b.*,
     w0_party_code_p4.party_code as w0_party_code
 from {{ ref('stg_mt__uwr_pol_ins_mbr_pp_msp_msd_prop_pv') }} b
-left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp_msp_msd_prop') }} w0_party_code_p0
-    on w0_party_code_p0.key_hash = b.parent_key_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp_msp_msd') }} w0_party_code_p1
-    on w0_party_code_p1.key_hash = w0_party_code_p0.parent_key_hash
+    on w0_party_code_p1.record_hash = b.parent_record_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp_msp') }} w0_party_code_p2
-    on w0_party_code_p2.key_hash = w0_party_code_p1.parent_key_hash
+    on w0_party_code_p2.record_hash = w0_party_code_p1.parent_record_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr_pp') }} w0_party_code_p3
-    on w0_party_code_p3.key_hash = w0_party_code_p2.parent_key_hash
+    on w0_party_code_p3.record_hash = w0_party_code_p2.parent_record_hash
 left join {{ ref('stg_mt__uwr_pol_ins_mbr') }} w0_party_code_p4
-    on w0_party_code_p4.key_hash = w0_party_code_p3.parent_key_hash
+    on w0_party_code_p4.record_hash = w0_party_code_p3.parent_record_hash
+
