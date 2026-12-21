@@ -8,11 +8,13 @@
 --   * record_source = source TABLE NAME(S) only of the sources that have a row for the key;
 --     load_datetime = max of their ldts (never current_timestamp). RECORD_SOURCE is not hashed in stg2.
 -- Output feeds stg2_op__aug_kyc_party, the single source_model of sat_aug_kyc_party_op.
+-- Every source reads its stage_kyc__<table> model and is keyed on the resolved partner PART_ID (same key as HUB_PARTY
+-- and stitch_party_identification_op). Rows with no resolvable partner get a NULL key and are dropped.
 {%- set sources = [
     {
-        'model': 'stg_op__bjaz_m_kyc_driving_licence',
+        'model': 'stage_kyc__bjaz_m_kyc_driving_licence',
         'alias': 't0',
-        'key_expr': "nullif('LICENCE:' || upper(trim(coalesce(licence_number,''))), 'LICENCE:')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'expiry_date', 'tgt': 'verification_result_valid_until_date', 'cast': None},
@@ -25,9 +27,9 @@
         'source_tag': 'BJAZ_M_KYC_DRIVING_LICENCE'
     },
     {
-        'model': 'stg_op__bjaz_m_kyc_gstn',
+        'model': 'stage_kyc__bjaz_m_kyc_gstn',
         'alias': 't1',
-        'key_expr': "nullif('GSTIN:' || upper(trim(coalesce(gstin_number,''))), 'GSTIN:')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'expiry_date', 'tgt': 'verification_result_valid_until_date', 'cast': None},
@@ -37,9 +39,9 @@
         'source_tag': 'BJAZ_M_KYC_GSTN'
     },
     {
-        'model': 'stg_op__bjaz_m_kyc_pan',
+        'model': 'stage_kyc__bjaz_m_kyc_pan',
         'alias': 't2',
-        'key_expr': "nullif('PAN:' || upper(trim(coalesce(pan_number,''))), 'PAN:')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'expiry_date', 'tgt': 'verification_result_valid_until_date', 'cast': None},
@@ -48,9 +50,9 @@
         'source_tag': 'BJAZ_M_KYC_PAN'
     },
     {
-        'model': 'stg_op__bjaz_m_kyc_passport',
+        'model': 'stage_kyc__bjaz_m_kyc_passport',
         'alias': 't3',
-        'key_expr': "nullif('PASSPORT:' || upper(trim(coalesce(passport_number,''))), 'PASSPORT:')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'expiry_date', 'tgt': 'verification_result_valid_until_date', 'cast': None},
@@ -62,9 +64,9 @@
         'source_tag': 'BJAZ_M_KYC_PASSPORT'
     },
     {
-        'model': 'stg_op__bjaz_m_kyc_voter',
+        'model': 'stage_kyc__bjaz_m_kyc_voter',
         'alias': 't4',
-        'key_expr': "nullif('VOTER:' || upper(trim(coalesce(voter_number,''))), 'VOTER:')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'expiry_date', 'tgt': 'verification_result_valid_until_date', 'cast': None},
@@ -76,9 +78,9 @@
         'source_tag': 'BJAZ_M_KYC_VOTER'
     },
     {
-        'model': 'stg_op__bjaz_t_ckyc_personal_dtls',
+        'model': 'stage_kyc__bjaz_t_ckyc_personal_dtls',
         'alias': 't5',
-        'key_expr': "nullif('CKYC:' || upper(trim(coalesce(ckyc_no,''))), 'CKYC:')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'num_images', 'tgt': 'document_image_count', 'cast': None},
@@ -103,9 +105,9 @@
         'source_tag': 'BJAZ_T_CKYC_PERSONAL_DTLS'
     },
     {
-        'model': 'stg_op__bjaz_t_ckyc_rel_persion_dtls',
+        'model': 'stage_kyc__bjaz_t_ckyc_rel_persion_dtls',
         'alias': 't6',
-        'key_expr': "nullif('CKYC:' || upper(trim(coalesce(ckyc_no,''))), 'CKYC:')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'dec_place', 'tgt': 'kyc_declaration_place', 'cast': None}
@@ -113,9 +115,9 @@
         'source_tag': 'BJAZ_T_CKYC_REL_PERSION_DTLS'
     },
     {
-        'model': 'stg_op__bjaz_t_ckyc_search',
+        'model': 'stage_kyc__bjaz_t_ckyc_search',
         'alias': 't7',
-        'key_expr': "nullif(upper(trim(coalesce(category,''))) || ':' || upper(trim(coalesce(input,''))), ':')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'ckyc_response_code', 'tgt': 'verification_response_code', 'cast': None},
@@ -129,9 +131,9 @@
         'source_tag': 'BJAZ_T_CKYC_SEARCH'
     },
     {
-        'model': 'stg_op__bjaz_t_ekyc',
+        'model': 'stage_kyc__bjaz_t_ekyc',
         'alias': 't8',
-        'key_expr': "nullif(upper(trim(coalesce(category,''))) || ':' || upper(trim(coalesce(input,''))), ':')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'response_code', 'tgt': 'verification_response_code', 'cast': None},
@@ -143,9 +145,9 @@
         'source_tag': 'BJAZ_T_EKYC'
     },
     {
-        'model': 'stg_op__bjaz_t_kyc_auth',
+        'model': 'stage_kyc__bjaz_t_kyc_auth',
         'alias': 't9',
-        'key_expr': "nullif(upper(trim(coalesce(category,''))) || ':' || upper(trim(coalesce(input,''))), ':')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'auth_response_code', 'tgt': 'verification_response_code', 'cast': None},
@@ -158,9 +160,9 @@
         'source_tag': 'BJAZ_T_KYC_AUTH'
     },
     {
-        'model': 'stg_op__bjaz_t_kyc_details',
+        'model': 'stage_kyc__bjaz_t_kyc_details',
         'alias': 't10',
-        'key_expr': "nullif(upper(trim(coalesce(category,''))) || ':' || upper(trim(coalesce(input,''))), ':')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'response_dob', 'tgt': 'verified_date_of_birth', 'cast': None},
@@ -172,9 +174,9 @@
         'source_tag': 'BJAZ_T_KYC_DETAILS'
     },
     {
-        'model': 'stg_op__bjaz_t_kyc_name_match',
+        'model': 'stage_kyc__bjaz_t_kyc_name_match',
         'alias': 't11',
-        'key_expr': "nullif(upper(trim(coalesce(category,''))) || ':' || upper(trim(coalesce(input,''))), ':')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'score', 'tgt': 'verification_match_score', 'cast': None},
@@ -185,9 +187,9 @@
         'source_tag': 'BJAZ_T_KYC_NAME_MATCH'
     },
     {
-        'model': 'stg_op__bjaz_t_kyc_ocr',
+        'model': 'stage_kyc__bjaz_t_kyc_ocr',
         'alias': 't12',
-        'key_expr': "nullif(upper(trim(coalesce(field_type,''))) || ':' || upper(trim(coalesce(field_value,''))), ':')",
+        'key_expr': 'part_id',
         'ldts_column': 'INC_JOB_UPDATED_AT',
         'columns': [
             {'expr': 'customer_kyc_consent', 'tgt': 'perform_kyc_verification_consent_indicator', 'cast': None},
