@@ -49,7 +49,7 @@
     {
         'model': 'resolved_mt__uwr_qpd_rskl',
         'alias': 't3',
-        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(pol_risk_id),'')) is not null then 'QUOTEPREM:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(pol_risk_id), '') end),'')",
+        'key_expr': "nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(pol_risk_id),'')) is not null then 'QUOTEPREM:' || coalesce(nullif(trim(w0_policy_quote_number), ''), '') || '#' || coalesce(nullif(trim(pol_risk_id), ''), '') end),'')",
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'base_currency', 'tgt': 'base_currency_code', 'cast': None},

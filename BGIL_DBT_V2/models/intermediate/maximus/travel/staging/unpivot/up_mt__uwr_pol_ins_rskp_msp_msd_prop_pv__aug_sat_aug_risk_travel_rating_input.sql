@@ -9,7 +9,7 @@
 -- Payload null-padded to the SATELLITE, not to a branch (BUILD_RULES 6).
 
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'ACE_PREMIUM_TYPE' as RATING_INPUT_CODE,
         cast(null as varchar) as PREMIUM_COMPONENT_AMOUNT,
         cast(null as varchar) as PREMIUM_RATE_VALUE,
@@ -20,7 +20,7 @@
     where ace_premium_type is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'FIXED_ONE_WAY_PREMIUM' as RATING_INPUT_CODE,
         fixed_one_way_premium as PREMIUM_COMPONENT_AMOUNT,
         cast(null as varchar) as PREMIUM_RATE_VALUE,
@@ -31,7 +31,7 @@ union all
     where fixed_one_way_premium is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'FIXED_ROUND_TRIP_PREMIUM' as RATING_INPUT_CODE,
         fixed_round_trip_premium as PREMIUM_COMPONENT_AMOUNT,
         cast(null as varchar) as PREMIUM_RATE_VALUE,
@@ -42,7 +42,7 @@ union all
     where fixed_round_trip_premium is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'LOADING_ACE' as RATING_INPUT_CODE,
         loading_ace as PREMIUM_COMPONENT_AMOUNT,
         cast(null as varchar) as PREMIUM_RATE_VALUE,
@@ -53,7 +53,7 @@ union all
     where loading_ace is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'LOADING_ACE_FOR_MAIN_SUB_COVER' as RATING_INPUT_CODE,
         loading_ace_for_main_sub_cover as PREMIUM_COMPONENT_AMOUNT,
         cast(null as varchar) as PREMIUM_RATE_VALUE,
@@ -64,7 +64,7 @@ union all
     where loading_ace_for_main_sub_cover is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'OFFICE_PREMIUM_PER_MILLE_PA' as RATING_INPUT_CODE,
         cast(null as varchar) as PREMIUM_COMPONENT_AMOUNT,
         office_premium_per_mille_pa as PREMIUM_RATE_VALUE,
@@ -75,7 +75,7 @@ union all
     where office_premium_per_mille_pa is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'OFFICE_PREMIUM_PER_MILLE_PER_TRIP' as RATING_INPUT_CODE,
         cast(null as varchar) as PREMIUM_COMPONENT_AMOUNT,
         office_premium_per_mille_per_trip as PREMIUM_RATE_VALUE,
@@ -86,7 +86,7 @@ union all
     where office_premium_per_mille_per_trip is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'ONE_WAY_PREMIUM' as RATING_INPUT_CODE,
         one_way_premium as PREMIUM_COMPONENT_AMOUNT,
         cast(null as varchar) as PREMIUM_RATE_VALUE,
@@ -97,7 +97,7 @@ union all
     where one_way_premium is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'PREMIUM_RATE' as RATING_INPUT_CODE,
         cast(null as varchar) as PREMIUM_COMPONENT_AMOUNT,
         premium_rate as PREMIUM_RATE_VALUE,
@@ -108,7 +108,7 @@ union all
     where premium_rate is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'RATE_PER_TRIP_PER_MILLE' as RATING_INPUT_CODE,
         cast(null as varchar) as PREMIUM_COMPONENT_AMOUNT,
         rate_per_trip_per_mille as PREMIUM_RATE_VALUE,
@@ -119,7 +119,7 @@ union all
     where rate_per_trip_per_mille is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'RATE_PER_TRIP_PER_MILLE_FOR_MAIN_SUB_COVER' as RATING_INPUT_CODE,
         cast(null as varchar) as PREMIUM_COMPONENT_AMOUNT,
         rate_per_trip_per_mille_for_main_sub_cover as PREMIUM_RATE_VALUE,
@@ -130,7 +130,7 @@ union all
     where rate_per_trip_per_mille_for_main_sub_cover is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'ROUND_TRIP_PREMIUM' as RATING_INPUT_CODE,
         round_trip_premium as PREMIUM_COMPONENT_AMOUNT,
         cast(null as varchar) as PREMIUM_RATE_VALUE,

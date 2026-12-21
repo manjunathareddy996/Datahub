@@ -9,7 +9,7 @@
 -- Payload null-padded to the SATELLITE, not to a branch (BUILD_RULES 6).
 
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_quote_number), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'ACE' as SUB_COVER_CODE,
         ace_duration as ACE_COVER_DURATION,
         coalesce(sum_insured_ace, sum_insuredace) as ACE_SUM_INSURED,
@@ -20,7 +20,7 @@
     where ace_duration is not null or sum_insured_ace is not null or sum_insuredace is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_quote_number), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'AMBULANCE' as SUB_COVER_CODE,
         cast(null as varchar) as ACE_COVER_DURATION,
         cast(null as varchar) as ACE_SUM_INSURED,
@@ -31,7 +31,7 @@ union all
     where ambulance_sub_cover is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_quote_number), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'STANDARD_FIRE_AND_SPECIAL_PERILS' as SUB_COVER_CODE,
         cast(null as varchar) as ACE_COVER_DURATION,
         cast(null as varchar) as ACE_SUM_INSURED,
@@ -42,7 +42,7 @@ union all
     where standard_fire_and_special_perils_sub_cover is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_quote_number), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'TRAVEL_INCONVENIENCE' as SUB_COVER_CODE,
         cast(null as varchar) as ACE_COVER_DURATION,
         cast(null as varchar) as ACE_SUM_INSURED,
@@ -53,7 +53,7 @@ union all
     where inconvenience_sub_cover is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_quote_number), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'TRIP_CANCELLATION' as SUB_COVER_CODE,
         cast(null as varchar) as ACE_COVER_DURATION,
         cast(null as varchar) as ACE_SUM_INSURED,
@@ -64,7 +64,7 @@ union all
     where cancellation_sub_cover is not null
 union all
     select
-        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || nullif(trim(w0_policy_quote_number), '') || '#' || nullif(trim(w1_pol_risk_id), '') end),'') as RISK_OBJECT_BK,
+        nullif(trim(case when coalesce(nullif(trim(w0_policy_quote_number),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_quote_number), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),'') as RISK_OBJECT_BK,
         'TRIP_CANCELLATION_MAIN' as SUB_COVER_CODE,
         cast(null as varchar) as ACE_COVER_DURATION,
         cast(null as varchar) as ACE_SUM_INSURED,

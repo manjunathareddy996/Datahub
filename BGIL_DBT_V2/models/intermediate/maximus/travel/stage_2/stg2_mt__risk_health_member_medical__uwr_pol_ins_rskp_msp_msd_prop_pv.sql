@@ -19,7 +19,7 @@ hashed_columns:
       - 'PRE_EXISTING_DISEASE_ONSET_YEAR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),''))"
+  RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),''))"
   CONDITION_CODE: "coalesce(nullif(trim(disease), ''),'')"
   MEMBER_REFERENCE: "coalesce(nullif(trim(w1_pol_risk_id), ''),'')"
   CONDITION_DESCRIPTION: "disease_description"

@@ -14,7 +14,7 @@ hashed_columns:
       - 'DATE_OF_BIRTH'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) || '#' || nullif(trim(w1_pol_risk_id), '') end),''))"
+  RISK_OBJECT_NK: "'HUB_RISK_OBJECT|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),''), nullif(trim(w1_pol_risk_id),'')) is not null then 'RISK:' || coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), ''), '') || '#' || coalesce(nullif(trim(w1_pol_risk_id), ''), '') end),''))"
   MEMBER_SEQUENCE: "coalesce(nullif(trim(key_hash), ''),'')"
   DATE_OF_BIRTH: "date_of_birth::timestamp_ntz"
   LOAD_DATETIME: "REC_REFRESH_AT"
