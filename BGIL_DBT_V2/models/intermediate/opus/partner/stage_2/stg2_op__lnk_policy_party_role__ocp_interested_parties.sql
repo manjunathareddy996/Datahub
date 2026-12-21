@@ -18,7 +18,7 @@ hashed_columns:
       - 'ROLE_END_DATE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  POLICY_PARTY_NK: "'LNK_POLICY_PARTY|' || (partner_id || '|' || contract_id)"
+  POLICY_PARTY_NK: "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id"
   ROLE_SEQUENCE: "ip_no"
   PARTY_ROLE_TYPE: "cast(null as varchar)"
   PRIMARY_INDICATOR: "top_indicator"
