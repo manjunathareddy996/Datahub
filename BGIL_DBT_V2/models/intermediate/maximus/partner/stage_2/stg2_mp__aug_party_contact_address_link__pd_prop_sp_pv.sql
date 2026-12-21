@@ -16,7 +16,7 @@ hashed_columns:
       - 'SAME_AS_POLICY_ADDRESS_INDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   ADDRESS_USAGE_TYPE_CK: "cast(null as varchar)"
   SAME_AS_CORRESPONDENCE_ADDRESS_INDICATOR: "flag_indicating_if_current_permanent_overseas_address_is_same_as_correspondence_local_address"
   ADDRESS_PROOF_EFFECTIVE_DATE: "cast(null as varchar)"

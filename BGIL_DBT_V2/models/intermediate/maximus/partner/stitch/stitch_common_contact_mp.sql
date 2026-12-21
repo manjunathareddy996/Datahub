@@ -63,7 +63,7 @@ t2 as (
 ),
 t3_raw as (
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         nullif(trim(to_varchar(alternate_mob_numberlandline_number)), '') as alternate_mobile_number,
         to_variant(nullif(trim(to_varchar(coalesce(administrator_email_id, billing_persons_email_id, ceo_email_id, finance_officer_email_id, marketing_head_email_id, medical_director_email_id, medical_superintendent_email_id))), '')) as email_address__v,
         to_variant(nullif(trim(to_varchar(coalesce(company_contact, emergency_phone_number_val, landline_no, phone_detailsdfadvocate, phone_detailshcadvocate, phone_detailslawyer, phone_detailsretainer, phone_detailsstadvocate, phone_detailstradvocate, phone_no_1, phone_no_2))), '')) as landline_number__v,
@@ -81,7 +81,7 @@ t3 as (
 ),
 t4_raw as (
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         nullif(trim(to_varchar(contact_person_name)), '') as contact_person_name,
         nullif(trim(to_varchar(number_validation_required)), '') as contactverificationrequiredindicator,
         nullif(trim(to_varchar(webaddress)), '') as websiteurl,

@@ -12,7 +12,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't0',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'suspected_fraud', 'tgt': 'fraud_suspicion_indicator', 'cast': None},
@@ -26,7 +26,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't1',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': '(date_of_blacklisting)::timestamp_ntz', 'tgt': 'blacklistdate', 'cast': None},

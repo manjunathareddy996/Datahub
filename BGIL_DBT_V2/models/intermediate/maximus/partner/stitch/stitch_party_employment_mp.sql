@@ -12,7 +12,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't0',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'employer_name', 'tgt': 'employer_name', 'cast': None},
@@ -23,7 +23,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't1',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'employers_details', 'tgt': 'employerdetails', 'cast': None},

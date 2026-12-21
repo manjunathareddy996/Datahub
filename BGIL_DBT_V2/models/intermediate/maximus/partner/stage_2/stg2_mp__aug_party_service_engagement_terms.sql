@@ -18,8 +18,8 @@ hashed_columns:
       - 'TRAININGREQUIREDFORPROVIDEREMPLOYEESINDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   AGREEDREPORTSUBMISSIONTAT: "tat_to_submit_report"
   ALLOCATIONTHRESHOLDLEVEL: "threshold_level"
   EVIDENCERETENTIONTHREEYEARSINDICATOR: "storage_is_service_provider_ready_to_store_the_copy_of_investigation_reports_evidence_for_3_years"

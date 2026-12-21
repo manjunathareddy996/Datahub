@@ -12,7 +12,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't0',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'coalesce(discount_on_services, discount_percentage, early_payment_offer, msrp_less_)', 'tgt': 'discount_percentage', 'cast': None},
@@ -30,7 +30,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't1',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'delayed_submission_discount_applicable', 'tgt': 'delayedsubmissiondiscountapplicableindicator', 'cast': None},

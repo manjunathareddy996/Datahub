@@ -15,8 +15,8 @@ hashed_columns:
       - 'COUPONTYPE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   CASHBACKOFFER: "cash_back_offer"
   COUPONREBATEVALUE: "coupon_rebate"
   COUPONTYPE: "coupon_type"

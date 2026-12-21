@@ -14,8 +14,8 @@ hashed_columns:
       - 'YEAROFPURCHASE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   DEDICATEDCAPACITY: "office_yard_space_in_sq_ft_for_bagic"
   YEAROFPURCHASE: "year_of_purchase"
   LOAD_DATETIME: "REC_REFRESH_AT"

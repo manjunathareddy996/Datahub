@@ -22,7 +22,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't1',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'level', 'tgt': 'hierarchy_level', 'cast': None},
@@ -33,7 +33,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't2',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'bm_username', 'tgt': 'branchmanageruseridentifier', 'cast': None},

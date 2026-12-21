@@ -22,7 +22,7 @@ hashed_columns:
       - 'PRIMARYACCOUNTINDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   ACCOUNT_NUMBER_MASKED: "coalesce(account_no, owner_acct)"
   BANK_CODE: "cast(null as varchar)"
   BANK_NAME: "cast(null as varchar)"

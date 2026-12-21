@@ -12,7 +12,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't0',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': '(application_date)::timestamp_ntz', 'tgt': 'onboarding_start_date', 'cast': None},
@@ -24,7 +24,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't1',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'rejected_reason', 'tgt': 'application_rejection_reason', 'cast': None},

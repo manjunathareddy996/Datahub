@@ -13,8 +13,8 @@ hashed_columns:
       - 'CONSENT_GIVEN_INDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   CONSENT_GIVEN_INDICATOR: "customer_consent"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW'

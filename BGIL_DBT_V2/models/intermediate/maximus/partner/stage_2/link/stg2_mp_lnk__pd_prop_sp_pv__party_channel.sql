@@ -10,9 +10,9 @@ hashed_columns:
   PARTY_CHANNEL_HKEY: 'PARTY_CHANNEL_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || (agent_channel)"
-  PARTY_CHANNEL_NK: "'LNK_PARTY_CHANNEL|' || ((bagic_employee_code)) || '|' || ((agent_channel))"
+  PARTY_CHANNEL_NK: "'LNK_PARTY_CHANNEL|' || ((foreign_key)) || '|' || ((agent_channel))"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!MAXIMUS'
 {%- endset -%}

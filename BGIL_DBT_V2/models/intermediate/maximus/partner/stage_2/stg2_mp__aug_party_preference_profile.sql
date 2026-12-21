@@ -15,8 +15,8 @@ hashed_columns:
       - 'PROPAGATE_CONTACT_UPDATE_TO_ALL_POLICIES_INDICATOR'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   ELECTRONIC_POLICY_ISSUANCE_PREFERENCE_INDICATOR: "issue_all_policies_in_electronic_format"
   PREFERREDLOCATION: "preferred_location"
   PROPAGATE_CONTACT_UPDATE_TO_ALL_POLICIES_INDICATOR: "update_contact_details_in_all_policies"

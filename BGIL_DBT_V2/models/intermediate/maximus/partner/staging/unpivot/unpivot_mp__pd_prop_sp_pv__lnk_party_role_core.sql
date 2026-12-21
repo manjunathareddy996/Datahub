@@ -6,7 +6,7 @@
 -- vocabulary partner_dv_dbt already writes.
 
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'DFADVOCATE#1' as role_code,
         '1' as role_sequence,
         cast(null as varchar) as role_end_date,
@@ -18,7 +18,7 @@
     where nullif(trim(to_varchar(date_of_joiningdfadvocate)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'HCADVOCATE#1' as role_code,
         '1' as role_sequence,
         cast(null as varchar) as role_end_date,
@@ -30,7 +30,7 @@
     where nullif(trim(to_varchar(date_of_joininghcadvocate)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'LAWYER#1' as role_code,
         '1' as role_sequence,
         cast(null as varchar) as role_end_date,
@@ -42,7 +42,7 @@
     where nullif(trim(to_varchar(date_of_joininglawyer)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'RETAINER#1' as role_code,
         '1' as role_sequence,
         cast(null as varchar) as role_end_date,
@@ -54,7 +54,7 @@
     where nullif(trim(to_varchar(date_of_joiningretainer)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'STADVOCATE#1' as role_code,
         '1' as role_sequence,
         cast(null as varchar) as role_end_date,
@@ -66,7 +66,7 @@
     where nullif(trim(to_varchar(date_of_joiningstadvocate)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'TRADVOCATE#1' as role_code,
         '1' as role_sequence,
         cast(null as varchar) as role_end_date,
@@ -78,7 +78,7 @@
     where nullif(trim(to_varchar(date_of_joiningtradvocate)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         '{COALESCE(PARTY_FUNCTION,DEFAULT_ROLE)}#1' as role_code,
         '1' as role_sequence,
         cancel_on as role_end_date,
@@ -90,7 +90,7 @@
     where nullif(trim(to_varchar(date_of_start)), '') is not null or nullif(trim(to_varchar(cancel_on)), '') is not null or nullif(trim(to_varchar(intermediary_type)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         default_role as role_code,
         '1' as role_sequence,
         cast(null as varchar) as role_end_date,
@@ -102,7 +102,7 @@
     where nullif(trim(to_varchar(default_role)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         party_function as role_code,
         '1' as role_sequence,
         cast(null as varchar) as role_end_date,

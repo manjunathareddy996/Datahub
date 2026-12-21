@@ -15,7 +15,7 @@ hashed_columns:
       - 'SENDER_NAME'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   DISPATCH_REFERENCE_CK: "cast(null as varchar)"
   PRINTZONECODE: "print_zone"
   SENDER_NAME: "cast(null as varchar)"

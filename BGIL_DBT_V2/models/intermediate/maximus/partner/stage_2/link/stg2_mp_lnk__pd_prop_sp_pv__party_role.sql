@@ -11,7 +11,7 @@ hashed_columns:
   PARTY_ROLE_HKEY: 'PARTY_ROLE_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   PARTY_ROLE_NK: "'LNK_PARTY_ROLE|' || (foreign_key)"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!MAXIMUS'

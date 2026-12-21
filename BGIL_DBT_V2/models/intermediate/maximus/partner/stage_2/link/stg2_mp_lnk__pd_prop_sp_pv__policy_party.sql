@@ -11,8 +11,8 @@ hashed_columns:
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
   POLICY_NK: "'HUB_POLICY|' || (pa_policy)"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
-  POLICY_PARTY_NK: "'LNK_POLICY_PARTY|' || ((pa_policy)) || '|' || ((bagic_employee_code))"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
+  POLICY_PARTY_NK: "'LNK_POLICY_PARTY|' || ((pa_policy)) || '|' || ((foreign_key))"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!MAXIMUS'
 {%- endset -%}

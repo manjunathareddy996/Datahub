@@ -29,7 +29,7 @@ t0 as (
 ),
 t1_raw as (
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         to_variant(nullif(trim(to_varchar(aadhaar_number)), '')) as aadhaar_number__v,
         nullif(trim(to_varchar(poa_aadhar_card_status)), '') as aadhaar_verification_status,
         nullif(trim(to_varchar(dob_proof)), '') as age_proof_type,
@@ -84,7 +84,7 @@ t2 as (
 ),
 t3_raw as (
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         nullif(trim(to_varchar(address_proof)), '') as addressprooftype,
         nullif(trim(to_varchar(eia_details)), '') as eiaaccountdetails,
         nullif(trim(to_varchar(eia_available)), '') as eia_available_indicator,

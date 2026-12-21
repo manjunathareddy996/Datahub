@@ -7,8 +7,8 @@ hashed_columns:
   PARTY_HKEY: 'PARENT_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARENT_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARENT_NK: "'HUB_PARTY|' || (foreign_key)"
   LOAD_DATETIME: 'REC_REFRESH_AT'
   RECORD_SOURCE: '!MAXIMUS'
 {%- endset -%}

@@ -16,8 +16,8 @@ hashed_columns:
       - 'TEAMLEADERREMARK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   GENERALREMARKS: "remarks"
   MANUALREMARK: "manual_remark"
   SPECIALREMARKS: "special_remarks"

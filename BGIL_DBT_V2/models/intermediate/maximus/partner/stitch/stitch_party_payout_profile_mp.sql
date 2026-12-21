@@ -23,7 +23,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't1',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'gst_payment_flag', 'tgt': 'gst_applicable_indicator', 'cast': None},
@@ -50,7 +50,7 @@
     {
         'model': 'stg_mp__pd_prop_sp_pv',
         'alias': 't3',
-        'key_expr': 'bagic_employee_code',
+        'key_expr': 'foreign_key',
         'ldts_column': 'REC_REFRESH_AT',
         'columns': [
             {'expr': 'agent_float_access', 'tgt': 'float_account_access_indicator', 'cast': None},

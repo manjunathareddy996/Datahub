@@ -15,8 +15,8 @@ hashed_columns:
       - 'USER_TYPE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   DEVICE_MAKE_AND_MODEL: "smart_phone_company_namemodel_name"
   PORTALACCESSSTATUS: "repairer_portal_status"
   USER_TYPE: "type_of_user"

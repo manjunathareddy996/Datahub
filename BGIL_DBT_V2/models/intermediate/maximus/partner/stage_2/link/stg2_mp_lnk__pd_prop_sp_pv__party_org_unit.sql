@@ -10,9 +10,9 @@ hashed_columns:
   PARTY_ORG_UNIT_HKEY: 'PARTY_ORG_UNIT_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   ORG_UNIT_NK: "'HUB_ORG_UNIT|' || (branch_code)"
-  PARTY_ORG_UNIT_NK: "'LNK_PARTY_ORG_UNIT|' || ((bagic_employee_code)) || '|' || ((branch_code))"
+  PARTY_ORG_UNIT_NK: "'LNK_PARTY_ORG_UNIT|' || ((foreign_key)) || '|' || ((branch_code))"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!MAXIMUS'
 {%- endset -%}

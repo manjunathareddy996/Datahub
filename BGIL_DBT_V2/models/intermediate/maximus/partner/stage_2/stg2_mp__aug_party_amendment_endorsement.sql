@@ -14,8 +14,8 @@ hashed_columns:
       - 'PARTYENDORSEMENTTYPE'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARENT_BK: "bagic_employee_code"
-  PARTY_NK: "'HUB_PARTY|' || (bagic_employee_code)"
+  PARENT_BK: "foreign_key"
+  PARTY_NK: "'HUB_PARTY|' || (foreign_key)"
   ENDORSEMENTTYPE: "type_of_endorsement"
   PARTYENDORSEMENTTYPE: "type_of_endorsement_for_party"
   LOAD_DATETIME: "REC_REFRESH_AT"
