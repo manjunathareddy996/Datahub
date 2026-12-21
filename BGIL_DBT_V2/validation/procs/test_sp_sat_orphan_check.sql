@@ -1,19 +1,36 @@
 /* =====================================================================================
-   TEST_SP_SAT_ORPHAN_CHECK(P_SAT_NAME)
+   TEST_SP_SAT_ORPHAN_CHECK(P_SAT_NAME [, P_CONFIG_PATH])
    Orphan check for a merged BGIL_DBT_V2 sat (schema TRANSACTIONAL).
-     * Parent key: the sat's <ENT>_SYSTEM_HKEY -> <ENT>_HKEY.
-     * Parent: HUB_<ENT> when it exists. Otherwise LNK_<ENT> (link sats, e.g. SAT_LNK_ROLE_INVESTIGATOR,
-       SAT_LNK_ROLE_EMPLOYEE, SAT_AUG_LNK_ROLE_PROVIDER on PARTY_ROLE_HKEY -> LNK_PARTY_ROLE).
+
+   Config: the project-wide json BGIL_DBT_V2/dbt_json_config/dbt_project_config.json, read from the internal stage
+   @BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_CONFIG (same stage and file format as TEST_SP_SAT_PK_NULL_SUMMARY).
+   Upload / refresh it as described in TEST_SP_SAT_PK_NULL_SUMMARY.sql (steps 1 and 2).
+   Everything the check needs comes from the config, nothing is guessed from object names:
+     * sat            -> fqn, parent_hkey, metadata.source_model (the STITCH_ / UNION_ feed)
+     * parent         -> the hub whose metadata.src_pk = parent_hkey, else the link with that src_pk
+     * link legs      -> link metadata.src_fk, each to the hub whose src_pk = that fk
+     * PARENT_BK      -> feed refs -> lob sats (-> their stg2) or stg2 directly -> stg2 keys entry for parent_hkey
+                         (nk_column). Only stg2 views that exist and carry the hkey + nk column are used.
+
+   Checks
      * Sat -> parent: every sat key (NULL included) must be in the parent.          FAIL: orphan / NULL parent key
-     * Link parent only, link -> hub: for every other *_HKEY leg of the link (e.g. PARTY_HKEY) the link row
-       used by the sat must point to a row in HUB_<leg>.                              FAIL: link leg ...
-       A leg with no HUB_<leg> table is reported as WARN.
-     * PASS row when nothing fails. SKIPPED when the sat has neither a hub nor a link parent.
-   PARENT_BK / STG2_MODEL / RECORD_SOURCE are looked up from the sat's stg2 views (unchanged logic).
-   Change vs the previous version: link parent and link-leg checks added; output columns unchanged
-   (HUB_NAME now holds the parent, hub or link).
+     * Link parent only, link -> hub: for every leg of the link the link row used by the sat must point to a row
+       in the leg's hub.                                                            FAIL: link leg ...
+       A leg with no hub in the config / not built is reported as WARN.
+     * PASS row when nothing fails. SKIPPED when the parent is not in the config or not built.
+
+   Fix vs the previous version: the result query has no subquery in any WHERE clause (anti-joins and counts
+   instead of NOT EXISTS / IN (SELECT ...)), which raised "Unsupported subquery type cannot be evaluated".
+   Output columns unchanged (HUB_NAME holds the parent, hub or link).
    ===================================================================================== */
-CREATE OR REPLACE PROCEDURE BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK("P_SAT_NAME" VARCHAR)
+
+-- The previous version had a single argument; drop it so the 1-argument CALL is not ambiguous with the new one.
+DROP PROCEDURE IF EXISTS BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK(VARCHAR);
+
+CREATE OR REPLACE PROCEDURE BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK(
+    "P_SAT_NAME"    VARCHAR,
+    "P_CONFIG_PATH" VARCHAR DEFAULT '@BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_CONFIG/dbt_project_config.json'
+)
 RETURNS TABLE ("SAT_NAME" VARCHAR, "HUB_NAME" VARCHAR, "PARENT_HKEY" VARCHAR, "SOURCE_SYSTEM" VARCHAR, "PARENT_BK" VARCHAR,
                "STG2_MODEL" VARCHAR, "RECORD_SOURCE" VARCHAR, "ORPHAN_KEY_HEX" VARCHAR, "SAT_ROWS" NUMBER(38,0),
                "FIRST_LOAD_DATETIME" TIMESTAMP_NTZ(9), "LAST_LOAD_DATETIME" TIMESTAMP_NTZ(9), "STATUS" VARCHAR)
@@ -22,151 +39,186 @@ EXECUTE AS CALLER
 AS
 $$
 DECLARE
-    db         VARCHAR DEFAULT 'BAGIC_PREPROD_CURATED_DB';
-    sat        VARCHAR DEFAULT UPPER(SPLIT_PART(TRIM(P_SAT_NAME), '.', -1));
+    sat        VARCHAR DEFAULT UPPER(SPLIT_PART(TRIM(P_SAT_NAME), '.', -1));   -- SAT_X, TRANSACTIONAL.SAT_X or DB.TRANSACTIONAL.SAT_X
+    cfg        VARCHAR;
     sat_fqn    VARCHAR;
     hkey       VARCHAR;
-    ent        VARCHAR;
+    feed       VARCHAR;
     hub        VARCHAR;
     lnk        VARCHAR;
     parent     VARCHAR;
     parent_fqn VARCHAR;
-    nk         VARCHAR;
-    stem       VARCHAR;
-    feed       VARCHAR;
-    feed_ddl   VARCHAR;
-    ref_name   VARCHAR;
-    stg2       VARCHAR;
-    i          INTEGER;
+    n          INTEGER;
     bk_sql     VARCHAR;
-    fks        VARCHAR;
-    fk         VARCHAR;
-    leg_hub    VARCHAR;
-    leg_cnt    INTEGER;
     leg_sql    VARCHAR;
     warn_sql   VARCHAR;
     q          VARCHAR;
+    err        VARCHAR;
     res        RESULTSET;
 BEGIN
-    sat_fqn := db || '.TRANSACTIONAL.' || sat;
-
-    -- parent key: <ENT>_SYSTEM_HKEY -> <ENT>_HKEY
-    SELECT MAX(REPLACE(COLUMN_NAME, '_SYSTEM_HKEY', '_HKEY')) INTO :hkey
-      FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.COLUMNS
-     WHERE TABLE_SCHEMA = 'TRANSACTIONAL' AND TABLE_NAME = :sat AND COLUMN_NAME LIKE '%SYSTEM_HKEY';
-    IF (hkey IS NULL) THEN
+    ------------------------------------------------------------------------------------------------------------
+    -- 1. Read the project config json from the stage: one temp row per model
+    ------------------------------------------------------------------------------------------------------------
+    cfg := TRIM(P_CONFIG_PATH);
+    IF (NOT REGEXP_LIKE(cfg, '@[A-Za-z0-9_.$/-]+\\.json')) THEN
         res := (SELECT :sat, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR,
                        NULL::VARCHAR, NULL::NUMBER, NULL::TIMESTAMP_NTZ, NULL::TIMESTAMP_NTZ,
-                       'ERROR: sat not found (or no *_SYSTEM_HKEY): ' || :sat_fqn);
+                       'ERROR: bad config path ' || :cfg || ' (expected @<db>.<schema>.<stage>/<path>/<file>.json)');
         RETURN TABLE(res);
     END IF;
-    ent := REGEXP_REPLACE(hkey, '_HKEY$', '');
+    q := 'CREATE OR REPLACE TEMPORARY TABLE BAGIC_PREPROD_CURATED_DB.UTILS.TMP_ORPH_MODELS AS '
+      || 'SELECT f.VALUE:name::VARCHAR AS MODEL_NAME, f.VALUE:layer::VARCHAR AS LAYER, f.VALUE:fqn::VARCHAR AS FQN, '
+      || 'f.VALUE:metadata:source_model::VARCHAR AS SOURCE_MODEL, f.VALUE:metadata:src_pk::VARCHAR AS SRC_PK, '
+      || 'f.VALUE:metadata:src_fk AS SRC_FK, f.VALUE:parent_hkey::VARCHAR AS PARENT_HKEY, '
+      || 'f.VALUE:refs AS REFS, f.VALUE:keys AS KEYS '
+      || 'FROM ' || cfg || ' (FILE_FORMAT => ''BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_FF'') j, '
+      || 'LATERAL FLATTEN(INPUT => j.$1:models) f';
+    BEGIN
+        EXECUTE IMMEDIATE :q;
+    EXCEPTION WHEN OTHER THEN
+        err := SQLERRM;
+        res := (SELECT :sat, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR,
+                       NULL::VARCHAR, NULL::NUMBER, NULL::TIMESTAMP_NTZ, NULL::TIMESTAMP_NTZ,
+                       'ERROR: cannot read config ' || :cfg || ': ' || :err);
+        RETURN TABLE(res);
+    END;
 
-    -- parent: HUB_<ENT>, else LNK_<ENT>; it must carry the same <ENT>_HKEY
-    SELECT MAX(TABLE_NAME) INTO :hub
-      FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.COLUMNS
-     WHERE TABLE_SCHEMA = 'TRANSACTIONAL' AND COLUMN_NAME = :hkey AND TABLE_NAME = 'HUB_' || :ent;
-    IF (hub IS NULL) THEN
-        SELECT MAX(TABLE_NAME) INTO :lnk
-          FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.COLUMNS
-         WHERE TABLE_SCHEMA = 'TRANSACTIONAL' AND COLUMN_NAME = :hkey AND TABLE_NAME = 'LNK_' || :ent;
-    END IF;
-    parent := COALESCE(hub, lnk);
-    IF (parent IS NULL) THEN
-        res := (SELECT :sat, 'HUB_' || :ent || ' / LNK_' || :ent, :hkey, NULL::VARCHAR, NULL::VARCHAR,
-                       NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::NUMBER, NULL::TIMESTAMP_NTZ, NULL::TIMESTAMP_NTZ,
-                       'SKIPPED: no hub or link with ' || :hkey || ' (parent not built)');
+    ------------------------------------------------------------------------------------------------------------
+    -- 2. The sat, its parent hkey and its feed
+    ------------------------------------------------------------------------------------------------------------
+    SELECT MAX(FQN), MAX(PARENT_HKEY), MAX(SOURCE_MODEL) INTO :sat_fqn, :hkey, :feed
+      FROM BAGIC_PREPROD_CURATED_DB.UTILS.TMP_ORPH_MODELS
+     WHERE LAYER IN ('sat', 'aug_sat') AND UPPER(MODEL_NAME) = :sat;
+    IF (sat_fqn IS NULL OR hkey IS NULL) THEN
+        res := (SELECT :sat, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR,
+                       NULL::VARCHAR, NULL::NUMBER, NULL::TIMESTAMP_NTZ, NULL::TIMESTAMP_NTZ,
+                       'ERROR: sat not in config (or no parent_hkey): ' || :sat || ' in ' || :cfg);
         RETURN TABLE(res);
     END IF;
-    parent_fqn := db || '.TRANSACTIONAL.' || parent;
-    nk         := REGEXP_REPLACE(hkey, '_HKEY$', '_NK');
-    stem       := REGEXP_REPLACE(sat, '^SAT_', '');
-
-    -- stg2 feeds of the sat (for the PARENT_BK lookup): STITCH_/UNION_<x> -> lob sat -> STG2_<mt|mp|ot|op>__<x>
-    SELECT MAX(TABLE_NAME) INTO :feed
+    SELECT COUNT(*) INTO :n
       FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.TABLES
-     WHERE TABLE_SCHEMA = 'INTERMEDIATE'
-       AND TABLE_NAME IN ('STITCH_' || :stem, 'UNION_' || :stem, 'UNION_' || REGEXP_REPLACE(:stem, '^LNK_', ''));
-    IF (feed IS NOT NULL) THEN
-        SELECT GET_DDL('VIEW', :db || '.INTERMEDIATE.' || :feed) INTO :feed_ddl;
-        i := 1;
-        LOOP
-            ref_name := UPPER(REGEXP_SUBSTR(feed_ddl, 'INTERMEDIATE\\.((SAT|STG2)_[A-Z0-9_]+)', 1, i, 'ie', 1));
-            IF (ref_name IS NULL) THEN BREAK; END IF;
-            i := i + 1;
-            IF (STARTSWITH(ref_name, 'STG2_')) THEN
-                stg2 := ref_name;
-            ELSE
-                stg2 := 'STG2_'
-                     || DECODE(REGEXP_SUBSTR(ref_name, '(MAXI_TRV|MAXI_PRTNR|OPUS_TRV|OPUS_PRTNR)$'),
-                               'MAXI_TRV', 'MT', 'MAXI_PRTNR', 'MP', 'OPUS_TRV', 'OT', 'OPUS_PRTNR', 'OP')
-                     || '__'
-                     || REGEXP_REPLACE(REGEXP_REPLACE(ref_name, '^SAT_', ''), '_(MAXI_TRV|MAXI_PRTNR|OPUS_TRV|OPUS_PRTNR)$', '');
-            END IF;
-            -- only stg2 views that really carry <ENT>_HKEY and <ENT>_NK; each one added once.
-            SELECT IFF(COUNT_IF(COLUMN_NAME IN (:hkey, :nk)) = 2
-                       AND POSITION('.INTERMEDIATE.' || :stg2 || ' ' IN COALESCE(:bk_sql, '') || ' ') = 0,
-                       COALESCE(:bk_sql || ' UNION ALL ', '')
-                       || 'SELECT ' || :hkey || ' AS K, ' || :nk || ' AS NK, ''' || :stg2 || ''' AS STG2, '
-                       || IFF(COUNT_IF(COLUMN_NAME = 'RECORD_SOURCE') = 1, 'TO_VARCHAR(RECORD_SOURCE)', 'NULL::VARCHAR')
-                       || ' AS RS FROM ' || :db || '.INTERMEDIATE.' || :stg2 || ' ',
-                       :bk_sql)
-              INTO :bk_sql
-              FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.COLUMNS
-             WHERE TABLE_SCHEMA = 'INTERMEDIATE' AND TABLE_NAME = :stg2 AND COLUMN_NAME IN (:hkey, :nk, 'RECORD_SOURCE');
-        END LOOP;
+     WHERE TABLE_SCHEMA = SPLIT_PART(:sat_fqn, '.', 2) AND TABLE_NAME = SPLIT_PART(:sat_fqn, '.', 3);
+    IF (n = 0) THEN
+        res := (SELECT :sat, NULL::VARCHAR, :hkey, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR,
+                       NULL::VARCHAR, NULL::NUMBER, NULL::TIMESTAMP_NTZ, NULL::TIMESTAMP_NTZ,
+                       'ERROR: sat table not built: ' || :sat_fqn);
+        RETURN TABLE(res);
     END IF;
-    IF (bk_sql IS NULL) THEN
+
+    ------------------------------------------------------------------------------------------------------------
+    -- 3. Parent: the hub with src_pk = parent_hkey, else the link with that src_pk
+    ------------------------------------------------------------------------------------------------------------
+    SELECT MAX(IFF(LAYER = 'hub',  FQN, NULL)), MAX(IFF(LAYER = 'link', FQN, NULL)) INTO :hub, :lnk
+      FROM BAGIC_PREPROD_CURATED_DB.UTILS.TMP_ORPH_MODELS
+     WHERE LAYER IN ('hub', 'link') AND SRC_PK = :hkey;
+    IF (hub IS NOT NULL) THEN
+        lnk := NULL;
+    END IF;
+    parent_fqn := COALESCE(hub, lnk);
+    IF (parent_fqn IS NULL) THEN
+        res := (SELECT :sat, NULL::VARCHAR, :hkey, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR,
+                       NULL::VARCHAR, NULL::NUMBER, NULL::TIMESTAMP_NTZ, NULL::TIMESTAMP_NTZ,
+                       'SKIPPED: no hub or link with src_pk ' || :hkey || ' in the config');
+        RETURN TABLE(res);
+    END IF;
+    parent := SPLIT_PART(parent_fqn, '.', 3);
+    SELECT COUNT(*) INTO :n
+      FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.TABLES
+     WHERE TABLE_SCHEMA = SPLIT_PART(:parent_fqn, '.', 2) AND TABLE_NAME = :parent;
+    IF (n = 0) THEN
+        res := (SELECT :sat, :parent, :hkey, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR, NULL::VARCHAR,
+                       NULL::VARCHAR, NULL::NUMBER, NULL::TIMESTAMP_NTZ, NULL::TIMESTAMP_NTZ,
+                       'SKIPPED: parent ' || :parent_fqn || ' not built');
+        RETURN TABLE(res);
+    END IF;
+
+    ------------------------------------------------------------------------------------------------------------
+    -- 4. PARENT_BK lookup: feed refs -> lob sat (-> its stg2) or stg2 -> stg2 keys entry for the parent hkey.
+    --    Only stg2 views that exist and carry the hkey and the nk column are used.
+    ------------------------------------------------------------------------------------------------------------
+    SELECT LISTAGG('SELECT ' || :hkey || ' AS K, ' || x.NK_COL || ' AS NK, ''' || x.STG2_UP || ''' AS STG2, '
+                   || IFF(x.HAS_RS > 0, 'TO_VARCHAR(RECORD_SOURCE)', 'NULL::VARCHAR') || ' AS RS FROM ' || x.FQN,
+                   ' UNION ALL ') WITHIN GROUP (ORDER BY x.STG2_UP)
+      INTO :bk_sql
+      FROM (SELECT DISTINCT st.FQN, UPPER(st.MODEL_NAME) AS STG2_UP, k.VALUE:nk_column::VARCHAR AS NK_COL,
+                   c.HAS_RS
+              FROM BAGIC_PREPROD_CURATED_DB.UTILS.TMP_ORPH_MODELS fd,
+                   LATERAL FLATTEN(INPUT => fd.REFS) r,
+                   BAGIC_PREPROD_CURATED_DB.UTILS.TMP_ORPH_MODELS rm,
+                   BAGIC_PREPROD_CURATED_DB.UTILS.TMP_ORPH_MODELS st,
+                   LATERAL FLATTEN(INPUT => st.KEYS) k,
+                   (SELECT TABLE_NAME, COUNT_IF(COLUMN_NAME = 'RECORD_SOURCE') AS HAS_RS, ARRAY_AGG(COLUMN_NAME) AS COLS
+                      FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.COLUMNS
+                     WHERE TABLE_SCHEMA = 'INTERMEDIATE' AND STARTSWITH(TABLE_NAME, 'STG2_')
+                     GROUP BY TABLE_NAME) c
+             WHERE fd.MODEL_NAME = :feed
+               AND rm.MODEL_NAME = r.VALUE::VARCHAR
+               AND rm.LAYER IN ('stg2', 'lob_sat')
+               AND st.MODEL_NAME = IFF(rm.LAYER = 'lob_sat', rm.SOURCE_MODEL, rm.MODEL_NAME)
+               AND k.VALUE:hkey::VARCHAR = :hkey
+               AND c.TABLE_NAME = UPPER(st.MODEL_NAME)
+               AND ARRAY_CONTAINS(:hkey::VARIANT, c.COLS)
+               AND ARRAY_CONTAINS(k.VALUE:nk_column, c.COLS)) x;
+    IF (bk_sql IS NULL OR bk_sql = '') THEN
         bk_sql := 'SELECT NULL::BINARY AS K, NULL::VARCHAR AS NK, NULL::VARCHAR AS STG2, NULL::VARCHAR AS RS WHERE FALSE';
     END IF;
 
-    -- link parent: each other *_HKEY leg of the link must resolve to its hub, for the link rows the sat uses
+    ------------------------------------------------------------------------------------------------------------
+    -- 5. Link parent only: every leg (src_fk) must resolve to its hub, for the link rows the sat uses
+    ------------------------------------------------------------------------------------------------------------
     leg_sql  := 'SELECT NULL::VARCHAR AS SOURCE_SYSTEM, NULL::BINARY AS K, NULL::VARCHAR AS WHY, 0 AS N, '
              || 'NULL::TIMESTAMP_NTZ AS F, NULL::TIMESTAMP_NTZ AS L WHERE FALSE';
     warn_sql := 'SELECT NULL::VARCHAR AS MSG WHERE FALSE';
     IF (lnk IS NOT NULL) THEN
-        SELECT LISTAGG(COLUMN_NAME, ',') WITHIN GROUP (ORDER BY COLUMN_NAME) INTO :fks
-          FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.COLUMNS
-         WHERE TABLE_SCHEMA = 'TRANSACTIONAL' AND TABLE_NAME = :lnk
-           AND COLUMN_NAME LIKE '%HKEY' AND COLUMN_NAME <> :hkey;
-        i := 1;
-        LOOP
-            fk := SPLIT_PART(COALESCE(fks, ''), ',', i);
-            IF (fk IS NULL OR fk = '') THEN BREAK; END IF;
-            i := i + 1;
-            leg_hub := 'HUB_' || REGEXP_REPLACE(fk, '_HKEY$', '');
-            SELECT COUNT(*) INTO :leg_cnt
-              FROM BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.COLUMNS
-             WHERE TABLE_SCHEMA = 'TRANSACTIONAL' AND TABLE_NAME = :leg_hub AND COLUMN_NAME = :fk;
-            IF (leg_cnt = 0) THEN
-                warn_sql := warn_sql || ' UNION ALL SELECT ''WARN: link leg ' || fk || ' has no table ' || leg_hub || '''';
-            ELSE
-                leg_sql := leg_sql || ' UNION ALL '
-                        || 'SELECT s.SOURCE_SYSTEM, s.' || hkey || ' AS K, '
-                        || 'IFF(l.' || fk || ' IS NULL, ''FAIL: link leg ' || fk || ' is NULL in ' || lnk || ''', '
-                        || '''FAIL: link leg ' || fk || ' not in ' || leg_hub || ''') AS WHY, '
-                        || 'COUNT(*) AS N, MIN(s.LOAD_DATETIME) AS F, MAX(s.LOAD_DATETIME) AS L '
-                        || 'FROM ' || sat_fqn || ' s JOIN ' || parent_fqn || ' l ON l.' || hkey || ' = s.' || hkey || ' '
-                        || 'WHERE NOT EXISTS (SELECT 1 FROM ' || db || '.TRANSACTIONAL.' || leg_hub || ' h '
-                        || 'WHERE h.' || fk || ' = l.' || fk || ') GROUP BY 1, 2, 3';
-            END IF;
-        END LOOP;
+        SELECT LISTAGG(IFF(x.HUB_FQN IS NULL OR t.TABLE_NAME IS NULL, NULL,
+                   ' UNION ALL SELECT s.SOURCE_SYSTEM, s.' || :hkey || ' AS K, '
+                || 'IFF(l.' || x.FK || ' IS NULL, ''FAIL: link leg ' || x.FK || ' is NULL in ' || :parent || ''', '
+                || '''FAIL: link leg ' || x.FK || ' not in ' || SPLIT_PART(x.HUB_FQN, '.', 3) || ''') AS WHY, '
+                || 'COUNT(*) AS N, MIN(s.LOAD_DATETIME) AS F, MAX(s.LOAD_DATETIME) AS L '
+                || 'FROM ' || :sat_fqn || ' s '
+                || 'JOIN ' || :parent_fqn || ' l ON l.' || :hkey || ' = s.' || :hkey || ' '
+                || 'LEFT JOIN (SELECT DISTINCT ' || x.FK || ' AS K FROM ' || x.HUB_FQN || ') h ON h.K = l.' || x.FK || ' '
+                || 'WHERE h.K IS NULL GROUP BY 1, 2, 3'), '') WITHIN GROUP (ORDER BY x.FK),
+               LISTAGG(IFF(x.HUB_FQN IS NULL OR t.TABLE_NAME IS NULL,
+                   ' UNION ALL SELECT ''WARN: link leg ' || x.FK || ' has no hub '
+                || IFF(x.HUB_FQN IS NULL, 'in the config', SPLIT_PART(x.HUB_FQN, '.', 3) || ' (not built)') || '''',
+                   NULL), '') WITHIN GROUP (ORDER BY x.FK)
+          INTO :leg_sql, :warn_sql
+          FROM (SELECT lf.FK, MAX(h.FQN) AS HUB_FQN
+                  FROM (SELECT f.VALUE::VARCHAR AS FK
+                          FROM BAGIC_PREPROD_CURATED_DB.UTILS.TMP_ORPH_MODELS l,
+                               LATERAL FLATTEN(INPUT => l.SRC_FK) f
+                         WHERE l.FQN = :lnk) lf
+                  LEFT JOIN BAGIC_PREPROD_CURATED_DB.UTILS.TMP_ORPH_MODELS h
+                    ON h.LAYER = 'hub' AND h.SRC_PK = lf.FK
+                 GROUP BY lf.FK) x
+          LEFT JOIN BAGIC_PREPROD_CURATED_DB.INFORMATION_SCHEMA.TABLES t
+            ON t.TABLE_SCHEMA = SPLIT_PART(x.HUB_FQN, '.', 2) AND t.TABLE_NAME = SPLIT_PART(x.HUB_FQN, '.', 3);
+        leg_sql  := 'SELECT NULL::VARCHAR AS SOURCE_SYSTEM, NULL::BINARY AS K, NULL::VARCHAR AS WHY, 0 AS N, '
+                 || 'NULL::TIMESTAMP_NTZ AS F, NULL::TIMESTAMP_NTZ AS L WHERE FALSE' || COALESCE(leg_sql, '');
+        warn_sql := 'SELECT NULL::VARCHAR AS MSG WHERE FALSE' || COALESCE(warn_sql, '');
     END IF;
 
-    -- o = sat keys (incl. NULL) with no parent row; g = link rows whose leg has no hub row
-    q := 'WITH o AS ( '
+    ------------------------------------------------------------------------------------------------------------
+    -- 6. Result. p = parent keys; o = sat keys (incl. NULL) with no parent row; g = link rows whose leg has no hub row.
+    --    No subquery in any WHERE clause: anti-joins (LEFT JOIN ... IS NULL) and a count for the PASS row.
+    ------------------------------------------------------------------------------------------------------------
+    q := 'WITH p AS (SELECT DISTINCT ' || hkey || ' AS K FROM ' || parent_fqn || '), '
+      || 'o AS ( '
       || '  SELECT s.SOURCE_SYSTEM, s.' || hkey || ' AS K, COUNT(*) AS N, '
       || '         MIN(s.LOAD_DATETIME) AS F, MAX(s.LOAD_DATETIME) AS L '
-      || '    FROM ' || sat_fqn || ' s '
-      || '   WHERE NOT EXISTS (SELECT 1 FROM ' || parent_fqn || ' p WHERE p.' || hkey || ' = s.' || hkey || ') '
+      || '    FROM ' || sat_fqn || ' s LEFT JOIN p ON p.K = s.' || hkey || ' '
+      || '   WHERE p.K IS NULL '
       || '   GROUP BY 1, 2), '
       || 'g AS (' || leg_sql || '), '
       || 'w AS (' || warn_sql || '), '
-      || 'b AS (SELECT K, MAX(REGEXP_REPLACE(NK, ''^[^|]*\\\\|'', '''')) AS BK, '
-      || '             LISTAGG(DISTINCT STG2, '', '') WITHIN GROUP (ORDER BY STG2) AS STG2, '
-      || '             LISTAGG(DISTINCT RS, '', '') WITHIN GROUP (ORDER BY RS) AS RS FROM (' || bk_sql || ') '
-      || '       WHERE K IN (SELECT K FROM o UNION SELECT K FROM g) GROUP BY K), '
-      || 'k AS (SELECT COUNT(DISTINCT ' || hkey || ') AS KEYS FROM ' || sat_fqn || ') '
+      || 'bad AS (SELECT K FROM o UNION SELECT K FROM g), '
+      || 'b AS (SELECT x.K, MAX(REGEXP_REPLACE(x.NK, ''^[^|]*\\\\|'', '''')) AS BK, '
+      || '             LISTAGG(DISTINCT x.STG2, '', '') WITHIN GROUP (ORDER BY x.STG2) AS STG2, '
+      || '             LISTAGG(DISTINCT x.RS, '', '') WITHIN GROUP (ORDER BY x.RS) AS RS '
+      || '        FROM (' || bk_sql || ') x JOIN bad ON bad.K = x.K GROUP BY x.K), '
+      || 'k AS (SELECT COUNT(DISTINCT ' || hkey || ') AS KEYS FROM ' || sat_fqn || '), '
+      || 'nb AS (SELECT COUNT(*) AS BAD_N FROM bad) '
       || 'SELECT ''' || sat || ''', ''' || parent || ''', ''' || hkey || ''', o.SOURCE_SYSTEM, b.BK, b.STG2, b.RS, '
       || '       COALESCE(HEX_ENCODE(o.K), ''<NULL KEY>''), o.N, o.F::TIMESTAMP_NTZ, o.L::TIMESTAMP_NTZ, '
       || '       IFF(o.K IS NULL, ''FAIL: NULL parent key'', ''FAIL: orphan, key not in ' || parent || ''') '
@@ -180,17 +232,18 @@ BEGIN
       || '  FROM w '
       || 'UNION ALL '
       || 'SELECT ''' || sat || ''', ''' || parent || ''', ''' || hkey || ''', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '
-      || '       ''PASS: no orphans, '' || KEYS || '' distinct sat keys all in ' || parent
+      || '       ''PASS: no orphans, '' || k.KEYS || '' distinct sat keys all in ' || parent
       || IFF(lnk IS NOT NULL, ' and every link leg in its hub', '') || ''' '
-      || '  FROM k WHERE NOT EXISTS (SELECT 1 FROM o) AND NOT EXISTS (SELECT 1 FROM g) '
+      || '  FROM k CROSS JOIN nb WHERE nb.BAD_N = 0 '
       || 'ORDER BY 12, 4, 10';
     res := (EXECUTE IMMEDIATE :q);
     RETURN TABLE(res);
 END;
 $$;
 
--- usage
+-- usage (config uploaded to @BAGIC_PREPROD_CURATED_DB.UTILS.DBT_JSON_CONFIG, see TEST_SP_SAT_PK_NULL_SUMMARY.sql)
+-- CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK('sat_claim_header');            -- hub parent
 -- CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK('sat_lnk_role_investigator');   -- link parent LNK_PARTY_ROLE
--- CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK('sat_lnk_role_employee');
 -- CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK('sat_aug_lnk_role_provider');
--- CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK('sat_claim_header');            -- hub parent, as before
+-- Config somewhere else:
+-- CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK('sat_claim_header', '@<db>.<schema>.<stage>/<path>/dbt_project_config.json');
