@@ -8,7 +8,7 @@
 -- wrong grain.
 
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'DFADVOCATE' as panelrolecode,
         acd_qualificationdfadvocate as academicqualification,
         bar_association_namedfadvocate as barassociationname,
@@ -31,7 +31,7 @@
     where nullif(trim(to_varchar(acd_qualificationdfadvocate)), '') is not null or nullif(trim(to_varchar(bagic_office_addressdfadvocate)), '') is not null or nullif(trim(to_varchar(bar_association_namedfadvocate)), '') is not null or nullif(trim(to_varchar(covered_court_locdfadvocate)), '') is not null or nullif(trim(to_varchar(enrolment_nodfadvocate)), '') is not null or nullif(trim(to_varchar(lawyer_typedfadvocate)), '') is not null or nullif(trim(to_varchar(mou_statusdfadvocate)), '') is not null or nullif(trim(to_varchar(mrg_anniversarydfadvocate)), '') is not null or nullif(trim(to_varchar(no_of_briefsdfadvocate)), '') is not null or nullif(trim(to_varchar(no_of_companiesdfadvocate)), '') is not null or nullif(trim(to_varchar(no_of_consumerdfadvocate)), '') is not null or nullif(trim(to_varchar(no_of_juniorsdfadvocate)), '') is not null or nullif(trim(to_varchar(no_of_mactdfadvocate)), '') is not null or nullif(trim(to_varchar(no_of_wcdfadvocate)), '') is not null or nullif(trim(to_varchar(yr_experiencedfadvocate)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'HCADVOCATE' as panelrolecode,
         acd_qualificationhcadvocate as academicqualification,
         bar_association_namehcadvocate as barassociationname,
@@ -54,7 +54,7 @@
     where nullif(trim(to_varchar(acd_qualificationhcadvocate)), '') is not null or nullif(trim(to_varchar(bagic_office_addresshcadvocate)), '') is not null or nullif(trim(to_varchar(bar_association_namehcadvocate)), '') is not null or nullif(trim(to_varchar(covered_court_lochcadvocate)), '') is not null or nullif(trim(to_varchar(enrolment_nohcadvocate)), '') is not null or nullif(trim(to_varchar(lawyer_typehcadvocate)), '') is not null or nullif(trim(to_varchar(mou_statushcadvocate)), '') is not null or nullif(trim(to_varchar(mrg_anniversaryhcadvocate)), '') is not null or nullif(trim(to_varchar(no_of_briefshcadvocate)), '') is not null or nullif(trim(to_varchar(no_of_companieshcadvocate)), '') is not null or nullif(trim(to_varchar(no_of_consumerhcadvocate)), '') is not null or nullif(trim(to_varchar(no_of_juniorshcadvocate)), '') is not null or nullif(trim(to_varchar(no_of_macthcadvocate)), '') is not null or nullif(trim(to_varchar(no_of_wchcadvocate)), '') is not null or nullif(trim(to_varchar(yr_experiencehcadvocate)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'LAWYER' as panelrolecode,
         acd_qualificationlawyer as academicqualification,
         bar_association_namelawyer as barassociationname,
@@ -77,7 +77,7 @@
     where nullif(trim(to_varchar(acd_qualificationlawyer)), '') is not null or nullif(trim(to_varchar(bagic_office_addresslawyer)), '') is not null or nullif(trim(to_varchar(bar_association_namelawyer)), '') is not null or nullif(trim(to_varchar(covered_court_loclawyer)), '') is not null or nullif(trim(to_varchar(enrolment_nolawyer)), '') is not null or nullif(trim(to_varchar(lawyer_typelawyer)), '') is not null or nullif(trim(to_varchar(mou_statuslawyer)), '') is not null or nullif(trim(to_varchar(mrg_anniversarylawyer)), '') is not null or nullif(trim(to_varchar(no_of_briefslawyer)), '') is not null or nullif(trim(to_varchar(no_of_companieslawyer)), '') is not null or nullif(trim(to_varchar(no_of_consumerlawyer)), '') is not null or nullif(trim(to_varchar(no_of_juniorslawyer)), '') is not null or nullif(trim(to_varchar(no_of_mactlawyer)), '') is not null or nullif(trim(to_varchar(no_of_wclawyer)), '') is not null or nullif(trim(to_varchar(yr_experiencelawyer)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'RETAINER' as panelrolecode,
         acd_qualificationretainer as academicqualification,
         bar_association_nameretainer as barassociationname,
@@ -100,7 +100,7 @@
     where nullif(trim(to_varchar(acd_qualificationretainer)), '') is not null or nullif(trim(to_varchar(bagic_office_addressretainer)), '') is not null or nullif(trim(to_varchar(bar_association_nameretainer)), '') is not null or nullif(trim(to_varchar(covered_court_locretainer)), '') is not null or nullif(trim(to_varchar(enrolment_noretainer)), '') is not null or nullif(trim(to_varchar(lawyer_typeretainer)), '') is not null or nullif(trim(to_varchar(mou_statusretainer)), '') is not null or nullif(trim(to_varchar(mrg_anniversaryretainer)), '') is not null or nullif(trim(to_varchar(no_of_briefsretainer)), '') is not null or nullif(trim(to_varchar(no_of_companiesretainer)), '') is not null or nullif(trim(to_varchar(no_of_consumerretainer)), '') is not null or nullif(trim(to_varchar(no_of_juniorsretainer)), '') is not null or nullif(trim(to_varchar(no_of_mactretainer)), '') is not null or nullif(trim(to_varchar(no_of_wcretainer)), '') is not null or nullif(trim(to_varchar(yr_experienceretainer)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'STADVOCATE' as panelrolecode,
         acd_qualificationstadvocate as academicqualification,
         bar_association_namestadvocate as barassociationname,
@@ -123,7 +123,7 @@
     where nullif(trim(to_varchar(acd_qualificationstadvocate)), '') is not null or nullif(trim(to_varchar(bagic_office_addressstadvocate)), '') is not null or nullif(trim(to_varchar(bar_association_namestadvocate)), '') is not null or nullif(trim(to_varchar(covered_court_locstadvocate)), '') is not null or nullif(trim(to_varchar(enrolment_nostadvocate)), '') is not null or nullif(trim(to_varchar(lawyer_typestadvocate)), '') is not null or nullif(trim(to_varchar(mou_statusstadvocate)), '') is not null or nullif(trim(to_varchar(mrg_anniversarystadvocate)), '') is not null or nullif(trim(to_varchar(no_of_briefsstadvocate)), '') is not null or nullif(trim(to_varchar(no_of_companiesstadvocate)), '') is not null or nullif(trim(to_varchar(no_of_consumerstadvocate)), '') is not null or nullif(trim(to_varchar(no_of_juniorsstadvocate)), '') is not null or nullif(trim(to_varchar(no_of_mactstadvocate)), '') is not null or nullif(trim(to_varchar(no_of_wcstadvocate)), '') is not null or nullif(trim(to_varchar(yr_experiencestadvocate)), '') is not null
     union all
     select
-        bagic_employee_code as parent_bk,
+        foreign_key as parent_bk,
         'TRADVOCATE' as panelrolecode,
         acd_qualificationtradvocate as academicqualification,
         bar_association_nametradvocate as barassociationname,
