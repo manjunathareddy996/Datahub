@@ -98,7 +98,7 @@ t5_raw as (
         case when nullif(upper(trim(to_varchar(address))), '') is not null or nullif(upper(trim(to_varchar(state))), '') is not null or nullif(upper(trim(to_varchar(zip_code))), '') is not null then coalesce(nullif(upper(trim(to_varchar(address))), ''), '') || '|' || coalesce(nullif(upper(trim(to_varchar(state))), ''), '') || '|' || coalesce(nullif(upper(trim(to_varchar(zip_code))), ''), '') end as parent_bk,
         nullif(trim(to_varchar(upper(zip_code))), '') as postal_code,
         nullif(trim(to_varchar(upper(state))), '') as state_name,
-        to_variant(iff(coalesce(nullif(trim(to_varchar(upper(address))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(upper(address))), '')), ', '))) as address__v,
+        to_variant(iff((nullif(trim(to_varchar(upper(address))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(upper(address))), '')), ', '))) as address__v,
         inc_job_updated_at as ldts,
         'BJAZ_M_KYC_DRIVING_LICENCE' as ktag
     from {{ ref('stg_op__bjaz_m_kyc_driving_licence') }}
@@ -112,7 +112,7 @@ t5 as (
 t6_raw as (
     select
         case when nullif(upper(trim(to_varchar(business_place))), '') is not null then coalesce(nullif(upper(trim(to_varchar(business_place))), ''), '') end as parent_bk,
-        to_variant(iff(coalesce(nullif(trim(to_varchar(upper(business_place))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(upper(business_place))), '')), ', '))) as address__v,
+        to_variant(iff((nullif(trim(to_varchar(upper(business_place))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(upper(business_place))), '')), ', '))) as address__v,
         inc_job_updated_at as ldts,
         'BJAZ_M_KYC_GSTN' as ktag
     from {{ ref('stg_op__bjaz_m_kyc_gstn') }}
