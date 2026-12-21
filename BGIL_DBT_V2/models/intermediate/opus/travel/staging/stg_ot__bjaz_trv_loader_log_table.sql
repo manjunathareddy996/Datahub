@@ -75,7 +75,7 @@ with source as (
     nullif(trim(to_varchar("SURNAME")), '') as surname,
     nullif(trim(to_varchar("TELEPHONE")), '') as telephone,
     nullif(trim(to_varchar("TITLE")), '') as title,
-    nullif(trim(to_varchar("TODATE")), '') as todate,
+    COALESCE(TRY_TO_TIMESTAMP(TODATE, 'DD-Mon-YYYY'), TRY_TO_TIMESTAMP(TODATE, 'DD Mon-YYYY')) as todate,
     nullif(trim(to_varchar("TOTALPREMIUM")), '') as totalpremium,
     nullif(trim(to_varchar("TRANSITFROM")), '') as transitfrom,
     nullif(trim(to_varchar("TRANSITTO")), '') as transitto,
