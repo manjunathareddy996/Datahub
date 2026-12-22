@@ -10,7 +10,7 @@ hashed_columns:
   PARTY_LOCATION_HKEY: 'PARTY_LOCATION_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  PARTY_NK: "'HUB_PARTY|' || ((premiumpayerid))"
+  PARTY_NK: "'HUB_PARTY|' || ((part_id))"
   LOCATION_NK: "'HUB_LOCATION|' || ((coalesce(building, '') || '|' || coalesce(streetname, '') || '|' || coalesce(subareacity, '') || '|' || coalesce(state, '') || '|' || coalesce(pincode, '')))"
   PARTY_LOCATION_NK: "case when replace(coalesce(building, '') || '|' || coalesce(streetname, '') || '|' || coalesce(subareacity, '') || '|' || coalesce(state, '') || '|' || coalesce(pincode, ''), '|', '') <> '' then 'LNK_PARTY_LOCATION|' || (premiumpayerid) || '|' || (coalesce(building, '') || '|' || coalesce(streetname, '') || '|' || coalesce(subareacity, '') || '|' || coalesce(state, '') || '|' || coalesce(pincode, '')) end"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
