@@ -1,4 +1,4 @@
-{{ config(materialized='view') }}
+​{{ config(materialized='view') }}
 
 -- MAXIMUS PARTNER layer-1 cast for BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW.
 
@@ -748,9 +748,9 @@ with source as (
     nullif(trim(to_varchar("OWNERSHIP")), '') as ownership,
     upper(nullif(trim(to_varchar("OWNERS_FULL_NAME")), '')) as owners_full_name,
     cast(null as varchar) as owner_acct,
-    nullif(trim(to_varchar("PACKAGE_ACCEPTANCE_DATE")), '') as package_acceptance_date,
+    try_to_date(nullif(trim(to_varchar("PACKAGE_ACCEPTANCE_DATE")), ''), 'DD/MM/YYYY') as package_acceptance_date,
     nullif(trim(to_varchar("PACKAGE_CLASS")), '') as package_class,
-    nullif(trim(to_varchar("PACKAGE_EXPIRY_DATE")), '') as package_expiry_date,
+    try_to_date(nullif(trim(to_varchar("PACKAGE_EXPIRY_DATE")), ''), 'DD/MM/YYYY') as package_expiry_date,
     try_to_number(to_varchar("PACKAGE_RATE")) as package_rate,
     nullif(trim(to_varchar("PACKAGE_TYPE")), '') as package_type,
     nullif(trim(to_varchar("PAID_UP_CAPITAL")), '') as paid_up_capital,
