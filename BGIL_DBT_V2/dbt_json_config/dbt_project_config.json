@@ -95,7 +95,7 @@
   }
  ],
  "counts": {
-  "models": 2386,
+  "models": 2373,
   "sats_in_lineage": 221,
   "lineage_paths": 901,
   "by_layer": {
@@ -109,7 +109,7 @@
    "sat": 127,
    "stg1": 178,
    "stg2": 420,
-   "stg2_hub": 419,
+   "stg2_hub": 406,
    "stg2_link": 350,
    "unpivot": 50,
    "vault_stitch": 168,
@@ -55090,20 +55090,7 @@
     "stg2_ot_hub__bjaz_trv_loader_data__party",
     "stg2_ot_hub__bjaz_trv_loader_log_table__party",
     "stg2_mp_hub__pd__party",
-    "stg2_mp_hub__pd_addr__party",
-    "stg2_mp_hub__pd_party_addr_prop_pv__party",
-    "stg2_mp_hub__pd_prop_msdp_pv__lnk_party_role_core__party",
-    "stg2_mp_hub__pd_prop_msdp_pv__party",
     "stg2_mp_hub__pd_prop_msdp_pv__party_digital_identity__party",
-    "stg2_mp_hub__pd_prop_sp_pv__lnk_party_role_core__party",
-    "stg2_mp_hub__pd_prop_sp_pv__party",
-    "stg2_mp_hub__pd_prop_sp_pv__party_digital_identity__party",
-    "stg2_mp_hub__pd_prop_sp_pv__party_org_directors__party",
-    "stg2_mp_hub__pd_prop_sp_pv__party_provider_capability__party",
-    "stg2_mp_hub__pd_rel__lnk_party_role_core__party",
-    "stg2_mp_hub__pd_rel__party",
-    "stg2_mp_hub__pd_relparty__lnk_party_role_core__party",
-    "stg2_mp_hub__pd_relparty__party",
     "stg2_mt_hub__clm_clmd_claim_reserve__party",
     "stg2_mt_hub__clm_clmd_clmap_pv__party_claim_court_counterparty",
     "stg2_mt_hub__clm_clmd_clmap_pv__party_claimant_correspondence_address",
@@ -55182,20 +55169,7 @@
      "stg2_ot_hub__bjaz_trv_loader_data__party",
      "stg2_ot_hub__bjaz_trv_loader_log_table__party",
      "stg2_mp_hub__pd__party",
-     "stg2_mp_hub__pd_addr__party",
-     "stg2_mp_hub__pd_party_addr_prop_pv__party",
-     "stg2_mp_hub__pd_prop_msdp_pv__lnk_party_role_core__party",
-     "stg2_mp_hub__pd_prop_msdp_pv__party",
      "stg2_mp_hub__pd_prop_msdp_pv__party_digital_identity__party",
-     "stg2_mp_hub__pd_prop_sp_pv__lnk_party_role_core__party",
-     "stg2_mp_hub__pd_prop_sp_pv__party",
-     "stg2_mp_hub__pd_prop_sp_pv__party_digital_identity__party",
-     "stg2_mp_hub__pd_prop_sp_pv__party_org_directors__party",
-     "stg2_mp_hub__pd_prop_sp_pv__party_provider_capability__party",
-     "stg2_mp_hub__pd_rel__lnk_party_role_core__party",
-     "stg2_mp_hub__pd_rel__party",
-     "stg2_mp_hub__pd_relparty__lnk_party_role_core__party",
-     "stg2_mp_hub__pd_relparty__party",
      "stg2_mt_hub__clm_clmd_claim_reserve__party",
      "stg2_mt_hub__clm_clmd_clmap_pv__party_claim_court_counterparty",
      "stg2_mt_hub__clm_clmd_clmap_pv__party_claimant_correspondence_address",
@@ -81251,48 +81225,6 @@
    ]
   },
   {
-   "name": "stg2_mp_hub__pd_addr__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_addr__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_ADDR__PARTY",
-   "refs": [
-    "stg_mp__pd_addr"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS",
-   "metadata": {
-    "source_model": "stg_mp__pd_addr",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "foreign_key",
-     "PARENT_NK": "'HUB_PARTY|' || (foreign_key)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (foreign_key)",
-     "key_sources": [
-      {
-       "eval_model": "stg_mp__pd_addr",
-       "key_expr": "foreign_key"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "name": "stg2_mp_hub__pd_doc__document",
    "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_doc__document.sql",
    "layer": "stg2_hub",
@@ -81377,48 +81309,6 @@
    ]
   },
   {
-   "name": "stg2_mp_hub__pd_party_addr_prop_pv__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_party_addr_prop_pv__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_PARTY_ADDR_PROP_PV__PARTY",
-   "refs": [
-    "stg_mp__pd_party_addr_prop_pv"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_ADDRESS_ADDRESS_PROPERTY_PIVOT_VW",
-   "metadata": {
-    "source_model": "stg_mp__pd_party_addr_prop_pv",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "foreign_key",
-     "PARENT_NK": "'HUB_PARTY|' || (foreign_key)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (foreign_key)",
-     "key_sources": [
-      {
-       "eval_model": "stg_mp__pd_party_addr_prop_pv",
-       "key_expr": "foreign_key"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "name": "stg2_mp_hub__pd_prop_msdp_pv__financial_account",
    "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_msdp_pv__financial_account.sql",
    "layer": "stg2_hub",
@@ -81461,48 +81351,6 @@
    ]
   },
   {
-   "name": "stg2_mp_hub__pd_prop_msdp_pv__lnk_party_role_core__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_msdp_pv__lnk_party_role_core__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_PROP_MSDP_PV__LNK_PARTY_ROLE_CORE__PARTY",
-   "refs": [
-    "unpivot_mp__pd_prop_msdp_pv__lnk_party_role_core"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-   "metadata": {
-    "source_model": "unpivot_mp__pd_prop_msdp_pv__lnk_party_role_core",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "parent_bk",
-     "PARENT_NK": "'HUB_PARTY|' || (parent_bk)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (parent_bk)",
-     "key_sources": [
-      {
-       "eval_model": "unpivot_mp__pd_prop_msdp_pv__lnk_party_role_core",
-       "key_expr": "parent_bk"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "name": "stg2_mp_hub__pd_prop_msdp_pv__org_unit",
    "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_msdp_pv__org_unit.sql",
    "layer": "stg2_hub",
@@ -81539,48 +81387,6 @@
       {
        "eval_model": "stg_mp__pd_prop_msdp_pv",
        "key_expr": "company"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "stg2_mp_hub__pd_prop_msdp_pv__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_msdp_pv__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_PROP_MSDP_PV__PARTY",
-   "refs": [
-    "stg_mp__pd_prop_msdp_pv"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW",
-   "metadata": {
-    "source_model": "stg_mp__pd_prop_msdp_pv",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "foreign_key",
-     "PARENT_NK": "'HUB_PARTY|' || (foreign_key)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (foreign_key)",
-     "key_sources": [
-      {
-       "eval_model": "stg_mp__pd_prop_msdp_pv",
-       "key_expr": "foreign_key"
       }
      ]
     }
@@ -81713,48 +81519,6 @@
    ]
   },
   {
-   "name": "stg2_mp_hub__pd_prop_sp_pv__lnk_party_role_core__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_sp_pv__lnk_party_role_core__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_PROP_SP_PV__LNK_PARTY_ROLE_CORE__PARTY",
-   "refs": [
-    "unpivot_mp__pd_prop_sp_pv__lnk_party_role_core"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW",
-   "metadata": {
-    "source_model": "unpivot_mp__pd_prop_sp_pv__lnk_party_role_core",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "parent_bk",
-     "PARENT_NK": "'HUB_PARTY|' || (parent_bk)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (parent_bk)",
-     "key_sources": [
-      {
-       "eval_model": "unpivot_mp__pd_prop_sp_pv__lnk_party_role_core",
-       "key_expr": "parent_bk"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "name": "stg2_mp_hub__pd_prop_sp_pv__location",
    "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_sp_pv__location.sql",
    "layer": "stg2_hub",
@@ -81839,174 +81603,6 @@
    ]
   },
   {
-   "name": "stg2_mp_hub__pd_prop_sp_pv__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_sp_pv__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_PROP_SP_PV__PARTY",
-   "refs": [
-    "stg_mp__pd_prop_sp_pv"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW",
-   "metadata": {
-    "source_model": "stg_mp__pd_prop_sp_pv",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "foreign_key",
-     "PARENT_NK": "'HUB_PARTY|' || (foreign_key)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (foreign_key)",
-     "key_sources": [
-      {
-       "eval_model": "stg_mp__pd_prop_sp_pv",
-       "key_expr": "foreign_key"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "stg2_mp_hub__pd_prop_sp_pv__party_digital_identity__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_sp_pv__party_digital_identity__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_PROP_SP_PV__PARTY_DIGITAL_IDENTITY__PARTY",
-   "refs": [
-    "unpivot_mp__pd_prop_sp_pv__party_digital_identity"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW",
-   "metadata": {
-    "source_model": "unpivot_mp__pd_prop_sp_pv__party_digital_identity",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "parent_bk",
-     "PARENT_NK": "'HUB_PARTY|' || (parent_bk)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (parent_bk)",
-     "key_sources": [
-      {
-       "eval_model": "unpivot_mp__pd_prop_sp_pv__party_digital_identity",
-       "key_expr": "parent_bk"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "stg2_mp_hub__pd_prop_sp_pv__party_org_directors__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_sp_pv__party_org_directors__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_PROP_SP_PV__PARTY_ORG_DIRECTORS__PARTY",
-   "refs": [
-    "unpivot_mp__pd_prop_sp_pv__party_org_directors"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW",
-   "metadata": {
-    "source_model": "unpivot_mp__pd_prop_sp_pv__party_org_directors",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "parent_bk",
-     "PARENT_NK": "'HUB_PARTY|' || (parent_bk)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (parent_bk)",
-     "key_sources": [
-      {
-       "eval_model": "unpivot_mp__pd_prop_sp_pv__party_org_directors",
-       "key_expr": "parent_bk"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "stg2_mp_hub__pd_prop_sp_pv__party_provider_capability__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_sp_pv__party_provider_capability__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_PROP_SP_PV__PARTY_PROVIDER_CAPABILITY__PARTY",
-   "refs": [
-    "unpivot_mp__pd_prop_sp_pv__party_provider_capability"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW",
-   "metadata": {
-    "source_model": "unpivot_mp__pd_prop_sp_pv__party_provider_capability",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "parent_bk",
-     "PARENT_NK": "'HUB_PARTY|' || (parent_bk)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (parent_bk)",
-     "key_sources": [
-      {
-       "eval_model": "unpivot_mp__pd_prop_sp_pv__party_provider_capability",
-       "key_expr": "parent_bk"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "name": "stg2_mp_hub__pd_prop_sp_pv__policy",
    "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_prop_sp_pv__policy.sql",
    "layer": "stg2_hub",
@@ -82085,174 +81681,6 @@
       {
        "eval_model": "stg_mp__pd_prop_sp_pv",
        "key_expr": "product_code"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "stg2_mp_hub__pd_rel__lnk_party_role_core__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_rel__lnk_party_role_core__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_REL__LNK_PARTY_ROLE_CORE__PARTY",
-   "refs": [
-    "unpivot_mp__pd_rel__lnk_party_role_core"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_RELATION",
-   "metadata": {
-    "source_model": "unpivot_mp__pd_rel__lnk_party_role_core",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "parent_bk",
-     "PARENT_NK": "'HUB_PARTY|' || (parent_bk)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (parent_bk)",
-     "key_sources": [
-      {
-       "eval_model": "unpivot_mp__pd_rel__lnk_party_role_core",
-       "key_expr": "parent_bk"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "stg2_mp_hub__pd_rel__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_rel__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_REL__PARTY",
-   "refs": [
-    "stg_mp__pd_rel"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_RELATION",
-   "metadata": {
-    "source_model": "stg_mp__pd_rel",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "foreign_key",
-     "PARENT_NK": "'HUB_PARTY|' || (foreign_key)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (foreign_key)",
-     "key_sources": [
-      {
-       "eval_model": "stg_mp__pd_rel",
-       "key_expr": "foreign_key"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "stg2_mp_hub__pd_relparty__lnk_party_role_core__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_relparty__lnk_party_role_core__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_RELPARTY__LNK_PARTY_ROLE_CORE__PARTY",
-   "refs": [
-    "unpivot_mp__pd_relparty__lnk_party_role_core"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_RELATED_PARTY",
-   "metadata": {
-    "source_model": "unpivot_mp__pd_relparty__lnk_party_role_core",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "parent_bk",
-     "PARENT_NK": "'HUB_PARTY|' || (parent_bk)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (parent_bk)",
-     "key_sources": [
-      {
-       "eval_model": "unpivot_mp__pd_relparty__lnk_party_role_core",
-       "key_expr": "parent_bk"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "name": "stg2_mp_hub__pd_relparty__party",
-   "path": "models/intermediate/maximus/partner/stage_2/hub/stg2_mp_hub__pd_relparty__party.sql",
-   "layer": "stg2_hub",
-   "system": "MAXIMUS",
-   "lob": "PARTNER",
-   "database": "BAGIC_PREPROD_CURATED_DB",
-   "schema": "INTERMEDIATE",
-   "materialized": "view",
-   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MP_HUB__PD_RELPARTY__PARTY",
-   "refs": [
-    "stg_mp__pd_relparty"
-   ],
-   "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_RELATED_PARTY",
-   "metadata": {
-    "source_model": "stg_mp__pd_relparty",
-    "hashed_columns": {
-     "PARTY_HKEY": "PARENT_NK"
-    },
-    "derived_columns": {
-     "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "foreign_key",
-     "PARENT_NK": "'HUB_PARTY|' || (foreign_key)",
-     "LOAD_DATETIME": "REC_REFRESH_AT",
-     "RECORD_SOURCE": "!MAXIMUS"
-    }
-   },
-   "keys": [
-    {
-     "hkey": "PARTY_HKEY",
-     "nk_column": "PARENT_NK",
-     "nk_expr": "'HUB_PARTY|' || (foreign_key)",
-     "key_sources": [
-      {
-       "eval_model": "stg_mp__pd_relparty",
-       "key_expr": "foreign_key"
       }
      ]
     }

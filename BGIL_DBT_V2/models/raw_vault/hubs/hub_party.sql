@@ -2,7 +2,7 @@
 -- HUB_PARTY: one merged hub for Opus + Maximus (partner + travel). No per-LOB hubs.
 -- automate_dv.hub takes a list of source_models, so every stg2 hub stage feeds it directly.
 -- Legs = exactly the old builds' hub_party source lists: opus_partner (1), opus_travel (3),
--- maximus_partner (15), maximus_travel (68).
+-- maximus_partner (2), maximus_travel (68).
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
 source_model:
@@ -11,20 +11,7 @@ source_model:
   - 'stg2_ot_hub__bjaz_trv_loader_data__party'
   - 'stg2_ot_hub__bjaz_trv_loader_log_table__party'
   - 'stg2_mp_hub__pd__party'
-  - 'stg2_mp_hub__pd_addr__party'
-  - 'stg2_mp_hub__pd_party_addr_prop_pv__party'
-  - 'stg2_mp_hub__pd_prop_msdp_pv__lnk_party_role_core__party'
-  - 'stg2_mp_hub__pd_prop_msdp_pv__party'
   - 'stg2_mp_hub__pd_prop_msdp_pv__party_digital_identity__party'
-  - 'stg2_mp_hub__pd_prop_sp_pv__lnk_party_role_core__party'
-  - 'stg2_mp_hub__pd_prop_sp_pv__party'
-  - 'stg2_mp_hub__pd_prop_sp_pv__party_digital_identity__party'
-  - 'stg2_mp_hub__pd_prop_sp_pv__party_org_directors__party'
-  - 'stg2_mp_hub__pd_prop_sp_pv__party_provider_capability__party'
-  - 'stg2_mp_hub__pd_rel__lnk_party_role_core__party'
-  - 'stg2_mp_hub__pd_rel__party'
-  - 'stg2_mp_hub__pd_relparty__lnk_party_role_core__party'
-  - 'stg2_mp_hub__pd_relparty__party'
   - 'stg2_mt_hub__clm_clmd_claim_reserve__party'
   - 'stg2_mt_hub__clm_clmd_clmap_pv__party_claim_court_counterparty'
   - 'stg2_mt_hub__clm_clmd_clmap_pv__party_claimant_correspondence_address'
