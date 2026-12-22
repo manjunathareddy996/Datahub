@@ -160,11 +160,11 @@ union all
         'RISK:' || nullif(trim(w1_pol_risk_id), '') || '#' || nullif(trim(w2_cover_code), '') as COVERAGE_REFERENCE,
         'UPDATED_COVER_PREMIUM_BASE_CCY' as PREMIUM_HEAD_CODE,
         'COVER' as SECTION,
-        update_cover_premium_in_base_currency as BASE_AMOUNT,
+        cover_premium_in_base_currency as BASE_AMOUNT,
         cast(null as varchar) as LOADING_AMOUNT,
         cast(null as varchar) as NET_HEAD_PREMIUM,
         cast(null as varchar) as PREMIUM_BASIS,
         rec_refresh_at,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS_COVER_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
     from src
-    where update_cover_premium_in_base_currency is not null
+    where cover_premium_in_base_currency is not null
