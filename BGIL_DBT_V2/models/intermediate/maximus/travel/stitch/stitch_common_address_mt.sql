@@ -35,7 +35,7 @@ t1_raw as (
         nullif(trim(to_varchar(coalesce(area, areaclaim))), '') as locality,
         nullif(trim(to_varchar(pin_code)), '') as postal_code,
         nullif(trim(to_varchar(state)), '') as state_name,
-        to_variant(iff((nullif(trim(to_varchar(coalesce(address_for_reference, correspondence_address, select_inspection_address))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(address_for_reference, correspondence_address, select_inspection_address))), '')), ', '))) as address__v,
+        to_variant(iff((nullif(trim(to_varchar(coalesce(address_for_reference, correspondence_address, select_inspection_address))), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(address_for_reference, correspondence_address, select_inspection_address))), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_ATTRIBUTE_PROPERTIES_PIVOT_VW' as ktag
     from {{ ref('resolved_mt__clm_clmd_clmap_pv') }}
@@ -65,7 +65,7 @@ t2 as (
 t3_raw as (
     select
         nullif(trim(case when nullif(trim(address),'') is not null then md5(upper(regexp_replace(trim(nullif(trim(address), '')), '[[:space:]]+', ' '))) end),'') as parent_bk,
-        to_variant(iff((nullif(trim(to_varchar(address)), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(address)), '')), ', '))) as address__v,
+        to_variant(iff((nullif(trim(to_varchar(address)), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(address)), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW' as ktag
     from {{ ref('resolved_mt__clm_clmd_clmrsk_rska_msp_msd_prop_pv') }}
@@ -81,7 +81,7 @@ t4_raw as (
         nullif(trim(case when coalesce(nullif(trim(location),''), nullif(trim(city_name),''), nullif(trim(country_of_loss),'')) is not null then md5(upper(regexp_replace(trim(upper(nullif(trim(coalesce(nullif(trim(location), ''), '') || '|' || coalesce(nullif(trim(city_name), ''), '') || '|' || coalesce(nullif(trim(country_of_loss), ''), '')), '||'))), '[[:space:]]+', ' '))) end),'') as parent_bk,
         nullif(trim(to_varchar(city_name)), '') as city,
         nullif(trim(to_varchar(hospital_country)), '') as country_name,
-        to_variant(iff((nullif(trim(to_varchar(coalesce(hospital_address, location))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(hospital_address, location))), '')), ', '))) as address__v,
+        to_variant(iff((nullif(trim(to_varchar(coalesce(hospital_address, location))), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(hospital_address, location))), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_PROPERTIES_PIVOT_VW' as ktag
     from {{ ref('stg_mt__clm_clmd_clmrsk_rska_properties_pv') }}
@@ -99,7 +99,7 @@ t5_raw as (
         nullif(trim(to_varchar(district)), '') as district,
         nullif(trim(to_varchar(pin_code)), '') as postal_code,
         nullif(trim(to_varchar(state)), '') as state_name,
-        to_variant(iff((nullif(trim(to_varchar(address)), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(address)), '')), ', '))) as address__v,
+        to_variant(iff((nullif(trim(to_varchar(address)), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(address)), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_DISPATCH_DETAILS' as ktag
     from {{ ref('resolved_mt__uwr_pol_disp') }}
@@ -118,7 +118,7 @@ t6_raw as (
         nullif(trim(to_varchar(district)), '') as district,
         nullif(trim(to_varchar(pincode)), '') as postal_code,
         nullif(trim(to_varchar(state)), '') as state_name,
-        to_variant(iff(coalesce(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')), ', '))) as address__v,
+        to_variant(iff(coalesce(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS_PARTY_ADDRESS' as ktag
     from {{ ref('resolved_mt__uwr_pol_ins_mbr_pa') }}
@@ -157,7 +157,7 @@ t8_raw as (
         nullif(trim(to_varchar(correspondence_local_address_district)), '') as district,
         nullif(trim(to_varchar(coalesce(current_permanent_overseas_address_pin_code, local_address_pin_code))), '') as postal_code,
         nullif(trim(to_varchar(coalesce(correspondence_local_address_state, current_permanent_overseas_address_state_ut))), '') as state_name,
-        to_variant(iff(coalesce(nullif(trim(to_varchar(coalesce(correspondence_local_address_line_1, current_permanent_overseas_address_line_1))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_2, current_permanent_overseas_address_line_2))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_3, current_permanent_overseas_address_line_3))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(correspondence_local_address_line_1, current_permanent_overseas_address_line_1))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_2, current_permanent_overseas_address_line_2))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_3, current_permanent_overseas_address_line_3))), '')), ', '))) as address__v,
+        to_variant(iff(coalesce(nullif(trim(to_varchar(coalesce(correspondence_local_address_line_1, current_permanent_overseas_address_line_1))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_2, current_permanent_overseas_address_line_2))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_3, current_permanent_overseas_address_line_3))), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(correspondence_local_address_line_1, current_permanent_overseas_address_line_1))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_2, current_permanent_overseas_address_line_2))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_3, current_permanent_overseas_address_line_3))), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_MEMBER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as ktag
     from {{ ref('resolved_mt__uwr_pol_ins_mbr_pp_sp_pv') }}
@@ -177,7 +177,7 @@ t9_raw as (
         nullif(trim(to_varchar(district)), '') as district,
         nullif(trim(to_varchar(pincode)), '') as postal_code,
         nullif(trim(to_varchar(state)), '') as state_name,
-        to_variant(iff(coalesce(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')), ', '))) as address__v,
+        to_variant(iff(coalesce(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_OFFICE_DETAILS_OFFICE_ADDRESS' as ktag
     from {{ ref('resolved_mt__uwr_pol_off_oa') }}
@@ -213,7 +213,7 @@ t11_raw as (
         nullif(trim(to_varchar(district)), '') as district,
         nullif(trim(to_varchar(pincode)), '') as postal_code,
         nullif(trim(to_varchar(state)), '') as state_name,
-        to_variant(iff(coalesce(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')), ', '))) as address__v,
+        to_variant(iff(coalesce(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(address1)), ''), nullif(trim(to_varchar(address2)), ''), nullif(trim(to_varchar(address3)), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_ADDRESS' as ktag
     from {{ ref('resolved_mt__uwr_pol_prp_pa') }}
@@ -252,7 +252,7 @@ t13_raw as (
         nullif(trim(to_varchar(correspondence_local_address_district)), '') as district,
         nullif(trim(to_varchar(coalesce(current_permanent_overseas_address_pin_code, local_address_pin_code))), '') as postal_code,
         nullif(trim(to_varchar(coalesce(correspondence_local_address_state, current_permanent_overseas_address_state_ut))), '') as state_name,
-        to_variant(iff(coalesce(nullif(trim(to_varchar(coalesce(correspondence_local_address_line_1, current_permanent_overseas_address_line_1))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_2, current_permanent_overseas_address_line_2))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_3, current_permanent_overseas_address_line_3))), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(correspondence_local_address_line_1, current_permanent_overseas_address_line_1))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_2, current_permanent_overseas_address_line_2))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_3, current_permanent_overseas_address_line_3))), '')), ', '))) as address__v,
+        to_variant(iff(coalesce(nullif(trim(to_varchar(coalesce(correspondence_local_address_line_1, current_permanent_overseas_address_line_1))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_2, current_permanent_overseas_address_line_2))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_3, current_permanent_overseas_address_line_3))), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(coalesce(correspondence_local_address_line_1, current_permanent_overseas_address_line_1))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_2, current_permanent_overseas_address_line_2))), ''), nullif(trim(to_varchar(coalesce(correspondence_local_address_line_3, current_permanent_overseas_address_line_3))), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_PROPOSER_DETAILS_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as ktag
     from {{ ref('resolved_mt__uwr_pol_prp_pp_sp_pv') }}
@@ -270,7 +270,7 @@ t14_raw as (
         nullif(trim(to_varchar(country_code)), '') as country_code,
         nullif(trim(to_varchar(postal_code)), '') as postal_code,
         nullif(trim(to_varchar(state_code)), '') as state_code,
-        to_variant(iff(coalesce(nullif(trim(to_varchar(addr1)), ''), nullif(trim(to_varchar(addr2)), ''), nullif(trim(to_varchar(addr3)), '')) is null, null, array_to_string(array_construct_compact(nullif(trim(to_varchar(addr1)), ''), nullif(trim(to_varchar(addr2)), ''), nullif(trim(to_varchar(addr3)), '')), ', '))) as address__v,
+        to_variant(iff(coalesce(nullif(trim(to_varchar(addr1)), ''), nullif(trim(to_varchar(addr2)), ''), nullif(trim(to_varchar(addr3)), '')) is null, null, upper(array_to_string(array_construct_compact(nullif(trim(to_varchar(addr1)), ''), nullif(trim(to_varchar(addr2)), ''), nullif(trim(to_varchar(addr3)), '')), ', ')))) as address__v,
         REC_REFRESH_AT as ldts,
         'NONHLTH_TRV_UWR_VW_DATA_QUOTE_PARAM_DETAILS_RISK_LIST' as ktag
     from {{ ref('resolved_mt__uwr_qpd_rskl') }}
