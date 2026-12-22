@@ -2,17 +2,18 @@
 -- stg2 for LNK_POLICY_PARTY: old stg2_link_azbj_partner_extn__policy_party (opus_partner); link-key parts reordered to the fixed order
 -- Hub-key and link-key expressions copied from the old build (resolved down to this source).
 -- A NULL key hashes to NULL and automate_dv.link drops the row.
+-- Policy leg keyed on the policy number, the same key HUB_POLICY is built on (hub_policy_ref from stage_policy__azbj_partner_extn); it was existing_policy_pid.
 {%- set yaml_metadata -%}
-source_model: 'stg_op__azbj_partner_extn'
+source_model: 'stage_policy__azbj_partner_extn'
 hashed_columns:
   POLICY_HKEY: 'POLICY_NK'
   PARTY_HKEY: 'PARTY_NK'
   POLICY_PARTY_HKEY: 'POLICY_PARTY_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  POLICY_NK: "'HUB_POLICY|' || existing_policy_pid"
+  POLICY_NK: "'HUB_POLICY|' || hub_policy_ref"
   PARTY_NK: "'HUB_PARTY|' || part_id"
-  POLICY_PARTY_NK: "'LNK_POLICY_PARTY|' || existing_policy_pid || '|' || part_id"
+  POLICY_PARTY_NK: "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || part_id"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}

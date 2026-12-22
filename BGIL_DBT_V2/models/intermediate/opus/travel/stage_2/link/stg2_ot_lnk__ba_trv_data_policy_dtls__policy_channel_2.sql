@@ -2,6 +2,7 @@
 -- stg2 for LNK_POLICY_CHANNEL: old stg2_lnk_policy_channel (opus_travel); link-key parts reordered to the fixed order
 -- Hub-key and link-key expressions copied from the old build (resolved down to this source).
 -- A NULL key hashes to NULL and automate_dv.link drops the row.
+-- Policy leg keyed on the policy number, the same key HUB_POLICY is built on (POLICY_REF column of this table); it was trv_data_no.
 {%- set yaml_metadata -%}
 source_model: 'stg_ot__ba_trv_data_policy_dtls'
 hashed_columns:
@@ -10,9 +11,9 @@ hashed_columns:
   POLICY_CHANNEL_HKEY: 'POLICY_CHANNEL_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  POLICY_NK: "'HUB_POLICY|' || ((trv_data_no))"
+  POLICY_NK: "'HUB_POLICY|' || ((policy_ref))"
   DISTRIBUTION_CHANNEL_NK: "'HUB_DISTRIBUTION_CHANNEL|' || ((partner_id))"
-  POLICY_CHANNEL_NK: "'LNK_POLICY_CHANNEL|' || ((trv_data_no)) || '|' || ((partner_id))"
+  POLICY_CHANNEL_NK: "'LNK_POLICY_CHANNEL|' || ((policy_ref)) || '|' || ((partner_id))"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}

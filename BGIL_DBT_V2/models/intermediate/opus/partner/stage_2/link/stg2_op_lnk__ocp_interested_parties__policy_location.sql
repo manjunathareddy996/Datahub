@@ -2,17 +2,18 @@
 -- stg2 for LNK_POLICY_LOCATION: old stg2_link_ocp_interested_parties__policy_location (opus_partner)
 -- Hub-key and link-key expressions copied from the old build (resolved down to this source).
 -- A NULL key hashes to NULL and automate_dv.link drops the row.
+-- Policy leg keyed on the policy number, the same key HUB_POLICY is built on (hub_policy_ref from stage_policy__ocp_interested_parties); it was contract_id.
 {%- set yaml_metadata -%}
-source_model: 'stg_op__ocp_interested_parties'
+source_model: 'stage_policy__ocp_interested_parties'
 hashed_columns:
   POLICY_HKEY: 'POLICY_NK'
   LOCATION_HKEY: 'LOCATION_NK'
   POLICY_LOCATION_HKEY: 'POLICY_LOCATION_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  POLICY_NK: "'HUB_POLICY|' || (contract_id)"
+  POLICY_NK: "'HUB_POLICY|' || hub_policy_ref"
   LOCATION_NK: "'HUB_LOCATION|' || (mailing_address_id)"
-  POLICY_LOCATION_NK: "'LNK_POLICY_LOCATION|' || (contract_id) || '|' || (mailing_address_id)"
+  POLICY_LOCATION_NK: "'LNK_POLICY_LOCATION|' || hub_policy_ref || '|' || (mailing_address_id)"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}
