@@ -25,6 +25,10 @@
 --   Incremental (default):  dbt run -s +sat_policy_premium_head
 --   Full load:              dbt run -s +sat_policy_premium_head --vars '{full_load: true}'
 --   (--full-refresh, or SAT_POLICY_PREMIUM_HEAD not existing yet, also gives full data)
+--
+-- Amount columns are guarded with try_to_number: a non-numeric source value (e.g. 'NO') becomes NULL and the
+-- branch drops the row, so it cannot fail the NUMBER cast in union_policy_premium_head. The original text is kept
+-- (not the converted number) so HASHDIFF stays the same for existing rows.
 
 
 with src as (
@@ -38,14 +42,14 @@ with src as (
         coalesce(nullif(trim(coalesce(nullif(trim(w1_pol_risk_id), ''), '') || '#' || 'ALL'), '#ALL'),'') as COVERAGE_REFERENCE,
         'ENDORSEMENT_PREMIUM' as PREMIUM_HEAD_CODE,
         'RISK' as SECTION,
-        endorsement_premium as BASE_AMOUNT,
+        iff(try_to_number(endorsement_premium, 38, 10) is not null, endorsement_premium, null) as BASE_AMOUNT,
         cast(null as varchar) as LOADING_AMOUNT,
         cast(null as varchar) as NET_HEAD_PREMIUM,
         cast(null as varchar) as PREMIUM_BASIS,
         rec_refresh_at,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
     from src
-    where endorsement_premium is not null
+    where try_to_number(endorsement_premium, 38, 10) is not null
 union all
     select
         nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'') as POLICY_BK,
@@ -55,12 +59,12 @@ union all
         'RISK' as SECTION,
         cast(null as varchar) as BASE_AMOUNT,
         cast(null as varchar) as LOADING_AMOUNT,
-        net_premium_in_premium_currency as NET_HEAD_PREMIUM,
+        iff(try_to_number(net_premium_in_premium_currency, 38, 10) is not null, net_premium_in_premium_currency, null) as NET_HEAD_PREMIUM,
         cast(null as varchar) as PREMIUM_BASIS,
         rec_refresh_at,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
     from src
-    where net_premium_in_premium_currency is not null
+    where try_to_number(net_premium_in_premium_currency, 38, 10) is not null
 union all
     select
         nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'') as POLICY_BK,
@@ -68,14 +72,14 @@ union all
         coalesce(nullif(trim(coalesce(nullif(trim(w1_pol_risk_id), ''), '') || '#' || 'ALL'), '#ALL'),'') as COVERAGE_REFERENCE,
         'PREMIUM' as PREMIUM_HEAD_CODE,
         'RISK' as SECTION,
-        premium as BASE_AMOUNT,
+        iff(try_to_number(premium, 38, 10) is not null, premium, null) as BASE_AMOUNT,
         cast(null as varchar) as LOADING_AMOUNT,
         cast(null as varchar) as NET_HEAD_PREMIUM,
         cast(null as varchar) as PREMIUM_BASIS,
         rec_refresh_at,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
     from src
-    where premium is not null
+    where try_to_number(premium, 38, 10) is not null
 union all
     select
         nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'') as POLICY_BK,
@@ -83,14 +87,14 @@ union all
         coalesce(nullif(trim(coalesce(nullif(trim(w1_pol_risk_id), ''), '') || '#' || 'ALL'), '#ALL'),'') as COVERAGE_REFERENCE,
         'PREMIUM_BHD' as PREMIUM_HEAD_CODE,
         'RISK' as SECTION,
-        premium_in_bhd as BASE_AMOUNT,
+        iff(try_to_number(premium_in_bhd, 38, 10) is not null, premium_in_bhd, null) as BASE_AMOUNT,
         cast(null as varchar) as LOADING_AMOUNT,
         cast(null as varchar) as NET_HEAD_PREMIUM,
         cast(null as varchar) as PREMIUM_BASIS,
         rec_refresh_at,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
     from src
-    where premium_in_bhd is not null
+    where try_to_number(premium_in_bhd, 38, 10) is not null
 union all
     select
         nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'') as POLICY_BK,
@@ -98,14 +102,14 @@ union all
         coalesce(nullif(trim(coalesce(nullif(trim(w1_pol_risk_id), ''), '') || '#' || 'ALL'), '#ALL'),'') as COVERAGE_REFERENCE,
         'RISK_PREMIUM_BASE_CCY' as PREMIUM_HEAD_CODE,
         'RISK' as SECTION,
-        risk_premium_in_base_currency as BASE_AMOUNT,
+        iff(try_to_number(risk_premium_in_base_currency, 38, 10) is not null, risk_premium_in_base_currency, null) as BASE_AMOUNT,
         cast(null as varchar) as LOADING_AMOUNT,
         cast(null as varchar) as NET_HEAD_PREMIUM,
         cast(null as varchar) as PREMIUM_BASIS,
         rec_refresh_at,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
     from src
-    where risk_premium_in_base_currency is not null
+    where try_to_number(risk_premium_in_base_currency, 38, 10) is not null
 union all
     select
         nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'') as POLICY_BK,
@@ -113,14 +117,14 @@ union all
         coalesce(nullif(trim(coalesce(nullif(trim(w1_pol_risk_id), ''), '') || '#' || 'ALL'), '#ALL'),'') as COVERAGE_REFERENCE,
         'RISK_PREMIUM_TXN_CCY' as PREMIUM_HEAD_CODE,
         'RISK' as SECTION,
-        risk_premium_in_transaction_currency as BASE_AMOUNT,
+        iff(try_to_number(risk_premium_in_transaction_currency, 38, 10) is not null, risk_premium_in_transaction_currency, null) as BASE_AMOUNT,
         cast(null as varchar) as LOADING_AMOUNT,
         cast(null as varchar) as NET_HEAD_PREMIUM,
         cast(null as varchar) as PREMIUM_BASIS,
         rec_refresh_at,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
     from src
-    where risk_premium_in_transaction_currency is not null
+    where try_to_number(risk_premium_in_transaction_currency, 38, 10) is not null
 union all
     select
         nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'') as POLICY_BK,
@@ -128,11 +132,11 @@ union all
         coalesce(nullif(trim(coalesce(nullif(trim(w1_pol_risk_id), ''), '') || '#' || 'ALL'), '#ALL'),'') as COVERAGE_REFERENCE,
         'TOTAL_FEES' as PREMIUM_HEAD_CODE,
         'RISK' as SECTION,
-        total_fees as BASE_AMOUNT,
+        iff(try_to_number(total_fees, 38, 10) is not null, total_fees, null) as BASE_AMOUNT,
         cast(null as varchar) as LOADING_AMOUNT,
         cast(null as varchar) as NET_HEAD_PREMIUM,
         cast(null as varchar) as PREMIUM_BASIS,
         rec_refresh_at,
         'NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW' as record_source
     from src
-    where total_fees is not null
+    where try_to_number(total_fees, 38, 10) is not null
