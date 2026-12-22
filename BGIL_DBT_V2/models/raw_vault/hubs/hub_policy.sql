@@ -1,17 +1,17 @@
 {{ config(materialized='incremental') }}
 -- HUB_POLICY: one merged hub for Opus + Maximus (partner + travel). No per-LOB hubs.
 -- automate_dv.hub takes a list of source_models, so every stg2 hub stage feeds it directly.
--- Legs: opus_partner (1: OCP_POLICY_BASES, TOP_INDICATOR = 'Y' only), opus_travel (4), maximus_partner (1), maximus_travel (31).
+-- Legs: opus_partner (1: OCP_POLICY_BASES, TOP_INDICATOR = 'Y' only), opus_travel (2), maximus_partner (1), maximus_travel (31).
 -- The 27 old opus_partner legs were replaced by OCP_POLICY_BASES; their stg2 models are kept for the links / sats that use them.
 -- Old legs that read a stitch_incremental view are expanded to one leg per stitch source.
+-- Opus Travel: BA_TRV_DATA_POLICY_DTLS and BJAZ_TRV_RIDER_DTLS removed on request: they keyed the policy on
+-- TRV_DATA_NO (internal record number, not a policy number). The loader data / log table sources carry the policy number.
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
 source_model:
   - 'stg2_op_hub__ocp_policy_bases__policy'
-  - 'stg2_ot_hub__ba_trv_data_policy_dtls__policy'
   - 'stg2_ot_hub__bjaz_trv_loader_data__policy'
   - 'stg2_ot_hub__bjaz_trv_loader_log_table__policy'
-  - 'stg2_ot_hub__bjaz_trv_rider_dtls__policy'
   - 'stg2_mp_hub__pd_prop_sp_pv__policy'
   - 'stg2_mt_hub__clm_clmd__policy'
   - 'stg2_mt_hub__clm_clmd_clmap_pv__policy'
