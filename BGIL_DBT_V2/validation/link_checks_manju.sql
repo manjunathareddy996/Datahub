@@ -7,6 +7,10 @@
 --   11 hash keys are 16-byte MD5      12 link key recomputed from its NK in every stg2 source
 --   13 orphans: link loaded after the hub's last run (timing gap, fixed by a hub rerun) vs. real missing keys
 --   14-15 incremental before / after rerun
+--   H1-H6 hub -> link -> hub (end to end through both hubs):
+--     H1 business-key round trip sample   H2 hub coverage (how many hub keys take part in the link)
+--     H3 fan-out per leg key               H4 link system vs hub system of each leg
+--     H5 link first seen before its hub key  H6 stg2 business-key pairs all reachable via hub -> link -> hub
 -- Checks 6, 9-11 and 13 follow the usual Data Vault 2.0 link test set (referential integrity, uniqueness, hash-key
 -- recomputation, load order); see AutomateDV NULL handling / loading docs and the Validatar DV2 test catalog.
 -- Hash recomputation (12) uses the project's AutomateDV defaults: MD5, UPPER(TRIM(...)), NULLIF '' -> NULL.
@@ -79,6 +83,68 @@ select count_if(x1.AGREEMENT_HKEY is null and l.dbt_run_ts >  hr.h1_last) as agr
   from LNK_AGREEMENT_PARTY l cross join hr
   left join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = l.AGREEMENT_HKEY
   left join HUB_PARTY x2 on x2.PARTY_HKEY = l.PARTY_HKEY;
+-- ---- H. HUB -> LINK -> HUB (HUB_AGREEMENT -> LNK_AGREEMENT_PARTY -> HUB_PARTY) ------------------------------------------
+-- H1. business-key round trip: readable pairs, eyeball against the source (information)
+select l.record_source, x1.parent_bk as agreement_bk, x2.parent_bk as party_bk, l.load_datetime
+  from LNK_AGREEMENT_PARTY l
+  join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = l.AGREEMENT_HKEY
+  join HUB_PARTY x2 on x2.PARTY_HKEY = l.PARTY_HKEY
+ limit 50;
+-- H2. hub coverage: share of each hub's keys that take part in the link, per system (information;
+--     a 0 or very low share for a system that should feed the link points to a key-format mismatch)
+select 'HUB_AGREEMENT' as hub, x.record_source, count(*) as hub_keys, count(k.AGREEMENT_HKEY) as keys_in_link,
+       round(100 * count(k.AGREEMENT_HKEY) / nullif(count(*), 0), 2) as pct_in_link
+  from HUB_AGREEMENT x left join (select distinct AGREEMENT_HKEY from LNK_AGREEMENT_PARTY) k on k.AGREEMENT_HKEY = x.AGREEMENT_HKEY group by 1, 2
+union all
+select 'HUB_PARTY', x.record_source, count(*), count(k.PARTY_HKEY), round(100 * count(k.PARTY_HKEY) / nullif(count(*), 0), 2)
+  from HUB_PARTY x left join (select distinct PARTY_HKEY from LNK_AGREEMENT_PARTY) k on k.PARTY_HKEY = x.PARTY_HKEY group by 1, 2
+ order by 1, 2;
+-- H3. fan-out per leg key: how many party keys per agreement key and the reverse (information; check max_fan_out is plausible)
+select 'agreement -> party' as direction, count(*) as leg_keys, avg(n) as avg_fan_out, max(n) as max_fan_out
+  from (select AGREEMENT_HKEY, count(distinct PARTY_HKEY) as n from LNK_AGREEMENT_PARTY group by 1)
+union all
+select 'party -> agreement', count(*), avg(n), max(n)
+  from (select PARTY_HKEY, count(distinct AGREEMENT_HKEY) as n from LNK_AGREEMENT_PARTY group by 1);
+--     top 10 agreement keys by fan-out (to trace an implausible max)
+select x1.parent_bk as agreement_bk, count(distinct l.PARTY_HKEY) as party_keys
+  from LNK_AGREEMENT_PARTY l join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = l.AGREEMENT_HKEY
+ group by 1 order by 2 desc limit 10;
+-- H4. link system vs hub system of each leg: a link row from one system pointing at a hub key first loaded by the
+--     other system (information; expected only where the same business key exists in both systems)
+select l.record_source as link_system, x1.record_source as agreement_hub_system, x2.record_source as party_hub_system, count(*) as rows_
+  from LNK_AGREEMENT_PARTY l
+  left join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = l.AGREEMENT_HKEY
+  left join HUB_PARTY x2 on x2.PARTY_HKEY = l.PARTY_HKEY
+ group by 1, 2, 3 order by 1, 2, 3;
+-- H5. link row first seen before one of its hub keys (relation recorded before the key itself): 0 expected
+select count_if(l.load_datetime < x1.load_datetime) as before_agreement_hub,
+       count_if(l.load_datetime < x2.load_datetime) as before_party_hub
+  from LNK_AGREEMENT_PARTY l
+  join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = l.AGREEMENT_HKEY
+  join HUB_PARTY x2 on x2.PARTY_HKEY = l.PARTY_HKEY;
+-- H6. end to end: every business-key pair a stg2 source delivers is reachable via HUB_AGREEMENT -> LNK_AGREEMENT_PARTY -> HUB_PARTY;
+--     missing_pairs = 0 for each source (pairs whose leg keys are not in the hubs are counted in check 6 / 13)
+with lk as (
+  select distinct x1.parent_bk as bk1, x2.parent_bk as bk2
+    from LNK_AGREEMENT_PARTY l join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = l.AGREEMENT_HKEY join HUB_PARTY x2 on x2.PARTY_HKEY = l.PARTY_HKEY)
+select 'stg2_op_lnk__bjaz_intermediary__agreement_party' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OP_LNK__BJAZ_INTERMEDIARY__AGREEMENT_PARTY s
+  join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = s.AGREEMENT_HKEY
+  join HUB_PARTY x2 on x2.PARTY_HKEY = s.PARTY_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_ot_lnk__ba_trv_data_policy_dtls__agreement_party' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OT_LNK__BA_TRV_DATA_POLICY_DTLS__AGREEMENT_PARTY s
+  join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = s.AGREEMENT_HKEY
+  join HUB_PARTY x2 on x2.PARTY_HKEY = s.PARTY_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_ot_lnk__bjaz_trv_loader_log_table__agreement_party' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OT_LNK__BJAZ_TRV_LOADER_LOG_TABLE__AGREEMENT_PARTY s
+  join HUB_AGREEMENT x1 on x1.AGREEMENT_HKEY = s.AGREEMENT_HKEY
+  join HUB_PARTY x2 on x2.PARTY_HKEY = s.PARTY_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk;
 -- 14. incremental, BEFORE rerun: note the numbers
 select count(*) as rows_before, count(distinct AGREEMENT_PARTY_HKEY) as keys_before, max(dbt_run_ts) as last_run from LNK_AGREEMENT_PARTY;
 -- >>> now run:  dbt run --select lnk_agreement_party
@@ -153,6 +219,68 @@ select count_if(x1.DISTRIBUTION_CHANNEL_HKEY is null and l.dbt_run_ts >  hr.h1_l
   from LNK_CHANNEL_ORG_UNIT l cross join hr
   left join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = l.DISTRIBUTION_CHANNEL_HKEY
   left join HUB_ORG_UNIT x2 on x2.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY;
+-- ---- H. HUB -> LINK -> HUB (HUB_DISTRIBUTION_CHANNEL -> LNK_CHANNEL_ORG_UNIT -> HUB_ORG_UNIT) ------------------------------------------
+-- H1. business-key round trip: readable pairs, eyeball against the source (information)
+select l.record_source, x1.parent_bk as distribution_channel_bk, x2.parent_bk as org_unit_bk, l.load_datetime
+  from LNK_CHANNEL_ORG_UNIT l
+  join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = l.DISTRIBUTION_CHANNEL_HKEY
+  join HUB_ORG_UNIT x2 on x2.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY
+ limit 50;
+-- H2. hub coverage: share of each hub's keys that take part in the link, per system (information;
+--     a 0 or very low share for a system that should feed the link points to a key-format mismatch)
+select 'HUB_DISTRIBUTION_CHANNEL' as hub, x.record_source, count(*) as hub_keys, count(k.DISTRIBUTION_CHANNEL_HKEY) as keys_in_link,
+       round(100 * count(k.DISTRIBUTION_CHANNEL_HKEY) / nullif(count(*), 0), 2) as pct_in_link
+  from HUB_DISTRIBUTION_CHANNEL x left join (select distinct DISTRIBUTION_CHANNEL_HKEY from LNK_CHANNEL_ORG_UNIT) k on k.DISTRIBUTION_CHANNEL_HKEY = x.DISTRIBUTION_CHANNEL_HKEY group by 1, 2
+union all
+select 'HUB_ORG_UNIT', x.record_source, count(*), count(k.ORG_UNIT_HKEY), round(100 * count(k.ORG_UNIT_HKEY) / nullif(count(*), 0), 2)
+  from HUB_ORG_UNIT x left join (select distinct ORG_UNIT_HKEY from LNK_CHANNEL_ORG_UNIT) k on k.ORG_UNIT_HKEY = x.ORG_UNIT_HKEY group by 1, 2
+ order by 1, 2;
+-- H3. fan-out per leg key: how many org_unit keys per distribution_channel key and the reverse (information; check max_fan_out is plausible)
+select 'distribution_channel -> org_unit' as direction, count(*) as leg_keys, avg(n) as avg_fan_out, max(n) as max_fan_out
+  from (select DISTRIBUTION_CHANNEL_HKEY, count(distinct ORG_UNIT_HKEY) as n from LNK_CHANNEL_ORG_UNIT group by 1)
+union all
+select 'org_unit -> distribution_channel', count(*), avg(n), max(n)
+  from (select ORG_UNIT_HKEY, count(distinct DISTRIBUTION_CHANNEL_HKEY) as n from LNK_CHANNEL_ORG_UNIT group by 1);
+--     top 10 distribution_channel keys by fan-out (to trace an implausible max)
+select x1.parent_bk as distribution_channel_bk, count(distinct l.ORG_UNIT_HKEY) as org_unit_keys
+  from LNK_CHANNEL_ORG_UNIT l join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = l.DISTRIBUTION_CHANNEL_HKEY
+ group by 1 order by 2 desc limit 10;
+-- H4. link system vs hub system of each leg: a link row from one system pointing at a hub key first loaded by the
+--     other system (information; expected only where the same business key exists in both systems)
+select l.record_source as link_system, x1.record_source as distribution_channel_hub_system, x2.record_source as org_unit_hub_system, count(*) as rows_
+  from LNK_CHANNEL_ORG_UNIT l
+  left join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = l.DISTRIBUTION_CHANNEL_HKEY
+  left join HUB_ORG_UNIT x2 on x2.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY
+ group by 1, 2, 3 order by 1, 2, 3;
+-- H5. link row first seen before one of its hub keys (relation recorded before the key itself): 0 expected
+select count_if(l.load_datetime < x1.load_datetime) as before_distribution_channel_hub,
+       count_if(l.load_datetime < x2.load_datetime) as before_org_unit_hub
+  from LNK_CHANNEL_ORG_UNIT l
+  join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = l.DISTRIBUTION_CHANNEL_HKEY
+  join HUB_ORG_UNIT x2 on x2.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY;
+-- H6. end to end: every business-key pair a stg2 source delivers is reachable via HUB_DISTRIBUTION_CHANNEL -> LNK_CHANNEL_ORG_UNIT -> HUB_ORG_UNIT;
+--     missing_pairs = 0 for each source (pairs whose leg keys are not in the hubs are counted in check 6 / 13)
+with lk as (
+  select distinct x1.parent_bk as bk1, x2.parent_bk as bk2
+    from LNK_CHANNEL_ORG_UNIT l join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = l.DISTRIBUTION_CHANNEL_HKEY join HUB_ORG_UNIT x2 on x2.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY)
+select 'stg2_mp_lnk__pd_prop_sp_pv__channel_org_unit' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_MP_LNK__PD_PROP_SP_PV__CHANNEL_ORG_UNIT s
+  join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = s.DISTRIBUTION_CHANNEL_HKEY
+  join HUB_ORG_UNIT x2 on x2.ORG_UNIT_HKEY = s.ORG_UNIT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_mt_lnk__uwr_pol_polp_sp_pv__channel_org_unit' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_MT_LNK__UWR_POL_POLP_SP_PV__CHANNEL_ORG_UNIT s
+  join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = s.DISTRIBUTION_CHANNEL_HKEY
+  join HUB_ORG_UNIT x2 on x2.ORG_UNIT_HKEY = s.ORG_UNIT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_mt_lnk__uwr_qpd_polp_rl_pv__channel_org_unit' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_MT_LNK__UWR_QPD_POLP_RL_PV__CHANNEL_ORG_UNIT s
+  join HUB_DISTRIBUTION_CHANNEL x1 on x1.DISTRIBUTION_CHANNEL_HKEY = s.DISTRIBUTION_CHANNEL_HKEY
+  join HUB_ORG_UNIT x2 on x2.ORG_UNIT_HKEY = s.ORG_UNIT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk;
 -- 14. incremental, BEFORE rerun: note the numbers
 select count(*) as rows_before, count(distinct CHANNEL_ORG_UNIT_HKEY) as keys_before, max(dbt_run_ts) as last_run from LNK_CHANNEL_ORG_UNIT;
 -- >>> now run:  dbt run --select lnk_channel_org_unit
@@ -213,6 +341,56 @@ select count_if(x1.CLAIM_HKEY is null and l.dbt_run_ts >  hr.h1_last) as claim_h
   from LNK_CLAIM_RISK_OBJECT l cross join hr
   left join HUB_CLAIM x1 on x1.CLAIM_HKEY = l.CLAIM_HKEY
   left join HUB_RISK_OBJECT x2 on x2.RISK_OBJECT_HKEY = l.RISK_OBJECT_HKEY;
+-- ---- H. HUB -> LINK -> HUB (HUB_CLAIM -> LNK_CLAIM_RISK_OBJECT -> HUB_RISK_OBJECT) ------------------------------------------
+-- H1. business-key round trip: readable pairs, eyeball against the source (information)
+select l.record_source, x1.parent_bk as claim_bk, x2.parent_bk as risk_object_bk, l.load_datetime
+  from LNK_CLAIM_RISK_OBJECT l
+  join HUB_CLAIM x1 on x1.CLAIM_HKEY = l.CLAIM_HKEY
+  join HUB_RISK_OBJECT x2 on x2.RISK_OBJECT_HKEY = l.RISK_OBJECT_HKEY
+ limit 50;
+-- H2. hub coverage: share of each hub's keys that take part in the link, per system (information;
+--     a 0 or very low share for a system that should feed the link points to a key-format mismatch)
+select 'HUB_CLAIM' as hub, x.record_source, count(*) as hub_keys, count(k.CLAIM_HKEY) as keys_in_link,
+       round(100 * count(k.CLAIM_HKEY) / nullif(count(*), 0), 2) as pct_in_link
+  from HUB_CLAIM x left join (select distinct CLAIM_HKEY from LNK_CLAIM_RISK_OBJECT) k on k.CLAIM_HKEY = x.CLAIM_HKEY group by 1, 2
+union all
+select 'HUB_RISK_OBJECT', x.record_source, count(*), count(k.RISK_OBJECT_HKEY), round(100 * count(k.RISK_OBJECT_HKEY) / nullif(count(*), 0), 2)
+  from HUB_RISK_OBJECT x left join (select distinct RISK_OBJECT_HKEY from LNK_CLAIM_RISK_OBJECT) k on k.RISK_OBJECT_HKEY = x.RISK_OBJECT_HKEY group by 1, 2
+ order by 1, 2;
+-- H3. fan-out per leg key: how many risk_object keys per claim key and the reverse (information; check max_fan_out is plausible)
+select 'claim -> risk_object' as direction, count(*) as leg_keys, avg(n) as avg_fan_out, max(n) as max_fan_out
+  from (select CLAIM_HKEY, count(distinct RISK_OBJECT_HKEY) as n from LNK_CLAIM_RISK_OBJECT group by 1)
+union all
+select 'risk_object -> claim', count(*), avg(n), max(n)
+  from (select RISK_OBJECT_HKEY, count(distinct CLAIM_HKEY) as n from LNK_CLAIM_RISK_OBJECT group by 1);
+--     top 10 claim keys by fan-out (to trace an implausible max)
+select x1.parent_bk as claim_bk, count(distinct l.RISK_OBJECT_HKEY) as risk_object_keys
+  from LNK_CLAIM_RISK_OBJECT l join HUB_CLAIM x1 on x1.CLAIM_HKEY = l.CLAIM_HKEY
+ group by 1 order by 2 desc limit 10;
+-- H4. link system vs hub system of each leg: a link row from one system pointing at a hub key first loaded by the
+--     other system (information; expected only where the same business key exists in both systems)
+select l.record_source as link_system, x1.record_source as claim_hub_system, x2.record_source as risk_object_hub_system, count(*) as rows_
+  from LNK_CLAIM_RISK_OBJECT l
+  left join HUB_CLAIM x1 on x1.CLAIM_HKEY = l.CLAIM_HKEY
+  left join HUB_RISK_OBJECT x2 on x2.RISK_OBJECT_HKEY = l.RISK_OBJECT_HKEY
+ group by 1, 2, 3 order by 1, 2, 3;
+-- H5. link row first seen before one of its hub keys (relation recorded before the key itself): 0 expected
+select count_if(l.load_datetime < x1.load_datetime) as before_claim_hub,
+       count_if(l.load_datetime < x2.load_datetime) as before_risk_object_hub
+  from LNK_CLAIM_RISK_OBJECT l
+  join HUB_CLAIM x1 on x1.CLAIM_HKEY = l.CLAIM_HKEY
+  join HUB_RISK_OBJECT x2 on x2.RISK_OBJECT_HKEY = l.RISK_OBJECT_HKEY;
+-- H6. end to end: every business-key pair a stg2 source delivers is reachable via HUB_CLAIM -> LNK_CLAIM_RISK_OBJECT -> HUB_RISK_OBJECT;
+--     missing_pairs = 0 for each source (pairs whose leg keys are not in the hubs are counted in check 6 / 13)
+with lk as (
+  select distinct x1.parent_bk as bk1, x2.parent_bk as bk2
+    from LNK_CLAIM_RISK_OBJECT l join HUB_CLAIM x1 on x1.CLAIM_HKEY = l.CLAIM_HKEY join HUB_RISK_OBJECT x2 on x2.RISK_OBJECT_HKEY = l.RISK_OBJECT_HKEY)
+select 'stg2_op_lnk__clm_interested_parties__claim_risk_object' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OP_LNK__CLM_INTERESTED_PARTIES__CLAIM_RISK_OBJECT s
+  join HUB_CLAIM x1 on x1.CLAIM_HKEY = s.CLAIM_HKEY
+  join HUB_RISK_OBJECT x2 on x2.RISK_OBJECT_HKEY = s.RISK_OBJECT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk;
 -- 14. incremental, BEFORE rerun: note the numbers
 select count(*) as rows_before, count(distinct CLAIM_RISK_OBJECT_HKEY) as keys_before, max(dbt_run_ts) as last_run from LNK_CLAIM_RISK_OBJECT;
 -- >>> now run:  dbt run --select lnk_claim_risk_object
@@ -287,6 +465,68 @@ select count_if(x1.ORG_UNIT_HKEY is null and l.dbt_run_ts >  hr.h1_last) as org_
   from LNK_ORG_UNIT_LOCATION l cross join hr
   left join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY
   left join HUB_LOCATION x2 on x2.LOCATION_HKEY = l.LOCATION_HKEY;
+-- ---- H. HUB -> LINK -> HUB (HUB_ORG_UNIT -> LNK_ORG_UNIT_LOCATION -> HUB_LOCATION) ------------------------------------------
+-- H1. business-key round trip: readable pairs, eyeball against the source (information)
+select l.record_source, x1.parent_bk as org_unit_bk, x2.parent_bk as location_bk, l.load_datetime
+  from LNK_ORG_UNIT_LOCATION l
+  join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY
+  join HUB_LOCATION x2 on x2.LOCATION_HKEY = l.LOCATION_HKEY
+ limit 50;
+-- H2. hub coverage: share of each hub's keys that take part in the link, per system (information;
+--     a 0 or very low share for a system that should feed the link points to a key-format mismatch)
+select 'HUB_ORG_UNIT' as hub, x.record_source, count(*) as hub_keys, count(k.ORG_UNIT_HKEY) as keys_in_link,
+       round(100 * count(k.ORG_UNIT_HKEY) / nullif(count(*), 0), 2) as pct_in_link
+  from HUB_ORG_UNIT x left join (select distinct ORG_UNIT_HKEY from LNK_ORG_UNIT_LOCATION) k on k.ORG_UNIT_HKEY = x.ORG_UNIT_HKEY group by 1, 2
+union all
+select 'HUB_LOCATION', x.record_source, count(*), count(k.LOCATION_HKEY), round(100 * count(k.LOCATION_HKEY) / nullif(count(*), 0), 2)
+  from HUB_LOCATION x left join (select distinct LOCATION_HKEY from LNK_ORG_UNIT_LOCATION) k on k.LOCATION_HKEY = x.LOCATION_HKEY group by 1, 2
+ order by 1, 2;
+-- H3. fan-out per leg key: how many location keys per org_unit key and the reverse (information; check max_fan_out is plausible)
+select 'org_unit -> location' as direction, count(*) as leg_keys, avg(n) as avg_fan_out, max(n) as max_fan_out
+  from (select ORG_UNIT_HKEY, count(distinct LOCATION_HKEY) as n from LNK_ORG_UNIT_LOCATION group by 1)
+union all
+select 'location -> org_unit', count(*), avg(n), max(n)
+  from (select LOCATION_HKEY, count(distinct ORG_UNIT_HKEY) as n from LNK_ORG_UNIT_LOCATION group by 1);
+--     top 10 org_unit keys by fan-out (to trace an implausible max)
+select x1.parent_bk as org_unit_bk, count(distinct l.LOCATION_HKEY) as location_keys
+  from LNK_ORG_UNIT_LOCATION l join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY
+ group by 1 order by 2 desc limit 10;
+-- H4. link system vs hub system of each leg: a link row from one system pointing at a hub key first loaded by the
+--     other system (information; expected only where the same business key exists in both systems)
+select l.record_source as link_system, x1.record_source as org_unit_hub_system, x2.record_source as location_hub_system, count(*) as rows_
+  from LNK_ORG_UNIT_LOCATION l
+  left join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY
+  left join HUB_LOCATION x2 on x2.LOCATION_HKEY = l.LOCATION_HKEY
+ group by 1, 2, 3 order by 1, 2, 3;
+-- H5. link row first seen before one of its hub keys (relation recorded before the key itself): 0 expected
+select count_if(l.load_datetime < x1.load_datetime) as before_org_unit_hub,
+       count_if(l.load_datetime < x2.load_datetime) as before_location_hub
+  from LNK_ORG_UNIT_LOCATION l
+  join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY
+  join HUB_LOCATION x2 on x2.LOCATION_HKEY = l.LOCATION_HKEY;
+-- H6. end to end: every business-key pair a stg2 source delivers is reachable via HUB_ORG_UNIT -> LNK_ORG_UNIT_LOCATION -> HUB_LOCATION;
+--     missing_pairs = 0 for each source (pairs whose leg keys are not in the hubs are counted in check 6 / 13)
+with lk as (
+  select distinct x1.parent_bk as bk1, x2.parent_bk as bk2
+    from LNK_ORG_UNIT_LOCATION l join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = l.ORG_UNIT_HKEY join HUB_LOCATION x2 on x2.LOCATION_HKEY = l.LOCATION_HKEY)
+select 'stg2_mp_lnk__pd_prop_sp_pv__org_unit_location' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_MP_LNK__PD_PROP_SP_PV__ORG_UNIT_LOCATION s
+  join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = s.ORG_UNIT_HKEY
+  join HUB_LOCATION x2 on x2.LOCATION_HKEY = s.LOCATION_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_mt_lnk__uwr_pol_off_oa__org_unit_location' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_MT_LNK__UWR_POL_OFF_OA__ORG_UNIT_LOCATION s
+  join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = s.ORG_UNIT_HKEY
+  join HUB_LOCATION x2 on x2.LOCATION_HKEY = s.LOCATION_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_mt_lnk__uwr_pol_off_oa_address_prop_pv__org_unit_location' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_MT_LNK__UWR_POL_OFF_OA_ADDRESS_PROP_PV__ORG_UNIT_LOCATION s
+  join HUB_ORG_UNIT x1 on x1.ORG_UNIT_HKEY = s.ORG_UNIT_HKEY
+  join HUB_LOCATION x2 on x2.LOCATION_HKEY = s.LOCATION_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk;
 -- 14. incremental, BEFORE rerun: note the numbers
 select count(*) as rows_before, count(distinct ORG_UNIT_LOCATION_HKEY) as keys_before, max(dbt_run_ts) as last_run from LNK_ORG_UNIT_LOCATION;
 -- >>> now run:  dbt run --select lnk_org_unit_location
@@ -368,6 +608,74 @@ select count_if(x1.PARTY_HKEY is null and l.dbt_run_ts >  hr.h1_last) as party_h
   from LNK_PARTY_DOCUMENT l cross join hr
   left join HUB_PARTY x1 on x1.PARTY_HKEY = l.PARTY_HKEY
   left join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY;
+-- ---- H. HUB -> LINK -> HUB (HUB_PARTY -> LNK_PARTY_DOCUMENT -> HUB_DOCUMENT) ------------------------------------------
+-- H1. business-key round trip: readable pairs, eyeball against the source (information)
+select l.record_source, x1.parent_bk as party_bk, x2.parent_bk as document_bk, l.load_datetime
+  from LNK_PARTY_DOCUMENT l
+  join HUB_PARTY x1 on x1.PARTY_HKEY = l.PARTY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY
+ limit 50;
+-- H2. hub coverage: share of each hub's keys that take part in the link, per system (information;
+--     a 0 or very low share for a system that should feed the link points to a key-format mismatch)
+select 'HUB_PARTY' as hub, x.record_source, count(*) as hub_keys, count(k.PARTY_HKEY) as keys_in_link,
+       round(100 * count(k.PARTY_HKEY) / nullif(count(*), 0), 2) as pct_in_link
+  from HUB_PARTY x left join (select distinct PARTY_HKEY from LNK_PARTY_DOCUMENT) k on k.PARTY_HKEY = x.PARTY_HKEY group by 1, 2
+union all
+select 'HUB_DOCUMENT', x.record_source, count(*), count(k.DOCUMENT_HKEY), round(100 * count(k.DOCUMENT_HKEY) / nullif(count(*), 0), 2)
+  from HUB_DOCUMENT x left join (select distinct DOCUMENT_HKEY from LNK_PARTY_DOCUMENT) k on k.DOCUMENT_HKEY = x.DOCUMENT_HKEY group by 1, 2
+ order by 1, 2;
+-- H3. fan-out per leg key: how many document keys per party key and the reverse (information; check max_fan_out is plausible)
+select 'party -> document' as direction, count(*) as leg_keys, avg(n) as avg_fan_out, max(n) as max_fan_out
+  from (select PARTY_HKEY, count(distinct DOCUMENT_HKEY) as n from LNK_PARTY_DOCUMENT group by 1)
+union all
+select 'document -> party', count(*), avg(n), max(n)
+  from (select DOCUMENT_HKEY, count(distinct PARTY_HKEY) as n from LNK_PARTY_DOCUMENT group by 1);
+--     top 10 party keys by fan-out (to trace an implausible max)
+select x1.parent_bk as party_bk, count(distinct l.DOCUMENT_HKEY) as document_keys
+  from LNK_PARTY_DOCUMENT l join HUB_PARTY x1 on x1.PARTY_HKEY = l.PARTY_HKEY
+ group by 1 order by 2 desc limit 10;
+-- H4. link system vs hub system of each leg: a link row from one system pointing at a hub key first loaded by the
+--     other system (information; expected only where the same business key exists in both systems)
+select l.record_source as link_system, x1.record_source as party_hub_system, x2.record_source as document_hub_system, count(*) as rows_
+  from LNK_PARTY_DOCUMENT l
+  left join HUB_PARTY x1 on x1.PARTY_HKEY = l.PARTY_HKEY
+  left join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY
+ group by 1, 2, 3 order by 1, 2, 3;
+-- H5. link row first seen before one of its hub keys (relation recorded before the key itself): 0 expected
+select count_if(l.load_datetime < x1.load_datetime) as before_party_hub,
+       count_if(l.load_datetime < x2.load_datetime) as before_document_hub
+  from LNK_PARTY_DOCUMENT l
+  join HUB_PARTY x1 on x1.PARTY_HKEY = l.PARTY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY;
+-- H6. end to end: every business-key pair a stg2 source delivers is reachable via HUB_PARTY -> LNK_PARTY_DOCUMENT -> HUB_DOCUMENT;
+--     missing_pairs = 0 for each source (pairs whose leg keys are not in the hubs are counted in check 6 / 13)
+with lk as (
+  select distinct x1.parent_bk as bk1, x2.parent_bk as bk2
+    from LNK_PARTY_DOCUMENT l join HUB_PARTY x1 on x1.PARTY_HKEY = l.PARTY_HKEY join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY)
+select 'stg2_op_lnk__bjaz_t_kyc_ocr__party_document' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_OCR__PARTY_DOCUMENT s
+  join HUB_PARTY x1 on x1.PARTY_HKEY = s.PARTY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = s.DOCUMENT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_op_lnk__bjaz_t_kyc_poa_document__party_document' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_POA_DOCUMENT__PARTY_DOCUMENT s
+  join HUB_PARTY x1 on x1.PARTY_HKEY = s.PARTY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = s.DOCUMENT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_op_lnk__bjaz_t_kyc_poi_document__party_document' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_POI_DOCUMENT__PARTY_DOCUMENT s
+  join HUB_PARTY x1 on x1.PARTY_HKEY = s.PARTY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = s.DOCUMENT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_mt_lnk__uwr_qpd__party_document' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_MT_LNK__UWR_QPD__PARTY_DOCUMENT s
+  join HUB_PARTY x1 on x1.PARTY_HKEY = s.PARTY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = s.DOCUMENT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk;
 -- 14. incremental, BEFORE rerun: note the numbers
 select count(*) as rows_before, count(distinct PARTY_DOCUMENT_HKEY) as keys_before, max(dbt_run_ts) as last_run from LNK_PARTY_DOCUMENT;
 -- >>> now run:  dbt run --select lnk_party_document
@@ -442,6 +750,68 @@ select count_if(x1.POLICY_HKEY is null and l.dbt_run_ts >  hr.h1_last) as policy
   from LNK_POLICY_DOCUMENT l cross join hr
   left join HUB_POLICY x1 on x1.POLICY_HKEY = l.POLICY_HKEY
   left join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY;
+-- ---- H. HUB -> LINK -> HUB (HUB_POLICY -> LNK_POLICY_DOCUMENT -> HUB_DOCUMENT) ------------------------------------------
+-- H1. business-key round trip: readable pairs, eyeball against the source (information)
+select l.record_source, x1.parent_bk as policy_bk, x2.parent_bk as document_bk, l.load_datetime
+  from LNK_POLICY_DOCUMENT l
+  join HUB_POLICY x1 on x1.POLICY_HKEY = l.POLICY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY
+ limit 50;
+-- H2. hub coverage: share of each hub's keys that take part in the link, per system (information;
+--     a 0 or very low share for a system that should feed the link points to a key-format mismatch)
+select 'HUB_POLICY' as hub, x.record_source, count(*) as hub_keys, count(k.POLICY_HKEY) as keys_in_link,
+       round(100 * count(k.POLICY_HKEY) / nullif(count(*), 0), 2) as pct_in_link
+  from HUB_POLICY x left join (select distinct POLICY_HKEY from LNK_POLICY_DOCUMENT) k on k.POLICY_HKEY = x.POLICY_HKEY group by 1, 2
+union all
+select 'HUB_DOCUMENT', x.record_source, count(*), count(k.DOCUMENT_HKEY), round(100 * count(k.DOCUMENT_HKEY) / nullif(count(*), 0), 2)
+  from HUB_DOCUMENT x left join (select distinct DOCUMENT_HKEY from LNK_POLICY_DOCUMENT) k on k.DOCUMENT_HKEY = x.DOCUMENT_HKEY group by 1, 2
+ order by 1, 2;
+-- H3. fan-out per leg key: how many document keys per policy key and the reverse (information; check max_fan_out is plausible)
+select 'policy -> document' as direction, count(*) as leg_keys, avg(n) as avg_fan_out, max(n) as max_fan_out
+  from (select POLICY_HKEY, count(distinct DOCUMENT_HKEY) as n from LNK_POLICY_DOCUMENT group by 1)
+union all
+select 'document -> policy', count(*), avg(n), max(n)
+  from (select DOCUMENT_HKEY, count(distinct POLICY_HKEY) as n from LNK_POLICY_DOCUMENT group by 1);
+--     top 10 policy keys by fan-out (to trace an implausible max)
+select x1.parent_bk as policy_bk, count(distinct l.DOCUMENT_HKEY) as document_keys
+  from LNK_POLICY_DOCUMENT l join HUB_POLICY x1 on x1.POLICY_HKEY = l.POLICY_HKEY
+ group by 1 order by 2 desc limit 10;
+-- H4. link system vs hub system of each leg: a link row from one system pointing at a hub key first loaded by the
+--     other system (information; expected only where the same business key exists in both systems)
+select l.record_source as link_system, x1.record_source as policy_hub_system, x2.record_source as document_hub_system, count(*) as rows_
+  from LNK_POLICY_DOCUMENT l
+  left join HUB_POLICY x1 on x1.POLICY_HKEY = l.POLICY_HKEY
+  left join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY
+ group by 1, 2, 3 order by 1, 2, 3;
+-- H5. link row first seen before one of its hub keys (relation recorded before the key itself): 0 expected
+select count_if(l.load_datetime < x1.load_datetime) as before_policy_hub,
+       count_if(l.load_datetime < x2.load_datetime) as before_document_hub
+  from LNK_POLICY_DOCUMENT l
+  join HUB_POLICY x1 on x1.POLICY_HKEY = l.POLICY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY;
+-- H6. end to end: every business-key pair a stg2 source delivers is reachable via HUB_POLICY -> LNK_POLICY_DOCUMENT -> HUB_DOCUMENT;
+--     missing_pairs = 0 for each source (pairs whose leg keys are not in the hubs are counted in check 6 / 13)
+with lk as (
+  select distinct x1.parent_bk as bk1, x2.parent_bk as bk2
+    from LNK_POLICY_DOCUMENT l join HUB_POLICY x1 on x1.POLICY_HKEY = l.POLICY_HKEY join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = l.DOCUMENT_HKEY)
+select 'stg2_op_lnk__bjaz_t_kyc_ocr__policy_document' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_OCR__POLICY_DOCUMENT s
+  join HUB_POLICY x1 on x1.POLICY_HKEY = s.POLICY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = s.DOCUMENT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_op_lnk__bjaz_t_kyc_poa_document__policy_document' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_POA_DOCUMENT__POLICY_DOCUMENT s
+  join HUB_POLICY x1 on x1.POLICY_HKEY = s.POLICY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = s.DOCUMENT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk union all
+select 'stg2_op_lnk__bjaz_t_kyc_poi_document__policy_document' as stg2, count(distinct x1.parent_bk, x2.parent_bk) as stg2_pairs,
+       count(distinct case when lk.bk1 is null then x1.parent_bk || '|' || x2.parent_bk end) as missing_pairs
+  from INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_POI_DOCUMENT__POLICY_DOCUMENT s
+  join HUB_POLICY x1 on x1.POLICY_HKEY = s.POLICY_HKEY
+  join HUB_DOCUMENT x2 on x2.DOCUMENT_HKEY = s.DOCUMENT_HKEY
+  left join lk on lk.bk1 = x1.parent_bk and lk.bk2 = x2.parent_bk;
 -- 14. incremental, BEFORE rerun: note the numbers
 select count(*) as rows_before, count(distinct POLICY_DOCUMENT_HKEY) as keys_before, max(dbt_run_ts) as last_run from LNK_POLICY_DOCUMENT;
 -- >>> now run:  dbt run --select lnk_policy_document
