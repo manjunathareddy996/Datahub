@@ -2358,3 +2358,4 @@ CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_PK_CHECK('sat_aug_risk_travel_co
 -- C3. orphan check: PASS
 CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_ORPHAN_CHECK('sat_aug_risk_travel_cover_terms');
 
+
