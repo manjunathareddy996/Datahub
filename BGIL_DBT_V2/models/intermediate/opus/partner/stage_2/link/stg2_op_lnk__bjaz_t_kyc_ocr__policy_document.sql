@@ -2,17 +2,19 @@
 -- stg2 for LNK_POLICY_DOCUMENT: old stg2_link_bjaz_t_kyc_ocr__policy_document (opus_partner)
 -- Hub-key and link-key expressions copied from the old build (resolved down to this source).
 -- A NULL key hashes to NULL and automate_dv.link drops the row.
+-- Policy leg: KYC policy number (FIELD_VALUE, FIELD_TYPE like 'POLICY%') resolved to OCP_POLICY_BASES.CONTRACT_ID
+-- (TOP_INDICATOR = 'Y') in stage_kyc_policy__bjaz_t_kyc_ocr, the same key HUB_POLICY is built on. NULL contract -> NULL key -> row dropped.
 {%- set yaml_metadata -%}
-source_model: 'stg_op__bjaz_t_kyc_ocr'
+source_model: 'stage_kyc_policy__bjaz_t_kyc_ocr'
 hashed_columns:
   POLICY_HKEY: 'POLICY_NK'
   DOCUMENT_HKEY: 'DOCUMENT_NK'
   POLICY_DOCUMENT_HKEY: 'POLICY_DOCUMENT_NK'
 derived_columns:
   DBT_RUN_TS: "{{ dbt_run_ts() }}"
-  POLICY_NK: "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+  POLICY_NK: "'HUB_POLICY|' || contract_id"
   DOCUMENT_NK: "'HUB_DOCUMENT|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
-  POLICY_DOCUMENT_NK: "'LNK_POLICY_DOCUMENT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
+  POLICY_DOCUMENT_NK: "'LNK_POLICY_DOCUMENT|' || contract_id || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
   LOAD_DATETIME: "INC_JOB_UPDATED_AT"
   RECORD_SOURCE: '!OPUS'
 {%- endset -%}
