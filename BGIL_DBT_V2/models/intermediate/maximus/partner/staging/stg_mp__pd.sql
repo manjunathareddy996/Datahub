@@ -6,7 +6,7 @@ with source as (
 
     select
     upper(nullif(trim(to_varchar("BUSINESS_NAME")), '')) as business_name,
-    BAGIC_PREPROD_CURATED_DB.UTILS.STD_DATE(nullif(trim(to_varchar("DATE_OF_BIRTH")), '')) as date_of_birth,
+    try_to_timestamp(nullif(trim(to_varchar("DATE_OF_BIRTH")), ''), 'DD-MM-YYYY') as date_of_birth,
     upper(nullif(trim(to_varchar("FIRST_NAME")), '')) as first_name,
     nullif(trim(to_varchar("GENDER")), '') as gender,
     upper(nullif(trim(to_varchar("LAST_NAME")), '')) as last_name,

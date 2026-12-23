@@ -249,7 +249,7 @@ with source as (
     try_to_number(to_varchar("C_SECTION_RATE")) as c_section_rate,
     {{ parse_ts('"DATE_OF_ACCEPTANCE_OF_RESIGNATION"') }} as date_of_acceptance_of_resignation,
     nullif(trim(to_varchar("DATE_OF_ASSESSMENT")), '') as date_of_assessment,
-    BAGIC_PREPROD_CURATED_DB.UTILS.STD_DATE(nullif(trim(to_varchar("DATE_OF_BIRTH")), '')) as date_of_birth,
+    try_to_timestamp(nullif(trim(to_varchar("DATE_OF_BIRTH")), ''), 'DD-MM-YYYY') as date_of_birth,
     nullif(trim(to_varchar("DATE_OF_BLACKLISTING")), '') as date_of_blacklisting,
     nullif(trim(to_varchar("DATE_OF_DEATH")), '') as date_of_death,
     nullif(trim(to_varchar("DATE_OF_EXPIRY")), '') as date_of_expiry,
