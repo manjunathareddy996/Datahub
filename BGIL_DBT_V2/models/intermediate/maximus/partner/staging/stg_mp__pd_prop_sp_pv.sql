@@ -1,4 +1,4 @@
-​{{ config(materialized='view') }}
+{{ config(materialized='view') }}
 
 -- MAXIMUS PARTNER layer-1 cast for BUSINESS_PARTNERS_VW_DATA_PARTY_DETAIL_PARTY_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW.
 
