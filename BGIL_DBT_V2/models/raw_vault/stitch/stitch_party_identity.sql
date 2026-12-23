@@ -14,6 +14,7 @@
 --     is versioned on its own. PARTY_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
+--   * DATE_OF_BIRTH is a DATE: each source value goes through parse_ts (text or timestamp; unparseable -> NULL), then ::date.
 {%- set payload = [
     'AGE',
     'BENEFICIARYNAMELIST',
@@ -68,7 +69,11 @@ src_{{ loop.index }} as (
         PARTY_HKEY,
         '{{ s.system }}' as SOURCE_SYSTEM,
         {%- for c in payload %}
-        {%- if c in s.columns %}
+        {%- if c == 'DATE_OF_BIRTH' and c in s.columns %}
+        ({{ parse_ts(c) }})::date as {{ c }},
+        {%- elif c == 'DATE_OF_BIRTH' %}
+        cast(null as date) as {{ c }},
+        {%- elif c in s.columns %}
         {{ c }},
         {%- else %}
         cast(null as varchar) as {{ c }},
