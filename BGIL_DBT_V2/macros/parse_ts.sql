@@ -1,4 +1,4 @@
-{#- parse_ts(col): source column (VARCHAR date text) -> timestamp_ntz. Handles DD/MM/YYYY HH24:MI:SS, DD/MM/YYYY and DD-MON-YY,
+{#- parse_ts(col): source column (VARCHAR date text) -> timestamp_ntz. Handles DD/MM/YYYY HH24:MI:SS, DD/MM/YYYY, DD-MM-YYYY and DD-MON-YY,
     then falls back to the default parse for ISO / native values. Unparseable values become NULL.
     The explicit DD/MM formats must stay ahead of the default parse, which would read 01/02/2026 as MM/DD.
     Usage: {{ parse_ts('"PAYMENTDUEDATE"') }} -#}
@@ -7,6 +7,7 @@
 coalesce(
         try_to_timestamp({{ v }}, 'DD/MM/YYYY HH24:MI:SS'),
         try_to_timestamp({{ v }}, 'DD/MM/YYYY'),
+        try_to_timestamp({{ v }}, 'DD-MM-YYYY'),
         try_to_timestamp({{ v }}, 'DD-MON-YY'),
         try_to_timestamp({{ v }})
     )
