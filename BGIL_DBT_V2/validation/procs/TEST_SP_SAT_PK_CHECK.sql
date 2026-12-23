@@ -31,6 +31,7 @@ DECLARE
     s_ddl     VARCHAR;
     src_tbl   VARCHAR;
     src_col   VARCHAR;
+    src_feeder VARCHAR;
     err       VARCHAR;
     qid       VARCHAR;
     res       RESULTSET;
@@ -110,9 +111,15 @@ BEGIN
         stg2    := leg.STG2_MODEL;
         BEGIN
             SELECT GET_DDL(''VIEW'', :db || ''.INTERMEDIATE.'' || :stg2) INTO :stg2_ddl;
-            stg2_src := UPPER(REGEXP_SUBSTR(stg2_ddl, ''INTERMEDIATE\\\\.((STG|RESOLVED|STITCH|UNPIVOT)[A-Z0-9_]*)'', 1, 1, ''ie'', 1));
- 
-            IF (STARTSWITH(stg2_src, ''STITCH_'')) THEN
+            -- feeder = first model the stg2 reads: stg1 (STG_), resolver (RESOLVED_), stitch (STITCH_), unpivot (UNPIVOT_ / UP_),
+            -- KYC / policy stage (STAGE_), resolver (RES_). STG2_ itself is excluded.
+            stg2_src := UPPER(REGEXP_SUBSTR(stg2_ddl, ''INTERMEDIATE\\\\.((STG_|RESOLVED_|STITCH_|UNPIVOT_|UP_|STAGE_|RES_)[A-Z0-9_]*)'', 1, 1, ''ie'', 1));
+            IF (stg2_src IS NULL) THEN
+                fid := fid + 1;
+                INSERT INTO BAGIC_PREPROD_CURATED_DB.UTILS.SNC_FEED
+                VALUES (:fid, :sys, :lob_sat, :stg2, NULL, NULL, NULL, NULL, NULL,
+                        ''FEEDER MODEL NOT FOUND IN THE STG2 VIEW DDL'');
+            ELSEIF (STARTSWITH(stg2_src, ''STITCH_'')) THEN
                 -- b) lob stitch: one "<key expr> as parent_bk" per feeder; feeder = first "from db.schema.model" after it.
                 --    Key expr = text between the last "select" and "as parent_bk" (found by reversing the chunk).
                 ls_name := stg2_src;
@@ -209,8 +216,9 @@ BEGIN
     -- 5. Key column -> raw source table.column (from the stg1 DDL; a resolver reads its stg1)
     ------------------------------------------------------------------------------------------
     FOR kc IN kcols DO
-        fid    := kc.FID;
-        feeder := REGEXP_REPLACE(kc.FEEDER_MODEL, ''^RESOLVED_'', ''STG_'');
+        fid        := kc.FID;
+        src_feeder := kc.FEEDER_MODEL;
+        feeder     := REGEXP_REPLACE(src_feeder, ''^RESOLVED_'', ''STG_'');
         tok    := kc.KEY_COLUMN;
         BEGIN
             SELECT GET_DDL(''VIEW'', :db || ''.INTERMEDIATE.'' || :feeder) INTO :s_ddl;
@@ -218,8 +226,11 @@ BEGIN
             src_tbl := UPPER(REGEXP_SUBSTR(s_ddl, ''\\\\sfrom\\\\s+([A-Za-z0-9_$"]+\\\\.[A-Za-z0-9_$"]+\\\\.[A-Za-z0-9_$"]+)'', 1, 1, ''ie'', 1));
             UPDATE BAGIC_PREPROD_CURATED_DB.UTILS.SNC_KEYCOL
                SET SOURCE_TABLE = :src_tbl,
-                   SOURCE_COLUMN = COALESCE(:src_col, IFF(STARTSWITH(:tok, ''W'') AND REGEXP_LIKE(:tok, ''W[0-9]+_.*''),
-                                                         ''(resolver walk column, joined from parent table)'', NULL))
+                   SOURCE_COLUMN = COALESCE(:src_col,
+                                            IFF(STARTSWITH(:tok, ''W'') AND REGEXP_LIKE(:tok, ''W[0-9]+_.*''),
+                                                ''(resolver walk column, joined from parent table)'', NULL),
+                                            IFF(REGEXP_LIKE(:src_feeder, ''^(UP_|UNPIVOT_).*''),
+                                                ''(unpivot column, built in '' || :src_feeder || '')'', NULL))
              WHERE FID = :fid AND KEY_COLUMN = :tok;
         EXCEPTION WHEN OTHER THEN
             NULL;
