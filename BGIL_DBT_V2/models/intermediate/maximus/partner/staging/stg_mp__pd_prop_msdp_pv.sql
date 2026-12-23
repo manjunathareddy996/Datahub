@@ -47,7 +47,7 @@ with source as (
     upper(nullif(trim(to_varchar("LAST_NAME")), '')) as last_name,
     nullif(trim(to_varchar("LIABILITY")), '') as liability,
     try_to_number(to_varchar("MANDATE_AMOUNT")) as mandate_amount,
-    nullif(trim(to_varchar("MANDATE_REGISTERED_ON")), '') as mandate_registered_on,
+    {{ parse_ts('"MANDATE_REGISTERED_ON"') }} as mandate_registered_on,
     nullif(trim(to_varchar("MANDATE_TYPE")), '') as mandate_type,
     nullif(trim(to_varchar("MARINE_CARGO")), '') as marine_cargo,
     nullif(trim(to_varchar("MARINE_HULL")), '') as marine_hull,
