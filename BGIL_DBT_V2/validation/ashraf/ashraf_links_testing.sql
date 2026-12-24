@@ -589,3 +589,393 @@ select count(*) as new_rows from lnk_risk_object_party where dbt_run_ts = (selec
 select RISK_OBJECT_PARTY_HKEY, count(*) from lnk_risk_object_party group by 1 having count(*) > 1;
 -- D4. total rows and keys after the rerun (compare with D1; should be same if source unchanged)
 select count(*) as rows_after, count(distinct RISK_OBJECT_PARTY_HKEY) as keys_after from lnk_risk_object_party;
+
+
+-- #################################################################################################
+-- ## 08. lnk_policy_coverage_risk
+-- #################################################################################################
+--   PK         : POLICY_COVERAGE_RISK_HKEY
+--   FK1        : POLICY_HKEY       → HUB_POLICY       (hub PK: POLICY_HKEY)
+--   FK2        : COVERAGE_HKEY     → HUB_COVERAGE     (hub PK: COVERAGE_HKEY)
+--   FK3        : RISK_OBJECT_HKEY  → HUB_RISK_OBJECT  (hub PK: RISK_OBJECT_HKEY)
+--   Systems    : OPUS (Travel) + MAXIMUS (Travel)
+--   LOBs       : Opus Travel, Maximus Travel
+--   Incremental: YES
+--
+-- >>> RESULT SUMMARY (fill in, then copy to the tracker comments)
+--   lnk_policy_coverage_risk
+--   A. Systems loaded                   : 
+--   B1. Duplicate link key              : 
+--   B2. FK1 null (POLICY_HKEY)          : 
+--   B3. FK2 null (COVERAGE_HKEY)        : 
+--   B4. FK3 null (RISK_OBJECT_HKEY)     : 
+--   C1. FK1 orphan → HUB_POLICY         : 
+--   C2. FK2 orphan → HUB_COVERAGE       : 
+--   C3. FK3 orphan → HUB_RISK_OBJECT    : 
+--   C4. PK check (proc)                 : 
+--   D.  Incremental                     : 
+--   OVERALL (PASS / FAIL)               : 
+--   Remarks                             : 
+--
+-- ---- A. DATA PREVIEW AND SYSTEMS ------------------------------------------------------------
+select * from lnk_policy_coverage_risk limit 100;
+-- A. systems loaded: OPUS / MAXIMUS
+select record_source, count(*) as rows_, count(distinct POLICY_COVERAGE_RISK_HKEY) as link_keys from lnk_policy_coverage_risk group by 1;
+-- ---- B. DUPLICATE AND FK-NULL CHECKS --------------------------------------------------------
+-- B1. duplicate link key: 0 rows expected
+select POLICY_COVERAGE_RISK_HKEY, count(*) from lnk_policy_coverage_risk group by 1 having count(*) > 1;
+-- B2. FK1 null — POLICY_HKEY should never be null
+select record_source, count(*) as null_policy_hkey from lnk_policy_coverage_risk where POLICY_HKEY is null group by 1;
+-- B3. FK2 null — COVERAGE_HKEY should never be null
+select record_source, count(*) as null_coverage_hkey from lnk_policy_coverage_risk where COVERAGE_HKEY is null group by 1;
+-- B4. FK3 null — RISK_OBJECT_HKEY should never be null
+select record_source, count(*) as null_risk_object_hkey from lnk_policy_coverage_risk where RISK_OBJECT_HKEY is null group by 1;
+-- ---- C. REFERENTIAL INTEGRITY (FK → parent hub) ---------------------------------------------
+-- C1. FK1 orphan check: every POLICY_HKEY must exist in HUB_POLICY; 0 orphan rows expected
+select l.POLICY_COVERAGE_RISK_HKEY, l.POLICY_HKEY, l.record_source
+from lnk_policy_coverage_risk l
+left join hub_policy h on l.POLICY_HKEY = h.POLICY_HKEY
+where h.POLICY_HKEY is null limit 100;
+-- C1 count: 0 expected
+select count(*) as orphan_policy_count from lnk_policy_coverage_risk l left join hub_policy h on l.POLICY_HKEY = h.POLICY_HKEY where h.POLICY_HKEY is null;
+-- C2. FK2 orphan check: every COVERAGE_HKEY must exist in HUB_COVERAGE; 0 orphan rows expected
+select l.POLICY_COVERAGE_RISK_HKEY, l.COVERAGE_HKEY, l.record_source
+from lnk_policy_coverage_risk l
+left join hub_coverage h on l.COVERAGE_HKEY = h.COVERAGE_HKEY
+where h.COVERAGE_HKEY is null limit 100;
+-- C2 count: 0 expected
+select count(*) as orphan_coverage_count from lnk_policy_coverage_risk l left join hub_coverage h on l.COVERAGE_HKEY = h.COVERAGE_HKEY where h.COVERAGE_HKEY is null;
+-- C3. FK3 orphan check: every RISK_OBJECT_HKEY must exist in HUB_RISK_OBJECT; 0 orphan rows expected
+select l.POLICY_COVERAGE_RISK_HKEY, l.RISK_OBJECT_HKEY, l.record_source
+from lnk_policy_coverage_risk l
+left join hub_risk_object h on l.RISK_OBJECT_HKEY = h.RISK_OBJECT_HKEY
+where h.RISK_OBJECT_HKEY is null limit 100;
+-- C3 count: 0 expected
+select count(*) as orphan_risk_object_count from lnk_policy_coverage_risk l left join hub_risk_object h on l.RISK_OBJECT_HKEY = h.RISK_OBJECT_HKEY where h.RISK_OBJECT_HKEY is null;
+-- C4. PK check (procedure): PASS
+CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_PK_CHECK('lnk_policy_coverage_risk');
+-- ---- D. INCREMENTAL CHECK -------------------------------------------------------------------
+-- D1. BEFORE the rerun: note the numbers
+select count(*) as rows_before, count(distinct POLICY_COVERAGE_RISK_HKEY) as keys_before, max(dbt_run_ts) as last_run from lnk_policy_coverage_risk;
+-- >>> now run:  dbt run --select lnk_policy_coverage_risk
+-- D2. AFTER the rerun: new_rows = 0 if the source did not change
+select count(*) as new_rows from lnk_policy_coverage_risk where dbt_run_ts = (select max(dbt_run_ts) from lnk_policy_coverage_risk);
+-- D3. duplicate keys after the rerun: 0 rows expected
+select POLICY_COVERAGE_RISK_HKEY, count(*) from lnk_policy_coverage_risk group by 1 having count(*) > 1;
+-- D4. total rows and keys after the rerun (compare with D1; should be same if source unchanged)
+select count(*) as rows_after, count(distinct POLICY_COVERAGE_RISK_HKEY) as keys_after from lnk_policy_coverage_risk;
+
+
+-- #################################################################################################
+-- ## 09. lnk_proposal_assessment
+-- #################################################################################################
+--   PK         : PROPOSAL_ASSESSMENT_HKEY
+--   FK1        : PROPOSAL_HKEY    → HUB_PROPOSAL    (hub PK: PROPOSAL_HKEY)
+--   FK2        : ASSESSMENT_HKEY  → HUB_ASSESSMENT  (hub PK: ASSESSMENT_HKEY)
+--   Systems    : OPUS (Travel)
+--   LOBs       : Opus Travel
+--   Incremental: YES
+--
+-- >>> RESULT SUMMARY (fill in, then copy to the tracker comments)
+--   lnk_proposal_assessment
+--   A. Systems loaded                 : 
+--   B1. Duplicate link key            : 
+--   B2. FK1 null (PROPOSAL_HKEY)      : 
+--   B3. FK2 null (ASSESSMENT_HKEY)    : 
+--   C1. FK1 orphan → HUB_PROPOSAL     : 
+--   C2. FK2 orphan → HUB_ASSESSMENT   : 
+--   C3. PK check (proc)               : 
+--   D.  Incremental                   : 
+--   OVERALL (PASS / FAIL)             : 
+--   Remarks                           : 
+--
+-- ---- A. DATA PREVIEW AND SYSTEMS ------------------------------------------------------------
+select * from lnk_proposal_assessment limit 100;
+-- A. systems loaded: OPUS
+select record_source, count(*) as rows_, count(distinct PROPOSAL_ASSESSMENT_HKEY) as link_keys from lnk_proposal_assessment group by 1;
+-- ---- B. DUPLICATE AND FK-NULL CHECKS --------------------------------------------------------
+-- B1. duplicate link key: 0 rows expected
+select PROPOSAL_ASSESSMENT_HKEY, count(*) from lnk_proposal_assessment group by 1 having count(*) > 1;
+-- B2. FK1 null — PROPOSAL_HKEY should never be null
+select record_source, count(*) as null_proposal_hkey from lnk_proposal_assessment where PROPOSAL_HKEY is null group by 1;
+-- B3. FK2 null — ASSESSMENT_HKEY should never be null
+select record_source, count(*) as null_assessment_hkey from lnk_proposal_assessment where ASSESSMENT_HKEY is null group by 1;
+-- ---- C. REFERENTIAL INTEGRITY (FK → parent hub) ---------------------------------------------
+-- C1. FK1 orphan check: every PROPOSAL_HKEY must exist in HUB_PROPOSAL; 0 orphan rows expected
+select l.PROPOSAL_ASSESSMENT_HKEY, l.PROPOSAL_HKEY, l.record_source
+from lnk_proposal_assessment l
+left join hub_proposal h on l.PROPOSAL_HKEY = h.PROPOSAL_HKEY
+where h.PROPOSAL_HKEY is null limit 100;
+-- C1 count: 0 expected
+select count(*) as orphan_proposal_count from lnk_proposal_assessment l left join hub_proposal h on l.PROPOSAL_HKEY = h.PROPOSAL_HKEY where h.PROPOSAL_HKEY is null;
+-- C2. FK2 orphan check: every ASSESSMENT_HKEY must exist in HUB_ASSESSMENT; 0 orphan rows expected
+select l.PROPOSAL_ASSESSMENT_HKEY, l.ASSESSMENT_HKEY, l.record_source
+from lnk_proposal_assessment l
+left join hub_assessment h on l.ASSESSMENT_HKEY = h.ASSESSMENT_HKEY
+where h.ASSESSMENT_HKEY is null limit 100;
+-- C2 count: 0 expected
+select count(*) as orphan_assessment_count from lnk_proposal_assessment l left join hub_assessment h on l.ASSESSMENT_HKEY = h.ASSESSMENT_HKEY where h.ASSESSMENT_HKEY is null;
+-- C3. PK check (procedure): PASS
+CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_PK_CHECK('lnk_proposal_assessment');
+-- ---- D. INCREMENTAL CHECK -------------------------------------------------------------------
+-- D1. BEFORE the rerun: note the numbers
+select count(*) as rows_before, count(distinct PROPOSAL_ASSESSMENT_HKEY) as keys_before, max(dbt_run_ts) as last_run from lnk_proposal_assessment;
+-- >>> now run:  dbt run --select lnk_proposal_assessment
+-- D2. AFTER the rerun: new_rows = 0 if the source did not change
+select count(*) as new_rows from lnk_proposal_assessment where dbt_run_ts = (select max(dbt_run_ts) from lnk_proposal_assessment);
+-- D3. duplicate keys after the rerun: 0 rows expected
+select PROPOSAL_ASSESSMENT_HKEY, count(*) from lnk_proposal_assessment group by 1 having count(*) > 1;
+-- D4. total rows and keys after the rerun (compare with D1; should be same if source unchanged)
+select count(*) as rows_after, count(distinct PROPOSAL_ASSESSMENT_HKEY) as keys_after from lnk_proposal_assessment;
+
+
+-- #################################################################################################
+-- ## 10. lnk_proposal_party
+-- #################################################################################################
+--   PK         : PROPOSAL_PARTY_HKEY
+--   FK1        : PROPOSAL_HKEY  → HUB_PROPOSAL  (hub PK: PROPOSAL_HKEY)
+--   FK2        : PARTY_HKEY     → HUB_PARTY     (hub PK: PARTY_HKEY)
+--   Systems    : OPUS (Travel)
+--   LOBs       : Opus Travel
+--   Incremental: YES
+--
+-- >>> RESULT SUMMARY (fill in, then copy to the tracker comments)
+--   lnk_proposal_party
+--   A. Systems loaded             : 
+--   B1. Duplicate link key        : 
+--   B2. FK1 null (PROPOSAL_HKEY)  : 
+--   B3. FK2 null (PARTY_HKEY)     : 
+--   C1. FK1 orphan → HUB_PROPOSAL : 
+--   C2. FK2 orphan → HUB_PARTY    : 
+--   C3. PK check (proc)           : 
+--   D.  Incremental               : 
+--   OVERALL (PASS / FAIL)         : 
+--   Remarks                       : 
+--
+-- ---- A. DATA PREVIEW AND SYSTEMS ------------------------------------------------------------
+select * from lnk_proposal_party limit 100;
+-- A. systems loaded: OPUS
+select record_source, count(*) as rows_, count(distinct PROPOSAL_PARTY_HKEY) as link_keys from lnk_proposal_party group by 1;
+-- ---- B. DUPLICATE AND FK-NULL CHECKS --------------------------------------------------------
+-- B1. duplicate link key: 0 rows expected
+select PROPOSAL_PARTY_HKEY, count(*) from lnk_proposal_party group by 1 having count(*) > 1;
+-- B2. FK1 null — PROPOSAL_HKEY should never be null
+select record_source, count(*) as null_proposal_hkey from lnk_proposal_party where PROPOSAL_HKEY is null group by 1;
+-- B3. FK2 null — PARTY_HKEY should never be null
+select record_source, count(*) as null_party_hkey from lnk_proposal_party where PARTY_HKEY is null group by 1;
+-- ---- C. REFERENTIAL INTEGRITY (FK → parent hub) ---------------------------------------------
+-- C1. FK1 orphan check: every PROPOSAL_HKEY must exist in HUB_PROPOSAL; 0 orphan rows expected
+select l.PROPOSAL_PARTY_HKEY, l.PROPOSAL_HKEY, l.record_source
+from lnk_proposal_party l
+left join hub_proposal h on l.PROPOSAL_HKEY = h.PROPOSAL_HKEY
+where h.PROPOSAL_HKEY is null limit 100;
+-- C1 count: 0 expected
+select count(*) as orphan_proposal_count from lnk_proposal_party l left join hub_proposal h on l.PROPOSAL_HKEY = h.PROPOSAL_HKEY where h.PROPOSAL_HKEY is null;
+-- C2. FK2 orphan check: every PARTY_HKEY must exist in HUB_PARTY; 0 orphan rows expected
+select l.PROPOSAL_PARTY_HKEY, l.PARTY_HKEY, l.record_source
+from lnk_proposal_party l
+left join hub_party h on l.PARTY_HKEY = h.PARTY_HKEY
+where h.PARTY_HKEY is null limit 100;
+-- C2 count: 0 expected
+select count(*) as orphan_party_count from lnk_proposal_party l left join hub_party h on l.PARTY_HKEY = h.PARTY_HKEY where h.PARTY_HKEY is null;
+-- C3. PK check (procedure): PASS
+CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_PK_CHECK('lnk_proposal_party');
+-- ---- D. INCREMENTAL CHECK -------------------------------------------------------------------
+-- D1. BEFORE the rerun: note the numbers
+select count(*) as rows_before, count(distinct PROPOSAL_PARTY_HKEY) as keys_before, max(dbt_run_ts) as last_run from lnk_proposal_party;
+-- >>> now run:  dbt run --select lnk_proposal_party
+-- D2. AFTER the rerun: new_rows = 0 if the source did not change
+select count(*) as new_rows from lnk_proposal_party where dbt_run_ts = (select max(dbt_run_ts) from lnk_proposal_party);
+-- D3. duplicate keys after the rerun: 0 rows expected
+select PROPOSAL_PARTY_HKEY, count(*) from lnk_proposal_party group by 1 having count(*) > 1;
+-- D4. total rows and keys after the rerun (compare with D1; should be same if source unchanged)
+select count(*) as rows_after, count(distinct PROPOSAL_PARTY_HKEY) as keys_after from lnk_proposal_party;
+
+
+-- #################################################################################################
+-- ## 11. lnk_proposal_policy
+-- #################################################################################################
+--   PK         : PROPOSAL_POLICY_HKEY
+--   FK1        : PROPOSAL_HKEY  → HUB_PROPOSAL  (hub PK: PROPOSAL_HKEY)
+--   FK2        : POLICY_HKEY    → HUB_POLICY    (hub PK: POLICY_HKEY)
+--   Systems    : OPUS (Travel)
+--   LOBs       : Opus Travel
+--   Incremental: YES
+--
+-- >>> RESULT SUMMARY (fill in, then copy to the tracker comments)
+--   lnk_proposal_policy
+--   A. Systems loaded             : 
+--   B1. Duplicate link key        : 
+--   B2. FK1 null (PROPOSAL_HKEY)  : 
+--   B3. FK2 null (POLICY_HKEY)    : 
+--   C1. FK1 orphan → HUB_PROPOSAL : 
+--   C2. FK2 orphan → HUB_POLICY   : 
+--   C3. PK check (proc)           : 
+--   D.  Incremental               : 
+--   OVERALL (PASS / FAIL)         : 
+--   Remarks                       : 
+--
+-- ---- A. DATA PREVIEW AND SYSTEMS ------------------------------------------------------------
+select * from lnk_proposal_policy limit 100;
+-- A. systems loaded: OPUS
+select record_source, count(*) as rows_, count(distinct PROPOSAL_POLICY_HKEY) as link_keys from lnk_proposal_policy group by 1;
+-- ---- B. DUPLICATE AND FK-NULL CHECKS --------------------------------------------------------
+-- B1. duplicate link key: 0 rows expected
+select PROPOSAL_POLICY_HKEY, count(*) from lnk_proposal_policy group by 1 having count(*) > 1;
+-- B2. FK1 null — PROPOSAL_HKEY should never be null
+select record_source, count(*) as null_proposal_hkey from lnk_proposal_policy where PROPOSAL_HKEY is null group by 1;
+-- B3. FK2 null — POLICY_HKEY should never be null
+select record_source, count(*) as null_policy_hkey from lnk_proposal_policy where POLICY_HKEY is null group by 1;
+-- ---- C. REFERENTIAL INTEGRITY (FK → parent hub) ---------------------------------------------
+-- C1. FK1 orphan check: every PROPOSAL_HKEY must exist in HUB_PROPOSAL; 0 orphan rows expected
+select l.PROPOSAL_POLICY_HKEY, l.PROPOSAL_HKEY, l.record_source
+from lnk_proposal_policy l
+left join hub_proposal h on l.PROPOSAL_HKEY = h.PROPOSAL_HKEY
+where h.PROPOSAL_HKEY is null limit 100;
+-- C1 count: 0 expected
+select count(*) as orphan_proposal_count from lnk_proposal_policy l left join hub_proposal h on l.PROPOSAL_HKEY = h.PROPOSAL_HKEY where h.PROPOSAL_HKEY is null;
+-- C2. FK2 orphan check: every POLICY_HKEY must exist in HUB_POLICY; 0 orphan rows expected
+select l.PROPOSAL_POLICY_HKEY, l.POLICY_HKEY, l.record_source
+from lnk_proposal_policy l
+left join hub_policy h on l.POLICY_HKEY = h.POLICY_HKEY
+where h.POLICY_HKEY is null limit 100;
+-- C2 count: 0 expected
+select count(*) as orphan_policy_count from lnk_proposal_policy l left join hub_policy h on l.POLICY_HKEY = h.POLICY_HKEY where h.POLICY_HKEY is null;
+-- C3. PK check (procedure): PASS
+CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_PK_CHECK('lnk_proposal_policy');
+-- ---- D. INCREMENTAL CHECK -------------------------------------------------------------------
+-- D1. BEFORE the rerun: note the numbers
+select count(*) as rows_before, count(distinct PROPOSAL_POLICY_HKEY) as keys_before, max(dbt_run_ts) as last_run from lnk_proposal_policy;
+-- >>> now run:  dbt run --select lnk_proposal_policy
+-- D2. AFTER the rerun: new_rows = 0 if the source did not change
+select count(*) as new_rows from lnk_proposal_policy where dbt_run_ts = (select max(dbt_run_ts) from lnk_proposal_policy);
+-- D3. duplicate keys after the rerun: 0 rows expected
+select PROPOSAL_POLICY_HKEY, count(*) from lnk_proposal_policy group by 1 having count(*) > 1;
+-- D4. total rows and keys after the rerun (compare with D1; should be same if source unchanged)
+select count(*) as rows_after, count(distinct PROPOSAL_POLICY_HKEY) as keys_after from lnk_proposal_policy;
+
+
+-- #################################################################################################
+-- ## 12. lnk_claim_document
+-- #################################################################################################
+--   PK         : CLAIM_DOCUMENT_HKEY
+--   FK1        : CLAIM_HKEY     → HUB_CLAIM     (hub PK: CLAIM_HKEY)
+--   FK2        : DOCUMENT_HKEY  → HUB_DOCUMENT  (hub PK: DOCUMENT_HKEY)
+--   Systems    : MAXIMUS (Travel)
+--   LOBs       : Maximus Travel
+--   Incremental: YES
+--
+-- >>> RESULT SUMMARY (fill in, then copy to the tracker comments)
+--   lnk_claim_document
+--   A. Systems loaded             : 
+--   B1. Duplicate link key        : 
+--   B2. FK1 null (CLAIM_HKEY)     : 
+--   B3. FK2 null (DOCUMENT_HKEY)  : 
+--   C1. FK1 orphan → HUB_CLAIM    : 
+--   C2. FK2 orphan → HUB_DOCUMENT : 
+--   C3. PK check (proc)           : 
+--   D.  Incremental               : 
+--   OVERALL (PASS / FAIL)         : 
+--   Remarks                       : 
+--
+-- ---- A. DATA PREVIEW AND SYSTEMS ------------------------------------------------------------
+select * from lnk_claim_document limit 100;
+-- A. systems loaded: MAXIMUS
+select record_source, count(*) as rows_, count(distinct CLAIM_DOCUMENT_HKEY) as link_keys from lnk_claim_document group by 1;
+-- ---- B. DUPLICATE AND FK-NULL CHECKS --------------------------------------------------------
+-- B1. duplicate link key: 0 rows expected
+select CLAIM_DOCUMENT_HKEY, count(*) from lnk_claim_document group by 1 having count(*) > 1;
+-- B2. FK1 null — CLAIM_HKEY should never be null
+select record_source, count(*) as null_claim_hkey from lnk_claim_document where CLAIM_HKEY is null group by 1;
+-- B3. FK2 null — DOCUMENT_HKEY should never be null
+select record_source, count(*) as null_document_hkey from lnk_claim_document where DOCUMENT_HKEY is null group by 1;
+-- ---- C. REFERENTIAL INTEGRITY (FK → parent hub) ---------------------------------------------
+-- C1. FK1 orphan check: every CLAIM_HKEY must exist in HUB_CLAIM; 0 orphan rows expected
+select l.CLAIM_DOCUMENT_HKEY, l.CLAIM_HKEY, l.record_source
+from lnk_claim_document l
+left join hub_claim h on l.CLAIM_HKEY = h.CLAIM_HKEY
+where h.CLAIM_HKEY is null limit 100;
+-- C1 count: 0 expected
+select count(*) as orphan_claim_count from lnk_claim_document l left join hub_claim h on l.CLAIM_HKEY = h.CLAIM_HKEY where h.CLAIM_HKEY is null;
+-- C2. FK2 orphan check: every DOCUMENT_HKEY must exist in HUB_DOCUMENT; 0 orphan rows expected
+select l.CLAIM_DOCUMENT_HKEY, l.DOCUMENT_HKEY, l.record_source
+from lnk_claim_document l
+left join hub_document h on l.DOCUMENT_HKEY = h.DOCUMENT_HKEY
+where h.DOCUMENT_HKEY is null limit 100;
+-- C2 count: 0 expected
+select count(*) as orphan_document_count from lnk_claim_document l left join hub_document h on l.DOCUMENT_HKEY = h.DOCUMENT_HKEY where h.DOCUMENT_HKEY is null;
+-- C3. PK check (procedure): PASS
+CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_PK_CHECK('lnk_claim_document');
+-- ---- D. INCREMENTAL CHECK -------------------------------------------------------------------
+-- D1. BEFORE the rerun: note the numbers
+select count(*) as rows_before, count(distinct CLAIM_DOCUMENT_HKEY) as keys_before, max(dbt_run_ts) as last_run from lnk_claim_document;
+-- >>> now run:  dbt run --select lnk_claim_document
+-- D2. AFTER the rerun: new_rows = 0 if the source did not change
+select count(*) as new_rows from lnk_claim_document where dbt_run_ts = (select max(dbt_run_ts) from lnk_claim_document);
+-- D3. duplicate keys after the rerun: 0 rows expected
+select CLAIM_DOCUMENT_HKEY, count(*) from lnk_claim_document group by 1 having count(*) > 1;
+-- D4. total rows and keys after the rerun (compare with D1; should be same if source unchanged)
+select count(*) as rows_after, count(distinct CLAIM_DOCUMENT_HKEY) as keys_after from lnk_claim_document;
+
+
+-- #################################################################################################
+-- ## 13. lnk_fintxn_instrument
+-- #################################################################################################
+--   PK         : FINTXN_INSTRUMENT_HKEY
+--   FK1        : FINANCIAL_TRANSACTION_HKEY  → HUB_FINANCIAL_TRANSACTION  (hub PK: FINANCIAL_TRANSACTION_HKEY)
+--   FK2        : PAYMENT_INSTRUMENT_HKEY     → HUB_PAYMENT_INSTRUMENT     (hub PK: PAYMENT_INSTRUMENT_HKEY)
+--   Systems    : MAXIMUS (Travel)
+--   LOBs       : Maximus Travel
+--   Incremental: YES
+--
+-- >>> RESULT SUMMARY (fill in, then copy to the tracker comments)
+--   lnk_fintxn_instrument
+--   A. Systems loaded                              : 
+--   B1. Duplicate link key                         : 
+--   B2. FK1 null (FINANCIAL_TRANSACTION_HKEY)      : 
+--   B3. FK2 null (PAYMENT_INSTRUMENT_HKEY)         : 
+--   C1. FK1 orphan → HUB_FINANCIAL_TRANSACTION     : 
+--   C2. FK2 orphan → HUB_PAYMENT_INSTRUMENT        : 
+--   C3. PK check (proc)                            : 
+--   D.  Incremental                                : 
+--   OVERALL (PASS / FAIL)                          : 
+--   Remarks                                        : 
+--
+-- ---- A. DATA PREVIEW AND SYSTEMS ------------------------------------------------------------
+select * from lnk_fintxn_instrument limit 100;
+-- A. systems loaded: MAXIMUS
+select record_source, count(*) as rows_, count(distinct FINTXN_INSTRUMENT_HKEY) as link_keys from lnk_fintxn_instrument group by 1;
+-- ---- B. DUPLICATE AND FK-NULL CHECKS --------------------------------------------------------
+-- B1. duplicate link key: 0 rows expected
+select FINTXN_INSTRUMENT_HKEY, count(*) from lnk_fintxn_instrument group by 1 having count(*) > 1;
+-- B2. FK1 null — FINANCIAL_TRANSACTION_HKEY should never be null
+select record_source, count(*) as null_fintxn_hkey from lnk_fintxn_instrument where FINANCIAL_TRANSACTION_HKEY is null group by 1;
+-- B3. FK2 null — PAYMENT_INSTRUMENT_HKEY should never be null
+select record_source, count(*) as null_payment_instrument_hkey from lnk_fintxn_instrument where PAYMENT_INSTRUMENT_HKEY is null group by 1;
+-- ---- C. REFERENTIAL INTEGRITY (FK → parent hub) ---------------------------------------------
+-- C1. FK1 orphan check: every FINANCIAL_TRANSACTION_HKEY must exist in HUB_FINANCIAL_TRANSACTION; 0 orphan rows expected
+select l.FINTXN_INSTRUMENT_HKEY, l.FINANCIAL_TRANSACTION_HKEY, l.record_source
+from lnk_fintxn_instrument l
+left join hub_financial_transaction h on l.FINANCIAL_TRANSACTION_HKEY = h.FINANCIAL_TRANSACTION_HKEY
+where h.FINANCIAL_TRANSACTION_HKEY is null limit 100;
+-- C1 count: 0 expected
+select count(*) as orphan_fintxn_count from lnk_fintxn_instrument l left join hub_financial_transaction h on l.FINANCIAL_TRANSACTION_HKEY = h.FINANCIAL_TRANSACTION_HKEY where h.FINANCIAL_TRANSACTION_HKEY is null;
+-- C2. FK2 orphan check: every PAYMENT_INSTRUMENT_HKEY must exist in HUB_PAYMENT_INSTRUMENT; 0 orphan rows expected
+select l.FINTXN_INSTRUMENT_HKEY, l.PAYMENT_INSTRUMENT_HKEY, l.record_source
+from lnk_fintxn_instrument l
+left join hub_payment_instrument h on l.PAYMENT_INSTRUMENT_HKEY = h.PAYMENT_INSTRUMENT_HKEY
+where h.PAYMENT_INSTRUMENT_HKEY is null limit 100;
+-- C2 count: 0 expected
+select count(*) as orphan_payment_instrument_count from lnk_fintxn_instrument l left join hub_payment_instrument h on l.PAYMENT_INSTRUMENT_HKEY = h.PAYMENT_INSTRUMENT_HKEY where h.PAYMENT_INSTRUMENT_HKEY is null;
+-- C3. PK check (procedure): PASS
+CALL BAGIC_PREPROD_CURATED_DB.UTILS.TEST_SP_SAT_PK_CHECK('lnk_fintxn_instrument');
+-- ---- D. INCREMENTAL CHECK -------------------------------------------------------------------
+-- D1. BEFORE the rerun: note the numbers
+select count(*) as rows_before, count(distinct FINTXN_INSTRUMENT_HKEY) as keys_before, max(dbt_run_ts) as last_run from lnk_fintxn_instrument;
+-- >>> now run:  dbt run --select lnk_fintxn_instrument
+-- D2. AFTER the rerun: new_rows = 0 if the source did not change
+select count(*) as new_rows from lnk_fintxn_instrument where dbt_run_ts = (select max(dbt_run_ts) from lnk_fintxn_instrument);
+-- D3. duplicate keys after the rerun: 0 rows expected
+select FINTXN_INSTRUMENT_HKEY, count(*) from lnk_fintxn_instrument group by 1 having count(*) > 1;
+-- D4. total rows and keys after the rerun (compare with D1; should be same if source unchanged)
+select count(*) as rows_after, count(distinct FINTXN_INSTRUMENT_HKEY) as keys_after from lnk_fintxn_instrument;
