@@ -7,7 +7,6 @@
 -- RECORD_SOURCE = 'OPUS' / 'MAXIMUS'.
 {%- set yaml_metadata -%}
 source_model:
-  - 'stg2_op_hub__bjaz_intermediary__agent'
   - 'stg2_op_hub__agents__agent'
 src_pk: 'AGENT_HKEY'
 src_nk: 'PARENT_BK'
