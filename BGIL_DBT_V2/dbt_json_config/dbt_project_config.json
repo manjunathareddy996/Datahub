@@ -95,19 +95,19 @@
   }
  ],
  "counts": {
-  "models": 2373,
+  "models": 2401,
   "sats_in_lineage": 221,
-  "lineage_paths": 901,
+  "lineage_paths": 898,
   "by_layer": {
    "aug_sat": 94,
    "hub": 20,
-   "kyc_stage": 17,
+   "kyc_stage": 27,
    "link": 43,
    "lob_sat": 252,
    "lob_stitch": 154,
    "resolver": 41,
    "sat": 127,
-   "stg1": 178,
+   "stg1": 196,
    "stg2": 420,
    "stg2_hub": 406,
    "stg2_link": 350,
@@ -7719,167 +7719,8 @@
    "pk": "POLICY_HKEY",
    "src_pk": "POLICY_SYSTEM_HKEY",
    "feed": "union_aug_policy_coverage_schedule",
-   "paths": [
-    {
-     "source_system": "MAXIMUS",
-     "lob": "TRAVEL",
-     "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'')",
-     "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS > stg_mt__uwr_pol_ins_cov > resolved_mt__uwr_pol_ins_cov > stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_cov > union_aug_policy_coverage_schedule > sat_aug_policy_coverage_schedule",
-     "levels": [
-      {
-       "level": 1,
-       "layer": "raw_table",
-       "name": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS"
-      },
-      {
-       "level": 2,
-       "layer": "stg1",
-       "name": "stg_mt__uwr_pol_ins_cov",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG_MT__UWR_POL_INS_COV"
-      },
-      {
-       "level": 3,
-       "layer": "resolver",
-       "name": "resolved_mt__uwr_pol_ins_cov",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__UWR_POL_INS_COV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'')",
-       "joins": [
-        "stg_mt__uwr_pol",
-        "stg_mt__uwr_pol_ins"
-       ]
-      },
-      {
-       "level": 4,
-       "layer": "stg2",
-       "name": "stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_cov",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MT__AUG_POLICY_COVERAGE_SCHEDULE__UWR_POL_INS_COV",
-       "hkey": "POLICY_HKEY",
-       "nk_expr": "'HUB_POLICY|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),''))"
-      },
-      {
-       "level": 5,
-       "layer": "vault_union",
-       "name": "union_aug_policy_coverage_schedule",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.UNION_AUG_POLICY_COVERAGE_SCHEDULE"
-      },
-      {
-       "level": 6,
-       "layer": "aug_sat",
-       "name": "sat_aug_policy_coverage_schedule",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.TRANSACTIONAL.SAT_AUG_POLICY_COVERAGE_SCHEDULE",
-       "src_pk": "POLICY_SYSTEM_HKEY"
-      }
-     ]
-    },
-    {
-     "source_system": "MAXIMUS",
-     "lob": "TRAVEL",
-     "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS_COVER_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'')",
-     "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS_COVER_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW > stg_mt__uwr_pol_ins_cov_covp_sp_pv > resolved_mt__uwr_pol_ins_cov_covp_sp_pv > stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_cov_covp_sp_pv > union_aug_policy_coverage_schedule > sat_aug_policy_coverage_schedule",
-     "levels": [
-      {
-       "level": 1,
-       "layer": "raw_table",
-       "name": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS_COVER_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW"
-      },
-      {
-       "level": 2,
-       "layer": "stg1",
-       "name": "stg_mt__uwr_pol_ins_cov_covp_sp_pv",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG_MT__UWR_POL_INS_COV_COVP_SP_PV"
-      },
-      {
-       "level": 3,
-       "layer": "resolver",
-       "name": "resolved_mt__uwr_pol_ins_cov_covp_sp_pv",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__UWR_POL_INS_COV_COVP_SP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'')",
-       "joins": [
-        "stg_mt__uwr_pol",
-        "stg_mt__uwr_pol_ins_cov_covp",
-        "stg_mt__uwr_pol_ins_cov",
-        "stg_mt__uwr_pol_ins"
-       ]
-      },
-      {
-       "level": 4,
-       "layer": "stg2",
-       "name": "stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_cov_covp_sp_pv",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MT__AUG_POLICY_COVERAGE_SCHEDULE__UWR_POL_INS_COV_COVP_SP_PV",
-       "hkey": "POLICY_HKEY",
-       "nk_expr": "'HUB_POLICY|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),''))"
-      },
-      {
-       "level": 5,
-       "layer": "vault_union",
-       "name": "union_aug_policy_coverage_schedule",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.UNION_AUG_POLICY_COVERAGE_SCHEDULE"
-      },
-      {
-       "level": 6,
-       "layer": "aug_sat",
-       "name": "sat_aug_policy_coverage_schedule",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.TRANSACTIONAL.SAT_AUG_POLICY_COVERAGE_SCHEDULE",
-       "src_pk": "POLICY_SYSTEM_HKEY"
-      }
-     ]
-    },
-    {
-     "source_system": "MAXIMUS",
-     "lob": "TRAVEL",
-     "source_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW",
-     "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'')",
-     "lineage": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW > stg_mt__uwr_pol_ins_rskp_sp_pv > resolved_mt__uwr_pol_ins_rskp_sp_pv > stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_rskp_sp_pv > union_aug_policy_coverage_schedule > sat_aug_policy_coverage_schedule",
-     "levels": [
-      {
-       "level": 1,
-       "layer": "raw_table",
-       "name": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_RISK_PROPERTY_SIMPLE_PROPERTY_PIVOT_VW"
-      },
-      {
-       "level": 2,
-       "layer": "stg1",
-       "name": "stg_mt__uwr_pol_ins_rskp_sp_pv",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG_MT__UWR_POL_INS_RSKP_SP_PV"
-      },
-      {
-       "level": 3,
-       "layer": "resolver",
-       "name": "resolved_mt__uwr_pol_ins_rskp_sp_pv",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RESOLVED_MT__UWR_POL_INS_RSKP_SP_PV",
-       "key_expr": "nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),'')",
-       "joins": [
-        "stg_mt__uwr_pol",
-        "stg_mt__uwr_pol_ins_rskp",
-        "stg_mt__uwr_pol_ins"
-       ]
-      },
-      {
-       "level": 4,
-       "layer": "stg2",
-       "name": "stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_rskp_sp_pv",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_MT__AUG_POLICY_COVERAGE_SCHEDULE__UWR_POL_INS_RSKP_SP_PV",
-       "hkey": "POLICY_HKEY",
-       "nk_expr": "'HUB_POLICY|' || (nullif(trim(case when coalesce(nullif(trim(w0_policy_number),''), nullif(trim(foreign_key),'')) is not null then coalesce(nullif(trim(w0_policy_number), ''), nullif(trim(foreign_key), '')) end),''))"
-      },
-      {
-       "level": 5,
-       "layer": "vault_union",
-       "name": "union_aug_policy_coverage_schedule",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.UNION_AUG_POLICY_COVERAGE_SCHEDULE"
-      },
-      {
-       "level": 6,
-       "layer": "aug_sat",
-       "name": "sat_aug_policy_coverage_schedule",
-       "fqn": "BAGIC_PREPROD_CURATED_DB.TRANSACTIONAL.SAT_AUG_POLICY_COVERAGE_SCHEDULE",
-       "src_pk": "POLICY_SYSTEM_HKEY"
-      }
-     ]
-    }
-   ]
+   "paths": [],
+   "note": "NO STG2 KEY POLICY_HKEY FOUND BELOW union_aug_policy_coverage_schedule"
   },
   {
    "sat": "sat_aug_policy_delivery",
@@ -54407,14 +54248,12 @@
    "materialized": "incremental",
    "fqn": "BAGIC_PREPROD_CURATED_DB.TRANSACTIONAL.HUB_AGENT",
    "refs": [
-    "stg2_op_hub__bjaz_intermediary__agent",
     "stg2_op_hub__agents__agent"
    ],
    "sources": [],
-   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_INTERMEDIARY",
+   "raw_table": "BAGIC_PROD_MIRROR_DB.OPUS_GG_DWHSTAGE.AGENTS",
    "metadata": {
     "source_model": [
-     "stg2_op_hub__bjaz_intermediary__agent",
      "stg2_op_hub__agents__agent"
     ],
     "src_pk": "AGENT_HKEY",
@@ -55292,10 +55131,8 @@
    "fqn": "BAGIC_PREPROD_CURATED_DB.TRANSACTIONAL.HUB_POLICY",
    "refs": [
     "stg2_op_hub__ocp_policy_bases__policy",
-    "stg2_ot_hub__ba_trv_data_policy_dtls__policy",
     "stg2_ot_hub__bjaz_trv_loader_data__policy",
     "stg2_ot_hub__bjaz_trv_loader_log_table__policy",
-    "stg2_ot_hub__bjaz_trv_rider_dtls__policy",
     "stg2_mp_hub__pd_prop_sp_pv__policy",
     "stg2_mt_hub__clm_clmd__policy",
     "stg2_mt_hub__clm_clmd_clmap_pv__policy",
@@ -55334,10 +55171,8 @@
    "metadata": {
     "source_model": [
      "stg2_op_hub__ocp_policy_bases__policy",
-     "stg2_ot_hub__ba_trv_data_policy_dtls__policy",
      "stg2_ot_hub__bjaz_trv_loader_data__policy",
      "stg2_ot_hub__bjaz_trv_loader_log_table__policy",
-     "stg2_ot_hub__bjaz_trv_rider_dtls__policy",
      "stg2_mp_hub__pd_prop_sp_pv__policy",
      "stg2_mt_hub__clm_clmd__policy",
      "stg2_mt_hub__clm_clmd_clmap_pv__policy",
@@ -57760,6 +57595,54 @@
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_DETAILS"
+  },
+  {
+   "name": "res_kyc__policy_contract",
+   "path": "models/intermediate/opus/partner/staging/kyc/res_kyc__policy_contract.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RES_KYC__POLICY_CONTRACT",
+   "refs": [
+    "stg_op__ocp_policy_bases"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PROD_MIRROR_DB.OPUS_GG_DWHSTAGE.OCP_POLICY_BASES"
+  },
+  {
+   "name": "res_op__policy_ref_by_contract",
+   "path": "models/intermediate/opus/partner/staging/res_op__policy_ref_by_contract.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RES_OP__POLICY_REF_BY_CONTRACT",
+   "refs": [
+    "stg_op__ocp_policy_bases"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PROD_MIRROR_DB.OPUS_GG_DWHSTAGE.OCP_POLICY_BASES"
+  },
+  {
+   "name": "res_ot__policy_ref_by_trv_data_no",
+   "path": "models/intermediate/opus/travel/staging/res_ot__policy_ref_by_trv_data_no.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "TRAVEL",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.RES_OT__POLICY_REF_BY_TRV_DATA_NO",
+   "refs": [
+    "stg_ot__ba_trv_data_policy_dtls"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PROD_MIRROR_DB.OPUS_GG_DWHSTAGE.BA_TRV_DATA_POLICY_DTLS"
   },
   {
    "name": "resolved_mt__clm_clmd_clmap_pv",
@@ -62667,7 +62550,7 @@
     "union_aug_policy_coverage_schedule"
    ],
    "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS",
+   "raw_table": null,
    "metadata": {
     "source_model": "union_aug_policy_coverage_schedule",
     "src_pk": "POLICY_SYSTEM_HKEY",
@@ -76740,6 +76623,431 @@
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_POI_DOCUMENT"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_ckyc_otp",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_ckyc_otp.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_CKYC_OTP",
+   "refs": [
+    "stg_op__bjaz_t_ckyc_otp",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_CKYC_OTP"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_ckyc_search",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_ckyc_search.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_CKYC_SEARCH",
+   "refs": [
+    "stg_op__bjaz_t_ckyc_search",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_CKYC_SEARCH"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_ekyc",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_ekyc.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_EKYC",
+   "refs": [
+    "stg_op__bjaz_t_ekyc",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_EKYC"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_kyc_auth",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_kyc_auth.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_KYC_AUTH",
+   "refs": [
+    "stg_op__bjaz_t_kyc_auth",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_AUTH"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_kyc_details",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_kyc_details.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_KYC_DETAILS",
+   "refs": [
+    "stg_op__bjaz_t_kyc_details",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_DETAILS"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_kyc_incoming",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_kyc_incoming.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_KYC_INCOMING",
+   "refs": [
+    "stg_op__bjaz_t_kyc_incoming",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_INCOMING"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_kyc_name_match",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_kyc_name_match.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_KYC_NAME_MATCH",
+   "refs": [
+    "stg_op__bjaz_t_kyc_name_match",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_NAME_MATCH"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_kyc_ocr",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_kyc_ocr.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_KYC_OCR",
+   "refs": [
+    "stg_op__bjaz_t_kyc_ocr",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_kyc_poa_document",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_kyc_poa_document.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_KYC_POA_DOCUMENT",
+   "refs": [
+    "stg_op__bjaz_t_kyc_poa_document",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_POA_DOCUMENT"
+  },
+  {
+   "name": "stage_kyc_policy__bjaz_t_kyc_poi_document",
+   "path": "models/intermediate/opus/partner/staging/kyc/stage_kyc_policy__bjaz_t_kyc_poi_document.sql",
+   "layer": "kyc_stage",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_KYC_POLICY__BJAZ_T_KYC_POI_DOCUMENT",
+   "refs": [
+    "stg_op__bjaz_t_kyc_poi_document",
+    "res_kyc__policy_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_POI_DOCUMENT"
+  },
+  {
+   "name": "stage_policy__azbj_partner_extn",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__azbj_partner_extn.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__AZBJ_PARTNER_EXTN",
+   "refs": [
+    "stg_op__azbj_partner_extn",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.AZBJ_PARTNER_EXTN"
+  },
+  {
+   "name": "stage_policy__ba_hcp_dt_mem",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__ba_hcp_dt_mem.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BA_HCP_DT_MEM",
+   "refs": [
+    "stg_op__ba_hcp_dt_mem",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BA_HCP_DT_MEM"
+  },
+  {
+   "name": "stage_policy__bjaz_ctngy_ff_dtls_extn",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_ctngy_ff_dtls_extn.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_CTNGY_FF_DTLS_EXTN",
+   "refs": [
+    "stg_op__bjaz_ctngy_ff_dtls_extn",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_CTNGY_FF_DTLS_EXTN"
+  },
+  {
+   "name": "stage_policy__bjaz_ctngy_pa_mem_dtls",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_ctngy_pa_mem_dtls.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_CTNGY_PA_MEM_DTLS",
+   "refs": [
+    "stg_op__bjaz_ctngy_pa_mem_dtls",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_CTNGY_PA_MEM_DTLS"
+  },
+  {
+   "name": "stage_policy__bjaz_ec_mem_dtls_extn",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_ec_mem_dtls_extn.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_EC_MEM_DTLS_EXTN",
+   "refs": [
+    "stg_op__bjaz_ec_mem_dtls_extn",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_EC_MEM_DTLS_EXTN"
+  },
+  {
+   "name": "stage_policy__bjaz_hc_part_extn",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_hc_part_extn.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_HC_PART_EXTN",
+   "refs": [
+    "stg_op__bjaz_hc_part_extn",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_HC_PART_EXTN"
+  },
+  {
+   "name": "stage_policy__bjaz_hcf_member_dtls",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_hcf_member_dtls.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_HCF_MEMBER_DTLS",
+   "refs": [
+    "stg_op__bjaz_hcf_member_dtls",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_HCF_MEMBER_DTLS"
+  },
+  {
+   "name": "stage_policy__bjaz_hlt_ensure_mem_dtls",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_hlt_ensure_mem_dtls.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_HLT_ENSURE_MEM_DTLS",
+   "refs": [
+    "stg_op__bjaz_hlt_ensure_mem_dtls",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_HLT_ENSURE_MEM_DTLS"
+  },
+  {
+   "name": "stage_policy__bjaz_hm_member_dtls",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_hm_member_dtls.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_HM_MEMBER_DTLS",
+   "refs": [
+    "stg_op__bjaz_hm_member_dtls",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_HM_MEMBER_DTLS"
+  },
+  {
+   "name": "stage_policy__bjaz_pa_detl_extn",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_pa_detl_extn.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_PA_DETL_EXTN",
+   "refs": [
+    "stg_op__bjaz_pa_detl_extn",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_PA_DETL_EXTN"
+  },
+  {
+   "name": "stage_policy__bjaz_sh_mem_dtls_extn",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_sh_mem_dtls_extn.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_SH_MEM_DTLS_EXTN",
+   "refs": [
+    "stg_op__bjaz_sh_mem_dtls_extn",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_SH_MEM_DTLS_EXTN"
+  },
+  {
+   "name": "stage_policy__bjaz_spp_member_dtls",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_spp_member_dtls.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_SPP_MEMBER_DTLS",
+   "refs": [
+    "stg_op__bjaz_spp_member_dtls",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_SPP_MEMBER_DTLS"
+  },
+  {
+   "name": "stage_policy__bjaz_starpkg_ff_dtls",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__bjaz_starpkg_ff_dtls.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_STARPKG_FF_DTLS",
+   "refs": [
+    "stg_op__bjaz_starpkg_ff_dtls",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_STARPKG_FF_DTLS"
+  },
+  {
+   "name": "stage_policy__bjaz_trv_rider_dtls",
+   "path": "models/intermediate/opus/travel/staging/stage_policy__bjaz_trv_rider_dtls.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "TRAVEL",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__BJAZ_TRV_RIDER_DTLS",
+   "refs": [
+    "stg_ot__bjaz_trv_rider_dtls",
+    "res_ot__policy_ref_by_trv_data_no"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_TRV_RIDER_DTLS"
+  },
+  {
+   "name": "stage_policy__ocp_interested_parties",
+   "path": "models/intermediate/opus/partner/staging/stage_policy__ocp_interested_parties.sql",
+   "layer": "stg1",
+   "system": "OPUS",
+   "lob": "PARTNER",
+   "database": "BAGIC_PREPROD_CURATED_DB",
+   "schema": "INTERMEDIATE",
+   "materialized": "view",
+   "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STAGE_POLICY__OCP_INTERESTED_PARTIES",
+   "refs": [
+    "stg_op__ocp_interested_parties",
+    "res_op__policy_ref_by_contract"
+   ],
+   "sources": [],
+   "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.OCP_INTERESTED_PARTIES"
   },
   {
    "name": "stg2_mp__aug_lnk_party_role_core",
@@ -118910,8 +119218,8 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARENT_BK": "case when top_indicator = 'Y' then contract_id end",
-     "PARENT_NK": "case when top_indicator = 'Y' then 'HUB_POLICY|' || (contract_id) end",
+     "PARENT_BK": "case when top_indicator = 'Y' then upper(trim(policy_ref)) end",
+     "PARENT_NK": "case when top_indicator = 'Y' then 'HUB_POLICY|' || (upper(trim(policy_ref))) end",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -118920,11 +119228,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "PARENT_NK",
-     "nk_expr": "case when top_indicator = 'Y' then 'HUB_POLICY|' || (contract_id) end",
+     "nk_expr": "case when top_indicator = 'Y' then 'HUB_POLICY|' || (upper(trim(policy_ref))) end",
      "key_sources": [
       {
        "eval_model": "stg_op__ocp_policy_bases",
-       "key_expr": "case when top_indicator = 'Y' then 'HUB_POLICY|' || (contract_id) end"
+       "key_expr": "case when top_indicator = 'Y' then 'HUB_POLICY|' || (upper(trim(policy_ref))) end"
       }
      ]
     }
@@ -119050,12 +119358,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__AZBJ_PARTNER_EXTN__POLICY_PARTY",
    "refs": [
-    "stg_op__azbj_partner_extn"
+    "stage_policy__azbj_partner_extn"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.AZBJ_PARTNER_EXTN",
    "metadata": {
-    "source_model": "stg_op__azbj_partner_extn",
+    "source_model": "stage_policy__azbj_partner_extn",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119063,9 +119371,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || existing_policy_pid",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || part_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || existing_policy_pid || '|' || part_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || part_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119074,11 +119382,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || existing_policy_pid",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__azbj_partner_extn",
-       "key_expr": "existing_policy_pid"
+       "eval_model": "stage_policy__azbj_partner_extn",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119088,7 +119396,7 @@
      "nk_expr": "'HUB_PARTY|' || part_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__azbj_partner_extn",
+       "eval_model": "stage_policy__azbj_partner_extn",
        "key_expr": "part_id"
       }
      ]
@@ -119096,11 +119404,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || existing_policy_pid || '|' || part_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || part_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__azbj_partner_extn",
-       "key_expr": "existing_policy_pid || '|' || part_id"
+       "eval_model": "stage_policy__azbj_partner_extn",
+       "key_expr": "hub_policy_ref || '|' || part_id"
       }
      ]
     }
@@ -119117,12 +119425,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BA_HCP_DT_MEM__POLICY_PARTY",
    "refs": [
-    "stg_op__ba_hcp_dt_mem"
+    "stage_policy__ba_hcp_dt_mem"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BA_HCP_DT_MEM",
    "metadata": {
-    "source_model": "stg_op__ba_hcp_dt_mem",
+    "source_model": "stage_policy__ba_hcp_dt_mem",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119130,9 +119438,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || part_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || part_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || part_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119141,11 +119449,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__ba_hcp_dt_mem",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__ba_hcp_dt_mem",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119155,7 +119463,7 @@
      "nk_expr": "'HUB_PARTY|' || part_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__ba_hcp_dt_mem",
+       "eval_model": "stage_policy__ba_hcp_dt_mem",
        "key_expr": "part_id"
       }
      ]
@@ -119163,11 +119471,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || part_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || part_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__ba_hcp_dt_mem",
-       "key_expr": "contract_id || '|' || part_id"
+       "eval_model": "stage_policy__ba_hcp_dt_mem",
+       "key_expr": "hub_policy_ref || '|' || part_id"
       }
      ]
     }
@@ -119385,12 +119693,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_CTNGY_FF_DTLS_EXTN__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_ctngy_ff_dtls_extn"
+    "stage_policy__bjaz_ctngy_ff_dtls_extn"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_CTNGY_FF_DTLS_EXTN",
    "metadata": {
-    "source_model": "stg_op__bjaz_ctngy_ff_dtls_extn",
+    "source_model": "stage_policy__bjaz_ctngy_ff_dtls_extn",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119398,9 +119706,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119409,11 +119717,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ctngy_ff_dtls_extn",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_ctngy_ff_dtls_extn",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119423,7 +119731,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ctngy_ff_dtls_extn",
+       "eval_model": "stage_policy__bjaz_ctngy_ff_dtls_extn",
        "key_expr": "partner_id"
       }
      ]
@@ -119431,11 +119739,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ctngy_ff_dtls_extn",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_ctngy_ff_dtls_extn",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -119452,12 +119760,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_CTNGY_PA_MEM_DTLS__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_ctngy_pa_mem_dtls"
+    "stage_policy__bjaz_ctngy_pa_mem_dtls"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_CTNGY_PA_MEM_DTLS",
    "metadata": {
-    "source_model": "stg_op__bjaz_ctngy_pa_mem_dtls",
+    "source_model": "stage_policy__bjaz_ctngy_pa_mem_dtls",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119465,9 +119773,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119476,11 +119784,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ctngy_pa_mem_dtls",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_ctngy_pa_mem_dtls",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119490,7 +119798,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ctngy_pa_mem_dtls",
+       "eval_model": "stage_policy__bjaz_ctngy_pa_mem_dtls",
        "key_expr": "partner_id"
       }
      ]
@@ -119498,11 +119806,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ctngy_pa_mem_dtls",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_ctngy_pa_mem_dtls",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -119519,12 +119827,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_EC_MEM_DTLS_EXTN__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_ec_mem_dtls_extn"
+    "stage_policy__bjaz_ec_mem_dtls_extn"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_EC_MEM_DTLS_EXTN",
    "metadata": {
-    "source_model": "stg_op__bjaz_ec_mem_dtls_extn",
+    "source_model": "stage_policy__bjaz_ec_mem_dtls_extn",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119532,9 +119840,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119543,11 +119851,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ec_mem_dtls_extn",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_ec_mem_dtls_extn",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119557,7 +119865,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ec_mem_dtls_extn",
+       "eval_model": "stage_policy__bjaz_ec_mem_dtls_extn",
        "key_expr": "partner_id"
       }
      ]
@@ -119565,11 +119873,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_ec_mem_dtls_extn",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_ec_mem_dtls_extn",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -119586,12 +119894,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_HC_PART_EXTN__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_hc_part_extn"
+    "stage_policy__bjaz_hc_part_extn"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_HC_PART_EXTN",
    "metadata": {
-    "source_model": "stg_op__bjaz_hc_part_extn",
+    "source_model": "stage_policy__bjaz_hc_part_extn",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119599,9 +119907,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || part_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || part_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || part_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119610,11 +119918,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hc_part_extn",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_hc_part_extn",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119624,7 +119932,7 @@
      "nk_expr": "'HUB_PARTY|' || part_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hc_part_extn",
+       "eval_model": "stage_policy__bjaz_hc_part_extn",
        "key_expr": "part_id"
       }
      ]
@@ -119632,11 +119940,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || part_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || part_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hc_part_extn",
-       "key_expr": "contract_id || '|' || part_id"
+       "eval_model": "stage_policy__bjaz_hc_part_extn",
+       "key_expr": "hub_policy_ref || '|' || part_id"
       }
      ]
     }
@@ -119653,12 +119961,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_HCF_MEMBER_DTLS__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_hcf_member_dtls"
+    "stage_policy__bjaz_hcf_member_dtls"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_HCF_MEMBER_DTLS",
    "metadata": {
-    "source_model": "stg_op__bjaz_hcf_member_dtls",
+    "source_model": "stage_policy__bjaz_hcf_member_dtls",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119666,9 +119974,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119677,11 +119985,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hcf_member_dtls",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_hcf_member_dtls",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119691,7 +119999,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hcf_member_dtls",
+       "eval_model": "stage_policy__bjaz_hcf_member_dtls",
        "key_expr": "partner_id"
       }
      ]
@@ -119699,11 +120007,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hcf_member_dtls",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_hcf_member_dtls",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -119720,12 +120028,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_HLT_ENSURE_MEM_DTLS__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_hlt_ensure_mem_dtls"
+    "stage_policy__bjaz_hlt_ensure_mem_dtls"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_HLT_ENSURE_MEM_DTLS",
    "metadata": {
-    "source_model": "stg_op__bjaz_hlt_ensure_mem_dtls",
+    "source_model": "stage_policy__bjaz_hlt_ensure_mem_dtls",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119733,9 +120041,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119744,11 +120052,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hlt_ensure_mem_dtls",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_hlt_ensure_mem_dtls",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119758,7 +120066,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hlt_ensure_mem_dtls",
+       "eval_model": "stage_policy__bjaz_hlt_ensure_mem_dtls",
        "key_expr": "partner_id"
       }
      ]
@@ -119766,11 +120074,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hlt_ensure_mem_dtls",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_hlt_ensure_mem_dtls",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -119787,12 +120095,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_HM_MEMBER_DTLS__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_hm_member_dtls"
+    "stage_policy__bjaz_hm_member_dtls"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_HM_MEMBER_DTLS",
    "metadata": {
-    "source_model": "stg_op__bjaz_hm_member_dtls",
+    "source_model": "stage_policy__bjaz_hm_member_dtls",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -119800,9 +120108,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -119811,11 +120119,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hm_member_dtls",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_hm_member_dtls",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -119825,7 +120133,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hm_member_dtls",
+       "eval_model": "stage_policy__bjaz_hm_member_dtls",
        "key_expr": "partner_id"
       }
      ]
@@ -119833,11 +120141,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_hm_member_dtls",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_hm_member_dtls",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -120055,12 +120363,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_PA_DETL_EXTN__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_pa_detl_extn"
+    "stage_policy__bjaz_pa_detl_extn"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_PA_DETL_EXTN",
    "metadata": {
-    "source_model": "stg_op__bjaz_pa_detl_extn",
+    "source_model": "stage_policy__bjaz_pa_detl_extn",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -120068,9 +120376,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120079,11 +120387,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_pa_detl_extn",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_pa_detl_extn",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120093,7 +120401,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_pa_detl_extn",
+       "eval_model": "stage_policy__bjaz_pa_detl_extn",
        "key_expr": "partner_id"
       }
      ]
@@ -120101,11 +120409,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_pa_detl_extn",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_pa_detl_extn",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -120122,12 +120430,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_SH_MEM_DTLS_EXTN__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_sh_mem_dtls_extn"
+    "stage_policy__bjaz_sh_mem_dtls_extn"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_SH_MEM_DTLS_EXTN",
    "metadata": {
-    "source_model": "stg_op__bjaz_sh_mem_dtls_extn",
+    "source_model": "stage_policy__bjaz_sh_mem_dtls_extn",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -120135,9 +120443,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120146,11 +120454,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_sh_mem_dtls_extn",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_sh_mem_dtls_extn",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120160,7 +120468,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_sh_mem_dtls_extn",
+       "eval_model": "stage_policy__bjaz_sh_mem_dtls_extn",
        "key_expr": "partner_id"
       }
      ]
@@ -120168,11 +120476,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_sh_mem_dtls_extn",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_sh_mem_dtls_extn",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -120189,12 +120497,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_SPP_MEMBER_DTLS__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_spp_member_dtls"
+    "stage_policy__bjaz_spp_member_dtls"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_SPP_MEMBER_DTLS",
    "metadata": {
-    "source_model": "stg_op__bjaz_spp_member_dtls",
+    "source_model": "stage_policy__bjaz_spp_member_dtls",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -120202,9 +120510,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120213,11 +120521,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_spp_member_dtls",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_spp_member_dtls",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120227,7 +120535,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_spp_member_dtls",
+       "eval_model": "stage_policy__bjaz_spp_member_dtls",
        "key_expr": "partner_id"
       }
      ]
@@ -120235,11 +120543,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_spp_member_dtls",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_spp_member_dtls",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -120256,12 +120564,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_STARPKG_FF_DTLS__POLICY_PARTY",
    "refs": [
-    "stg_op__bjaz_starpkg_ff_dtls"
+    "stage_policy__bjaz_starpkg_ff_dtls"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_STARPKG_FF_DTLS",
    "metadata": {
-    "source_model": "stg_op__bjaz_starpkg_ff_dtls",
+    "source_model": "stage_policy__bjaz_starpkg_ff_dtls",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -120269,9 +120577,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120280,11 +120588,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_starpkg_ff_dtls",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__bjaz_starpkg_ff_dtls",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120294,7 +120602,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_starpkg_ff_dtls",
+       "eval_model": "stage_policy__bjaz_starpkg_ff_dtls",
        "key_expr": "partner_id"
       }
      ]
@@ -120302,11 +120610,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_starpkg_ff_dtls",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__bjaz_starpkg_ff_dtls",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -120390,12 +120698,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_CKYC_OTP__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_ckyc_otp"
+    "stage_kyc_policy__bjaz_t_ckyc_otp"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_CKYC_OTP",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_ckyc_otp",
+    "source_model": "stage_kyc_policy__bjaz_t_ckyc_otp",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -120403,9 +120711,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (trim(business_unit))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (trim(business_unit))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120414,11 +120722,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ckyc_otp",
-       "key_expr": "case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end"
+       "eval_model": "stage_kyc_policy__bjaz_t_ckyc_otp",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120428,7 +120736,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (trim(business_unit))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ckyc_otp",
+       "eval_model": "stage_kyc_policy__bjaz_t_ckyc_otp",
        "key_expr": "trim(business_unit)"
       }
      ]
@@ -120436,11 +120744,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (trim(business_unit))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ckyc_otp",
-       "key_expr": "(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))"
+       "eval_model": "stage_kyc_policy__bjaz_t_ckyc_otp",
+       "key_expr": "hub_policy_ref || '|' || (trim(business_unit))"
       }
      ]
     }
@@ -120524,12 +120832,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_CKYC_SEARCH__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_ckyc_search"
+    "stage_kyc_policy__bjaz_t_ckyc_search"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_CKYC_SEARCH",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_ckyc_search",
+    "source_model": "stage_kyc_policy__bjaz_t_ckyc_search",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -120537,9 +120845,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120548,11 +120856,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ckyc_search",
-       "key_expr": "upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+       "eval_model": "stage_kyc_policy__bjaz_t_ckyc_search",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120562,7 +120870,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ckyc_search",
+       "eval_model": "stage_kyc_policy__bjaz_t_ckyc_search",
        "key_expr": "upper(trim(business_unit))"
       }
      ]
@@ -120570,11 +120878,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ckyc_search",
-       "key_expr": "(upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))"
+       "eval_model": "stage_kyc_policy__bjaz_t_ckyc_search",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(business_unit)))"
       }
      ]
     }
@@ -120658,12 +120966,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_EKYC__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_ekyc"
+    "stage_kyc_policy__bjaz_t_ekyc"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_EKYC",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_ekyc",
+    "source_model": "stage_kyc_policy__bjaz_t_ekyc",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -120671,9 +120979,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120682,11 +120990,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ekyc",
-       "key_expr": "upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+       "eval_model": "stage_kyc_policy__bjaz_t_ekyc",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120696,7 +121004,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ekyc",
+       "eval_model": "stage_kyc_policy__bjaz_t_ekyc",
        "key_expr": "upper(trim(business_unit))"
       }
      ]
@@ -120704,11 +121012,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_ekyc",
-       "key_expr": "(upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))"
+       "eval_model": "stage_kyc_policy__bjaz_t_ekyc",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(business_unit)))"
       }
      ]
     }
@@ -120792,12 +121100,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_AUTH__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_kyc_auth"
+    "stage_kyc_policy__bjaz_t_kyc_auth"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_AUTH",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_auth",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_auth",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -120805,9 +121113,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120816,11 +121124,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_auth",
-       "key_expr": "upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_auth",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120830,7 +121138,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_auth",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_auth",
        "key_expr": "upper(trim(business_unit))"
       }
      ]
@@ -120838,11 +121146,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_auth",
-       "key_expr": "(upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_auth",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(business_unit)))"
       }
      ]
     }
@@ -120926,12 +121234,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_DETAILS__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_kyc_details"
+    "stage_kyc_policy__bjaz_t_kyc_details"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_DETAILS",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_details",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_details",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -120939,9 +121247,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -120950,11 +121258,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_details",
-       "key_expr": "upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_details",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -120964,7 +121272,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_details",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_details",
        "key_expr": "upper(trim(business_unit))"
       }
      ]
@@ -120972,11 +121280,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_details",
-       "key_expr": "(upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_details",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(business_unit)))"
       }
      ]
     }
@@ -121060,12 +121368,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_INCOMING__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_kyc_incoming"
+    "stage_kyc_policy__bjaz_t_kyc_incoming"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_INCOMING",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_incoming",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_incoming",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -121073,9 +121381,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (trim(business_unit))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (trim(business_unit))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -121084,11 +121392,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_incoming",
-       "key_expr": "case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_incoming",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -121098,7 +121406,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (trim(business_unit))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_incoming",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_incoming",
        "key_expr": "trim(business_unit)"
       }
      ]
@@ -121106,11 +121414,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (trim(business_unit))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_incoming",
-       "key_expr": "(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_incoming",
+       "key_expr": "hub_policy_ref || '|' || (trim(business_unit))"
       }
      ]
     }
@@ -121194,12 +121502,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_NAME_MATCH__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_kyc_name_match"
+    "stage_kyc_policy__bjaz_t_kyc_name_match"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_NAME_MATCH",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_name_match",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_name_match",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -121207,9 +121515,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (trim(business_unit))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (trim(business_unit))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -121218,11 +121526,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_name_match",
-       "key_expr": "case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_name_match",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -121232,7 +121540,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (trim(business_unit))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_name_match",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_name_match",
        "key_expr": "trim(business_unit)"
       }
      ]
@@ -121240,11 +121548,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (trim(business_unit))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_name_match",
-       "key_expr": "(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_name_match",
+       "key_expr": "hub_policy_ref || '|' || (trim(business_unit))"
       }
      ]
     }
@@ -121395,12 +121703,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_OCR__POLICY_DOCUMENT",
    "refs": [
-    "stg_op__bjaz_t_kyc_ocr"
+    "stage_kyc_policy__bjaz_t_kyc_ocr"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_ocr",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_ocr",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "DOCUMENT_HKEY": "DOCUMENT_NK",
@@ -121408,9 +121716,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "DOCUMENT_NK": "'HUB_DOCUMENT|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))",
-     "POLICY_DOCUMENT_NK": "'LNK_POLICY_DOCUMENT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))",
+     "POLICY_DOCUMENT_NK": "'LNK_POLICY_DOCUMENT|' || hub_policy_ref || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -121419,11 +121727,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_ocr",
-       "key_expr": "case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_ocr",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -121433,7 +121741,7 @@
      "nk_expr": "'HUB_DOCUMENT|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_ocr",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_ocr",
        "key_expr": "upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type))"
       }
      ]
@@ -121441,11 +121749,11 @@
     {
      "hkey": "POLICY_DOCUMENT_HKEY",
      "nk_column": "POLICY_DOCUMENT_NK",
-     "nk_expr": "'LNK_POLICY_DOCUMENT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))",
+     "nk_expr": "'LNK_POLICY_DOCUMENT|' || hub_policy_ref || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_ocr",
-       "key_expr": "(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_ocr",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(field_type)) || ':' || trim(field_value) || '#' || upper(trim(image_type)))"
       }
      ]
     }
@@ -121462,12 +121770,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_OCR__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_kyc_ocr"
+    "stage_kyc_policy__bjaz_t_kyc_ocr"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_OCR",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_ocr",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_ocr",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -121475,9 +121783,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (trim(business_unit))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (trim(business_unit))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -121486,11 +121794,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_ocr",
-       "key_expr": "case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_ocr",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -121500,7 +121808,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (trim(business_unit))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_ocr",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_ocr",
        "key_expr": "trim(business_unit)"
       }
      ]
@@ -121508,11 +121816,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (trim(business_unit))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_ocr",
-       "key_expr": "(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end) || '|' || (trim(business_unit))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_ocr",
+       "key_expr": "hub_policy_ref || '|' || (trim(business_unit))"
       }
      ]
     }
@@ -121663,12 +121971,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_POA_DOCUMENT__POLICY_DOCUMENT",
    "refs": [
-    "stg_op__bjaz_t_kyc_poa_document"
+    "stage_kyc_policy__bjaz_t_kyc_poa_document"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_POA_DOCUMENT",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_poa_document",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_poa_document",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "DOCUMENT_HKEY": "DOCUMENT_NK",
@@ -121676,9 +121984,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "DOCUMENT_NK": "'HUB_DOCUMENT|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
-     "POLICY_DOCUMENT_NK": "'LNK_POLICY_DOCUMENT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
+     "POLICY_DOCUMENT_NK": "'LNK_POLICY_DOCUMENT|' || hub_policy_ref || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -121687,11 +121995,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poa_document",
-       "key_expr": "upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poa_document",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -121701,7 +122009,7 @@
      "nk_expr": "'HUB_DOCUMENT|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poa_document",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poa_document",
        "key_expr": "upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,'')))"
       }
      ]
@@ -121709,11 +122017,11 @@
     {
      "hkey": "POLICY_DOCUMENT_HKEY",
      "nk_column": "POLICY_DOCUMENT_NK",
-     "nk_expr": "'LNK_POLICY_DOCUMENT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
+     "nk_expr": "'LNK_POLICY_DOCUMENT|' || hub_policy_ref || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poa_document",
-       "key_expr": "(upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poa_document",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))"
       }
      ]
     }
@@ -121730,12 +122038,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_POA_DOCUMENT__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_kyc_poa_document"
+    "stage_kyc_policy__bjaz_t_kyc_poa_document"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_POA_DOCUMENT",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_poa_document",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_poa_document",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -121743,9 +122051,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -121754,11 +122062,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poa_document",
-       "key_expr": "upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poa_document",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -121768,7 +122076,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poa_document",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poa_document",
        "key_expr": "upper(trim(business_unit))"
       }
      ]
@@ -121776,11 +122084,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poa_document",
-       "key_expr": "(upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poa_document",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(business_unit)))"
       }
      ]
     }
@@ -121931,12 +122239,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_POI_DOCUMENT__POLICY_DOCUMENT",
    "refs": [
-    "stg_op__bjaz_t_kyc_poi_document"
+    "stage_kyc_policy__bjaz_t_kyc_poi_document"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_POI_DOCUMENT",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_poi_document",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_poi_document",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "DOCUMENT_HKEY": "DOCUMENT_NK",
@@ -121944,9 +122252,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "DOCUMENT_NK": "'HUB_DOCUMENT|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
-     "POLICY_DOCUMENT_NK": "'LNK_POLICY_DOCUMENT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
+     "POLICY_DOCUMENT_NK": "'LNK_POLICY_DOCUMENT|' || hub_policy_ref || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -121955,11 +122263,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poi_document",
-       "key_expr": "upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poi_document",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -121969,7 +122277,7 @@
      "nk_expr": "'HUB_DOCUMENT|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poi_document",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poi_document",
        "key_expr": "upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,'')))"
       }
      ]
@@ -121977,11 +122285,11 @@
     {
      "hkey": "POLICY_DOCUMENT_HKEY",
      "nk_column": "POLICY_DOCUMENT_NK",
-     "nk_expr": "'LNK_POLICY_DOCUMENT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
+     "nk_expr": "'LNK_POLICY_DOCUMENT|' || hub_policy_ref || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poi_document",
-       "key_expr": "(upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poi_document",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(coalesce(docs_type,''))) || ':' || upper(trim(coalesce(docs_number,''))))"
       }
      ]
     }
@@ -121998,12 +122306,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__BJAZ_T_KYC_POI_DOCUMENT__POLICY_ORG_UNIT",
    "refs": [
-    "stg_op__bjaz_t_kyc_poi_document"
+    "stage_kyc_policy__bjaz_t_kyc_poi_document"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_T_KYC_POI_DOCUMENT",
    "metadata": {
-    "source_model": "stg_op__bjaz_t_kyc_poi_document",
+    "source_model": "stage_kyc_policy__bjaz_t_kyc_poi_document",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "ORG_UNIT_HKEY": "ORG_UNIT_NK",
@@ -122011,9 +122319,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -122022,11 +122330,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poi_document",
-       "key_expr": "upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poi_document",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -122036,7 +122344,7 @@
      "nk_expr": "'HUB_ORG_UNIT|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poi_document",
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poi_document",
        "key_expr": "upper(trim(business_unit))"
       }
      ]
@@ -122044,11 +122352,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || (upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || hub_policy_ref || '|' || (upper(trim(business_unit)))",
      "key_sources": [
       {
-       "eval_model": "stg_op__bjaz_t_kyc_poi_document",
-       "key_expr": "(upper(case when upper(trim(field_type)) like 'POLICY%' then trim(field_value) end)) || '|' || (upper(trim(business_unit)))"
+       "eval_model": "stage_kyc_policy__bjaz_t_kyc_poi_document",
+       "key_expr": "hub_policy_ref || '|' || (upper(trim(business_unit)))"
       }
      ]
     }
@@ -122467,12 +122775,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__OCP_INTERESTED_PARTIES__POLICY_LOCATION",
    "refs": [
-    "stg_op__ocp_interested_parties"
+    "stage_policy__ocp_interested_parties"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.OCP_INTERESTED_PARTIES",
    "metadata": {
-    "source_model": "stg_op__ocp_interested_parties",
+    "source_model": "stage_policy__ocp_interested_parties",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "LOCATION_HKEY": "LOCATION_NK",
@@ -122480,9 +122788,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || (contract_id)",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "LOCATION_NK": "'HUB_LOCATION|' || (mailing_address_id)",
-     "POLICY_LOCATION_NK": "'LNK_POLICY_LOCATION|' || (contract_id) || '|' || (mailing_address_id)",
+     "POLICY_LOCATION_NK": "'LNK_POLICY_LOCATION|' || hub_policy_ref || '|' || (mailing_address_id)",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -122491,11 +122799,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || (contract_id)",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__ocp_interested_parties",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__ocp_interested_parties",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -122505,7 +122813,7 @@
      "nk_expr": "'HUB_LOCATION|' || (mailing_address_id)",
      "key_sources": [
       {
-       "eval_model": "stg_op__ocp_interested_parties",
+       "eval_model": "stage_policy__ocp_interested_parties",
        "key_expr": "mailing_address_id"
       }
      ]
@@ -122513,11 +122821,11 @@
     {
      "hkey": "POLICY_LOCATION_HKEY",
      "nk_column": "POLICY_LOCATION_NK",
-     "nk_expr": "'LNK_POLICY_LOCATION|' || (contract_id) || '|' || (mailing_address_id)",
+     "nk_expr": "'LNK_POLICY_LOCATION|' || hub_policy_ref || '|' || (mailing_address_id)",
      "key_sources": [
       {
-       "eval_model": "stg_op__ocp_interested_parties",
-       "key_expr": "(contract_id) || '|' || (mailing_address_id)"
+       "eval_model": "stage_policy__ocp_interested_parties",
+       "key_expr": "hub_policy_ref || '|' || (mailing_address_id)"
       }
      ]
     }
@@ -122534,12 +122842,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OP_LNK__OCP_INTERESTED_PARTIES__POLICY_PARTY",
    "refs": [
-    "stg_op__ocp_interested_parties"
+    "stage_policy__ocp_interested_parties"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.OCP_INTERESTED_PARTIES",
    "metadata": {
-    "source_model": "stg_op__ocp_interested_parties",
+    "source_model": "stage_policy__ocp_interested_parties",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "PARTY_HKEY": "PARTY_NK",
@@ -122547,9 +122855,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || contract_id",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "PARTY_NK": "'HUB_PARTY|' || partner_id",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -122558,11 +122866,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || contract_id",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_op__ocp_interested_parties",
-       "key_expr": "contract_id"
+       "eval_model": "stage_policy__ocp_interested_parties",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -122572,7 +122880,7 @@
      "nk_expr": "'HUB_PARTY|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__ocp_interested_parties",
+       "eval_model": "stage_policy__ocp_interested_parties",
        "key_expr": "partner_id"
       }
      ]
@@ -122580,11 +122888,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || contract_id || '|' || partner_id",
+     "nk_expr": "'LNK_POLICY_PARTY|' || hub_policy_ref || '|' || partner_id",
      "key_sources": [
       {
-       "eval_model": "stg_op__ocp_interested_parties",
-       "key_expr": "contract_id || '|' || partner_id"
+       "eval_model": "stage_policy__ocp_interested_parties",
+       "key_expr": "hub_policy_ref || '|' || partner_id"
       }
      ]
     }
@@ -129618,8 +129926,8 @@
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
      "FINANCIAL_TRANSACTION_NK": "'HUB_FINANCIAL_TRANSACTION|' || ((transaction_id))",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
-     "FINTXN_POLICY_NK": "'LNK_FINTXN_POLICY|' || ((transaction_id)) || '|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
+     "FINTXN_POLICY_NK": "'LNK_FINTXN_POLICY|' || ((transaction_id)) || '|' || ((policy_ref))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -129639,22 +129947,22 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
     {
      "hkey": "FINTXN_POLICY_HKEY",
      "nk_column": "FINTXN_POLICY_NK",
-     "nk_expr": "'LNK_FINTXN_POLICY|' || ((transaction_id)) || '|' || ((trv_data_no))",
+     "nk_expr": "'LNK_FINTXN_POLICY|' || ((transaction_id)) || '|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((transaction_id)) || '|' || ((trv_data_no))"
+       "key_expr": "((transaction_id)) || '|' || ((policy_ref))"
       }
      ]
     }
@@ -129684,9 +129992,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
      "DISTRIBUTION_CHANNEL_NK": "'HUB_DISTRIBUTION_CHANNEL|' || ((intermediary_code))",
-     "POLICY_CHANNEL_NK": "'LNK_POLICY_CHANNEL|' || ((trv_data_no)) || '|' || ((intermediary_code))",
+     "POLICY_CHANNEL_NK": "'LNK_POLICY_CHANNEL|' || ((policy_ref)) || '|' || ((intermediary_code))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -129695,11 +130003,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
@@ -129717,11 +130025,11 @@
     {
      "hkey": "POLICY_CHANNEL_HKEY",
      "nk_column": "POLICY_CHANNEL_NK",
-     "nk_expr": "'LNK_POLICY_CHANNEL|' || ((trv_data_no)) || '|' || ((intermediary_code))",
+     "nk_expr": "'LNK_POLICY_CHANNEL|' || ((policy_ref)) || '|' || ((intermediary_code))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((intermediary_code))"
+       "key_expr": "((policy_ref)) || '|' || ((intermediary_code))"
       }
      ]
     }
@@ -129751,9 +130059,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
      "DISTRIBUTION_CHANNEL_NK": "'HUB_DISTRIBUTION_CHANNEL|' || ((partner_id))",
-     "POLICY_CHANNEL_NK": "'LNK_POLICY_CHANNEL|' || ((trv_data_no)) || '|' || ((partner_id))",
+     "POLICY_CHANNEL_NK": "'LNK_POLICY_CHANNEL|' || ((policy_ref)) || '|' || ((partner_id))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -129762,11 +130070,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
@@ -129784,11 +130092,11 @@
     {
      "hkey": "POLICY_CHANNEL_HKEY",
      "nk_column": "POLICY_CHANNEL_NK",
-     "nk_expr": "'LNK_POLICY_CHANNEL|' || ((trv_data_no)) || '|' || ((partner_id))",
+     "nk_expr": "'LNK_POLICY_CHANNEL|' || ((policy_ref)) || '|' || ((partner_id))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((partner_id))"
+       "key_expr": "((policy_ref)) || '|' || ((partner_id))"
       }
      ]
     }
@@ -129818,9 +130126,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
      "DISTRIBUTION_CHANNEL_NK": "'HUB_DISTRIBUTION_CHANNEL|' || ((subagent_code))",
-     "POLICY_CHANNEL_NK": "'LNK_POLICY_CHANNEL|' || ((trv_data_no)) || '|' || ((subagent_code))",
+     "POLICY_CHANNEL_NK": "'LNK_POLICY_CHANNEL|' || ((policy_ref)) || '|' || ((subagent_code))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -129829,11 +130137,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
@@ -129851,11 +130159,11 @@
     {
      "hkey": "POLICY_CHANNEL_HKEY",
      "nk_column": "POLICY_CHANNEL_NK",
-     "nk_expr": "'LNK_POLICY_CHANNEL|' || ((trv_data_no)) || '|' || ((subagent_code))",
+     "nk_expr": "'LNK_POLICY_CHANNEL|' || ((policy_ref)) || '|' || ((subagent_code))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((subagent_code))"
+       "key_expr": "((policy_ref)) || '|' || ((subagent_code))"
       }
      ]
     }
@@ -129885,9 +130193,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || ((co_org_unit))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || ((trv_data_no)) || '|' || ((co_org_unit))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || ((policy_ref)) || '|' || ((co_org_unit))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -129896,11 +130204,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
@@ -129918,11 +130226,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || ((trv_data_no)) || '|' || ((co_org_unit))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || ((policy_ref)) || '|' || ((co_org_unit))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((co_org_unit))"
+       "key_expr": "((policy_ref)) || '|' || ((co_org_unit))"
       }
      ]
     }
@@ -129952,9 +130260,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
      "ORG_UNIT_NK": "'HUB_ORG_UNIT|' || ((location_code))",
-     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || ((trv_data_no)) || '|' || ((location_code))",
+     "POLICY_ORG_UNIT_NK": "'LNK_POLICY_ORG_UNIT|' || ((policy_ref)) || '|' || ((location_code))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -129963,11 +130271,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
@@ -129985,11 +130293,11 @@
     {
      "hkey": "POLICY_ORG_UNIT_HKEY",
      "nk_column": "POLICY_ORG_UNIT_NK",
-     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || ((trv_data_no)) || '|' || ((location_code))",
+     "nk_expr": "'LNK_POLICY_ORG_UNIT|' || ((policy_ref)) || '|' || ((location_code))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((location_code))"
+       "key_expr": "((policy_ref)) || '|' || ((location_code))"
       }
      ]
     }
@@ -130019,9 +130327,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
      "PARTY_NK": "'HUB_PARTY|' || ((payer_part_id))",
-     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || ((trv_data_no)) || '|' || ((payer_part_id))",
+     "POLICY_PARTY_NK": "'LNK_POLICY_PARTY|' || ((policy_ref)) || '|' || ((payer_part_id))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -130030,11 +130338,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
@@ -130052,11 +130360,11 @@
     {
      "hkey": "POLICY_PARTY_HKEY",
      "nk_column": "POLICY_PARTY_NK",
-     "nk_expr": "'LNK_POLICY_PARTY|' || ((trv_data_no)) || '|' || ((payer_part_id))",
+     "nk_expr": "'LNK_POLICY_PARTY|' || ((policy_ref)) || '|' || ((payer_part_id))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((payer_part_id))"
+       "key_expr": "((policy_ref)) || '|' || ((payer_part_id))"
       }
      ]
     }
@@ -130086,9 +130394,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
      "PRODUCT_NK": "'HUB_PRODUCT|' || ((product_code))",
-     "POLICY_PRODUCT_NK": "'LNK_POLICY_PRODUCT|' || ((trv_data_no)) || '|' || ((product_code))",
+     "POLICY_PRODUCT_NK": "'LNK_POLICY_PRODUCT|' || ((policy_ref)) || '|' || ((product_code))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -130097,11 +130405,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
@@ -130119,11 +130427,11 @@
     {
      "hkey": "POLICY_PRODUCT_HKEY",
      "nk_column": "POLICY_PRODUCT_NK",
-     "nk_expr": "'LNK_POLICY_PRODUCT|' || ((trv_data_no)) || '|' || ((product_code))",
+     "nk_expr": "'LNK_POLICY_PRODUCT|' || ((policy_ref)) || '|' || ((product_code))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((product_code))"
+       "key_expr": "((policy_ref)) || '|' || ((product_code))"
       }
      ]
     }
@@ -130153,9 +130461,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
      "PRODUCT_NK": "'HUB_PRODUCT|' || ((travel_plan_no))",
-     "POLICY_PRODUCT_NK": "'LNK_POLICY_PRODUCT|' || ((trv_data_no)) || '|' || ((travel_plan_no))",
+     "POLICY_PRODUCT_NK": "'LNK_POLICY_PRODUCT|' || ((policy_ref)) || '|' || ((travel_plan_no))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -130164,11 +130472,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
@@ -130186,11 +130494,11 @@
     {
      "hkey": "POLICY_PRODUCT_HKEY",
      "nk_column": "POLICY_PRODUCT_NK",
-     "nk_expr": "'LNK_POLICY_PRODUCT|' || ((trv_data_no)) || '|' || ((travel_plan_no))",
+     "nk_expr": "'LNK_POLICY_PRODUCT|' || ((policy_ref)) || '|' || ((travel_plan_no))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((travel_plan_no))"
+       "key_expr": "((policy_ref)) || '|' || ((travel_plan_no))"
       }
      ]
     }
@@ -130355,8 +130663,8 @@
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
      "PROPOSAL_NK": "'HUB_PROPOSAL|' || ((travel_req_no))",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
-     "PROPOSAL_POLICY_NK": "'LNK_PROPOSAL_POLICY|' || ((travel_req_no)) || '|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || ((policy_ref))",
+     "PROPOSAL_POLICY_NK": "'LNK_PROPOSAL_POLICY|' || ((travel_req_no)) || '|' || ((policy_ref))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -130376,22 +130684,22 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "(trv_data_no)"
+       "key_expr": "(policy_ref)"
       }
      ]
     },
     {
      "hkey": "PROPOSAL_POLICY_HKEY",
      "nk_column": "PROPOSAL_POLICY_NK",
-     "nk_expr": "'LNK_PROPOSAL_POLICY|' || ((travel_req_no)) || '|' || ((trv_data_no))",
+     "nk_expr": "'LNK_PROPOSAL_POLICY|' || ((travel_req_no)) || '|' || ((policy_ref))",
      "key_sources": [
       {
        "eval_model": "stg_ot__ba_trv_data_policy_dtls",
-       "key_expr": "((travel_req_no)) || '|' || ((trv_data_no))"
+       "key_expr": "((travel_req_no)) || '|' || ((policy_ref))"
       }
      ]
     }
@@ -131359,7 +131667,7 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "PARTY_NK": "'HUB_PARTY|' || ((premiumpayerid))",
+     "PARTY_NK": "'HUB_PARTY|' || ((part_id))",
      "LOCATION_NK": "'HUB_LOCATION|' || ((coalesce(building, '') || '|' || coalesce(streetname, '') || '|' || coalesce(subareacity, '') || '|' || coalesce(state, '') || '|' || coalesce(pincode, '')))",
      "PARTY_LOCATION_NK": "case when replace(coalesce(building, '') || '|' || coalesce(streetname, '') || '|' || coalesce(subareacity, '') || '|' || coalesce(state, '') || '|' || coalesce(pincode, ''), '|', '') <> '' then 'LNK_PARTY_LOCATION|' || (premiumpayerid) || '|' || (coalesce(building, '') || '|' || coalesce(streetname, '') || '|' || coalesce(subareacity, '') || '|' || coalesce(state, '') || '|' || coalesce(pincode, '')) end",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
@@ -131370,11 +131678,11 @@
     {
      "hkey": "PARTY_HKEY",
      "nk_column": "PARTY_NK",
-     "nk_expr": "'HUB_PARTY|' || ((premiumpayerid))",
+     "nk_expr": "'HUB_PARTY|' || ((part_id))",
      "key_sources": [
       {
        "eval_model": "stg_ot__bjaz_trv_loader_data",
-       "key_expr": "(premiumpayerid)"
+       "key_expr": "(part_id)"
       }
      ]
     },
@@ -144444,12 +144752,12 @@
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.STG2_OT_LNK__BJAZ_TRV_RIDER_DTLS__POLICY_COVERAGE",
    "refs": [
-    "stg_ot__bjaz_trv_rider_dtls"
+    "stage_policy__bjaz_trv_rider_dtls"
    ],
    "sources": [],
    "raw_table": "BAGIC_PREPROD_CURATED_DB.UTILS.BJAZ_TRV_RIDER_DTLS",
    "metadata": {
-    "source_model": "stg_ot__bjaz_trv_rider_dtls",
+    "source_model": "stage_policy__bjaz_trv_rider_dtls",
     "hashed_columns": {
      "POLICY_HKEY": "POLICY_NK",
      "COVERAGE_HKEY": "COVERAGE_NK",
@@ -144457,9 +144765,9 @@
     },
     "derived_columns": {
      "DBT_RUN_TS": "{{ dbt_run_ts() }}",
-     "POLICY_NK": "'HUB_POLICY|' || ((trv_data_no))",
+     "POLICY_NK": "'HUB_POLICY|' || hub_policy_ref",
      "COVERAGE_NK": "'HUB_COVERAGE|' || ((rider_no))",
-     "POLICY_COVERAGE_NK": "'LNK_POLICY_COVERAGE|' || ((trv_data_no)) || '|' || ((rider_no))",
+     "POLICY_COVERAGE_NK": "'LNK_POLICY_COVERAGE|' || hub_policy_ref || '|' || ((rider_no))",
      "LOAD_DATETIME": "INC_JOB_UPDATED_AT",
      "RECORD_SOURCE": "!OPUS"
     }
@@ -144468,11 +144776,11 @@
     {
      "hkey": "POLICY_HKEY",
      "nk_column": "POLICY_NK",
-     "nk_expr": "'HUB_POLICY|' || ((trv_data_no))",
+     "nk_expr": "'HUB_POLICY|' || hub_policy_ref",
      "key_sources": [
       {
-       "eval_model": "stg_ot__bjaz_trv_rider_dtls",
-       "key_expr": "(trv_data_no)"
+       "eval_model": "stage_policy__bjaz_trv_rider_dtls",
+       "key_expr": "hub_policy_ref"
       }
      ]
     },
@@ -144482,7 +144790,7 @@
      "nk_expr": "'HUB_COVERAGE|' || ((rider_no))",
      "key_sources": [
       {
-       "eval_model": "stg_ot__bjaz_trv_rider_dtls",
+       "eval_model": "stage_policy__bjaz_trv_rider_dtls",
        "key_expr": "(rider_no)"
       }
      ]
@@ -144490,11 +144798,11 @@
     {
      "hkey": "POLICY_COVERAGE_HKEY",
      "nk_column": "POLICY_COVERAGE_NK",
-     "nk_expr": "'LNK_POLICY_COVERAGE|' || ((trv_data_no)) || '|' || ((rider_no))",
+     "nk_expr": "'LNK_POLICY_COVERAGE|' || hub_policy_ref || '|' || ((rider_no))",
      "key_sources": [
       {
-       "eval_model": "stg_ot__bjaz_trv_rider_dtls",
-       "key_expr": "((trv_data_no)) || '|' || ((rider_no))"
+       "eval_model": "stage_policy__bjaz_trv_rider_dtls",
+       "key_expr": "hub_policy_ref || '|' || ((rider_no))"
       }
      ]
     }
@@ -155866,13 +156174,9 @@
    "schema": "INTERMEDIATE",
    "materialized": "view",
    "fqn": "BAGIC_PREPROD_CURATED_DB.INTERMEDIATE.UNION_AUG_POLICY_COVERAGE_SCHEDULE",
-   "refs": [
-    "stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_cov",
-    "stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_cov_covp_sp_pv",
-    "stg2_mt__aug_policy_coverage_schedule__uwr_pol_ins_rskp_sp_pv"
-   ],
+   "refs": [],
    "sources": [],
-   "raw_table": "BAGIC_PROD_MIRROR_DB.MAXI_RAW.NONHLTH_TRV_UWR_VW_DATA_POLICY_DETAILS_INSURED_DETAILS_COVER_DETAILS"
+   "raw_table": null
   },
   {
    "name": "union_aug_policy_document_dispatch",
