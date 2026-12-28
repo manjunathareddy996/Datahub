@@ -14,6 +14,8 @@
 --     is versioned on its own. POLICY_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {%- set payload = [
     'CBM_REFERENCE_NUMBER',
     'COVER_LEVEL_SUM_INSURED_TRANSACTION_CURRENCY_CODE',
@@ -65,6 +67,8 @@
     'SUM_INSURED_TOTAL_IN_TRANSACTION_CURRENCY',
     'UNDERWRITING_REFERRAL_REQUIRED_INDICATOR'
 ] -%}
+{%- set ts_columns = ['COVER_NOTE_DATE', 'ISSUE_DATE'] -%}
+{%- set date_columns = [] -%}
 {%- set sources = [
     {'model': 'sat_policy_header_opus_prtnr', 'system': 'OPUS', 'columns': ['MASTER_POLICY_REFERENCE', 'POLICY_REFERENCE_NUMBER', 'POLICY_TERM', 'RISK_EXPIRY_DATE', 'RISK_INCEPTION_DATE']},
     {'model': 'sat_policy_header_opus_trv', 'system': 'OPUS', 'columns': ['COVER_NOTE_DATE', 'COVER_NOTE_REFERENCE', 'ISSUE_DATE', 'MASTER_POLICY_REFERENCE', 'NUMBER_OF_LIVES_COVERED', 'POLICY_NUMBER', 'POLICY_TYPE', 'RISK_EXPIRY_DATE', 'RISK_INCEPTION_DATE', 'RURAL_SECTOR_POLICY_INDICATOR', 'SUM_INSURED_TOTAL']},
@@ -120,7 +124,13 @@ select
     POLICY_HKEY,
     SOURCE_SYSTEM,
     {%- for c in payload %}
+    {%- if c in date_columns %}
+    ({{ parse_ts(c) }})::date as {{ c }},
+    {%- elif c in ts_columns %}
+    {{ parse_ts(c) }} as {{ c }},
+    {%- else %}
     {{ c }},
+    {%- endif %}
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     LOAD_DATETIME,

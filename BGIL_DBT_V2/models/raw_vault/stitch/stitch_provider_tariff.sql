@@ -14,6 +14,8 @@
 --     is versioned on its own. PARTY_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {%- set payload = [
     'DELAYEDSUBMISSIONDISCOUNTAPPLICABLEINDICATOR',
     'DISCOUNTANDLOADINGTERMS',
@@ -42,6 +44,8 @@
     'TARIFFTIER',
     'TARIFF_RATE'
 ] -%}
+{%- set ts_columns = ['NEGOTIATIONENDDATE', 'NEGOTIATIONSTARTDATE', 'PACKAGEACCEPTANCEDATE'] -%}
+{%- set date_columns = [] -%}
 {%- set sources = [
     {'model': 'sat_provider_tariff_opus_prtnr', 'system': 'OPUS', 'columns': ['DISCOUNT_PERCENTAGE', 'EFFECTIVE_DATE', 'EXPIRY_DATE', 'TARIFF_RATE']},
     {'model': 'sat_provider_tariff_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['DISCOUNT_PERCENTAGE', 'EFFECTIVE_DATE', 'EXPIRY_DATE', 'NEGOTIATEDINDICATOR', 'PACKAGE_RATE', 'ROOMCATEGORY', 'SERVICE_DESCRIPTION', 'TARIFF_RATE', 'TARIFFTIER', 'DELAYEDSUBMISSIONDISCOUNTAPPLICABLEINDICATOR', 'DISCOUNTANDLOADINGTERMS', 'DISCOUNTTYPE', 'FLATRATEBASISINDICATOR', 'HOSPITALSPECIFICBILLITEMCODE', 'NEGOTIATIONENDDATE', 'NEGOTIATIONREMARKS', 'NEGOTIATIONSTARTDATE', 'PACKAGEACCEPTANCEDATE', 'PACKAGETYPE', 'STEPDOWNAPPLICABLEINDICATOR', 'SURCHARGEPERCENTAGE', 'TARIFFDOCUMENTREFERENCE', 'TARIFFDOCUMENTSAVAILABLEINDICATOR', 'TARIFFLINEREMARKS', 'TARIFFMASTERUPLOADEDINDICATOR', 'TARIFFSTANDARDISEDINDICATOR']}
@@ -96,7 +100,13 @@ select
     PARTY_HKEY,
     SOURCE_SYSTEM,
     {%- for c in payload %}
+    {%- if c in date_columns %}
+    ({{ parse_ts(c) }})::date as {{ c }},
+    {%- elif c in ts_columns %}
+    {{ parse_ts(c) }} as {{ c }},
+    {%- else %}
     {{ c }},
+    {%- endif %}
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     LOAD_DATETIME,

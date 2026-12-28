@@ -1,3 +1,5 @@
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {{ config(materialized='view') }}
 -- FEED for the merged SAT_LNK_PARTY_ROLE_CORE (multi-active). Plain SQL: no custom macro, no watermark.
 -- This is a UNION, not a coalesce: a stitch would collapse the rows and lose the multi-active key
@@ -128,8 +130,8 @@ select
     ROLE_CODE,
     ROLE_SEQUENCE,
     ROLESTATUS,
-    ROLE_END_DATE,
-    ROLE_START_DATE,
+    {{ parse_ts('ROLE_END_DATE') }} as ROLE_END_DATE,
+    {{ parse_ts('ROLE_START_DATE') }} as ROLE_START_DATE,
     ROLE_TYPE,
     HASHDIFF,
     max(SOURCE_LOAD_DATETIME) over (partition by PARTY_HKEY, SOURCE_SYSTEM) as LOAD_DATETIME,

@@ -14,6 +14,8 @@
 --     is versioned on its own. RISK_OBJECT_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {%- set payload = [
     'ALCOHOL_USE_INDICATOR',
     'DATE_OF_BIRTH',
@@ -34,6 +36,8 @@
     'RELATIONSHIP_TO_PROPOSER',
     'SMOKER_INDICATOR'
 ] -%}
+{%- set ts_columns = [] -%}
+{%- set date_columns = ['DATE_OF_BIRTH'] -%}
 {%- set sources = [
     {'model': 'sat_risk_person_insured_opus_trv', 'system': 'OPUS', 'columns': ['GENDER', 'INSURED_MEMBER_NAME', 'PRE_EXISTING_DISEASE_DESCRIPTION', 'RELATIONSHIP_TO_PROPOSER', 'DATE_OF_BIRTH']},
     {'model': 'sat_risk_person_insured_maxi_trv', 'system': 'MAXIMUS', 'columns': ['INSURED_MEMBER_NAME', 'MEMBER_TYPE', 'PRE_EXISTING_DISEASE_DESCRIPTION', 'PRE_EXISTING_DISEASE_INDICATOR', 'SMOKER_INDICATOR', 'ALCOHOL_USE_INDICATOR', 'EMPLOYEE_NUMBER', 'GOOD_HEALTH_DECLARATION_INDICATOR', 'INSURED_SAME_AS_POLICYHOLDER_INDICATOR', 'MEDICAL_CHECK_REQUIRED_INDICATOR', 'NOMINEE_DETAILS', 'OTHER_INSURANCE_HELD_DETAIL', 'PREVIOUS_CLAIM_DECLARATION_DETAIL', 'RECREATIONAL_DRUG_USE_INDICATOR', 'RELATIONSHIP_TO_PRIMARY_INSURED']}
@@ -88,7 +92,13 @@ select
     RISK_OBJECT_HKEY,
     SOURCE_SYSTEM,
     {%- for c in payload %}
+    {%- if c in date_columns %}
+    ({{ parse_ts(c) }})::date as {{ c }},
+    {%- elif c in ts_columns %}
+    {{ parse_ts(c) }} as {{ c }},
+    {%- else %}
     {{ c }},
+    {%- endif %}
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     LOAD_DATETIME,

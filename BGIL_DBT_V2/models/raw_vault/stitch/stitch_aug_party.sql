@@ -13,6 +13,8 @@
 --     is versioned on its own. PARTY_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {%- set payload = [
     'AADHAAR_PAN_LINK_FLAG',
     'BMI',
@@ -46,6 +48,8 @@
     'TWO_YR_ITR_FLAG',
     'WEBSITE_URL'
 ] -%}
+{%- set ts_columns = ['IMPS_ACTIVE_DATE', 'IMPS_END_DATE', 'MARRIAGE_ANNIVERSARY_DATE'] -%}
+{%- set date_columns = ['DATE_OF_BIRTH_M'] -%}
 {%- set sources = [
     {'model': 'sat_aug_party_opus_prtnr', 'system': 'OPUS', 'columns': ['AADHAAR_PAN_LINK_FLAG', 'BMI', 'BMI_FLAG', 'CAUSE_OF_DEATH', 'DATE_OF_BIRTH_M', 'ECS_MANDATE_STATUS', 'EXISTING_CUSTOMER_INDICATOR', 'HEIGHT_FEET', 'HEIGHT_INCHES', 'HNI_FLAG', 'IMPS_ACTIVE_DATE', 'IMPS_END_DATE', 'IT_RETURN_2YR', 'IT_STATUS', 'MARRIAGE_ANNIVERSARY_DATE', 'MONTHLY_SALARY', 'NUMBER_OF_DAUGHTERS', 'NUMBER_OF_SONS', 'OTHER_OCC', 'PAN_AADHAAR_LINKED', 'PAN_ACK_DT', 'PAN_APP_NO', 'PAN_STATUS', 'PARENT_ENTITY_REFERENCE', 'PAYMENT_MODE', 'PREGNANT_MONTHS', 'PRIOR_CLAIM_REASON', 'PROOF_OF_DEATH_TYPE', 'SMOKE_CONSUMP', 'TWO_YR_ITR_FLAG', 'WEBSITE_URL']}
 ] %}
@@ -99,7 +103,13 @@ select
     PARTY_HKEY,
     SOURCE_SYSTEM,
     {%- for c in payload %}
+    {%- if c in date_columns %}
+    ({{ parse_ts(c) }})::date as {{ c }},
+    {%- elif c in ts_columns %}
+    {{ parse_ts(c) }} as {{ c }},
+    {%- else %}
     {{ c }},
+    {%- endif %}
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     LOAD_DATETIME,

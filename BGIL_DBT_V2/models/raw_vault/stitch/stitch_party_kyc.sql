@@ -14,6 +14,8 @@
 --     is versioned on its own. PARTY_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {%- set payload = [
     'CKYCDETAILS',
     'CKYCNUMBERHELDINDICATOR',
@@ -43,6 +45,8 @@
     'REQUIREDDOCUMENTSSUBMITTEDINDICATOR',
     'SERVICETAXCERTIFICATESUBMITTEDINDICATOR'
 ] -%}
+{%- set ts_columns = ['LASTKYCREVIEWDATE'] -%}
+{%- set date_columns = [] -%}
 {%- set sources = [
     {'model': 'sat_party_kyc_opus_prtnr', 'system': 'OPUS', 'columns': ['CKYC_NUMBER', 'CKYC_REGISTRATION_STATUS', 'KYC_COMPLETION_DATE', 'KYCMODE', 'KYC_STATUS', 'KYCTYPE', 'LASTKYCREVIEWDATE', 'OVDSUBMITTEDCOUNT']},
     {'model': 'sat_party_kyc_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['CKYC_NUMBER', 'CKYC_REGISTRATION_STATUS', 'CKYCDETAILS', 'CKYCNUMBERHELDINDICATOR', 'HOSPITALDOCUMENTSAVAILABLEINDICATOR', 'KYCDETAIL', 'KYCRELATEDDETAIL', 'OPTIONAL_PROOF_OF_POSSESSION_TYPE', 'PANAADHAARLINKED', 'PANAPPLIEDINDICATOR', 'PANAPPNO', 'PRIMARY_PROOF_OF_POSSESSION_TYPE', 'PROOFOFADDRESSSTATUS', 'PROOFOFIDENTITYSTATUS', 'REQUIREDDOCUMENTSSUBMITTEDINDICATOR', 'SERVICETAXCERTIFICATESUBMITTEDINDICATOR']},
@@ -98,7 +102,13 @@ select
     PARTY_HKEY,
     SOURCE_SYSTEM,
     {%- for c in payload %}
+    {%- if c in date_columns %}
+    ({{ parse_ts(c) }})::date as {{ c }},
+    {%- elif c in ts_columns %}
+    {{ parse_ts(c) }} as {{ c }},
+    {%- else %}
     {{ c }},
+    {%- endif %}
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     LOAD_DATETIME,

@@ -1,3 +1,5 @@
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {{ config(materialized='view') }}
 -- FEED for the merged SAT_AUG_PARTY_CONTACT_ADDRESS_LINK (multi-active). Plain SQL: no custom macro, no watermark.
 -- This is a UNION, not a coalesce: a stitch would collapse the rows and lose the multi-active key
@@ -64,7 +66,7 @@ select
     SOURCE_SYSTEM,
     ADDRESS_USAGE_TYPE_CK,
     SAME_AS_CORRESPONDENCE_ADDRESS_INDICATOR,
-    ADDRESS_PROOF_EFFECTIVE_DATE,
+    {{ parse_ts('ADDRESS_PROOF_EFFECTIVE_DATE') }} as ADDRESS_PROOF_EFFECTIVE_DATE,
     SAME_AS_POLICY_ADDRESS_INDICATOR,
     HASHDIFF,
     max(SOURCE_LOAD_DATETIME) over (partition by PARTY_HKEY, SOURCE_SYSTEM) as LOAD_DATETIME,

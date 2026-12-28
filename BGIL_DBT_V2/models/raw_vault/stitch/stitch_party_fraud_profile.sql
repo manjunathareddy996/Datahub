@@ -13,6 +13,8 @@
 --     is versioned on its own. PARTY_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {%- set payload = [
     'BLACKLISTDATE',
     'FRAUDSUSPICIONENDDATE',
@@ -26,6 +28,8 @@
     'WATCHENDDATE',
     'WATCH_START_DATE'
 ] -%}
+{%- set ts_columns = ['BLACKLISTDATE', 'FRAUDSUSPICIONENDDATE', 'FRAUDSUSPICIONSTARTDATE', 'WATCHENDDATE'] -%}
+{%- set date_columns = [] -%}
 {%- set sources = [
     {'model': 'sat_party_fraud_profile_maxi_prtnr', 'system': 'MAXIMUS', 'columns': ['FRAUD_SUSPICION_INDICATOR', 'NEGATIVE_LIST_INDICATOR', 'NEGATIVE_LIST_REASON', 'WATCHENDDATE', 'WATCH_START_DATE', 'BLACKLISTDATE', 'FRAUDSUSPICIONENDDATE', 'FRAUD_SUSPICION_REASON', 'FRAUDSUSPICIONSTARTDATE']},
     {'model': 'sat_party_fraud_profile_maxi_trv', 'system': 'MAXIMUS', 'columns': ['NEGATIVE_LIST_DATE', 'NEGATIVE_LIST_INDICATOR', 'NEGATIVE_LIST_REASON', 'NON_DISCLOSURE_ACTION_INITIATED_INDICATOR']}
@@ -80,7 +84,13 @@ select
     PARTY_HKEY,
     SOURCE_SYSTEM,
     {%- for c in payload %}
+    {%- if c in date_columns %}
+    ({{ parse_ts(c) }})::date as {{ c }},
+    {%- elif c in ts_columns %}
+    {{ parse_ts(c) }} as {{ c }},
+    {%- else %}
     {{ c }},
+    {%- endif %}
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     LOAD_DATETIME,

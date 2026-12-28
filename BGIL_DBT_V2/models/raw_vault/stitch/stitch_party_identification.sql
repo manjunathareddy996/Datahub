@@ -12,7 +12,11 @@
 --   * PARTY_SYSTEM_HKEY = hash(PARTY_HKEY, SOURCE_SYSTEM) is the merged sat's key; PARTY_HKEY is kept for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of that system, never current_timestamp.
 --   * The variant columns are part of the HASHDIFF.
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {%- set payload = ['AADHAAR_NUMBER', 'AADHAAR_VERIFICATION_STATUS', 'ADDRESSPROOFTYPE', 'AGE_PROOF_TYPE', 'CIN_NUMBER', 'CKYCNUMBER', 'DRIVING_LICENCE_EXPIRY_DATE', 'DRIVING_LICENCE_NUMBER', 'EIAACCOUNTDETAILS', 'EIA_AVAILABLE_INDICATOR', 'EIA_CREDIT_REQUIRED_INDICATOR', 'EIA_LINKED_DATE', 'EIA_NUMBER', 'EIA_REQUIRED_INDICATOR', 'FORM60INDICATOR', 'GSTIN', 'GST_REGISTRATION_STATUS', 'GST_TAXPAYER_TYPE', 'IDENTIFICATION_EXPIRY_DATE', 'IDENTIFICATION_ISSUE_DATE', 'IDENTIFICATION_ISSUING_AUTHORITY', 'IDENTIFICATION_NUMBER', 'IDENTIFICATION_TYPE_CODE', 'IDENTIFICATION_VERIFIED_INDICATOR', 'INSURANCEREPOSITORYNAME', 'NAMEASPERIDENTIFICATION', 'NREGA_CARD_NUMBER', 'OVDCATEGORYOTHERDETAIL', 'OVD_CATEGORY', 'PAN_NUMBER', 'PAN_VERIFICATION_STATUS', 'PASSPORTEXPIRYDATE', 'PASSPORT_FILE_NUMBER', 'PASSPORT_ISSUING_COUNTRY', 'PASSPORT_NUMBER', 'TAN_NUMBER', 'VATREGISTRATIONNUMBER', 'VOTER_ID_NUMBER'] %}
+{%- set ts_columns = ['DRIVING_LICENCE_EXPIRY_DATE', 'EIA_LINKED_DATE', 'IDENTIFICATION_EXPIRY_DATE', 'IDENTIFICATION_ISSUE_DATE'] -%}
+{%- set date_columns = [] -%}
 with
 src_1 as (
     select
@@ -461,7 +465,13 @@ select
     PARTY_HKEY,
     SOURCE_SYSTEM,
     {%- for c in payload %}
+    {%- if c in date_columns %}
+    ({{ parse_ts(c) }})::date as {{ c }},
+    {%- elif c in ts_columns %}
+    {{ parse_ts(c) }} as {{ c }},
+    {%- else %}
     {{ c }},
+    {%- endif %}
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     LOAD_DATETIME,

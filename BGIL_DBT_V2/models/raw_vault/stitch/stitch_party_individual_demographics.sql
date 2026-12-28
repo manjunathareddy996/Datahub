@@ -14,6 +14,8 @@
 --     is versioned on its own. PARTY_HKEY is carried as a plain column for joins to the parent.
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
+-- Date columns are typed here, once, on the merged row: ts_columns -> TIMESTAMP_NTZ and date_columns (dates of birth)
+-- -> DATE, both via parse_ts (DD/MM/YYYY, DD-MM-YYYY, DD-MON-YY, ISO; unparseable -> NULL).
 {%- set payload = [
     'AGE_BAND',
     'ANNUAL_HOUSEHOLD_INCOME',
@@ -64,6 +66,8 @@
     'YEARS_IN_CITY',
     'YEAR_OF_PASSING_QUALIFICATION'
 ] -%}
+{%- set ts_columns = ['MARRIAGE_ANNIVERSARY_DATE'] -%}
+{%- set date_columns = [] -%}
 {%- set sources = [
     {'model': 'sat_party_individual_demographics_opus_prtnr', 'system': 'OPUS', 'columns': ['ANNUAL_HOUSEHOLD_INCOME', 'ANNUAL_INCOME', 'DESIGNATION', 'EDUCATIONAL_QUALIFICATION', 'FATHER_NAME', 'MARITAL_STATUS', 'NUMBER_OF_CHILDREN', 'OCCUPATIONCODE', 'OCCUPATION_DESCRIPTION', 'SPOUSE_NAME']},
     {'model': 'sat_party_individual_demographics_opus_trv', 'system': 'OPUS', 'columns': ['MARITAL_STATUS']},
@@ -120,7 +124,13 @@ select
     PARTY_HKEY,
     SOURCE_SYSTEM,
     {%- for c in payload %}
+    {%- if c in date_columns %}
+    ({{ parse_ts(c) }})::date as {{ c }},
+    {%- elif c in ts_columns %}
+    {{ parse_ts(c) }} as {{ c }},
+    {%- else %}
     {{ c }},
+    {%- endif %}
     {%- endfor %}
     {{ automate_dv.hash(columns=payload, alias='HASHDIFF', is_hashdiff=true) }},
     LOAD_DATETIME,
