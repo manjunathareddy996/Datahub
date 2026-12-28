@@ -1,0 +1,5945 @@
+{
+  "claimDetails": {
+    "claimAttribute": {
+      "multiSetProperty": [
+        {
+          "multiSetDetail": [
+            {
+              "property": [
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "28/07/2025"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "28/07/2025"
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "FRSCLMDOC"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "NA"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-01"
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "15"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "NA"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-02"
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "07/10/2025"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "07/10/2025"
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "14"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-03"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "NA"
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "07/10/2025"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "07/10/2025"
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "13"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-04"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "09/10/2025"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "09/10/2025"
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                }
+              ],
+              "sequenceNumber": "12"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-05"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "31/10/2025"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "31/10/2025"
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "11"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-06"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "NA"
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "11/11/2025"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "11/11/2025"
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "10"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "27/11/2025"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "27/11/2025"
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-07"
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "9"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "07/01/2026"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "07/01/2026"
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-08"
+                }
+              ],
+              "sequenceNumber": "8"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "12/01/2026"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "12/01/2026"
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-09"
+                }
+              ],
+              "sequenceNumber": "7"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "13/01/2026"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "13/01/2026"
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-10"
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "6"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-11"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "26/01/2026"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "26/01/2026"
+                }
+              ],
+              "sequenceNumber": "5"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "02/02/2026"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "02/02/2026"
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-12"
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "4"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "16/07/2026"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "16/07/2026"
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-13"
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "3"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "20/07/2026"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "20/07/2026"
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-14"
+                }
+              ],
+              "sequenceNumber": "2"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Mode of Inward",
+                  "paramValue": "EMAIL"
+                },
+                {
+                  "paramName": "Document Received Date",
+                  "paramValue": "29/09/2026"
+                },
+                {
+                  "paramName": "Inward Date",
+                  "paramValue": "29/09/2026"
+                },
+                {
+                  "paramName": "Courier Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "POD Number",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "City",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Pin Code",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Sender Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "State",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Document Type Inward",
+                  "paramValue": "DRREPLY"
+                },
+                {
+                  "paramName": "Document Details",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Inward Number",
+                  "paramValue": "IN-9910-25-1002-00203034-15"
+                },
+                {
+                  "paramName": "Special Enclosures Flag",
+                  "paramValue": "N"
+                },
+                {
+                  "paramName": "Special Enclosures Details",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "1"
+            }
+          ],
+          "multiSetName": "Inward Details Claim"
+        },
+        {
+          "multiSetDetail": [
+            {
+              "property": [
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "28/07/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": "TRV74"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT91"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "27/08/2025"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "12/08/2025"
+                }
+              ],
+              "sequenceNumber": "23"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Remarks",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "14/01/2026"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT23"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "27/08/2025"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "28/07/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": "TRV74"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "12/08/2025"
+                }
+              ],
+              "sequenceNumber": "22"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "16/11/2025"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": "TRV74"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT1"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "28/07/2025"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "12/08/2025"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "27/08/2025"
+                }
+              ],
+              "sequenceNumber": "21"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Response",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "12/08/2025"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "08/10/2025"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00007383"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Please provide physician consultation who referred for colon screening."
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "27/08/2025"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT61"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": "TRV74"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "28/07/2025"
+                }
+              ],
+              "sequenceNumber": "20"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "28/07/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00006802"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": "TRV74"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT10"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "27/08/2025"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "CAD 990 PAID\\n\\nCAD - O/S\\n05-07-25 2268\\n26-05-25  469\\n07-05-25  3950"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "From: 20/03/2025 00:00 Hrs.\\nTo : 19/03/2026 Midnight"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "30/07/2025"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "12/08/2025"
+                }
+              ],
+              "sequenceNumber": "19"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "27/08/2025"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "28/07/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT71"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "12/08/2025"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": "TRV74"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "18"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00001896"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": "TRV74"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT68"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "26/01/2026"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "28/07/2025"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "We request you to  provide  scan copy of  cancel cheque ( Name & Account number pre-printed ) if pre-printed cheque is not available Kindly provide  1st  Page of Bank Pass Book/ Bank statement  clearly indicates Beneficiary Name & Complete Account no as well IFSC code"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "27/08/2025"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "12/08/2025"
+                }
+              ],
+              "sequenceNumber": "17"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "14/08/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT78"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "30/07/2025"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "29/08/2025"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                }
+              ],
+              "sequenceNumber": "16"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "30/07/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00001896"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "26/01/2026"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "14/08/2025"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "As per New AML Guidelines Insured/Nominee CKYC Number or CKYC Document is Mandatory.  Kindly Provide the same along with Government Issued PAN Card (Mandatory) and Government issued -Proof of address to us."
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "29/08/2025"
+                }
+              ],
+              "sequenceNumber": "15"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "14/08/2025"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "AGA"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "once admisisble"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "29/08/2025"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "30/07/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00006802"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "reprising of usd 2268"
+                }
+              ],
+              "sequenceNumber": "14"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "31/07/2025"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "16/11/2025"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "30/08/2025"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Please provide the FIT test report."
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "15/08/2025"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                }
+              ],
+              "sequenceNumber": "13"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "31/07/2025"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "14/01/2026"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "30/08/2025"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "15/08/2025"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Please provide previous Health policy details."
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                }
+              ],
+              "sequenceNumber": "12"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Please provide health check up details prior to travel from India."
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "15/08/2025"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "30/08/2025"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "14/01/2026"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "31/07/2025"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                }
+              ],
+              "sequenceNumber": "11"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "31/07/2025"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "27/08/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00007383"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "12/08/2025"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Please provide consultation records, medication list and investigative reports prior to travel from India for Colon related ailments. \\n\\nKindly provide local physician details with complete address and contact number."
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "Self- note- Insured denying past history."
+                }
+              ],
+              "sequenceNumber": "10"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Please provide self-explanatory note confirming the initial symptoms related to ailment with date, time and duration when it started."
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "Symtoms since 23/06/2025."
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "14/08/2025"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "08/10/2025"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00007383"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "29/08/2025"
+                }
+              ],
+              "sequenceNumber": "9"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Response",
+                  "paramValue": "."
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Please provide first consultation records when insured has first sign and symptom related to ailment [  26 /05/2025 ]"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "23/10/2025"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "07/11/2025"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "14/01/2026"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP9805"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "08/10/2025"
+                }
+              ],
+              "sequenceNumber": "8"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Reprising of CAD : 469 + 3950"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "Once admissible"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "AGA"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "12/01/2026"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "11/02/2026"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "27/01/2026"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00001896"
+                }
+              ],
+              "sequenceNumber": "7"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Response",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "26/01/2026"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "14/01/2026"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EM00001896"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "29/01/2026"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Please provide paid receipts for CAD 990 as per claim form"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "13/02/2026"
+                }
+              ],
+              "sequenceNumber": "6"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "RCVACCP"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "AGA"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "sublimit applicable"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": " "
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "13/02/2026"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP38871"
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "29/01/2026"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": "02/02/2026"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "28/02/2026"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "5"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Activation of CAD 6687 upto 4052.80"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "AGA"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "Kindly stop the reprising of CAD 3950 upto 2060.75 as insured as done the payments and provided the screenshots."
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "17/02/2026"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "04/03/2026"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "02/02/2026"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP38871"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "4"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "AGA"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "WAIVED"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": "na"
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Kindly stop the reprising of USD 3950 upto 2060.75 as insured as done the payments and provided the screenshots.\\n\\nwe need To reimburse the paid amounts back to the insured."
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "22/08/2026"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "23/07/2026"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP33199"
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "07/08/2026"
+                }
+              ],
+              "sequenceNumber": "3"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "Kindly share paid receipts of CAD 2268 (If amount paid by your side) amount showing due."
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "INSURED"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "NEW"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "11/09/2026"
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "26/09/2026"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "27/08/2026"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "2"
+            },
+            {
+              "property": [
+                {
+                  "paramName": "1st Reminder Date",
+                  "paramValue": "11/09/2026"
+                },
+                {
+                  "paramName": "Requirement Type Name",
+                  "paramValue": "RQMNT73"
+                },
+                {
+                  "paramName": "Required From",
+                  "paramValue": "AGA"
+                },
+                {
+                  "paramName": "Requirement  Status",
+                  "paramValue": "NEW"
+                },
+                {
+                  "paramName": "Cover Name",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Remarks",
+                  "paramValue": "kindly collect the refund from the facility where you have activated invoices of CAD 3950 and Another invoice of CAD 469 as insured paid them on 2nd June  2026 and 11th June 2026 before AGA paid to the facility and \\n\\nRegarding the other invoice of CAD 2268, we have raised a query to the insured to provide the paid receipt for the same, if paid by client."
+                },
+                {
+                  "paramName": "2nd Reminder Date",
+                  "paramValue": "26/09/2026"
+                },
+                {
+                  "paramName": "Closure Date",
+                  "paramValue": ""
+                },
+                {
+                  "paramName": "Intimation Date",
+                  "paramValue": "27/08/2026"
+                },
+                {
+                  "paramName": "Last Updated By",
+                  "paramValue": "EMP38871"
+                },
+                {
+                  "paramName": "Response",
+                  "paramValue": ""
+                }
+              ],
+              "sequenceNumber": "1"
+            }
+          ],
+          "multiSetName": "Requirement Management"
+        },
+        {
+          "multiSetDetail": [
+            {
+              "property": [
+                {
+                  "paramName": "Particular",
+                  "paramValue": "C"
+                },
+                {
+                  "paramName": "Bill Break-Up",
+                  "paramValue": "990"
+                },
+                {
+                  "paramName": "Bill Amount",
+                  "paramValue": "990"
+                },
+                {
+                  "paramName": "Disallowed Break-Up",
+                  "paramValue": "0"
+                },
+                {
+                  "paramName": "Disallowed Amount",
+                  "paramValue": "0"
+                },
+                {
+                  "paramName": "Approved Amount",
+                  "paramValue": "990"
+                },
+                {
+                  "paramName": "Disallowance  Reason",
+                  "paramValue": "na"
+                }
+              ],
+              "sequenceNumber": "1"
+            }
+          ],
+          "multiSetName": "Medical Bill Details"
+        }
+      ],
+      "properties": [
+        {
+          "parameterName": "Caller Email Id",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "City",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Claim  Substatus",
+          "parameterValue": "NA"
+        },
+        {
+          "parameterName": "Claim Circumstances",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Claim Close Reason",
+          "parameterValue": "REPNSD"
+        },
+        {
+          "parameterName": "Claim Reopening Type",
+          "parameterValue": "GENAVE"
+        },
+        {
+          "parameterName": "Claim Reported By",
+          "parameterValue": "GURPREET  KAUR"
+        },
+        {
+          "parameterName": "Co-Insurance Applicable",
+          "parameterValue": "N"
+        },
+        {
+          "parameterName": "Communication Contact number",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Communication Email Id",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Country of Loss",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Courier Name",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Deductible Comment",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Disease Category",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Document Details",
+          "parameterValue": "NA"
+        },
+        {
+          "parameterName": "Document Received Date",
+          "parameterValue": "28/07/2025"
+        },
+        {
+          "parameterName": "Document Type Inward",
+          "parameterValue": "FRSCLMDOC"
+        },
+        {
+          "parameterName": "Estimated Loss Amount",
+          "parameterValue": "96000"
+        },
+        {
+          "parameterName": "Final Diagnosis",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "General Team Comments (Tracking Comments)",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Hospital Email Id",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "ICD Description",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Insured Contact Number",
+          "parameterValue": "9781712824"
+        },
+        {
+          "parameterName": "Insured Email Id",
+          "parameterValue": "johalphillaur@yahoo.com"
+        },
+        {
+          "parameterName": "Internal Claim Comments",
+          "parameterValue": "claim closed due to non submission of claim document\\n"
+        },
+        {
+          "parameterName": "Intimation Number",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Inward Date",
+          "parameterValue": "28/07/2025"
+        },
+        {
+          "parameterName": "Inward Number",
+          "parameterValue": "IN-9910-25-1002-00203034-01"
+        },
+        {
+          "parameterName": "Inward Property Id",
+          "parameterValue": "5949220728072025"
+        },
+        {
+          "parameterName": "Key Contact Number",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Key Email Id",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Leader/Follower",
+          "parameterValue": "NA"
+        },
+        {
+          "parameterName": "Linked Claim Number",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Medical Claim No.",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Medical Comments",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Member Name",
+          "parameterValue": "GURPREET KAUR"
+        },
+        {
+          "parameterName": "Member UHC Code",
+          "parameterValue": "101733148"
+        },
+        {
+          "parameterName": "Mode of Document Inward",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Mode of Inward",
+          "parameterValue": "EMAIL"
+        },
+        {
+          "parameterName": "Non Disclosure",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "PCS Descreption",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "POD Number",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Passport Number",
+          "parameterValue": "C7340943"
+        },
+        {
+          "parameterName": "Pin Code",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Policy Branch",
+          "parameterValue": "1202"
+        },
+        {
+          "parameterName": "Policy Risk Cover List",
+          "parameterValue": "TRV74"
+        },
+        {
+          "parameterName": "Remarks",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Risk Code",
+          "parameterValue": "MEMBER"
+        },
+        {
+          "parameterName": "Risk Description",
+          "parameterValue": "Member Risk"
+        },
+        {
+          "parameterName": "Risk Serial No",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Sender Name",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Source of Intimation",
+          "parameterValue": "INSURED"
+        },
+        {
+          "parameterName": "Special Enclosures Details",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Special Enclosures Flag",
+          "parameterValue": "N"
+        },
+        {
+          "parameterName": "State",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "Stored Company Code",
+          "parameterValue": "BAGIC"
+        },
+        {
+          "parameterName": "Stored Country Code",
+          "parameterValue": "INDIA"
+        },
+        {
+          "parameterName": "Stored LOB Code",
+          "parameterValue": "TRAVEL"
+        },
+        {
+          "parameterName": "Stored Product Code",
+          "parameterValue": "9910"
+        },
+        {
+          "parameterName": "Stored State Code",
+          "parameterValue": "ALL"
+        },
+        {
+          "parameterName": "Type of Claim",
+          "parameterValue": "REIMBSTMNT"
+        }
+      ]
+    },
+    "claimBucket": "Closed With Payment",
+    "claimCover": [
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "28/07/2025"
+              },
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "FRSCLMDOC"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "NA"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "28/07/2025"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-01"
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Inward Details Claim"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "28/07/2025"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT91"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "12/08/2025"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "27/08/2025"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": "TRV74"
+              }
+            ],
+            "sequenceNumber": "1"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Cover Name",
+                "paramValue": "TRV74"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "28/07/2025"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT23"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "12/08/2025"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "27/08/2025"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "14/01/2026"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              }
+            ],
+            "sequenceNumber": "2"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "28/07/2025"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": "TRV74"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT1"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "16/11/2025"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": ""
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "27/08/2025"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "12/08/2025"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              }
+            ],
+            "sequenceNumber": "3"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00007383"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "28/07/2025"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT61"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Please provide physician consultation who referred for colon screening."
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "12/08/2025"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": "TRV74"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "08/10/2025"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "27/08/2025"
+              }
+            ],
+            "sequenceNumber": "4"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Closure Date",
+                "paramValue": "30/07/2025"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "12/08/2025"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "From: 20/03/2025 00:00 Hrs.\\nTo : 19/03/2026 Midnight"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "CAD 990 PAID\\n\\nCAD - O/S\\n05-07-25 2268\\n26-05-25  469\\n07-05-25  3950"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "27/08/2025"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT10"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": "TRV74"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00006802"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "28/07/2025"
+              }
+            ],
+            "sequenceNumber": "5"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT71"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": "TRV74"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "27/08/2025"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": ""
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "12/08/2025"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "28/07/2025"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              }
+            ],
+            "sequenceNumber": "6"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "28/07/2025"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "We request you to  provide  scan copy of  cancel cheque ( Name & Account number pre-printed ) if pre-printed cheque is not available Kindly provide  1st  Page of Bank Pass Book/ Bank statement  clearly indicates Beneficiary Name & Complete Account no as well IFSC code"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": ""
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "12/08/2025"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "26/01/2026"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00001896"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": "TRV74"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT68"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "27/08/2025"
+              }
+            ],
+            "sequenceNumber": "7"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT78"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "30/07/2025"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "14/08/2025"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "29/08/2025"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              }
+            ],
+            "sequenceNumber": "8"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "30/07/2025"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00001896"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "26/01/2026"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "As per New AML Guidelines Insured/Nominee CKYC Number or CKYC Document is Mandatory.  Kindly Provide the same along with Government Issued PAN Card (Mandatory) and Government issued -Proof of address to us."
+              },
+              {
+                "paramName": "Response",
+                "paramValue": ""
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "14/08/2025"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "29/08/2025"
+              }
+            ],
+            "sequenceNumber": "9"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00006802"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "30/07/2025"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "29/08/2025"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "14/08/2025"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "reprising of usd 2268"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "once admisisble"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "AGA"
+              }
+            ],
+            "sequenceNumber": "10"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "16/11/2025"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "30/08/2025"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "15/08/2025"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "31/07/2025"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Please provide the FIT test report."
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              }
+            ],
+            "sequenceNumber": "11"
+          },
+          {
+            "property": [
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "30/08/2025"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Please provide previous Health policy details."
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "15/08/2025"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "14/01/2026"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "31/07/2025"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              }
+            ],
+            "sequenceNumber": "12"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "31/07/2025"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Please provide health check up details prior to travel from India."
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "15/08/2025"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "30/08/2025"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "14/01/2026"
+              }
+            ],
+            "sequenceNumber": "13"
+          },
+          {
+            "property": [
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "12/08/2025"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "27/08/2025"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00007383"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "Self- note- Insured denying past history."
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Please provide consultation records, medication list and investigative reports prior to travel from India for Colon related ailments. \\n\\nKindly provide local physician details with complete address and contact number."
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "31/07/2025"
+              }
+            ],
+            "sequenceNumber": "14"
+          }
+        ],
+        "multiSetName": "Requirement Management"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "NA"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-02"
+              },
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "07/10/2025"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "07/10/2025"
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              }
+            ],
+            "sequenceNumber": "1"
+          },
+          {
+            "property": [
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "NA"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-03"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "07/10/2025"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "07/10/2025"
+              }
+            ],
+            "sequenceNumber": "2"
+          }
+        ],
+        "multiSetName": "Inward Details Claim"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "Symtoms since 23/06/2025."
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "14/08/2025"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "29/08/2025"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "08/10/2025"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00007383"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Please provide self-explanatory note confirming the initial symptoms related to ailment with date, time and duration when it started."
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              }
+            ],
+            "sequenceNumber": "1"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "23/10/2025"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "."
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Please provide first consultation records when insured has first sign and symptom related to ailment [  26 /05/2025 ]"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "07/11/2025"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "14/01/2026"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "08/10/2025"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP9805"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              }
+            ],
+            "sequenceNumber": "2"
+          }
+        ],
+        "multiSetName": "Requirement Management"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-04"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "09/10/2025"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "09/10/2025"
+              }
+            ],
+            "sequenceNumber": "1"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "31/10/2025"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-05"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "31/10/2025"
+              }
+            ],
+            "sequenceNumber": "2"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-06"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "NA"
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "11/11/2025"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "11/11/2025"
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "3"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "27/11/2025"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "27/11/2025"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-07"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "4"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "07/01/2026"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "07/01/2026"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-08"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "5"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "12/01/2026"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "12/01/2026"
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-09"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              }
+            ],
+            "sequenceNumber": "6"
+          }
+        ],
+        "multiSetName": "Inward Details Claim"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "AGA"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Reprising of CAD : 469 + 3950"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "Once admissible"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "11/02/2026"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "12/01/2026"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00001896"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "27/01/2026"
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Requirement Management"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-10"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "13/01/2026"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "13/01/2026"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Inward Details Claim"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Please provide paid receipts for CAD 990 as per claim form"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "13/02/2026"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "26/01/2026"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "14/01/2026"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EM00001896"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "29/01/2026"
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Requirement Management"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "26/01/2026"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "26/01/2026"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-11"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Inward Details Claim"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "AGA"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "RCVACCP"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "sublimit applicable"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": " "
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": "02/02/2026"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "28/02/2026"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "29/01/2026"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP38871"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "13/02/2026"
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Requirement Management"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "02/02/2026"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "02/02/2026"
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-12"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Inward Details Claim"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "AGA"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Activation of CAD 6687 upto 4052.80"
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "Kindly stop the reprising of CAD 3950 upto 2060.75 as insured as done the payments and provided the screenshots."
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "04/03/2026"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "02/02/2026"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP38871"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "17/02/2026"
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Requirement Management"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "16/07/2026"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "16/07/2026"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-13"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "1"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "20/07/2026"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "20/07/2026"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-14"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "2"
+          }
+        ],
+        "multiSetName": "Inward Details Claim"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "AGA"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "WAIVED"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Kindly stop the reprising of USD 3950 upto 2060.75 as insured as done the payments and provided the screenshots.\\n\\nwe need To reimburse the paid amounts back to the insured."
+              },
+              {
+                "paramName": "Response",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "07/08/2026"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "22/08/2026"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "23/07/2026"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP33199"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "1"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "INSURED"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "NEW"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "Kindly share paid receipts of CAD 2268 (If amount paid by your side) amount showing due."
+              },
+              {
+                "paramName": "Response",
+                "paramValue": ""
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "11/09/2026"
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "26/09/2026"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "27/08/2026"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "2"
+          },
+          {
+            "property": [
+              {
+                "paramName": "Requirement Type Name",
+                "paramValue": "RQMNT73"
+              },
+              {
+                "paramName": "Remarks",
+                "paramValue": "kindly collect the refund from the facility where you have activated invoices of CAD 3950 and Another invoice of CAD 469 as insured paid them on 2nd June  2026 and 11th June 2026 before AGA paid to the facility and \\n\\nRegarding the other invoice of CAD 2268, we have raised a query to the insured to provide the paid receipt for the same, if paid by client."
+              },
+              {
+                "paramName": "Response",
+                "paramValue": ""
+              },
+              {
+                "paramName": "1st Reminder Date",
+                "paramValue": "11/09/2026"
+              },
+              {
+                "paramName": "Cover Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "2nd Reminder Date",
+                "paramValue": "26/09/2026"
+              },
+              {
+                "paramName": "Intimation Date",
+                "paramValue": "27/08/2026"
+              },
+              {
+                "paramName": "Last Updated By",
+                "paramValue": "EMP38871"
+              },
+              {
+                "paramName": "Required From",
+                "paramValue": "AGA"
+              },
+              {
+                "paramName": "Requirement  Status",
+                "paramValue": "NEW"
+              },
+              {
+                "paramName": "Closure Date",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "3"
+          }
+        ],
+        "multiSetName": "Requirement Management"
+      },
+      {
+        "multiSetDetail": [
+          {
+            "property": [
+              {
+                "paramName": "Mode of Inward",
+                "paramValue": "EMAIL"
+              },
+              {
+                "paramName": "Document Received Date",
+                "paramValue": "29/09/2026"
+              },
+              {
+                "paramName": "Inward Date",
+                "paramValue": "29/09/2026"
+              },
+              {
+                "paramName": "Courier Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "POD Number",
+                "paramValue": ""
+              },
+              {
+                "paramName": "City",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Pin Code",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Sender Name",
+                "paramValue": ""
+              },
+              {
+                "paramName": "State",
+                "paramValue": ""
+              },
+              {
+                "paramName": "Document Type Inward",
+                "paramValue": "DRREPLY"
+              },
+              {
+                "paramName": "Document Details",
+                "paramValue": "na"
+              },
+              {
+                "paramName": "Inward Number",
+                "paramValue": "IN-9910-25-1002-00203034-15"
+              },
+              {
+                "paramName": "Special Enclosures Flag",
+                "paramValue": "N"
+              },
+              {
+                "paramName": "Special Enclosures Details",
+                "paramValue": ""
+              }
+            ],
+            "sequenceNumber": "1"
+          }
+        ],
+        "multiSetName": "Inward Details Claim"
+      }
+    ],
+    "claimEventFollowup": [
+      {
+        "assignedPersonal": "EM00008116",
+        "claimFollowupStatus": "W",
+        "createdBy": "EM00008116",
+        "createdDate": "31/10/2025 11:20:33",
+        "descriptionRemarks": "",
+        "eventCode": "A-CLOSECLM",
+        "eventEffectiveDate": "31/10/2025 00:00:00",
+        "followupTimestamp": "31/10/2025 11:20:33",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "EM00008116",
+        "lastUpdatedDate": "31/10/2025 11:20:33",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "EM00008116",
+        "claimFollowupStatus": "W",
+        "createdBy": "EM00008116",
+        "createdDate": "27/11/2025 12:42:57",
+        "descriptionRemarks": "",
+        "eventCode": "A-CLOSECLM",
+        "eventEffectiveDate": "27/11/2025 00:00:00",
+        "followupTimestamp": "27/11/2025 12:42:57",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "EM00008116",
+        "lastUpdatedDate": "27/11/2025 12:42:57",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "AUTOSCH",
+        "claimFollowupStatus": "M",
+        "createdBy": "EM00008116",
+        "createdDate": "29/09/2026 10:57:03",
+        "descriptionRemarks": "",
+        "eventCode": "A-CLOSECLM",
+        "eventEffectiveDate": "29/09/2026 00:00:00",
+        "followupTimestamp": "29/09/2026 10:57:03",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "AUTOSCH",
+        "lastUpdatedDate": "29/09/2026 10:57:03",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "EM00008116",
+        "claimFollowupStatus": "A",
+        "createdBy": "EM00008116",
+        "createdDate": "28/07/2025 18:00:07",
+        "descriptionRemarks": "",
+        "eventCode": "A-INT-CLM",
+        "eventEffectiveDate": "05/07/2025 00:00:00",
+        "followupTimestamp": "28/07/2025 18:00:07",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "EM00008116",
+        "lastUpdatedDate": "28/07/2025 18:00:07",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "EM00008116",
+        "claimFollowupStatus": "D",
+        "createdBy": "EM00008116",
+        "createdDate": "30/07/2025 13:15:19",
+        "descriptionRemarks": "",
+        "eventCode": "A-PROC-CLM",
+        "eventEffectiveDate": "30/07/2025 00:00:00",
+        "followupTimestamp": "30/07/2025 13:15:19",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "EM00008116",
+        "lastUpdatedDate": "30/07/2025 13:15:19",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "EM00008116",
+        "claimFollowupStatus": "D",
+        "createdBy": "EM00008116",
+        "createdDate": "12/11/2025 16:25:52",
+        "descriptionRemarks": "",
+        "eventCode": "A-PROC-CLM",
+        "eventEffectiveDate": "12/11/2025 00:00:00",
+        "followupTimestamp": "12/11/2025 16:25:52",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "EM00008116",
+        "lastUpdatedDate": "12/11/2025 16:25:52",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "EM00008116",
+        "claimFollowupStatus": "D",
+        "createdBy": "EM00008116",
+        "createdDate": "07/01/2026 18:45:15",
+        "descriptionRemarks": "",
+        "eventCode": "A-PROC-CLM",
+        "eventEffectiveDate": "07/01/2026 00:00:00",
+        "followupTimestamp": "07/01/2026 18:45:15",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "EM00008116",
+        "lastUpdatedDate": "07/01/2026 18:45:15",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "AUTOSCH",
+        "claimFollowupStatus": "D",
+        "createdBy": "EM00008116",
+        "createdDate": "17/07/2026 14:10:17",
+        "descriptionRemarks": "",
+        "eventCode": "A-PROC-CLM",
+        "eventEffectiveDate": "17/07/2026 00:00:00",
+        "followupTimestamp": "17/07/2026 14:10:17",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "AUTOSCH",
+        "lastUpdatedDate": "17/07/2026 14:10:17",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "EM00008116",
+        "claimFollowupStatus": "G",
+        "createdBy": "EM00008116",
+        "createdDate": "11/11/2025 14:08:00",
+        "descriptionRemarks": "",
+        "eventCode": "A-REOP-CLM",
+        "eventEffectiveDate": "11/11/2025 00:00:00",
+        "followupTimestamp": "11/11/2025 14:08:00",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "EM00008116",
+        "lastUpdatedDate": "11/11/2025 14:08:00",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "EM00008116",
+        "claimFollowupStatus": "G",
+        "createdBy": "EM00008116",
+        "createdDate": "07/01/2026 14:21:12",
+        "descriptionRemarks": "",
+        "eventCode": "A-REOP-CLM",
+        "eventEffectiveDate": "07/01/2026 00:00:00",
+        "followupTimestamp": "07/01/2026 14:21:12",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "EM00008116",
+        "lastUpdatedDate": "07/01/2026 14:21:12",
+        "priorityIndicator": "N"
+      },
+      {
+        "assignedPersonal": "AUTOSCH",
+        "claimFollowupStatus": "G",
+        "createdBy": "EM00008116",
+        "createdDate": "15/07/2026 19:03:28",
+        "descriptionRemarks": "",
+        "eventCode": "A-REOP-CLM",
+        "eventEffectiveDate": "15/07/2026 00:00:00",
+        "followupTimestamp": "15/07/2026 19:03:28",
+        "jobStatus": "COMPLETE",
+        "keyword": "",
+        "lastUpdatedBy": "AUTOSCH",
+        "lastUpdatedDate": "15/07/2026 19:03:28",
+        "priorityIndicator": "N"
+      }
+    ],
+    "claimHistory": [],
+    "claimNotes": [],
+    "claimNotificationDetails": [],
+    "claimParty": [
+      {
+        "businessName": "AWP SERVICES (INDIA) PRIVATE LIMITED (OLD NAME AGA SERVICES(INDIA) PRIVATE LIMITED)",
+        "firstname": "",
+        "lastname": "",
+        "middlename": "",
+        "nif": "",
+        "partycode": "47009585",
+        "ptyattr": {
+          "properties": []
+        },
+        "stakecode": "TPA"
+      },
+      {
+        "businessName": "",
+        "firstname": "GURPREET",
+        "lastname": "KAUR",
+        "middlename": "",
+        "nif": "",
+        "partycode": "PI33362638",
+        "ptyattr": {
+          "properties": []
+        },
+        "stakecode": "POLICY-HOL"
+      }
+    ],
+    "claimPayment": [
+      {
+        "approvedby": "EMP9628",
+        "claimpaymentid": null,
+        "netpaymentamount": "17023",
+        "payindicator": "OUT",
+        "paymentduedate": null,
+        "paymentmethod": null,
+        "paymentpartycode": "PI33362638",
+        "paymentpartystakecode": null,
+        "paymentproperty": [
+          {
+            "parametername": "Invoice No",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Account Number",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Branch Code",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payment Mode",
+            "parametervalue": "A"
+          },
+          {
+            "parametername": "Bank Name",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "TransactionId",
+            "parametervalue": "76014591013022026"
+          },
+          {
+            "parametername": "Claim Payment Status",
+            "parametervalue": "SUCCESS"
+          },
+          {
+            "parametername": "Section",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payment Type",
+            "parametervalue": "NA"
+          },
+          {
+            "parametername": "Account Type",
+            "parametervalue": "CC"
+          },
+          {
+            "parametername": "Interest Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "Cheque Date",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Reference Type",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "VAT Number",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Cashless claim type",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Invoice Mode",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payment Authorization Date",
+            "parametervalue": "03/02/2026"
+          },
+          {
+            "parametername": "VAT applicable",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Type of Damage",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Electric to Solar",
+            "parametervalue": "NO"
+          },
+          {
+            "parametername": "CGST Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "SGST Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "IGST Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "NEFT Approval",
+            "parametervalue": "SENT"
+          },
+          {
+            "parametername": "TDS Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "Total Amount Including Tax(Transaction Currency)",
+            "parametervalue": "17023"
+          },
+          {
+            "parametername": "UGST Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "Tax Invoice Number",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Tax Invoice Date",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Claim Payment Voucher",
+            "parametervalue": "55-25-000000318261"
+          },
+          {
+            "parametername": "UTR No",
+            "parametervalue": "SCBLN52026021300725762"
+          },
+          {
+            "parametername": "UTR Date",
+            "parametervalue": "13/02/2026"
+          },
+          {
+            "parametername": "Reference Id",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Cheque Number",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payable At",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Reference Bill No",
+            "parametervalue": "21-9910-25-1002-00203034-02"
+          },
+          {
+            "parametername": "Payment State",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Print Location Code",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payment Transaction Type",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Account_Category_Code",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "GST Percentage",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "TDS on Interest",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "Final Reserve",
+            "parametervalue": "6215682312022026"
+          },
+          {
+            "parametername": "Initial Reserve",
+            "parametervalue": "6215682112022026"
+          }
+        ],
+        "paymentpurpose": "INDEMNITY",
+        "paymentstatus": "Paid out",
+        "payreservetypre": "INDEMNITY",
+        "remarks": null
+      },
+      {
+        "approvedby": "EMP9628",
+        "claimpaymentid": null,
+        "netpaymentamount": "53625",
+        "payindicator": "OUT",
+        "paymentduedate": null,
+        "paymentmethod": null,
+        "paymentpartycode": "PI33362638",
+        "paymentpartystakecode": null,
+        "paymentproperty": [
+          {
+            "parametername": "Account Number",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Branch Code",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payment Mode",
+            "parametervalue": "A"
+          },
+          {
+            "parametername": "Section",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payment Type",
+            "parametervalue": "NA"
+          },
+          {
+            "parametername": "Interest Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "Bank Name",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Account Type",
+            "parametervalue": "CC"
+          },
+          {
+            "parametername": "Cheque Date",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Invoice No",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Reference Type",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "VAT Number",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Cashless claim type",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Invoice Mode",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payment Authorization Date",
+            "parametervalue": "28/01/2026"
+          },
+          {
+            "parametername": "VAT applicable",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Type of Damage",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Electric to Solar",
+            "parametervalue": "NO"
+          },
+          {
+            "parametername": "Initial Reserve",
+            "parametervalue": "6204209103022026"
+          },
+          {
+            "parametername": "Final Reserve",
+            "parametervalue": "6204209303022026"
+          },
+          {
+            "parametername": "CGST Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "SGST Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "IGST Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "NEFT Approval",
+            "parametervalue": "APPROVED"
+          },
+          {
+            "parametername": "TDS Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "Total Amount Including Tax(Transaction Currency)",
+            "parametervalue": "53625"
+          },
+          {
+            "parametername": "UGST Amount",
+            "parametervalue": "0"
+          },
+          {
+            "parametername": "Tax Invoice Number",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Tax Invoice Date",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Reference Id",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Cheque Number",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payable At",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Reference Bill No",
+            "parametervalue": "21-9910-25-1002-00203034-01"
+          },
+          {
+            "parametername": "Payment State",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Print Location Code",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "Payment Transaction Type",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "Account_Category_Code",
+            "parametervalue": " "
+          },
+          {
+            "parametername": "GST Percentage",
+            "parametervalue": "null"
+          },
+          {
+            "parametername": "TDS on Interest",
+            "parametervalue": "0"
+          }
+        ],
+        "paymentpurpose": "INDEMNITY",
+        "paymentstatus": "Rejected",
+        "payreservetypre": "INDEMNITY",
+        "remarks": null
+      }
+    ],
+    "claimReserve": [
+      {
+        "paidamount": "0",
+        "pendingamount": "0",
+        "reserveamount": "0",
+        "reservestake": "TPA",
+        "reservetype": "INDEMNITY",
+        "reservetypedesc": "Indemnity",
+        "reservparty": "47009585"
+      },
+      {
+        "paidamount": "0",
+        "pendingamount": "0",
+        "reserveamount": "0",
+        "reservestake": "POLICY-HOL",
+        "reservetype": "INDEMNITY",
+        "reservetypedesc": "Indemnity",
+        "reservparty": "PI33362638"
+      },
+      {
+        "paidamount": "17023",
+        "pendingamount": "53625",
+        "reserveamount": "0",
+        "reservestake": "TPA",
+        "reservetype": "INDEMNITY",
+        "reservetypedesc": "Indemnity",
+        "reservparty": "47009585"
+      },
+      {
+        "paidamount": "17023",
+        "pendingamount": "53625",
+        "reserveamount": "0",
+        "reservestake": "POLICY-HOL",
+        "reservetype": "INDEMNITY",
+        "reservetypedesc": "Indemnity",
+        "reservparty": "PI33362638"
+      }
+    ],
+    "claimRisk": {
+      "riskAttribute": {
+        "multiSetProperty": [
+          {
+            "multiSetDetail": [
+              {
+                "property": [
+                  {
+                    "paramName": "Bill No.",
+                    "paramValue": "21-9910-25-1002-00203034-01"
+                  },
+                  {
+                    "paramName": "Applicable Date of Conversion",
+                    "paramValue": "05/07/2025"
+                  },
+                  {
+                    "paramName": "Term Start Date",
+                    "paramValue": "20/03/2025"
+                  },
+                  {
+                    "paramName": "Term End Date",
+                    "paramValue": "19/03/2026"
+                  },
+                  {
+                    "paramName": "BSI",
+                    "paramValue": "350000"
+                  },
+                  {
+                    "paramName": "Actual Bill Currency",
+                    "paramValue": "CAD"
+                  },
+                  {
+                    "paramName": "Actual Bill Amount",
+                    "paramValue": "990"
+                  },
+                  {
+                    "paramName": "Type of Payment",
+                    "paramValue": "REIMBURS"
+                  },
+                  {
+                    "paramName": "Payee Function",
+                    "paramValue": "POLICY-HOL"
+                  },
+                  {
+                    "paramName": "Payee Code",
+                    "paramValue": "PI33362638"
+                  },
+                  {
+                    "paramName": "Payment Mode",
+                    "paramValue": "N"
+                  },
+                  {
+                    "paramName": "Facility Name",
+                    "paramValue": ""
+                  },
+                  {
+                    "paramName": "Country of Loss",
+                    "paramValue": "COL225"
+                  },
+                  {
+                    "paramName": "Non Admissible Amount",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "Non Admissible Remarks",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "Discount",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "AGA Discount / Repricing",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "Deduction in SI Currency",
+                    "paramValue": "100"
+                  },
+                  {
+                    "paramName": "Final  Admissible Amount in bill currency",
+                    "paramValue": "990"
+                  },
+                  {
+                    "paramName": "Total SI Policy Currency",
+                    "paramValue": "USD"
+                  },
+                  {
+                    "paramName": "Total SI amount in Policy SI Currency",
+                    "paramValue": "350000"
+                  },
+                  {
+                    "paramName": "Conversion Rate to Policy SI Currency",
+                    "paramValue": ".7355"
+                  },
+                  {
+                    "paramName": "Final Admissible Amount in Policy SI Currency",
+                    "paramValue": "628.15"
+                  },
+                  {
+                    "paramName": "Conversion Rate in INR",
+                    "paramValue": "85.37"
+                  },
+                  {
+                    "paramName": "Actual Admissible amount in INR",
+                    "paramValue": "53625.17"
+                  },
+                  {
+                    "paramName": "Confirm Payment",
+                    "paramValue": "YES"
+                  },
+                  {
+                    "paramName": "Invoice Number",
+                    "paramValue": ""
+                  },
+                  {
+                    "paramName": "TPA Fee Currency",
+                    "paramValue": ""
+                  },
+                  {
+                    "paramName": "TPA Fee",
+                    "paramValue": ""
+                  },
+                  {
+                    "paramName": "Bill Status",
+                    "paramValue": "Closed"
+                  },
+                  {
+                    "paramName": "Payment Id",
+                    "paramValue": "6194998228012026"
+                  },
+                  {
+                    "paramName": "Payment Status",
+                    "paramValue": "Final"
+                  }
+                ],
+                "sequenceNumber": "2"
+              },
+              {
+                "property": [
+                  {
+                    "paramName": "TPA Fee",
+                    "paramValue": ""
+                  },
+                  {
+                    "paramName": "Term Start Date",
+                    "paramValue": "20/03/2025"
+                  },
+                  {
+                    "paramName": "Bill No.",
+                    "paramValue": "21-9910-25-1002-00203034-02"
+                  },
+                  {
+                    "paramName": "Applicable Date of Conversion",
+                    "paramValue": "05/07/2025"
+                  },
+                  {
+                    "paramName": "Payment Status",
+                    "paramValue": "Final"
+                  },
+                  {
+                    "paramName": "Term End Date",
+                    "paramValue": "19/03/2026"
+                  },
+                  {
+                    "paramName": "BSI",
+                    "paramValue": "350000"
+                  },
+                  {
+                    "paramName": "Actual Bill Currency",
+                    "paramValue": "CAD"
+                  },
+                  {
+                    "paramName": "Actual Bill Amount",
+                    "paramValue": "990"
+                  },
+                  {
+                    "paramName": "Type of Payment",
+                    "paramValue": "REIMBURS"
+                  },
+                  {
+                    "paramName": "Payee Function",
+                    "paramValue": "POLICY-HOL"
+                  },
+                  {
+                    "paramName": "Payee Code",
+                    "paramValue": "PI33362638"
+                  },
+                  {
+                    "paramName": "Payment Mode",
+                    "paramValue": "N"
+                  },
+                  {
+                    "paramName": "Facility Name",
+                    "paramValue": ""
+                  },
+                  {
+                    "paramName": "Country of Loss",
+                    "paramValue": "CANADA"
+                  },
+                  {
+                    "paramName": "Non Admissible Amount",
+                    "paramValue": "715.23"
+                  },
+                  {
+                    "paramName": "Non Admissible Remarks",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "Discount",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "AGA Discount / Repricing",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "Deduction in SI Currency",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "Final  Admissible Amount in bill currency",
+                    "paramValue": "274.77"
+                  },
+                  {
+                    "paramName": "Total SI Policy Currency",
+                    "paramValue": "USD"
+                  },
+                  {
+                    "paramName": "Total SI amount in Policy SI Currency",
+                    "paramValue": "350000"
+                  },
+                  {
+                    "paramName": "Conversion Rate to Policy SI Currency",
+                    "paramValue": ".7257"
+                  },
+                  {
+                    "paramName": "Final Admissible Amount in Policy SI Currency",
+                    "paramValue": "199.4"
+                  },
+                  {
+                    "paramName": "Conversion Rate in INR",
+                    "paramValue": "85.37"
+                  },
+                  {
+                    "paramName": "Actual Admissible amount in INR",
+                    "paramValue": "17022.78"
+                  },
+                  {
+                    "paramName": "Confirm Payment",
+                    "paramValue": "YES"
+                  },
+                  {
+                    "paramName": "Invoice Number",
+                    "paramValue": ""
+                  },
+                  {
+                    "paramName": "TPA Fee Currency",
+                    "paramValue": ""
+                  },
+                  {
+                    "paramName": "Payment Id",
+                    "paramValue": "6204362303022026"
+                  },
+                  {
+                    "paramName": "Bill Status",
+                    "paramValue": "Closed"
+                  }
+                ],
+                "sequenceNumber": "1"
+              }
+            ],
+            "multiSetName": "Billing Information"
+          },
+          {
+            "multiSetDetail": [
+              {
+                "property": [
+                  {
+                    "paramName": "Particular",
+                    "paramValue": "C"
+                  },
+                  {
+                    "paramName": "Bill Break-Up",
+                    "paramValue": "990"
+                  },
+                  {
+                    "paramName": "Bill Amount",
+                    "paramValue": "990"
+                  },
+                  {
+                    "paramName": "Disallowed Break-Up",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "Disallowed Amount",
+                    "paramValue": "0"
+                  },
+                  {
+                    "paramName": "Approved Amount",
+                    "paramValue": "990"
+                  },
+                  {
+                    "paramName": "Disallowance  Reason",
+                    "paramValue": "na"
+                  }
+                ],
+                "sequenceNumber": "1"
+              }
+            ],
+            "multiSetName": "Medical Bill Details"
+          }
+        ],
+        "properties": [
+          {
+            "parameterName": "Cover Code",
+            "parameterValue": "TRV74"
+          },
+          {
+            "parameterName": "Deductible",
+            "parameterValue": "100"
+          },
+          {
+            "parameterName": "Hospital Name",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Loss Amount Currency",
+            "parameterValue": "INR"
+          },
+          {
+            "parameterName": "Deductible Comment",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Cover Sum Insured Currency",
+            "parameterValue": "USD"
+          },
+          {
+            "parameterName": "Hospital Country",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Hospital Address",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Hospital Contact No.",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Pre-Existing Description",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Pre-Existing Illness",
+            "parameterValue": "N"
+          },
+          {
+            "parameterName": "Adverse Medical History",
+            "parameterValue": "N"
+          },
+          {
+            "parameterName": "Do yo want to save Non Medical Details?",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Loss Amount in INR",
+            "parameterValue": "125000"
+          },
+          {
+            "parameterName": "SI Validation Override",
+            "parameterValue": "No"
+          },
+          {
+            "parameterName": "SI Validation Override Remarks",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Additional Amount over SI",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Cover Sum Insured",
+            "parameterValue": "350000"
+          },
+          {
+            "parameterName": "Country of Loss",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Is extensions, clauses, conditions and warranties applicable",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Co-Insurance Loss reserve (INR)",
+            "parameterValue": "0"
+          },
+          {
+            "parameterName": "Loss reserve (INR)",
+            "parameterValue": "54352"
+          },
+          {
+            "parameterName": "Loss Amount",
+            "parameterValue": "125000"
+          },
+          {
+            "parameterName": "Benefit Limit (USD)",
+            "parameterValue": "350000"
+          },
+          {
+            "parameterName": "Deductible Waived",
+            "parameterValue": "N"
+          },
+          {
+            "parameterName": "Actual Date of Admission (DOA)",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Actual Date of Discharge (DOD)",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Hospital ID",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Treating Doctor Details",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Mode of Treatment",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Investigation Number",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "ILM Interim Update",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "ILM Case Status",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Vendor Score",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Who is at fault",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "severity of fraud",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "ground of rejection",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Investigation findings",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "type",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Final Diagnosis",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Non Disclosure",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "ICD Description",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Disease Category",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "PCS Descreption",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Case Management",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Medical Comments",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "General Team Comments (Tracking Comments)",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "System of Medicine",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "City name",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Purpose of Visit",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Claim Admissible (Non Medical)",
+            "parameterValue": ""
+          },
+          {
+            "parameterName": "Claim Admissible Comments (Non Medical)",
+            "parameterValue": ""
+          }
+        ]
+      },
+      "riskcode": "MEMBER",
+      "riskdesc": "Member taking the travel policy with Bajaj Allianz"
+    },
+    "claimRiskParty": [],
+    "claimSurveyorDeputation": [],
+    "claimTriggerDetails": [],
+    "claimbranch": "1002",
+    "claimno": "21-9910-25-1002-00203034",
+    "claimstatus": "Closed With Payment",
+    "documentDetails": [
+      {
+        "documentGenerationDate": "26/01/2026",
+        "documentId": "392397715",
+        "documentName": "UPLOAD_2026-01-26_09_28_11.521_CLM.msg",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "26/01/2026",
+        "documentId": "392397675",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_52576987.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "27/11/2025",
+        "documentId": "369732804",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_40301121.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "27/11/2025",
+        "documentId": "369732910",
+        "documentName": "UPLOAD_2025-11-27_12_37_14.898_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "27/11/2025",
+        "documentId": "369735820",
+        "documentName": "9910_Claim_Closure_Letter_40302485.pdf",
+        "documentType": "Claim_Closure_Letter"
+      },
+      {
+        "documentGenerationDate": "27/11/2025",
+        "documentId": "369735821",
+        "documentName": "9910_Repudiated_Non_Submission_of_Documents_40302486.pdf",
+        "documentType": "Repudiated_Non_Submission_of_Documents"
+      },
+      {
+        "documentGenerationDate": "06/10/2025",
+        "documentId": "349117627",
+        "documentName": "UPLOAD_2025-10-06_10_49_24.578_CLM.xlsx",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "28/07/2025",
+        "documentId": "321479007",
+        "documentName": "9910_CLAIM_INTIMATION_14791794.pdf",
+        "documentType": "CLAIM_INTIMATION"
+      },
+      {
+        "documentGenerationDate": "28/07/2025",
+        "documentId": "321479346",
+        "documentName": "UPLOAD_2025-07-28_18_00_34.524_CLM.msg",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "18/08/2026",
+        "documentId": "484270695",
+        "documentName": "UPLOAD_2026-08-18_15_58_25.833_CLM.eml",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "18/08/2026",
+        "documentId": "484270503",
+        "documentName": "UPLOAD_2026-08-18_15_58_06.906_CLM.pdf",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "12/01/2026",
+        "documentId": "386869899",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_49662720.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "12/01/2026",
+        "documentId": "386869903",
+        "documentName": "UPLOAD_2026-01-12_13_53_04.974_CLM.msg",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "13/01/2026",
+        "documentId": "387219008",
+        "documentName": "UPLOAD_2026-01-13_10_16_22.973_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "13/01/2026",
+        "documentId": "387218940",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_49882049.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "31/07/2025",
+        "documentId": "322790193",
+        "documentName": "9910_DEFICIENT_INTIMATION_15526251.pdf",
+        "documentType": "DEFICIENT_INTIMATION"
+      },
+      {
+        "documentGenerationDate": "15/01/2026",
+        "documentId": "388164567",
+        "documentName": "UPLOAD_2026-01-15_18_02_36.481_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "14/01/2026",
+        "documentId": "387775815",
+        "documentName": "9910_DEFICIENT_INTIMATION_50180473.pdf",
+        "documentType": "DEFICIENT_INTIMATION"
+      },
+      {
+        "documentGenerationDate": "03/02/2026",
+        "documentId": "395674489",
+        "documentName": "9910_CLAIM_Approval_Letter_54279006.pdf",
+        "documentType": "CLAIM_Approval_Letter"
+      },
+      {
+        "documentGenerationDate": "03/02/2026",
+        "documentId": "395707013",
+        "documentName": "UPLOAD_2026-02-03_11_44_51.935_CLM.eml",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "18/11/2025",
+        "documentId": "366131107",
+        "documentName": "UPLOAD_2025-11-18_08_12_23.280_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "07/10/2025",
+        "documentId": "349785749",
+        "documentName": "UPLOAD_2025-10-07_11_40_11.492_CLM.msg",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "07/10/2025",
+        "documentId": "349785015",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_29712151.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "07/10/2025",
+        "documentId": "349785445",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_29712386.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "03/08/2025",
+        "documentId": "324252840",
+        "documentName": "UPLOAD_2025-08-03_16_53_14.379_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "09/10/2025",
+        "documentId": "350762242",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_30215219.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "09/10/2025",
+        "documentId": "350763324",
+        "documentName": "UPLOAD_2025-10-09_15_57_12.132_CLM.zip",
+        "documentType": "APS - Attending Physician Statement (To Be Filled And Signed By Overseas Treating Doctor)"
+      },
+      {
+        "documentGenerationDate": "09/10/2025",
+        "documentId": "350762564",
+        "documentName": "UPLOAD_2025-10-09_15_56_07.297_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "20/07/2026",
+        "documentId": "471335065",
+        "documentName": "UPLOAD_2026-07-20_11_59_43.037_CLM.eml",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "20/07/2026",
+        "documentId": "471334258",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_97509553.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "11/11/2025",
+        "documentId": "363379322",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_36805997.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "12/02/2026",
+        "documentId": "400096554",
+        "documentName": "9910_CLAIM_Approval_Letter_56927568.pdf",
+        "documentType": "CLAIM_Approval_Letter"
+      },
+      {
+        "documentGenerationDate": "16/07/2026",
+        "documentId": "469729659",
+        "documentName": "UPLOAD_2026-07-16_10_21_45.823_CLM.eml",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "16/07/2026",
+        "documentId": "469729379",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_96687156.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "17/12/2025",
+        "documentId": "377150891",
+        "documentName": "UPLOAD_2025-12-17_10_04_14.082_CLM.xlsx",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "16/11/2025",
+        "documentId": "365600236",
+        "documentName": "9910_DEFICIENT_INTIMATION_37911654.pdf",
+        "documentType": "DEFICIENT_INTIMATION"
+      },
+      {
+        "documentGenerationDate": "31/10/2025",
+        "documentId": "358500703",
+        "documentName": "9910_Claim_Closure_Letter_34359544.pdf",
+        "documentType": "Claim_Closure_Letter"
+      },
+      {
+        "documentGenerationDate": "31/10/2025",
+        "documentId": "358500704",
+        "documentName": "9910_Repudiated_Non_Submission_of_Documents_34359545.pdf",
+        "documentType": "Repudiated_Non_Submission_of_Documents"
+      },
+      {
+        "documentGenerationDate": "31/10/2025",
+        "documentId": "358491649",
+        "documentName": "UPLOAD_2025-10-31_10_56_20.932_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "04/12/2025",
+        "documentId": "372484529",
+        "documentName": "UPLOAD_2025-12-04_18_33_51.557_CLM.xlsx",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "27/08/2026",
+        "documentId": "488104610",
+        "documentName": "9910_DEFICIENT_INTIMATION_6601922.pdf",
+        "documentType": "DEFICIENT_INTIMATION"
+      },
+      {
+        "documentGenerationDate": "12/01/2026",
+        "documentId": "386749362",
+        "documentName": "9910_DEFICIENT_INTIMATION_49602626.pdf",
+        "documentType": "DEFICIENT_INTIMATION"
+      },
+      {
+        "documentGenerationDate": "07/01/2026",
+        "documentId": "385073526",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_48646328.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "07/01/2026",
+        "documentId": "385073595",
+        "documentName": "UPLOAD_2026-01-07_14_21_59.380_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "07/01/2026",
+        "documentId": "385073596",
+        "documentName": "UPLOAD_2026-01-07_14_21_59.623_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "29/09/2026",
+        "documentId": "507851916",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_16054847.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "29/09/2026",
+        "documentId": "507852287",
+        "documentName": "UPLOAD_2026-09-29_10_56_50.671_CLM.eml",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "29/09/2026",
+        "documentId": "507852435",
+        "documentName": "9910_Claim_Closure_Letter_16055091.pdf",
+        "documentType": "Claim_Closure_Letter"
+      },
+      {
+        "documentGenerationDate": "29/09/2026",
+        "documentId": "507852436",
+        "documentName": "9910_Repudiated_Non_Submission_of_Documents_16055092.pdf",
+        "documentType": "Repudiated_Non_Submission_of_Documents"
+      },
+      {
+        "documentGenerationDate": "02/02/2026",
+        "documentId": "395154566",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_54020037.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      },
+      {
+        "documentGenerationDate": "02/02/2026",
+        "documentId": "395154647",
+        "documentName": "UPLOAD_2026-02-02_09_48_45.164_CLM.msg",
+        "documentType": "Bills/Invoices - Invoices/Bills Supporting The Claim Amount"
+      },
+      {
+        "documentGenerationDate": "14/10/2025",
+        "documentId": "352610429",
+        "documentName": "UPLOAD_2025-10-14_19_47_57.660_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "11/11/2025",
+        "documentId": "363379443",
+        "documentName": "UPLOAD_2025-11-11_14_08_28.357_CLM.msg",
+        "documentType": "Others"
+      },
+      {
+        "documentGenerationDate": "12/10/2025",
+        "documentId": "351787094",
+        "documentName": "9910_DEFICIENT_INTIMATION_30692544.pdf",
+        "documentType": "DEFICIENT_INTIMATION"
+      },
+      {
+        "documentGenerationDate": "31/10/2025",
+        "documentId": "358491486",
+        "documentName": "9910_DEFICIENT_DOCUMENT_RECEIPT_34355351.pdf",
+        "documentType": "DEFICIENT_DOCUMENT_RECEIPT"
+      }
+    ],
+    "intimationdate": "28/07/2025",
+    "lossdate": "05/07/2025 17:59:43",
+    "lossdesc": " ",
+    "netAssessedAmount": "",
+    "noOfDaysAvailedConv": "0",
+    "policyno": "12-9910-0006782588-00",
+    "primarycausecode": "",
+    "primarycausedesc": "",
+    "savingAmount": "",
+    "secondarycausecode": "MEDICAL",
+    "secondarycausedesc": "Medical",
+    "statuschangedate": "29/09/2026 10:57:03",
+    "subclaimno": "",
+    "vahanRegistrationVerified": "No"
+  },
+  "errorCode": 0,
+  "errorDescription": "Success"
+}
