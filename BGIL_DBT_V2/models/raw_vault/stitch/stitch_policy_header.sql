@@ -69,6 +69,9 @@
 ] -%}
 {%- set ts_columns = ['COVER_NOTE_DATE', 'ISSUE_DATE'] -%}
 {%- set date_columns = [] -%}
+{#- RISK_EXPIRY_DATE / RISK_INCEPTION_DATE are TIMESTAMP in the Maximus LOB sat and text in the Opus LOB sats: parsed per
+    source so the union has one type (else Snowflake casts the Opus text to timestamp and fails, e.g. '25 Apr-2019'). -#}
+{%- set src_ts_columns = ['RISK_EXPIRY_DATE', 'RISK_INCEPTION_DATE'] -%}
 {%- set sources = [
     {'model': 'sat_policy_header_opus_prtnr', 'system': 'OPUS', 'columns': ['MASTER_POLICY_REFERENCE', 'POLICY_REFERENCE_NUMBER', 'POLICY_TERM', 'RISK_EXPIRY_DATE', 'RISK_INCEPTION_DATE']},
     {'model': 'sat_policy_header_opus_trv', 'system': 'OPUS', 'columns': ['COVER_NOTE_DATE', 'COVER_NOTE_REFERENCE', 'ISSUE_DATE', 'MASTER_POLICY_REFERENCE', 'NUMBER_OF_LIVES_COVERED', 'POLICY_NUMBER', 'POLICY_TYPE', 'RISK_EXPIRY_DATE', 'RISK_INCEPTION_DATE', 'RURAL_SECTOR_POLICY_INDICATOR', 'SUM_INSURED_TOTAL']},
@@ -81,7 +84,11 @@ src_{{ loop.index }} as (
         POLICY_HKEY,
         '{{ s.system }}' as SOURCE_SYSTEM,
         {%- for c in payload %}
-        {%- if c in s.columns %}
+        {%- if c in src_ts_columns and c in s.columns %}
+        {{ parse_ts(c) }} as {{ c }},
+        {%- elif c in src_ts_columns %}
+        cast(null as timestamp_ntz) as {{ c }},
+        {%- elif c in s.columns %}
         {{ c }},
         {%- else %}
         cast(null as varchar) as {{ c }},
