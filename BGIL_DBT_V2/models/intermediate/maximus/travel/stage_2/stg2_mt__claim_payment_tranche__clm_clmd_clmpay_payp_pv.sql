@@ -3,6 +3,8 @@
 -- Unioned with the other sources in union_claim_payment_tranche; never coalesced. Multi-active key = TRANCHE_NUMBER.
 -- Columns the source does not carry are null-padded so every stg2 of the sat is union-compatible.
 -- RECORD_SOURCE = source table name only; it is not in the HASHDIFF.
+-- Join helpers for union_claim_payment_tranche (not in the HASHDIFF): PAYMENT_RECORD_HASH ties a CLAIM_PAYMENT row
+-- to its PAYMENTPROPERTY pivot row, BILL_NO ties a payment to its risk-attribute billing row, TRANSACTION_ID is the tranche key.
 {%- set yaml_metadata -%}
 source_model: 'resolved_mt__clm_clmd_clmpay_payp_pv'
 hashed_columns:
@@ -67,6 +69,9 @@ derived_columns:
   POLICY_SECTION_CODE: "section"
   PORTAL_PAYMENT_REFERENCE_NUMBER: "cast(null as varchar)"
   RESERVE_HEAD_CODE: "cast(null as varchar)"
+  PAYMENT_RECORD_HASH: "parent_record_hash"
+  BILL_NO: "reference_bill_no"
+  TRANSACTION_ID: "transactionid"
   LOAD_DATETIME: "REC_REFRESH_AT"
   RECORD_SOURCE: '!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_PAYMENT_PAYMENTPROPERTY_PIVOT_VW'
 {%- endset -%}

@@ -88803,6 +88803,9 @@
      "POLICY_SECTION_CODE": "cast(null as varchar)",
      "PORTAL_PAYMENT_REFERENCE_NUMBER": "cast(null as varchar)",
      "RESERVE_HEAD_CODE": "payreservetypre",
+     "PAYMENT_RECORD_HASH": "record_hash",
+     "BILL_NO": "cast(null as varchar)",
+     "TRANSACTION_ID": "cast(null as varchar)",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_PAYMENT"
     }
@@ -88903,6 +88906,9 @@
      "POLICY_SECTION_CODE": "section",
      "PORTAL_PAYMENT_REFERENCE_NUMBER": "cast(null as varchar)",
      "RESERVE_HEAD_CODE": "cast(null as varchar)",
+     "PAYMENT_RECORD_HASH": "parent_record_hash",
+     "BILL_NO": "reference_bill_no",
+     "TRANSACTION_ID": "transactionid",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_PAYMENT_PAYMENTPROPERTY_PIVOT_VW"
     }
@@ -89003,6 +89009,9 @@
      "POLICY_SECTION_CODE": "cast(null as varchar)",
      "PORTAL_PAYMENT_REFERENCE_NUMBER": "portal_payment_reference_number",
      "RESERVE_HEAD_CODE": "cast(null as varchar)",
+     "PAYMENT_RECORD_HASH": "cast(null as varchar)",
+     "BILL_NO": "bill_no",
+     "TRANSACTION_ID": "cast(null as varchar)",
      "LOAD_DATETIME": "REC_REFRESH_AT",
      "RECORD_SOURCE": "!NONHLTH_TRV_CLM_VW_DATA_CLAIM_DETAILS_CLAIM_RISK_RISK_ATTRIBUTE_MULTI_SET_PROPERTY_MULTI_SET_DETAIL_PROPERTY_PIVOT_VW"
     }
