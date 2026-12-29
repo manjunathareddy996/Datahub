@@ -8,6 +8,12 @@
 --   * record_source = source TABLE NAME(S) only of the sources that have a row for the key;
 --     load_datetime = max of their ldts (never current_timestamp). RECORD_SOURCE is not hashed in stg2.
 -- Output feeds stg2_op__party_group_census, the single source_model of sat_party_group_census_op.
+-- HISTORY MODE (dbt run --full-refresh, or --vars '{load_history: true}'): instead of the latest row per key,
+-- one stitched row per key per change point. The timeline = every distinct (key, ldts) across the sources;
+-- at each point every source contributes its latest row with ldts <= point (ASOF JOIN), then the same
+-- coalesce_rules apply. load_datetime = that point. Used to load full history into an empty / rebuilt sat;
+-- normal incremental runs keep the latest-per-key logic.
+{%- set load_history = flags.FULL_REFRESH or var('load_history', false) -%}
 {%- set sources = [
     {
         'model': 'stg_op__azbj_partner_extn',
@@ -136,12 +142,37 @@ with
         {{ src.ldts_column }} as ldts
     from {{ ref(src.model) }}
 ),
+{%- if not load_history %}
 {{ src.alias }} as (
     select * from {{ src.alias }}_raw
     where parent_bk is not null
     qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
+{%- endif %}
 {%- endfor %}
+{%- if load_history %}
+timeline as (
+    {%- for src in sources %}
+    select parent_bk, ldts as point from {{ src.alias }}_raw
+    where parent_bk is not null and ldts is not null
+    {%- if not loop.last %}
+    union
+    {%- endif %}
+    {%- endfor %}
+),
+{%- for src in sources %}
+{{ src.alias }} as (
+    select tl.parent_bk as tl_bk, tl.point, s.*
+    from timeline tl
+    asof join (select * from {{ src.alias }}_raw where parent_bk is not null) s
+        match_condition (tl.point >= s.ldts)
+        on tl.parent_bk = s.parent_bk
+),
+{%- endfor %}
+all_keys as (
+    select parent_bk, point from timeline
+)
+{%- else %}
 all_keys as (
     {%- for src in sources %}
     select parent_bk from {{ src.alias }}
@@ -150,6 +181,7 @@ all_keys as (
     {%- endif %}
     {%- endfor %}
 )
+{%- endif %}
 select
     ak.parent_bk,
     {%- for col in output_columns %}
@@ -167,5 +199,9 @@ select
     greatest_ignore_nulls({% for src in sources %}{{ src.alias }}.ldts{% if not loop.last %}, {% endif %}{% endfor %}) as load_datetime
 from all_keys ak
 {%- for src in sources %}
+{%- if load_history %}
+left join {{ src.alias }} on {{ src.alias }}.tl_bk = ak.parent_bk and {{ src.alias }}.point = ak.point
+{%- else %}
 left join {{ src.alias }} on {{ src.alias }}.parent_bk = ak.parent_bk
+{%- endif %}
 {%- endfor %}
