@@ -19,7 +19,7 @@
 
 with source as (
 
-    select
+    selectrecovery_amount
     "FOREIGN_KEY" as foreign_key,
     "PARENT_RECORD_HASH" as parent_record_hash,
     "PARENT_KEY_HASH" as parent_key_hash,
