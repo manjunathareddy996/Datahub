@@ -28,7 +28,7 @@
     'PAYABLE_INDICATOR', 'PAYMENT_AUTHORISATION_DATE', 'PAYMENT_DUE_DATE', 'PAYMENT_NARRATION',
     'PAYMENT_REFERENCE_NUMBER', 'PAYMENT_RELEASE_CONFIRMED_INDICATOR', 'PAYMENT_REMARKS', 'POLICY_SECTION_CODE',
     'PORTAL_PAYMENT_REFERENCE_NUMBER', 'RESERVE_HEAD_CODE'
-] -%}
+] %}
 with p as (
     select * from {{ ref('stg2_mt__claim_payment_tranche__clm_clmd_clmpay') }}
     where CLAIM_HKEY is not null
