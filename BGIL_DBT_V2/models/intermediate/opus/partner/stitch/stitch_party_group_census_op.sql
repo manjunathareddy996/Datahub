@@ -8,12 +8,6 @@
 --   * record_source = source TABLE NAME(S) only of the sources that have a row for the key;
 --     load_datetime = max of their ldts (never current_timestamp). RECORD_SOURCE is not hashed in stg2.
 -- Output feeds stg2_op__party_group_census, the single source_model of sat_party_group_census_op.
--- HISTORY MODE (dbt run --full-refresh, or --vars '{load_history: true}'): instead of the latest row per key,
--- one stitched row per DISTINCT SOURCE ROW (rows that share the same ldts are all kept). The timeline = every
--- distinct row of every source (row_id = hash of the row). For each timeline row, the source that owns it gives
--- that exact row; every other source gives its latest row with ldts <= the row's ldts (ASOF JOIN). Then the
--- same coalesce_rules apply; load_datetime = the row's ldts. Normal incremental runs keep latest-per-key.
-{%- set load_history = flags.FULL_REFRESH or var('load_history', false) -%}
 {%- set sources = [
     {
         'model': 'stg_op__azbj_partner_extn',
@@ -142,56 +136,12 @@ with
         {{ src.ldts_column }} as ldts
     from {{ ref(src.model) }}
 ),
-{%- if not load_history %}
 {{ src.alias }} as (
     select * from {{ src.alias }}_raw
     where parent_bk is not null
     qualify row_number() over (partition by parent_bk order by ldts desc) = 1
 ),
-{%- endif %}
 {%- endfor %}
-{%- if load_history %}
-{%- for src in sources %}
-{{ src.alias }}_hist as (
-    select distinct
-        parent_bk,
-        {%- for col in src.columns %}
-        {{ col.tgt }},
-        {%- endfor %}
-        ldts,
-        hash(parent_bk{% for col in src.columns %}, {{ col.tgt }}{% endfor %}, ldts) as row_id
-    from {{ src.alias }}_raw
-    where parent_bk is not null and ldts is not null
-),
-{%- endfor %}
-timeline as (
-    {%- for src in sources %}
-    select parent_bk, ldts as point, '{{ src.alias }}' as tl_owner, row_id as tl_row_id from {{ src.alias }}_hist
-    {%- if not loop.last %}
-    union all
-    {%- endif %}
-    {%- endfor %}
-),
-{%- for src in sources %}
-{{ src.alias }} as (
-    -- timeline rows owned by this source: that exact source row
-    select tl.tl_owner, tl.tl_row_id, s.*
-    from timeline tl
-    join {{ src.alias }}_hist s on s.row_id = tl.tl_row_id
-    where tl.tl_owner = '{{ src.alias }}'
-    union all
-    -- all other timeline rows: this source's latest row at or before that row's ldts
-    select tl.tl_owner, tl.tl_row_id, s.*
-    from (select * from timeline where tl_owner <> '{{ src.alias }}') tl
-    asof join {{ src.alias }}_hist s
-        match_condition (tl.point >= s.ldts)
-        on tl.parent_bk = s.parent_bk
-),
-{%- endfor %}
-all_keys as (
-    select parent_bk, tl_owner, tl_row_id from timeline
-)
-{%- else %}
 all_keys as (
     {%- for src in sources %}
     select parent_bk from {{ src.alias }}
@@ -200,7 +150,6 @@ all_keys as (
     {%- endif %}
     {%- endfor %}
 )
-{%- endif %}
 select
     ak.parent_bk,
     {%- for col in output_columns %}
@@ -218,9 +167,5 @@ select
     greatest_ignore_nulls({% for src in sources %}{{ src.alias }}.ldts{% if not loop.last %}, {% endif %}{% endfor %}) as load_datetime
 from all_keys ak
 {%- for src in sources %}
-{%- if load_history %}
-left join {{ src.alias }} on {{ src.alias }}.tl_owner = ak.tl_owner and {{ src.alias }}.tl_row_id = ak.tl_row_id
-{%- else %}
 left join {{ src.alias }} on {{ src.alias }}.parent_bk = ak.parent_bk
-{%- endif %}
 {%- endfor %}
