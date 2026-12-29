@@ -32,12 +32,12 @@
 with p as (
     select * from {{ ref('stg2_mt__claim_payment_tranche__clm_clmd_clmpay') }}
     where CLAIM_HKEY is not null
-    qualify row_number() over (partition by CLAIM_HKEY, coalesce(PAYMENT_RECORD_HASH, '') order by LOAD_DATETIME desc) = 1
+    qualify row_number() over (partition by CLAIM_HKEY, coalesce(to_varchar(PAYMENT_RECORD_HASH), '') order by LOAD_DATETIME desc) = 1
 ),
 pv as (
     select * from {{ ref('stg2_mt__claim_payment_tranche__clm_clmd_clmpay_payp_pv') }}
     where CLAIM_HKEY is not null
-    qualify row_number() over (partition by CLAIM_HKEY, coalesce(PAYMENT_RECORD_HASH, '') order by LOAD_DATETIME desc) = 1
+    qualify row_number() over (partition by CLAIM_HKEY, coalesce(to_varchar(PAYMENT_RECORD_HASH), '') order by LOAD_DATETIME desc) = 1
 ),
 r as (
     select * from {{ ref('stg2_mt__claim_payment_tranche__clm_clmd_clmrsk_rska_msp_msd_prop_pv') }}
@@ -51,7 +51,7 @@ payments as (
     select
         coalesce(p.CLAIM_HKEY, pv.CLAIM_HKEY, r.CLAIM_HKEY) as CLAIM_HKEY,
         coalesce(nullif(r.TRANCHE_NUMBER, ''), nullif(pv.TRANSACTION_ID, ''), nullif(pv.BILL_NO, ''), nullif(r.BILL_NO, ''),
-                 nullif(p.PAYMENT_RECORD_HASH, ''), nullif(pv.PAYMENT_RECORD_HASH, '')) as TRANCHE_NUMBER,
+                 nullif(to_varchar(p.PAYMENT_RECORD_HASH), ''), nullif(to_varchar(pv.PAYMENT_RECORD_HASH), '')) as TRANCHE_NUMBER,
         {%- for c in payload %}
         coalesce(p.{{ c }}, pv.{{ c }}, r.{{ c }}) as {{ c }},
         {%- endfor %}
