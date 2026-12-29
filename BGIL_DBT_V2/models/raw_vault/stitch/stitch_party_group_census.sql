@@ -14,11 +14,11 @@
 --   * LOAD_DATETIME = max LOAD_DATETIME of the contributing LOB-sat rows of THAT system for the key,
 --     never current_timestamp.
 --   * HISTORY MODE (dbt run --full-refresh, or --vars '{load_history: true}'): every LOB-sat row is read, and
---     one row per PARTY_HKEY per system per change point is produced. The timeline = every distinct
---     (PARTY_HKEY, SOURCE_SYSTEM, LOAD_DATETIME) across the sources; at each point each source gives its latest
---     row with LOAD_DATETIME <= point (ASOF JOIN), then the same coalesce applies. LOAD_DATETIME = that point.
+--     one row per DISTINCT LOB-sat row is produced (rows that share the same LOAD_DATETIME are all kept). For each
+--     timeline row, the source that owns it gives that exact row; every other source gives its latest row with
+--     LOAD_DATETIME <= that row's (ASOF JOIN). Then the same coalesce applies.
 {%- set load_history = flags.FULL_REFRESH or var('load_history', false) -%}
-{%- set grain = 'PARTY_HKEY, SOURCE_SYSTEM, LOAD_DATETIME' if load_history else 'PARTY_HKEY, SOURCE_SYSTEM' -%}
+{%- set grain = 'PARTY_HKEY, SOURCE_SYSTEM, TL_OWNER, TL_ROW_ID' if load_history else 'PARTY_HKEY, SOURCE_SYSTEM' -%}
 {%- set payload = [
     'ACTIVE_INDICATOR',
     'DESIGNATION_BAND',
@@ -51,17 +51,33 @@ src_{{ loop.index }} as (
 ),
 {%- endfor %}
 {%- if load_history %}
+{%- for s in sources %}
+hist_{{ loop.index }} as (
+    select distinct
+        PARTY_HKEY,
+        SOURCE_SYSTEM,
+        {%- for c in payload %}
+        {{ c }},
+        {%- endfor %}
+        LOAD_DATETIME,
+        SOURCE_RANK,
+        hash(PARTY_HKEY, SOURCE_SYSTEM{% for c in payload %}, {{ c }}{% endfor %}, LOAD_DATETIME) as ROW_ID
+    from src_{{ loop.index }}
+    where LOAD_DATETIME is not null
+),
+{%- endfor %}
 timeline as (
     {%- for s in sources %}
-    select PARTY_HKEY, SOURCE_SYSTEM, LOAD_DATETIME as POINT from src_{{ loop.index }}
-    where LOAD_DATETIME is not null
+    select PARTY_HKEY, SOURCE_SYSTEM, LOAD_DATETIME as POINT, {{ loop.index }} as TL_OWNER, ROW_ID as TL_ROW_ID
+    from hist_{{ loop.index }}
     {%- if not loop.last %}
-    union
+    union all
     {%- endif %}
     {%- endfor %}
 ),
 {%- for s in sources %}
 asof_{{ loop.index }} as (
+    -- timeline rows owned by this source: that exact LOB-sat row
     select
         tl.PARTY_HKEY,
         tl.SOURCE_SYSTEM,
@@ -69,9 +85,26 @@ asof_{{ loop.index }} as (
         s.{{ c }},
         {%- endfor %}
         tl.POINT as LOAD_DATETIME,
-        s.SOURCE_RANK
+        s.SOURCE_RANK,
+        tl.TL_OWNER,
+        tl.TL_ROW_ID
     from timeline tl
-    asof join src_{{ loop.index }} s
+    join hist_{{ loop.index }} s on s.ROW_ID = tl.TL_ROW_ID
+    where tl.TL_OWNER = {{ loop.index }}
+    union all
+    -- all other timeline rows: this source's latest row at or before that row's LOAD_DATETIME
+    select
+        tl.PARTY_HKEY,
+        tl.SOURCE_SYSTEM,
+        {%- for c in payload %}
+        s.{{ c }},
+        {%- endfor %}
+        tl.POINT as LOAD_DATETIME,
+        s.SOURCE_RANK,
+        tl.TL_OWNER,
+        tl.TL_ROW_ID
+    from (select * from timeline where TL_OWNER <> {{ loop.index }}) tl
+    asof join hist_{{ loop.index }} s
         match_condition (tl.POINT >= s.LOAD_DATETIME)
         on tl.PARTY_HKEY = s.PARTY_HKEY and tl.SOURCE_SYSTEM = s.SOURCE_SYSTEM
 ),
@@ -100,6 +133,10 @@ stitched as (
         ) as {{ c }},
         {%- endfor %}
         max(LOAD_DATETIME) over (partition by {{ grain }}) as LOAD_DATETIME,
+        {%- if load_history %}
+        TL_OWNER,
+        TL_ROW_ID,
+        {%- endif %}
         SOURCE_RANK
     from unioned
 ),
