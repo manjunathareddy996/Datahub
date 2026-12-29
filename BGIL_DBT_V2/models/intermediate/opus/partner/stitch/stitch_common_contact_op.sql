@@ -78,7 +78,7 @@ t3 as (
 ),
 t4_raw as (
     select
-        hosid as parent_bk,
+        partner_id as parent_bk,
         to_variant(nullif(trim(to_varchar(email)), '')) as email_address__v,
         nullif(trim(to_varchar(fax_no)), '') as fax_number,
         to_variant(nullif(trim(to_varchar(phone_no)), '')) as landline_number__v,
